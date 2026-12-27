@@ -1,0 +1,156 @@
+"""Write README.md and its chart from the results files.
+
+`docs/README.template.md` holds the words. Every measured number in it is a {name} filled in here.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+TEMPLATE = Path("docs/README.template.md")
+README = Path("README.md")
+CHART = "docs/img/results-{}.svg"
+NAMES = {
+    "dbt tests": "dbt tests",
+    "dbt tests + total test": "dbt + “accepted totals must add up”",
+    "dbt tests + genuine test": "dbt + “genuine trips must be valid”",
+    "FixReferee": "FixReferee",
+}
+PANELS = {
+    "false_approvals": "Bad fixes approved",
+    "false_rejections": "Good fixes rejected",
+    "sent_to_a_person": "Sent to a person",
+}
+THEMES = {
+    "light": {"bg": "#ffffff", "ink": "#191919", "soft": "#666666", "axis": "#d9d9d9",
+              "other": "#9a9a9a", "ours": "#257de0"},
+    "dark": {"bg": "#191919", "ink": "#efefef", "soft": "#9c9c9c", "axis": "#3a3a3a",
+             "other": "#7d7d7d", "ours": "#338ced"},
+}  # fmt: skip
+
+
+def load(path: str) -> Any:
+    return json.loads(Path(path).read_text("utf-8"))
+
+
+def chart(systems: dict[str, Any], theme: dict[str, str]) -> str:
+    """Three panels on one 0 to 100% scale. Gray for dbt, blue for FixReferee."""
+    left, width, gap, top, step, bar = 262, 130, 78, 92, 34, 16
+    total = left + 3 * width + 2 * gap + 62
+    height = top + 4 * step + 6
+    fixes = systems["FixReferee"]["sent_to_a_person"]["of"]
+    out = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {total} {height}" role="img" '
+        'font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" '
+        'font-size="13">',
+        "<title>FixReferee approves none of the bad fixes, but sends most fixes to a person"
+        "</title>",
+        f'<rect width="{total}" height="{height}" fill="{theme["bg"]}"/>',
+        f'<text x="16" y="26" font-size="16" font-weight="600" fill="{theme["ink"]}">'
+        "FixReferee approves no bad fix, but sends most fixes to a person</text>",
+        f'<text x="16" y="47" fill="{theme["soft"]}">{fixes} AI-written fixes for C01 to C08, '
+        "the changes it was built on. Version 2 labels.</text>",
+    ]
+    for p, (key, title) in enumerate(PANELS.items()):
+        x = left + p * (width + gap)
+        out.append(
+            f'<text x="{x}" y="{top - 12}" font-weight="600" fill="{theme["ink"]}">{title}</text>'
+        )
+        out.append(
+            f'<line x1="{x}" x2="{x}" y1="{top - 2}" y2="{top + 4 * step - 6}" '
+            f'stroke="{theme["axis"]}"/>'
+        )
+        for i, name in enumerate(NAMES):
+            v = systems[name][key]
+            y, long = top + i * step + 6, width * v["count"] / v["of"]
+            color = theme["ours" if name == "FixReferee" else "other"]
+            if long:
+                out.append(
+                    f'<path d="M{x} {y}h{long - 4:.1f}a4 4 0 0 1 4 4v{bar - 8}a4 4 0 0 1 -4 4'
+                    f'H{x}z" fill="{color}"/>'
+                )
+            out.append(
+                f'<text x="{x + long + 7:.1f}" y="{y + 12.5}" fill="{theme["ink"]}">'
+                f"{v['count']} of {v['of']}</text>"
+            )
+    for i, (name, shown) in enumerate(NAMES.items()):
+        weight = "600" if name == "FixReferee" else "400"
+        out.append(
+            f'<text x="{left - 14}" y="{top + i * step + 18.5}" text-anchor="end" '
+            f'font-weight="{weight}" fill="{theme["ink"]}">{shown}</text>'
+        )
+    return "\n".join([*out, "</svg>"]) + "\n"
+
+
+def of(v: dict[str, Any]) -> str:
+    return f"{v['count']} of {v['of']}"
+
+
+def values() -> dict[str, str]:
+    story, summary = load("results/story/c01.json"), load("results/referee/summary.json")
+    later = load("results/referee/summary_after_scoring.json")
+    wrong, dbt = story["wrongly_rejected"], story["dbt"]
+    if (dbt["ordinary"], dbt["with_total_test"], dbt["with_genuine_test"]) != (
+        "APPROVE",
+        "REJECT",
+        "APPROVE",
+    ) or story["fixreferee"]["verdict"] != "REJECT":
+        raise SystemExit("The verdicts no longer match the README's words")
+    tuning = summary["version_2"]["tuning"]["systems"]["FixReferee"]
+    v1 = summary["version_1"]["tuning"]["systems"]["FixReferee"]
+    held = summary["version_2"]["held_out"]["systems"]
+    after = later["version_2"]["held_out"]["systems"]["FixReferee"]
+    late = {x["check"]: x["trips"] for x in story["fixreferee"]["reject"]}
+    still = sum(x["trips"] for x in story["fixreferee"]["reject"] if "still fail" in x["why"])
+    return {
+        "said": story["said"],
+        "query_line": story["query_line"],
+        "trips": f"{wrong['trips']:,}",
+        "money": f"${wrong['net_total_usd'] / 1e6:.1f} million",
+        "exact_money": f"${wrong['net_total_usd']:,.2f}",
+        "dbt_tests": str(dbt["tests_run"] - 2),
+        "still_failing": f"{still:,}",
+        "wrong_totals": f"{late['accepts_wrong_total']:,}",
+        "built_on_human": of(tuning["sent_to_a_person"]),
+        "built_on_human_share": f"{tuning['sent_to_a_person']['rate']:.0%}",
+        "total_test_misses": of(
+            summary["version_2"]["tuning"]["systems"]["dbt tests + total test"]["false_approvals"]
+        ),
+        "groups_upper": f"{tuning['groups_with_a_false_approval']['ci95'][1]:.0%}",
+        "bad_groups": str(tuning["groups_with_a_false_approval"]["of"]),
+        "v1_false_approvals": of(v1["false_approvals"]),
+        "v1_false_rejections": of(v1["false_rejections"]),
+        "held_fixes": str(held["FixReferee"]["sent_to_a_person"]["of"]),
+        "held_false_approvals": of(held["FixReferee"]["false_approvals"]),
+        "held_dbt": of(held["dbt tests"]["false_approvals"]),
+        "held_false_rejections": of(held["FixReferee"]["false_rejections"]),
+        "held_human": of(held["FixReferee"]["sent_to_a_person"]),
+        "after_bad": str(after["false_approvals"]["of"]),
+        "challenged": str(len(later["moved_to_unknown"])),
+        "comment": Path("results/action/c01/comment.md").read_text("utf-8").split("\n", 1)[1],
+    }
+
+
+def build() -> dict[Path, str]:
+    text = TEMPLATE.read_text("utf-8")
+    for name, value in values().items():
+        if "{" + name + "}" not in text:
+            raise SystemExit(f"{{{name}}} is not used in the template")
+        text = text.replace("{" + name + "}", value)
+    systems = load("results/referee/summary.json")["version_2"]["tuning"]["systems"]
+    return {README: text} | {
+        Path(CHART.format(mode)): chart(systems, theme) for mode, theme in THEMES.items()
+    }
+
+
+def main() -> None:
+    for path, text in build().items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, "utf-8", newline="\n")
+        print(path)
+
+
+if __name__ == "__main__":
+    main()

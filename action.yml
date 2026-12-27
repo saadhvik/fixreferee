@@ -1,0 +1,84 @@
+name: FixReferee
+description: Judge a proposed change to a data-cleaning query and comment the verdict with evidence.
+
+inputs:
+  query:
+    description: Path of the query in the repository. The base branch's copy is the one in use today.
+    required: true
+  data:
+    description: Folder that holds the original Parquet files.
+    required: true
+  new-file:
+    description: Name of the file whose arrival prompted the fix.
+    required: true
+  memory-gb:
+    description: Memory for each query.
+    default: "6"
+  token:
+    description: Token that can read the repository and comment on pull requests.
+    default: ${{ github.token }}
+
+outputs:
+  verdict:
+    description: APPROVE, REJECT or NEEDS_HUMAN
+    value: ${{ steps.judge.outputs.verdict }}
+
+# Every value from the pull request reaches the scripts through env, never through ${{ }} in a script.
+runs:
+  using: composite
+  steps:
+    - name: Read the proposed query as text
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        QUERY: ${{ inputs.query }}
+        HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      run: |
+        mkdir -p "$RUNNER_TEMP/fixreferee"
+        gh api -H "Accept: application/vnd.github.raw+json" \
+          "repos/$GITHUB_REPOSITORY/contents/$QUERY?ref=$HEAD_SHA" > "$RUNNER_TEMP/fixreferee/after.sql"
+
+    - name: Build the sandbox
+      shell: bash
+      run: docker build --quiet --tag fixreferee-sandbox "$GITHUB_ACTION_PATH/sandbox"
+
+    # Has no token. The query runs in a container with no network.
+    - name: Judge the query
+      id: judge
+      shell: bash
+      env:
+        QUERY: ${{ inputs.query }}
+        DATA: ${{ inputs.data }}
+        NEW_FILE: ${{ inputs.new-file }}
+        MEMORY_GB: ${{ inputs.memory-gb }}
+        PYTHONPATH: ${{ github.action_path }}/src
+      run: |
+        out="$RUNNER_TEMP/fixreferee"
+        python3 -m fixreferee.check_pr --before "$QUERY" --after "$out/after.sql" --path "$QUERY" \
+          --data "$DATA" --new-file "$NEW_FILE" --memory-gb "$MEMORY_GB" --out "$out" | tee "$out/word"
+        echo "verdict=$(tail -n 1 "$out/word")" >> "$GITHUB_OUTPUT"
+        cat "$out/comment.md" >> "$GITHUB_STEP_SUMMARY"
+
+    - name: Comment on the pull request
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        NUMBER: ${{ github.event.pull_request.number }}
+      run: |
+        body="$RUNNER_TEMP/fixreferee/comment.md"
+        old=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$NUMBER/comments" --jq \
+          '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- fixreferee -->"))) | .id' \
+          | head -n 1)
+        if [ -n "$old" ]; then
+          gh api --method PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$old" -F "body=@$body" --silent
+        else
+          gh api --method POST "repos/$GITHUB_REPOSITORY/issues/$NUMBER/comments" -F "body=@$body" --silent
+        fi
+
+    - name: Pass only on APPROVE
+      shell: bash
+      env:
+        VERDICT: ${{ steps.judge.outputs.verdict }}
+      run: |
+        echo "Verdict: $VERDICT"
+        test "$VERDICT" = "APPROVE"

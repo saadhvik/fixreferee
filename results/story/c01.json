@@ -1,0 +1,56 @@
+{
+ "fix": "C01_openai_gpt-6.2-sol_1",
+ "model": "openai/gpt-6.2-sol",
+ "said": "Accept the signed $1.00 improvement surcharge without rewriting it",
+ "query_line": "abs(improvement_surcharge_clean) IN (0, 0.30)",
+ "scored_trips": 9709207,
+ "wrongly_rejected": {
+  "trips": 4118277,
+  "charged_trips": 4081283,
+  "refunded_trips": 36994,
+  "net_total_usd": 112406318.26,
+  "charged_total_usd": 113309515.12,
+  "net_fare_usd": 76755033.81,
+  "with_the_new_surcharge": 4118277,
+  "passed_before_the_fix": 0
+ },
+ "wrongly_accepted_trips": 10553,
+ "dbt": {
+  "tests_run": 11,
+  "ordinary": "APPROVE",
+  "with_total_test": "REJECT",
+  "with_genuine_test": "APPROVE"
+ },
+ "fixreferee": {
+  "verdict": "REJECT",
+  "reject": [
+   {
+    "check": "accepts_wrong_total",
+    "trips": 10627,
+    "why": "Accepts trips whose charges do not add up to the total"
+   },
+   {
+    "check": "change_not_handled",
+    "trips": 300375,
+    "why": "Genuine vendor 1 coded trips still fail since the new file"
+   },
+   {
+    "check": "change_not_handled",
+    "trips": 829051,
+    "why": "Genuine vendor 2 coded trips still fail since the new file"
+   }
+  ],
+  "human": [
+   {
+    "check": "still_failing",
+    "trips": 8475,
+    "why": "More vendor 1 uncoded trips fail since the new file"
+   },
+   {
+    "check": "still_failing",
+    "trips": 25673,
+    "why": "More vendor 2 uncoded trips fail since the new file"
+   }
+  ]
+ }
+}

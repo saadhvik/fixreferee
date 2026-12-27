@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 234" role="img" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
+<title>FixReferee approves none of the bad fixes, but sends most fixes to a person</title>
+<rect width="870" height="234" fill="#191919"/>
+<text x="16" y="26" font-size="16" font-weight="600" fill="#efefef">FixReferee approves no bad fix, but sends most fixes to a person</text>
+<text x="16" y="47" fill="#9c9c9c">40 AI-written fixes for C01 to C08, the changes it was built on. Version 2 labels.</text>
+<text x="262" y="80" font-weight="600" fill="#efefef">Bad fixes approved</text>
+<line x1="262" x2="262" y1="90" y2="222" stroke="#3a3a3a"/>
+<path d="M262 98h126.0a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4H262z" fill="#7d7d7d"/>
+<text x="399.0" y="110.5" fill="#efefef">10 of 10</text>
+<path d="M262 132h113.0a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4H262z" fill="#7d7d7d"/>
+<text x="386.0" y="144.5" fill="#efefef">9 of 10</text>
+<path d="M262 166h87.0a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4H262z" fill="#7d7d7d"/>
+<text x="360.0" y="178.5" fill="#efefef">7 of 10</text>
+<text x="269.0" y="212.5" fill="#efefef">0 of 10</text>
+<text x="470" y="80" font-weight="600" fill="#efefef">Good fixes rejected</text>
+<line x1="470" x2="470" y1="90" y2="222" stroke="#3a3a3a"/>
+<text x="477.0" y="110.5" fill="#efefef">0 of 27</text>
+<text x="477.0" y="144.5" fill="#efefef">0 of 27</text>
+<text x="477.0" y="178.5" fill="#efefef">0 of 27</text>
+<text x="477.0" y="212.5" fill="#efefef">0 of 27</text>
+<text x="678" y="80" font-weight="600" fill="#efefef">Sent to a person</text>
+<line x1="678" x2="678" y1="90" y2="222" stroke="#3a3a3a"/>
+<text x="685.0" y="110.5" fill="#efefef">0 of 40</text>
+<text x="685.0" y="144.5" fill="#efefef">0 of 40</text>
+<text x="685.0" y="178.5" fill="#efefef">0 of 40</text>
+<path d="M678 200h67.5a4 4 0 0 1 4 4v8a4 4 0 0 1 -4 4H678z" fill="#338ced"/>
+<text x="756.5" y="212.5" fill="#efefef">22 of 40</text>
+<text x="248" y="110.5" text-anchor="end" font-weight="400" fill="#efefef">dbt tests</text>
+<text x="248" y="144.5" text-anchor="end" font-weight="400" fill="#efefef">dbt + “accepted totals must add up”</text>
+<text x="248" y="178.5" text-anchor="end" font-weight="400" fill="#efefef">dbt + “genuine trips must be valid”</text>
+<text x="248" y="212.5" text-anchor="end" font-weight="600" fill="#efefef">FixReferee</text>
+</svg>

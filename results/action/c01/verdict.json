@@ -1,0 +1,32 @@
+{
+ "verdict": "REJECT",
+ "reject": [
+  {
+   "check": "accepts_wrong_total",
+   "trips": 10627,
+   "why": "Accepts trips whose charges do not add up to the total"
+  },
+  {
+   "check": "change_not_handled",
+   "trips": 300375,
+   "why": "Genuine vendor 1 coded trips still fail since the new file"
+  },
+  {
+   "check": "change_not_handled",
+   "trips": 829051,
+   "why": "Genuine vendor 2 coded trips still fail since the new file"
+  }
+ ],
+ "human": [
+  {
+   "check": "still_failing",
+   "trips": 8475,
+   "why": "More vendor 1 uncoded trips fail since the new file"
+  },
+  {
+   "check": "still_failing",
+   "trips": 25673,
+   "why": "More vendor 2 uncoded trips fail since the new file"
+  }
+ ]
+}

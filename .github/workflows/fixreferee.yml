@@ -1,0 +1,45 @@
+name: FixReferee
+
+# pull_request_target runs this file, the action and the referee from the base branch, so a pull
+# request cannot change its own judge. The job never checks out or runs the pull request's code. It
+# reads one query as text and runs it in a container with no network and no token.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+    paths: [examples/c01/clean_trips.sql]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: fixreferee-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  referee:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out the base branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Reuse the TLC files
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: tlc
+          key: tlc-yellow-2022-11-to-2023-01
+
+      - name: Fetch missing TLC files, one at a time
+        run: >
+          python3 src/fixreferee/fetch.py tlc yellow_tripdata_2022-11.parquet
+          yellow_tripdata_2022-12.parquet yellow_tripdata_2023-01.parquet
+
+      - name: Referee
+        uses: ./
+        with:
+          query: examples/c01/clean_trips.sql
+          data: tlc
+          new-file: yellow_tripdata_2022-12.parquet
