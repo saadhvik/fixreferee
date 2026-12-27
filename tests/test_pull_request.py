@@ -11,6 +11,7 @@ from fixreferee.check_pr import comment, judge, quiet
 from fixreferee.fetch import fetch
 
 WORKFLOW = Path(".github/workflows/fixreferee.yml").read_text("utf-8")
+NOTICE = Path(".github/workflows/pull-request.yml").read_text("utf-8")
 ACTION = Path("action.yml").read_text("utf-8")
 
 
@@ -67,13 +68,21 @@ def test_the_downloader_pauses_and_refuses_a_changed_file(tmp_path: Path) -> Non
 
 
 def test_the_workflow_cannot_run_the_pull_requests_code() -> None:
-    assert "pull_request_target:" in WORKFLOW
+    assert "pull_request_target" not in WORKFLOW + NOTICE
+    assert "workflow_run:" in WORKFLOW
     assert "ref:" not in WORKFLOW
     assert "persist-credentials: false" in WORKFLOW
-    for uses in re.findall(r"uses: (\S+)", WORKFLOW + ACTION):
+    for uses in re.findall(r"(?m)^[ -]*uses: (\S+)", WORKFLOW + ACTION + NOTICE):
         assert uses == "./" or re.search(r"@[0-9a-f]{40}$", uses), uses
-    scripts = re.findall(r"run: \|\n((?: {8}.*\n|\n)+)", ACTION)
-    assert len(scripts) == 4
-    assert not any("${{" in s for s in scripts)
-    judging = ACTION[ACTION.index("- name: Judge") : ACTION.index("- name: Comment")]
-    assert "token" not in judging.lower().replace("has no token", "")
+    for text in (WORKFLOW, ACTION, NOTICE):
+        for script in re.findall(r"run: [|>]\n((?: {8,}.*\n|\n)+)", text):
+            assert "${{" not in script.split("  - name")[0]
+
+
+def test_only_the_job_that_never_sees_the_query_can_write() -> None:
+    judge_job, report_job = WORKFLOW.split("  report:\n")
+    assert ": write" not in judge_job
+    assert "clean_trips.sql" not in report_job
+    judging = ACTION[ACTION.index("- name: Judge") :]
+    assert "GH_TOKEN" not in judging
+    assert "permissions: {}" in NOTICE

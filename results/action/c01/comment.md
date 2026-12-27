@@ -13,6 +13,6 @@
 
 Checked `examples/c01/clean_trips.sql` against 3 original TLC files. The new one is `yellow_tripdata_2022-12.parquet`.
 
-Only that query was checked, not other files in this pull request. The referee comes from the base branch, so this pull request cannot change it. It never merges anything. A person decides.
+Only that query was checked, not other files in this pull request. The referee comes from the main branch, so this pull request cannot change it. It never merges anything. A person decides.
 
 <sub>Referee `a79a15dfacd4`</sub>

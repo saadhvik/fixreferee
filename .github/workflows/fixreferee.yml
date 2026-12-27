@@ -1,27 +1,29 @@
 name: FixReferee
 
-# pull_request_target runs this file, the action and the referee from the base branch, so a pull
-# request cannot change its own judge. The job never checks out or runs the pull request's code. It
-# reads one query as text and runs it in a container with no network and no token.
+# workflow_run always runs this file, the action and the referee from the main branch, so a pull
+# request cannot change its own judge. The pull request's code is never checked out or run here. Its
+# query is read as text and runs in a container with no network and no token.
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened]
-    paths: [examples/c01/clean_trips.sql]
+  workflow_run:
+    workflows: [Pull request]
+    types: [completed]
 
-permissions:
-  contents: read
-  pull-requests: write
+permissions: {}
 
 concurrency:
-  group: fixreferee-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+  group: fixreferee-${{ github.event.workflow_run.head_sha }}
 
 jobs:
-  referee:
+  judge:
+    if: github.event.workflow_run.event == 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    permissions:
+      contents: read
+    outputs:
+      verdict: ${{ steps.referee.outputs.verdict }}
     steps:
-      - name: Check out the base branch
+      - name: Check out the main branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
@@ -38,8 +40,61 @@ jobs:
           yellow_tripdata_2022-12.parquet yellow_tripdata_2023-01.parquet
 
       - name: Referee
+        id: referee
         uses: ./
         with:
           query: examples/c01/clean_trips.sql
+          commit: ${{ github.event.workflow_run.head_sha }}
           data: tlc
           new-file: yellow_tripdata_2022-12.parquet
+
+      - name: Keep the comment
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: comment
+          path: ${{ steps.referee.outputs.comment }}
+
+  # The only job that can write. It never sees the query.
+  report:
+    needs: judge
+    if: always() && needs.judge.result != 'skipped'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+      statuses: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+      VERDICT: ${{ needs.judge.outputs.verdict }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Get the comment
+        if: needs.judge.result == 'success'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: comment
+
+      - name: Comment on the pull request
+        if: needs.judge.result == 'success'
+        run: |
+          number=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?state=open&per_page=100" \
+            --jq '.[] | select(.head.sha == env.HEAD_SHA) | .number' | head -n 1)
+          test -n "$number"
+          old=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$number/comments" --jq \
+            '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- fixreferee -->"))) | .id' \
+            | head -n 1)
+          if [ -n "$old" ]; then
+            gh api --method PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$old" -F body=@comment.md --silent
+          else
+            gh api --method POST "repos/$GITHUB_REPOSITORY/issues/$number/comments" -F body=@comment.md --silent
+          fi
+
+      # Without a verdict the check fails, so a missing answer never looks like an approval.
+      - name: Set the check, passing only on APPROVE
+        run: |
+          state=failure
+          if [ "$VERDICT" = "APPROVE" ]; then state=success; fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/statuses/$HEAD_SHA" --silent \
+            -f state="$state" -f context=FixReferee -f description="${VERDICT:-No verdict}" \
+            -f target_url="$RUN_URL"

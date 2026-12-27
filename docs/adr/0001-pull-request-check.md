@@ -1,16 +1,20 @@
 # 1. How the pull request check is built
 
-**Decision.** The workflow uses `pull_request_target`, never checks out the pull request, and reads the
-proposed query as text.
+**Decision.** Two workflows. One runs on the pull request and does nothing but signal. The other starts
+from the main branch when the first ends, reads the proposed query as text, judges it and comments.
 
 **Why.** With the plain `pull_request` event, the pull request supplies the workflow file, so it could
-replace the referee with one that always says APPROVE. With `pull_request_target`, GitHub runs the base
-branch's workflow, action and referee. That event also brings a token that can write comments, so it is
-only safe if the pull request's code never runs on the runner. It doesn't:
+replace the referee with one that always says APPROVE. The `workflow_run` event always runs the main
+branch's workflow, action and referee. A pull request could stop the first workflow from starting, but
+then there is no verdict and no passing check.
+
+**What I tried first.** The first version used `pull_request_target`. GitHub blocks that event on public
+repositories by default. I left that protection on and followed GitHub's advice to split the work.
 
 - The query is fetched through GitHub's API as text, for one exact commit.
 - It runs in a container with no network, no token, a read-only disk and limits on time and memory.
-- The step that judges has no token. Only the steps that read the query and post the comment do.
+- The job that judges can only read the repository, and the judging step has no token at all. A separate
+  job, which never sees the query, writes the comment and the check.
 - Column names and errors can come from the pull request, so they are stripped of Markdown, links and
   mentions before they reach the comment.
 - Outside actions are pinned to a full commit.
@@ -25,6 +29,3 @@ it in a private repository.
 
 **Data.** The workflow fetches the TLC files one at a time, with a 20 second pause, and stops at the
 first refusal. It keeps them in GitHub's cache. Each file must match the checksum we recorded.
-
-**Not done yet.** The workflow has not run on GitHub. The judging step was run locally on the real files.
-The steps that call GitHub's API, and the downloader against TLC's live server, have not been run.
