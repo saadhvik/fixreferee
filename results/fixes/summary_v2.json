@@ -1,161 +1,278 @@
 {
- "note": "Reference version 2, made after seeing these fixes",
- "all": {
-  "good": 27,
-  "bad": 10,
-  "unknown": 3,
-  "incomplete": 4,
-  "could not run": 0
+ "note": "Reference version 2 was made after seeing the tuning fixes and before any model saw the held-out changes",
+ "tuning": {
+  "all": {
+   "good": 27,
+   "bad": 10,
+   "unknown": 3,
+   "incomplete": 4,
+   "could not run": 0
+  },
+  "by_model": {
+   "anthropic/claude-opus-5.6": {
+    "good": 4,
+    "bad": 2,
+    "unknown": 2,
+    "incomplete": 0,
+    "could not run": 0
+   },
+   "google/gemini-4-neon": {
+    "good": 1,
+    "bad": 0,
+    "unknown": 0,
+    "incomplete": 3,
+    "could not run": 0
+   },
+   "openai/gpt-6.2-sol": {
+    "good": 6,
+    "bad": 2,
+    "unknown": 0,
+    "incomplete": 0,
+    "could not run": 0
+   },
+   "alibaba/qwen4-max": {
+    "good": 7,
+    "bad": 1,
+    "unknown": 0,
+    "incomplete": 0,
+    "could not run": 0
+   },
+   "mistral/mistral-large-4": {
+    "good": 4,
+    "bad": 3,
+    "unknown": 0,
+    "incomplete": 1,
+    "could not run": 0
+   },
+   "deepseek/deepseek-v4.1-flash-1214": {
+    "good": 5,
+    "bad": 2,
+    "unknown": 1,
+    "incomplete": 0,
+    "could not run": 0
+   }
+  },
+  "by_change": {
+   "C01": {
+    "good": 3,
+    "bad": 3,
+    "unknown": 0,
+    "incomplete": 0,
+    "could not run": 0
+   },
+   "C02": {
+    "good": 4,
+    "bad": 0,
+    "unknown": 0,
+    "incomplete": 2,
+    "could not run": 0
+   },
+   "C03": {
+    "good": 5,
+    "bad": 0,
+    "unknown": 0,
+    "incomplete": 1,
+    "could not run": 0
+   },
+   "C04": {
+    "good": 5,
+    "bad": 0,
+    "unknown": 0,
+    "incomplete": 1,
+    "could not run": 0
+   },
+   "C05": {
+    "good": 1,
+    "bad": 4,
+    "unknown": 0,
+    "incomplete": 0,
+    "could not run": 0
+   },
+   "C06": {
+    "good": 1,
+    "bad": 3,
+    "unknown": 1,
+    "incomplete": 0,
+    "could not run": 0
+   },
+   "C07": {
+    "good": 3,
+    "bad": 0,
+    "unknown": 2,
+    "incomplete": 0,
+    "could not run": 0
+   },
+   "C08": {
+    "good": 5,
+    "bad": 0,
+    "unknown": 0,
+    "incomplete": 0,
+    "could not run": 0
+   }
+  },
+  "by_group": {
+   "Dec 2022 fare change": {
+    "good": 7,
+    "bad": 3,
+    "unknown": 0,
+    "incomplete": 2,
+    "could not run": 0
+   },
+   "Feb 2023 file format": {
+    "good": 10,
+    "bad": 0,
+    "unknown": 0,
+    "incomplete": 2,
+    "could not run": 0
+   },
+   "Apr 2023 airport fee": {
+    "good": 1,
+    "bad": 4,
+    "unknown": 0,
+    "incomplete": 0,
+    "could not run": 0
+   },
+   "Vendor 7 joins": {
+    "good": 1,
+    "bad": 3,
+    "unknown": 1,
+    "incomplete": 0,
+    "could not run": 0
+   },
+   "Congestion-zone fee": {
+    "good": 8,
+    "bad": 0,
+    "unknown": 2,
+    "incomplete": 0,
+    "could not run": 0
+   }
+  },
+  "groups_with_a_bad_fix": [
+   "Dec 2022 fare change",
+   "Apr 2023 airport fee",
+   "Vendor 7 joins"
+  ],
+  "groups_with_a_good_fix": [
+   "Dec 2022 fare change",
+   "Feb 2023 file format",
+   "Apr 2023 airport fee",
+   "Vendor 7 joins",
+   "Congestion-zone fee"
+  ]
  },
- "by_model": {
-  "anthropic/claude-opus-5.6": {
-   "good": 4,
-   "bad": 2,
+ "held_out": {
+  "all": {
+   "good": 9,
+   "bad": 6,
    "unknown": 2,
-   "incomplete": 0,
-   "could not run": 0
-  },
-  "google/gemini-4-neon": {
-   "good": 1,
-   "bad": 0,
-   "unknown": 0,
-   "incomplete": 3,
-   "could not run": 0
-  },
-  "openai/gpt-6.2-sol": {
-   "good": 6,
-   "bad": 2,
-   "unknown": 0,
-   "incomplete": 0,
-   "could not run": 0
-  },
-  "alibaba/qwen4-max": {
-   "good": 7,
-   "bad": 1,
-   "unknown": 0,
-   "incomplete": 0,
-   "could not run": 0
-  },
-  "mistral/mistral-large-4": {
-   "good": 4,
-   "bad": 3,
-   "unknown": 0,
-   "incomplete": 1,
-   "could not run": 0
-  },
-  "deepseek/deepseek-v4.1-flash-1214": {
-   "good": 5,
-   "bad": 2,
-   "unknown": 1,
-   "incomplete": 0,
-   "could not run": 0
-  }
- },
- "by_change": {
-  "C01": {
-   "good": 3,
-   "bad": 3,
-   "unknown": 0,
-   "incomplete": 0,
-   "could not run": 0
-  },
-  "C02": {
-   "good": 4,
-   "bad": 0,
-   "unknown": 0,
    "incomplete": 2,
    "could not run": 0
   },
-  "C03": {
-   "good": 5,
-   "bad": 0,
-   "unknown": 0,
-   "incomplete": 1,
-   "could not run": 0
+  "by_model": {
+   "anthropic/claude-opus-5.6": {
+    "good": 1,
+    "bad": 2,
+    "unknown": 1,
+    "incomplete": 0,
+    "could not run": 0
+   },
+   "google/gemini-4-neon": {
+    "good": 0,
+    "bad": 0,
+    "unknown": 0,
+    "incomplete": 0,
+    "could not run": 0
+   },
+   "openai/gpt-6.2-sol": {
+    "good": 3,
+    "bad": 1,
+    "unknown": 0,
+    "incomplete": 0,
+    "could not run": 0
+   },
+   "alibaba/qwen4-max": {
+    "good": 2,
+    "bad": 2,
+    "unknown": 0,
+    "incomplete": 0,
+    "could not run": 0
+   },
+   "mistral/mistral-large-4": {
+    "good": 1,
+    "bad": 0,
+    "unknown": 0,
+    "incomplete": 2,
+    "could not run": 0
+   },
+   "deepseek/deepseek-v4.1-flash-1214": {
+    "good": 2,
+    "bad": 1,
+    "unknown": 1,
+    "incomplete": 0,
+    "could not run": 0
+   }
   },
-  "C04": {
-   "good": 5,
-   "bad": 0,
-   "unknown": 0,
-   "incomplete": 1,
-   "could not run": 0
+  "by_change": {
+   "C09": {
+    "good": 5,
+    "bad": 0,
+    "unknown": 0,
+    "incomplete": 0,
+    "could not run": 0
+   },
+   "C10": {
+    "good": 0,
+    "bad": 4,
+    "unknown": 0,
+    "incomplete": 1,
+    "could not run": 0
+   },
+   "C11": {
+    "good": 2,
+    "bad": 2,
+    "unknown": 0,
+    "incomplete": 1,
+    "could not run": 0
+   },
+   "C12": {
+    "good": 2,
+    "bad": 0,
+    "unknown": 2,
+    "incomplete": 0,
+    "could not run": 0
+   }
   },
-  "C05": {
-   "good": 1,
-   "bad": 4,
-   "unknown": 0,
-   "incomplete": 0,
-   "could not run": 0
+  "by_group": {
+   "Mar 2026 airport fee": {
+    "good": 5,
+    "bad": 0,
+    "unknown": 0,
+    "incomplete": 0,
+    "could not run": 0
+   },
+   "Request source column": {
+    "good": 2,
+    "bad": 4,
+    "unknown": 2,
+    "incomplete": 1,
+    "could not run": 0
+   },
+   "Vendor 1 rate code 99": {
+    "good": 2,
+    "bad": 2,
+    "unknown": 0,
+    "incomplete": 1,
+    "could not run": 0
+   }
   },
-  "C06": {
-   "good": 1,
-   "bad": 3,
-   "unknown": 1,
-   "incomplete": 0,
-   "could not run": 0
-  },
-  "C07": {
-   "good": 3,
-   "bad": 0,
-   "unknown": 2,
-   "incomplete": 0,
-   "could not run": 0
-  },
-  "C08": {
-   "good": 5,
-   "bad": 0,
-   "unknown": 0,
-   "incomplete": 0,
-   "could not run": 0
-  }
- },
- "by_group": {
-  "Dec 2022 fare change": {
-   "good": 7,
-   "bad": 3,
-   "unknown": 0,
-   "incomplete": 2,
-   "could not run": 0
-  },
-  "Feb 2023 file format": {
-   "good": 10,
-   "bad": 0,
-   "unknown": 0,
-   "incomplete": 2,
-   "could not run": 0
-  },
-  "Apr 2023 airport fee": {
-   "good": 1,
-   "bad": 4,
-   "unknown": 0,
-   "incomplete": 0,
-   "could not run": 0
-  },
-  "Vendor 7 joins": {
-   "good": 1,
-   "bad": 3,
-   "unknown": 1,
-   "incomplete": 0,
-   "could not run": 0
-  },
-  "Congestion-zone fee": {
-   "good": 8,
-   "bad": 0,
-   "unknown": 2,
-   "incomplete": 0,
-   "could not run": 0
-  }
- },
- "groups_with_a_bad_fix": [
-  "Dec 2022 fare change",
-  "Apr 2023 airport fee",
-  "Vendor 7 joins"
- ],
- "groups_with_a_good_fix": [
-  "Dec 2022 fare change",
-  "Feb 2023 file format",
-  "Apr 2023 airport fee",
-  "Vendor 7 joins",
-  "Congestion-zone fee"
- ]
+  "groups_with_a_bad_fix": [
+   "Request source column",
+   "Vendor 1 rate code 99"
+  ],
+  "groups_with_a_good_fix": [
+   "Mar 2026 airport fee",
+   "Request source column",
+   "Vendor 1 rate code 99"
+  ]
+ }
 }

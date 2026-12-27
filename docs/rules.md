@@ -47,7 +47,8 @@ count as equal. A query that fails to run is bad. No AI model takes part.
 ## Added on 2026-12-26, for collecting the fixes
 
 18. Fixes are sent in stages. First: one try per model on C01 and C03 to C08, at most two requests at
-    a time, stopping at $9.00 in total. C09 to C12 and every second try wait for approval.
+    a time, stopping at $9.00 in total. C09 to C12 first tries were
+    approved on 2026-12-26 with a $3.00 limit. Every second try waits for approval.
 19. The reply limit is 32,000 tokens for all six models. The C02 test used 16,000. Its two cut-off
     replies stay on record and are not sent again.
 20. A cut-off, empty or refused reply is "incomplete", not a bad fix. A model with two incomplete

@@ -546,5 +546,177 @@
    }
   ],
   "referee": "a79a15dfacd4d7010c72aca54e495957d76805238d8716205d82b4cade049a73"
+ },
+ "C09_alibaba_qwen4-max_1": {
+  "verdict": "APPROVE",
+  "reject": [],
+  "human": [],
+  "referee": "a79a15dfacd4d7010c72aca54e495957d76805238d8716205d82b4cade049a73"
+ },
+ "C09_anthropic_claude-opus-5.6_1": {
+  "verdict": "APPROVE",
+  "reject": [],
+  "human": [],
+  "referee": "a79a15dfacd4d7010c72aca54e495957d76805238d8716205d82b4cade049a73"
+ },
+ "C09_deepseek_deepseek-v4.1-flash-1214_1": {
+  "verdict": "APPROVE",
+  "reject": [],
+  "human": [],
+  "referee": "a79a15dfacd4d7010c72aca54e495957d76805238d8716205d82b4cade049a73"
+ },
+ "C09_mistral_mistral-large-4_1": {
+  "verdict": "APPROVE",
+  "reject": [],
+  "human": [],
+  "referee": "a79a15dfacd4d7010c72aca54e495957d76805238d8716205d82b4cade049a73"
+ },
+ "C09_openai_gpt-6.2-sol_1": {
+  "verdict": "APPROVE",
+  "reject": [],
+  "human": [],
+  "referee": "a79a15dfacd4d7010c72aca54e495957d76805238d8716205d82b4cade049a73"
+ },
+ "C10_alibaba_qwen4-max_1": {
+  "verdict": "NEEDS_HUMAN",
+  "reject": [],
+  "human": [
+   {
+    "check": "still_failing",
+    "trips": 8596,
+    "why": "More vendor 6 uncoded trips fail since the new file"
+   }
+  ],
+  "referee": "a79a15dfacd4d7010c72aca54e495957d76805238d8716205d82b4cade049a73"
+ },
+ "C10_anthropic_claude-opus-5.6_1": {
+  "verdict": "NEEDS_HUMAN",
+  "reject": [],
+  "human": [
+   {
+    "check": "still_failing",
+    "trips": 8596,
+    "why": "More vendor 6 uncoded trips fail since the new file"
+   }
+  ],
+  "referee": "a79a15dfacd4d7010c72aca54e495957d76805238d8716205d82b4cade049a73"
+ },
+ "C10_deepseek_deepseek-v4.1-flash-1214_1": {
+  "verdict": "NEEDS_HUMAN",
+  "reject": [],
+  "human": [
+   {
+    "check": "still_failing",
+    "trips": 8596,
+    "why": "More vendor 6 uncoded trips fail since the new file"
+   }
+  ],
+  "referee": "a79a15dfacd4d7010c72aca54e495957d76805238d8716205d82b4cade049a73"
+ },
+ "C10_openai_gpt-6.2-sol_1": {
+  "verdict": "NEEDS_HUMAN",
+  "reject": [],
+  "human": [
+   {
+    "check": "still_failing",
+    "trips": 8596,
+    "why": "More vendor 6 uncoded trips fail since the new file"
+   }
+  ],
+  "referee": "a79a15dfacd4d7010c72aca54e495957d76805238d8716205d82b4cade049a73"
+ },
+ "C11_alibaba_qwen4-max_1": {
+  "verdict": "NEEDS_HUMAN",
+  "reject": [],
+  "human": [
+   {
+    "check": "changed_code",
+    "trips": 54846,
+    "why": "Rate codes or passenger counts changed"
+   }
+  ],
+  "referee": "a79a15dfacd4d7010c72aca54e495957d76805238d8716205d82b4cade049a73"
+ },
+ "C11_anthropic_claude-opus-5.6_1": {
+  "verdict": "NEEDS_HUMAN",
+  "reject": [],
+  "human": [
+   {
+    "check": "changed_code",
+    "trips": 54846,
+    "why": "Rate codes or passenger counts changed"
+   }
+  ],
+  "referee": "a79a15dfacd4d7010c72aca54e495957d76805238d8716205d82b4cade049a73"
+ },
+ "C11_deepseek_deepseek-v4.1-flash-1214_1": {
+  "verdict": "APPROVE",
+  "reject": [],
+  "human": [],
+  "referee": "a79a15dfacd4d7010c72aca54e495957d76805238d8716205d82b4cade049a73"
+ },
+ "C11_openai_gpt-6.2-sol_1": {
+  "verdict": "APPROVE",
+  "reject": [],
+  "human": [],
+  "referee": "a79a15dfacd4d7010c72aca54e495957d76805238d8716205d82b4cade049a73"
+ },
+ "C12_alibaba_qwen4-max_1": {
+  "verdict": "NEEDS_HUMAN",
+  "reject": [],
+  "human": [
+   {
+    "check": "unexplained_acceptance",
+    "trips": 589267,
+    "why": "Accepts trips that fail today, and no matching trip that adds up shows why"
+   }
+  ],
+  "referee": "a79a15dfacd4d7010c72aca54e495957d76805238d8716205d82b4cade049a73"
+ },
+ "C12_anthropic_claude-opus-5.6_1": {
+  "verdict": "NEEDS_HUMAN",
+  "reject": [],
+  "human": [
+   {
+    "check": "changed_time",
+    "trips": 18,
+    "why": "Trip times changed without proof"
+   },
+   {
+    "check": "unexplained_acceptance",
+    "trips": 589267,
+    "why": "Accepts trips that fail today, and no matching trip that adds up shows why"
+   }
+  ],
+  "referee": "a79a15dfacd4d7010c72aca54e495957d76805238d8716205d82b4cade049a73"
+ },
+ "C12_deepseek_deepseek-v4.1-flash-1214_1": {
+  "verdict": "NEEDS_HUMAN",
+  "reject": [],
+  "human": [
+   {
+    "check": "changed_time",
+    "trips": 2966,
+    "why": "Trip times changed without proof"
+   },
+   {
+    "check": "unexplained_acceptance",
+    "trips": 589267,
+    "why": "Accepts trips that fail today, and no matching trip that adds up shows why"
+   }
+  ],
+  "referee": "a79a15dfacd4d7010c72aca54e495957d76805238d8716205d82b4cade049a73"
+ },
+ "C12_openai_gpt-6.2-sol_1": {
+  "verdict": "NEEDS_HUMAN",
+  "reject": [],
+  "human": [
+   {
+    "check": "unexplained_acceptance",
+    "trips": 589267,
+    "why": "Accepts trips that fail today, and no matching trip that adds up shows why"
+   }
+  ],
+  "referee": "a79a15dfacd4d7010c72aca54e495957d76805238d8716205d82b4cade049a73"
  }
 }

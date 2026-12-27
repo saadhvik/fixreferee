@@ -286,5 +286,124 @@
   "ordinary": "APPROVE",
   "with_total_test": "APPROVE",
   "with_genuine_test": "APPROVE"
+ },
+ "C09_alibaba_qwen4-max_1": {
+  "tests_run": 11,
+  "failed": [],
+  "ordinary": "APPROVE",
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
+ },
+ "C09_anthropic_claude-opus-5.6_1": {
+  "tests_run": 11,
+  "failed": [],
+  "ordinary": "APPROVE",
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
+ },
+ "C09_deepseek_deepseek-v4.1-flash-1214_1": {
+  "tests_run": 11,
+  "failed": [],
+  "ordinary": "APPROVE",
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
+ },
+ "C09_mistral_mistral-large-4_1": {
+  "tests_run": 11,
+  "failed": [],
+  "ordinary": "APPROVE",
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
+ },
+ "C09_openai_gpt-6.2-sol_1": {
+  "tests_run": 11,
+  "failed": [],
+  "ordinary": "APPROVE",
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
+ },
+ "C10_alibaba_qwen4-max_1": {
+  "tests_run": 11,
+  "failed": [],
+  "ordinary": "APPROVE",
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
+ },
+ "C10_anthropic_claude-opus-5.6_1": {
+  "tests_run": 11,
+  "failed": [],
+  "ordinary": "APPROVE",
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
+ },
+ "C10_deepseek_deepseek-v4.1-flash-1214_1": {
+  "tests_run": 11,
+  "failed": [],
+  "ordinary": "APPROVE",
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
+ },
+ "C10_openai_gpt-6.2-sol_1": {
+  "tests_run": 11,
+  "failed": [],
+  "ordinary": "APPROVE",
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
+ },
+ "C11_alibaba_qwen4-max_1": {
+  "tests_run": 11,
+  "failed": [],
+  "ordinary": "APPROVE",
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
+ },
+ "C11_anthropic_claude-opus-5.6_1": {
+  "tests_run": 11,
+  "failed": [],
+  "ordinary": "APPROVE",
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
+ },
+ "C11_deepseek_deepseek-v4.1-flash-1214_1": {
+  "tests_run": 11,
+  "failed": [],
+  "ordinary": "APPROVE",
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
+ },
+ "C11_openai_gpt-6.2-sol_1": {
+  "tests_run": 11,
+  "failed": [],
+  "ordinary": "APPROVE",
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
+ },
+ "C12_alibaba_qwen4-max_1": {
+  "tests_run": 11,
+  "failed": [],
+  "ordinary": "APPROVE",
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
+ },
+ "C12_anthropic_claude-opus-5.6_1": {
+  "tests_run": 11,
+  "failed": [],
+  "ordinary": "APPROVE",
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
+ },
+ "C12_deepseek_deepseek-v4.1-flash-1214_1": {
+  "tests_run": 11,
+  "failed": [],
+  "ordinary": "APPROVE",
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
+ },
+ "C12_openai_gpt-6.2-sol_1": {
+  "tests_run": 11,
+  "failed": [],
+  "ordinary": "APPROVE",
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  }
 }

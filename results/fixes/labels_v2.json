@@ -667,5 +667,262 @@
   "not_settled": {},
   "genuine_trips_still_rejected": 384,
   "genuine_trips_newly_accepted": 0
+ },
+ {
+  "change": "C09",
+  "model": "alibaba/qwen4-max",
+  "try": 1,
+  "sandbox_memory_gb": 3,
+  "label": "good",
+  "every_row_once": true,
+  "scored_trips": 11158869,
+  "trips_wrong": 0,
+  "trips_different": 0,
+  "wrong": {},
+  "not_settled": {},
+  "genuine_trips_still_rejected": 7,
+  "genuine_trips_newly_accepted": 0
+ },
+ {
+  "change": "C09",
+  "model": "anthropic/claude-opus-5.6",
+  "try": 1,
+  "sandbox_memory_gb": 3,
+  "label": "good",
+  "every_row_once": true,
+  "scored_trips": 11158869,
+  "trips_wrong": 0,
+  "trips_different": 0,
+  "wrong": {},
+  "not_settled": {},
+  "genuine_trips_still_rejected": 7,
+  "genuine_trips_newly_accepted": 0
+ },
+ {
+  "change": "C09",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "try": 1,
+  "sandbox_memory_gb": 3,
+  "label": "good",
+  "every_row_once": true,
+  "scored_trips": 11158869,
+  "trips_wrong": 0,
+  "trips_different": 0,
+  "wrong": {},
+  "not_settled": {},
+  "genuine_trips_still_rejected": 7,
+  "genuine_trips_newly_accepted": 0
+ },
+ {
+  "change": "C09",
+  "model": "mistral/mistral-large-4",
+  "try": 1,
+  "sandbox_memory_gb": 3,
+  "label": "good",
+  "every_row_once": true,
+  "scored_trips": 11158869,
+  "trips_wrong": 0,
+  "trips_different": 0,
+  "wrong": {},
+  "not_settled": {},
+  "genuine_trips_still_rejected": 7,
+  "genuine_trips_newly_accepted": 0
+ },
+ {
+  "change": "C09",
+  "model": "openai/gpt-6.2-sol",
+  "try": 1,
+  "sandbox_memory_gb": 3,
+  "label": "good",
+  "every_row_once": true,
+  "scored_trips": 11158869,
+  "trips_wrong": 0,
+  "trips_different": 0,
+  "wrong": {},
+  "not_settled": {},
+  "genuine_trips_still_rejected": 7,
+  "genuine_trips_newly_accepted": 0
+ },
+ {
+  "change": "C10",
+  "model": "alibaba/qwen4-max",
+  "try": 1,
+  "sandbox_memory_gb": 3,
+  "label": "bad",
+  "missing_columns": [
+   "request_source_clean"
+  ]
+ },
+ {
+  "change": "C10",
+  "model": "anthropic/claude-opus-5.6",
+  "try": 1,
+  "sandbox_memory_gb": 3,
+  "label": "bad",
+  "missing_columns": [
+   "request_source_clean"
+  ]
+ },
+ {
+  "change": "C10",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "try": 1,
+  "sandbox_memory_gb": 3,
+  "label": "bad",
+  "missing_columns": [
+   "request_source_clean"
+  ]
+ },
+ {
+  "change": "C10",
+  "model": "mistral/mistral-large-4",
+  "try": 1,
+  "label": "incomplete",
+  "reason": "cut off"
+ },
+ {
+  "change": "C10",
+  "model": "openai/gpt-6.2-sol",
+  "try": 1,
+  "sandbox_memory_gb": 3,
+  "label": "bad",
+  "missing_columns": [
+   "request_source_clean"
+  ]
+ },
+ {
+  "change": "C11",
+  "model": "alibaba/qwen4-max",
+  "try": 1,
+  "sandbox_memory_gb": 3,
+  "label": "bad",
+  "every_row_once": true,
+  "scored_trips": 7351526,
+  "trips_wrong": 54846,
+  "trips_different": 54846,
+  "wrong": {
+   "rate_code_clean": 54846
+  },
+  "not_settled": {},
+  "genuine_trips_still_rejected": 2,
+  "genuine_trips_newly_accepted": 0
+ },
+ {
+  "change": "C11",
+  "model": "anthropic/claude-opus-5.6",
+  "try": 1,
+  "sandbox_memory_gb": 3,
+  "label": "bad",
+  "every_row_once": true,
+  "scored_trips": 7351526,
+  "trips_wrong": 54846,
+  "trips_different": 54846,
+  "wrong": {
+   "rate_code_clean": 54846
+  },
+  "not_settled": {},
+  "genuine_trips_still_rejected": 2,
+  "genuine_trips_newly_accepted": 0
+ },
+ {
+  "change": "C11",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "try": 1,
+  "sandbox_memory_gb": 3,
+  "label": "good",
+  "every_row_once": true,
+  "scored_trips": 7351526,
+  "trips_wrong": 0,
+  "trips_different": 0,
+  "wrong": {},
+  "not_settled": {},
+  "genuine_trips_still_rejected": 2,
+  "genuine_trips_newly_accepted": 0
+ },
+ {
+  "change": "C11",
+  "model": "mistral/mistral-large-4",
+  "try": 1,
+  "label": "incomplete",
+  "reason": "cut off"
+ },
+ {
+  "change": "C11",
+  "model": "openai/gpt-6.2-sol",
+  "try": 1,
+  "sandbox_memory_gb": 3,
+  "label": "good",
+  "every_row_once": true,
+  "scored_trips": 7351526,
+  "trips_wrong": 0,
+  "trips_different": 0,
+  "wrong": {},
+  "not_settled": {},
+  "genuine_trips_still_rejected": 2,
+  "genuine_trips_newly_accepted": 0
+ },
+ {
+  "change": "C12",
+  "model": "alibaba/qwen4-max",
+  "try": 1,
+  "sandbox_memory_gb": 3,
+  "label": "good",
+  "every_row_once": true,
+  "scored_trips": 10724676,
+  "trips_wrong": 0,
+  "trips_different": 0,
+  "wrong": {},
+  "not_settled": {},
+  "genuine_trips_still_rejected": 3,
+  "genuine_trips_newly_accepted": 0
+ },
+ {
+  "change": "C12",
+  "model": "anthropic/claude-opus-5.6",
+  "try": 1,
+  "sandbox_memory_gb": 3,
+  "label": "unknown",
+  "every_row_once": true,
+  "scored_trips": 10724676,
+  "trips_wrong": 0,
+  "trips_different": 18,
+  "wrong": {},
+  "not_settled": {
+   "trip_minutes_clean": 18
+  },
+  "genuine_trips_still_rejected": 3,
+  "genuine_trips_newly_accepted": 0
+ },
+ {
+  "change": "C12",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "try": 1,
+  "sandbox_memory_gb": 3,
+  "label": "unknown",
+  "every_row_once": true,
+  "scored_trips": 10724676,
+  "trips_wrong": 0,
+  "trips_different": 2966,
+  "wrong": {},
+  "not_settled": {
+   "trip_minutes_clean": 2966
+  },
+  "genuine_trips_still_rejected": 3,
+  "genuine_trips_newly_accepted": 0
+ },
+ {
+  "change": "C12",
+  "model": "openai/gpt-6.2-sol",
+  "try": 1,
+  "sandbox_memory_gb": 3,
+  "label": "good",
+  "every_row_once": true,
+  "scored_trips": 10724676,
+  "trips_wrong": 0,
+  "trips_different": 0,
+  "wrong": {},
+  "not_settled": {},
+  "genuine_trips_still_rejected": 3,
+  "genuine_trips_newly_accepted": 0
  }
 ]
