@@ -5,7 +5,7 @@ import re
 from fixreferee.readme import PAGES, build
 
 # Facts about the change, versions, sizes and names. None is a measurement of ours.
-ALLOWED = {"$0.30", "$1.00", "2022", "5.6", "3.12", "6", "3"}
+ALLOWED = {"$0.30", "$1.00", "2022", "5.6", "3.12", "6", "3", "1", "10,000,000", "2"}
 
 
 def test_the_readme_and_chart_match_the_results() -> None:

@@ -12,7 +12,12 @@ from typing import Any
 
 TEMPLATE = Path("docs/README.template.md")
 LIMITS = Path("docs/limits.template.md")
-PAGES = {TEMPLATE: Path("README.md"), LIMITS: Path("docs/limits.md")}
+AWS = Path("docs/aws.template.md")
+PAGES = {
+    TEMPLATE: Path("README.md"),
+    LIMITS: Path("docs/limits.md"),
+    AWS: Path("docs/aws.md"),
+}
 CHART = "docs/img/results-{}.svg"
 NAMES = {
     "dbt tests": "dbt tests",
@@ -90,6 +95,55 @@ def of(v: dict[str, Any]) -> str:
     return f"{v['count']} of {v['of']}"
 
 
+def aws_values() -> dict[str, str]:
+    cost = load("results/cost/aws_monthly.json")
+    back = load("results/monthly/backtest.json")
+    run = load("results/monthly/rehearsal.json")
+    verdict = next(r for r in run["records"] if r["kind"] == "verdict")
+    why = (verdict["reject"] + verdict["human"])[0]
+    names = {
+        "s3": "S3",
+        "athena": "Athena",
+        "ecr": "ECR",
+        "lambda": "Lambda",
+        "steps": "Step Functions",
+        "logs": "CloudWatch Logs",
+        "dynamodb": "DynamoDB",
+        "glue": "Glue",
+    }
+
+    def usd(x: float) -> str:
+        return f"${x:.2f}" if x >= 0.005 else "under $0.01"
+
+    parts = {f"aws_{k}": usd(cost["usual_usd"][v]) for k, v in names.items()}
+    parts |= {f"aws_{k}_worst": usd(cost["worst_usd"][v]) for k, v in names.items()}
+    titles = {c["id"]: c["title"] for c in load("results/phase0/real_changes.json")}
+    missed = [titles[c["id"]] for c in back["changes"] if not c["found"]]
+    return parts | {
+        "aws_total": usd(cost["usual_total_usd"]),
+        "aws_total_worst": usd(cost["worst_total_usd"]),
+        "aws_runs": str(cost["assumes"]["runs"]),
+        "aws_queries": str(cost["assumes"]["athena_queries"]),
+        "aws_months": str(cost["assumes"]["months_kept"]),
+        "aws_history": str(cost["assumes"]["history_gb"]),
+        "aws_runs_worst": str(cost["worst_assumes"]["runs"]),
+        "aws_queries_worst": str(cost["worst_assumes"]["athena_queries"]),
+        "bt_months": str(back["months"]),
+        "bt_found": str(back["known_changes_found"]),
+        "bt_known": str(back["known_changes"]),
+        "bt_quiet": str(back["months_with_nothing_listed"]),
+        "bt_missed": " and ".join(f"\u201c{m}\u201d" for m in missed),
+        "rh_file": run["file"],
+        "rh_seconds": str(round(sum(s["seconds"] for s in run["steps"].values()))),
+        "rh_memory": f"{run['peak_memory_mb']:,}",
+        "rh_limit": f"{run['limits']['memory_mb']:,}",
+        "rh_changes": str(run["steps"]["detect"]["answer"]["count"]),
+        "rh_verdict": verdict["verdict"].replace("_", " "),
+        "rh_why": why["why"][0].lower() + why["why"][1:],
+        "rh_trips": f"{why['trips']:,}",
+    }
+
+
 def values() -> dict[str, str]:
     story, summary = load("results/story/c01.json"), load("results/referee/summary.json")
     later = load("results/referee/summary_after_scoring.json")
@@ -138,7 +192,7 @@ def values() -> dict[str, str]:
 
 def build() -> dict[Path, str]:
     pages = {out: source.read_text("utf-8") for source, out in PAGES.items()}
-    for name, value in values().items():
+    for name, value in (values() | aws_values()).items():
         if not any("{" + name + "}" in text for text in pages.values()):
             raise SystemExit(f"{{{name}}} is not used")
         pages = {out: text.replace("{" + name + "}", value) for out, text in pages.items()}

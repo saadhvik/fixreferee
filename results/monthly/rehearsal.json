@@ -1,0 +1,54 @@
+{
+ "limits": {
+  "memory_mb": 3008,
+  "cpus": 1.7,
+  "image_bytes": 218220758
+ },
+ "file": "yellow_tripdata_2026-10.parquet",
+ "steps": {
+  "detect": {
+   "seconds": 7.8,
+   "disk_mb": 142,
+   "answer": {
+    "count": 0
+   }
+  },
+  "judge": {
+   "seconds": 72.2,
+   "disk_mb": 1154,
+   "answer": {
+    "verdict": "NEEDS_HUMAN",
+    "trips": 4366094
+   }
+  }
+ },
+ "peak_memory_mb": 2151,
+ "saved_bytes": {
+  "changes/2026-10.json": 92,
+  "clean/month=2026-10/trips.parquet": 84443629
+ },
+ "records": [
+  {
+   "month": "2026-10",
+   "kind": "changes",
+   "count": 0,
+   "changes": []
+  },
+  {
+   "month": "2026-10",
+   "kind": "verdict",
+   "verdict": "NEEDS_HUMAN",
+   "reject": [],
+   "human": [
+    {
+     "check": "still_failing",
+     "trips": 4505,
+     "why": "More vendor 6 uncoded trips fail since the new file"
+    }
+   ],
+   "trips": 4366094,
+   "query_sha256": "00e5ef41d60e8a90ce21a2bb958291cc8f25f541b2ed386f020faefc5d65c88c",
+   "referee_sha256": "a79a15dfacd4d7010c72aca54e495957d76805238d8716205d82b4cade049a73"
+  }
+ ]
+}

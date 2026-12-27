@@ -1,0 +1,944 @@
+{
+ "months": 57,
+ "months_with_nothing_listed": 36,
+ "known_changes": 10,
+ "known_changes_found": 8,
+ "changes": [
+  {
+   "id": "C01",
+   "month": "2022-12",
+   "looked_for": "improvement_surcharge = 1",
+   "found": true
+  },
+  {
+   "id": "C03",
+   "month": "2023-02",
+   "looked_for": "RatecodeID: DOUBLE to BIGINT",
+   "found": true
+  },
+  {
+   "id": "C04",
+   "month": "2023-02",
+   "looked_for": "airport_fee to Airport_fee",
+   "found": true
+  },
+  {
+   "id": "C05",
+   "month": "2023-04",
+   "looked_for": "airport_fee is 1.75, among trips that pay it",
+   "found": true
+  },
+  {
+   "id": "C06",
+   "month": "2024-12",
+   "looked_for": "vendor 7",
+   "found": false
+  },
+  {
+   "id": "C07",
+   "month": "2025-01",
+   "looked_for": "cbd_congestion_fee",
+   "found": true
+  },
+  {
+   "id": "C09",
+   "month": "2026-03",
+   "looked_for": "airport_fee is 2.00, among trips that pay it",
+   "found": true
+  },
+  {
+   "id": "C10",
+   "month": "2026-06",
+   "looked_for": "request_source",
+   "found": true
+  },
+  {
+   "id": "C11",
+   "month": "2026-07",
+   "looked_for": "ratecodeid = 99",
+   "found": false
+  },
+  {
+   "id": "C12",
+   "month": "2026-08",
+   "looked_for": "request_source = HV0005",
+   "found": true
+  }
+ ],
+ "listed": {
+  "2022-09": [
+   {
+    "kind": "vendor group stopped",
+    "vendor": 6,
+    "has_payment_code": false,
+    "what": "trips",
+    "before": 3815,
+    "after": 0
+   }
+  ],
+  "2022-10": [
+   {
+    "kind": "vendor group appeared",
+    "vendor": 6,
+    "has_payment_code": false,
+    "what": "trips",
+    "before": 0,
+    "after": 5334
+   }
+  ],
+  "2022-12": [
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": false,
+    "what": "improvement_surcharge = 0.3",
+    "before": 0.9996,
+    "after": 0.7389
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": false,
+    "what": "improvement_surcharge = 1",
+    "before": 0.0,
+    "after": 0.2604
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": false,
+    "what": "improvement_surcharge is 0.30, among trips that pay it",
+    "before": 1.0,
+    "after": 0.7394
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": false,
+    "what": "improvement_surcharge is 1.00, among trips that pay it",
+    "before": 0.0,
+    "after": 0.2606
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": true,
+    "what": "improvement_surcharge = 0.3",
+    "before": 0.9995,
+    "after": 0.6686
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": true,
+    "what": "improvement_surcharge = 1",
+    "before": 0.0,
+    "after": 0.3303
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": true,
+    "what": "improvement_surcharge is 0.30, among trips that pay it",
+    "before": 1.0,
+    "after": 0.6693
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": true,
+    "what": "improvement_surcharge is 1.00, among trips that pay it",
+    "before": 0.0,
+    "after": 0.3307
+   },
+   {
+    "kind": "share moved",
+    "vendor": 2,
+    "has_payment_code": false,
+    "what": "improvement_surcharge = 0.3",
+    "before": 1.0,
+    "after": 0.7254
+   },
+   {
+    "kind": "share moved",
+    "vendor": 2,
+    "has_payment_code": false,
+    "what": "improvement_surcharge = 1",
+    "before": 0.0,
+    "after": 0.2746
+   },
+   {
+    "kind": "share moved",
+    "vendor": 2,
+    "has_payment_code": false,
+    "what": "improvement_surcharge is 0.30, among trips that pay it",
+    "before": 1.0,
+    "after": 0.7254
+   },
+   {
+    "kind": "share moved",
+    "vendor": 2,
+    "has_payment_code": false,
+    "what": "improvement_surcharge is 1.00, among trips that pay it",
+    "before": 0.0,
+    "after": 0.2746
+   },
+   {
+    "kind": "share moved",
+    "vendor": 2,
+    "has_payment_code": true,
+    "what": "extra is 0.50, among trips that pay it",
+    "before": 0.6023,
+    "after": 0.4022
+   },
+   {
+    "kind": "share moved",
+    "vendor": 2,
+    "has_payment_code": true,
+    "what": "improvement_surcharge = 0.3",
+    "before": 0.9995,
+    "after": 0.6488
+   },
+   {
+    "kind": "share moved",
+    "vendor": 2,
+    "has_payment_code": true,
+    "what": "improvement_surcharge = 1",
+    "before": 0.0,
+    "after": 0.3508
+   },
+   {
+    "kind": "share moved",
+    "vendor": 2,
+    "has_payment_code": true,
+    "what": "improvement_surcharge is 0.30, among trips that pay it",
+    "before": 1.0,
+    "after": 0.649
+   },
+   {
+    "kind": "share moved",
+    "vendor": 2,
+    "has_payment_code": true,
+    "what": "improvement_surcharge is 1.00, among trips that pay it",
+    "before": 0.0,
+    "after": 0.351
+   },
+   {
+    "kind": "vendor group stopped",
+    "vendor": 6,
+    "has_payment_code": false,
+    "what": "trips",
+    "before": 4518,
+    "after": 436
+   }
+  ],
+  "2023-01": [
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": false,
+    "what": "extra is 0.50, among trips that pay it",
+    "before": 0.3802,
+    "after": 0.001
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": false,
+    "what": "extra is 2.50, among trips that pay it",
+    "before": 0.1208,
+    "after": 0.4624
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": false,
+    "what": "improvement_surcharge = 0.3",
+    "before": 0.7389,
+    "after": 0.0006
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": false,
+    "what": "improvement_surcharge = 1",
+    "before": 0.2604,
+    "after": 0.9987
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": false,
+    "what": "improvement_surcharge is 0.30, among trips that pay it",
+    "before": 0.7394,
+    "after": 0.0006
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": false,
+    "what": "improvement_surcharge is 1.00, among trips that pay it",
+    "before": 0.2606,
+    "after": 0.9994
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": true,
+    "what": "extra = 3",
+    "before": 0.1622,
+    "after": 0.0005
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": true,
+    "what": "extra is 3.00, among trips that pay it",
+    "before": 0.169,
+    "after": 0.0005
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": true,
+    "what": "improvement_surcharge = 0.3",
+    "before": 0.6686,
+    "after": 0.001
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": true,
+    "what": "improvement_surcharge = 1",
+    "before": 0.3303,
+    "after": 0.9984
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": true,
+    "what": "improvement_surcharge is 0.30, among trips that pay it",
+    "before": 0.6693,
+    "after": 0.001
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": true,
+    "what": "improvement_surcharge is 1.00, among trips that pay it",
+    "before": 0.3307,
+    "after": 0.999
+   },
+   {
+    "kind": "share moved",
+    "vendor": 2,
+    "has_payment_code": false,
+    "what": "improvement_surcharge = 0.3",
+    "before": 0.7254,
+    "after": 0.0053
+   },
+   {
+    "kind": "share moved",
+    "vendor": 2,
+    "has_payment_code": false,
+    "what": "improvement_surcharge = 1",
+    "before": 0.2746,
+    "after": 0.9946
+   },
+   {
+    "kind": "share moved",
+    "vendor": 2,
+    "has_payment_code": false,
+    "what": "improvement_surcharge is 0.30, among trips that pay it",
+    "before": 0.7254,
+    "after": 0.0053
+   },
+   {
+    "kind": "share moved",
+    "vendor": 2,
+    "has_payment_code": false,
+    "what": "improvement_surcharge is 1.00, among trips that pay it",
+    "before": 0.2746,
+    "after": 0.9947
+   },
+   {
+    "kind": "share moved",
+    "vendor": 2,
+    "has_payment_code": true,
+    "what": "extra = 0.5",
+    "before": 0.1872,
+    "after": 0.0001
+   },
+   {
+    "kind": "share moved",
+    "vendor": 2,
+    "has_payment_code": true,
+    "what": "extra is 0.50, among trips that pay it",
+    "before": 0.4022,
+    "after": 0.0002
+   },
+   {
+    "kind": "share moved",
+    "vendor": 2,
+    "has_payment_code": true,
+    "what": "extra is 2.50, among trips that pay it",
+    "before": 0.133,
+    "after": 0.3515
+   },
+   {
+    "kind": "share moved",
+    "vendor": 2,
+    "has_payment_code": true,
+    "what": "improvement_surcharge = 0.3",
+    "before": 0.6488,
+    "after": 0.0019
+   },
+   {
+    "kind": "share moved",
+    "vendor": 2,
+    "has_payment_code": true,
+    "what": "improvement_surcharge = 1",
+    "before": 0.3508,
+    "after": 0.9979
+   },
+   {
+    "kind": "share moved",
+    "vendor": 2,
+    "has_payment_code": true,
+    "what": "improvement_surcharge is 0.30, among trips that pay it",
+    "before": 0.649,
+    "after": 0.0019
+   },
+   {
+    "kind": "share moved",
+    "vendor": 2,
+    "has_payment_code": true,
+    "what": "improvement_surcharge is 1.00, among trips that pay it",
+    "before": 0.351,
+    "after": 0.9981
+   }
+  ],
+  "2023-02": [
+   {
+    "kind": "column renamed",
+    "what": "airport_fee to Airport_fee"
+   },
+   {
+    "kind": "type changed",
+    "what": "DOLocationID: BIGINT to INTEGER"
+   },
+   {
+    "kind": "type changed",
+    "what": "passenger_count: DOUBLE to BIGINT"
+   },
+   {
+    "kind": "type changed",
+    "what": "PULocationID: BIGINT to INTEGER"
+   },
+   {
+    "kind": "type changed",
+    "what": "RatecodeID: DOUBLE to BIGINT"
+   },
+   {
+    "kind": "type changed",
+    "what": "VendorID: BIGINT to INTEGER"
+   },
+   {
+    "kind": "vendor group appeared",
+    "vendor": 6,
+    "has_payment_code": false,
+    "what": "trips",
+    "before": 0,
+    "after": 1201
+   }
+  ],
+  "2023-04": [
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": true,
+    "what": "airport_fee is 1.25, among trips that pay it",
+    "before": 1.0,
+    "after": 0.133
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": true,
+    "what": "airport_fee is 1.75, among trips that pay it",
+    "before": 0.0,
+    "after": 0.867
+   },
+   {
+    "kind": "share moved",
+    "vendor": 2,
+    "has_payment_code": true,
+    "what": "airport_fee is 1.25, among trips that pay it",
+    "before": 1.0,
+    "after": 0.1343
+   },
+   {
+    "kind": "share moved",
+    "vendor": 2,
+    "has_payment_code": true,
+    "what": "airport_fee is 1.75, among trips that pay it",
+    "before": 0.0,
+    "after": 0.8657
+   },
+   {
+    "kind": "vendor group stopped",
+    "vendor": 6,
+    "has_payment_code": false,
+    "what": "trips",
+    "before": 1928,
+    "after": 438
+   }
+  ],
+  "2023-06": [
+   {
+    "kind": "vendor group appeared",
+    "vendor": 6,
+    "has_payment_code": false,
+    "what": "trips",
+    "before": 416,
+    "after": 1113
+   }
+  ],
+  "2023-11": [
+   {
+    "kind": "vendor group stopped",
+    "vendor": 6,
+    "has_payment_code": false,
+    "what": "trips",
+    "before": 502,
+    "after": 454
+   }
+  ],
+  "2025-01": [
+   {
+    "kind": "column added",
+    "what": "cbd_congestion_fee"
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": true,
+    "what": "extra = 2.5",
+    "before": 0.4615,
+    "after": 0.1658
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": true,
+    "what": "extra = 3.25",
+    "before": 0.0,
+    "after": 0.3011
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": true,
+    "what": "extra = 3.5",
+    "before": 0.2258,
+    "after": 0.0516
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": true,
+    "what": "extra = 4.25",
+    "before": 0.0113,
+    "after": 0.1638
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": true,
+    "what": "extra is 2.50, among trips that pay it",
+    "before": 0.5007,
+    "after": 0.1804
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": true,
+    "what": "extra is 3.25, among trips that pay it",
+    "before": 0.0,
+    "after": 0.3277
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": true,
+    "what": "extra is 3.50, among trips that pay it",
+    "before": 0.245,
+    "after": 0.0562
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": true,
+    "what": "extra is 4.25, among trips that pay it",
+    "before": 0.0123,
+    "after": 0.1782
+   },
+   {
+    "kind": "vendor group appeared",
+    "vendor": 7,
+    "has_payment_code": true,
+    "what": "trips",
+    "before": 230,
+    "after": 1206
+   }
+  ],
+  "2025-03": [
+   {
+    "kind": "share moved",
+    "vendor": 7,
+    "has_payment_code": true,
+    "what": "airport_fee is 1.75, among trips that pay it",
+    "before": 0.0,
+    "after": 0.3509
+   },
+   {
+    "kind": "share moved",
+    "vendor": 7,
+    "has_payment_code": true,
+    "what": "airport_fee is 6.75, among trips that pay it",
+    "before": 0.0,
+    "after": 0.5267
+   }
+  ],
+  "2025-04": [
+   {
+    "kind": "vendor group appeared",
+    "vendor": 6,
+    "has_payment_code": false,
+    "what": "trips",
+    "before": 334,
+    "after": 545
+   }
+  ],
+  "2025-05": [
+   {
+    "kind": "vendor group stopped",
+    "vendor": 6,
+    "has_payment_code": false,
+    "what": "trips",
+    "before": 545,
+    "after": 436
+   }
+  ],
+  "2025-06": [
+   {
+    "kind": "vendor group appeared",
+    "vendor": 6,
+    "has_payment_code": false,
+    "what": "trips",
+    "before": 436,
+    "after": 1516
+   }
+  ],
+  "2025-07": [
+   {
+    "kind": "share moved",
+    "vendor": 6,
+    "has_payment_code": false,
+    "what": "ends before it starts",
+    "before": 0.1517,
+    "after": 0.0
+   }
+  ],
+  "2026-03": [
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": true,
+    "what": "airport_fee is 1.75, among trips that pay it",
+    "before": 1.0,
+    "after": 0.5587
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": true,
+    "what": "airport_fee is 2.00, among trips that pay it",
+    "before": 0.0,
+    "after": 0.4413
+   },
+   {
+    "kind": "share moved",
+    "vendor": 2,
+    "has_payment_code": true,
+    "what": "airport_fee is 1.75, among trips that pay it",
+    "before": 1.0,
+    "after": 0.4497
+   },
+   {
+    "kind": "share moved",
+    "vendor": 2,
+    "has_payment_code": true,
+    "what": "airport_fee is 2.00, among trips that pay it",
+    "before": 0.0,
+    "after": 0.5503
+   },
+   {
+    "kind": "share moved",
+    "vendor": 7,
+    "has_payment_code": true,
+    "what": "airport_fee is 1.75, among trips that pay it",
+    "before": 0.4922,
+    "after": 0.2751
+   },
+   {
+    "kind": "share moved",
+    "vendor": 7,
+    "has_payment_code": true,
+    "what": "airport_fee is 2.00, among trips that pay it",
+    "before": 0.0,
+    "after": 0.1503
+   },
+   {
+    "kind": "share moved",
+    "vendor": 7,
+    "has_payment_code": true,
+    "what": "airport_fee is 7.00, among trips that pay it",
+    "before": 0.0,
+    "after": 0.1728
+   }
+  ],
+  "2026-04": [
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": true,
+    "what": "airport_fee is 1.75, among trips that pay it",
+    "before": 0.5587,
+    "after": 0.0
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": true,
+    "what": "airport_fee is 2.00, among trips that pay it",
+    "before": 0.4413,
+    "after": 1.0
+   },
+   {
+    "kind": "share moved",
+    "vendor": 2,
+    "has_payment_code": true,
+    "what": "airport_fee is 1.75, among trips that pay it",
+    "before": 0.4497,
+    "after": 0.0
+   },
+   {
+    "kind": "share moved",
+    "vendor": 2,
+    "has_payment_code": true,
+    "what": "airport_fee is 2.00, among trips that pay it",
+    "before": 0.5503,
+    "after": 1.0
+   },
+   {
+    "kind": "share moved",
+    "vendor": 7,
+    "has_payment_code": true,
+    "what": "airport_fee is 1.75, among trips that pay it",
+    "before": 0.2751,
+    "after": 0.0626
+   },
+   {
+    "kind": "share moved",
+    "vendor": 7,
+    "has_payment_code": true,
+    "what": "airport_fee is 2.00, among trips that pay it",
+    "before": 0.1503,
+    "after": 0.3392
+   },
+   {
+    "kind": "share moved",
+    "vendor": 7,
+    "has_payment_code": true,
+    "what": "airport_fee is 6.75, among trips that pay it",
+    "before": 0.2419,
+    "after": 0.0231
+   },
+   {
+    "kind": "share moved",
+    "vendor": 7,
+    "has_payment_code": true,
+    "what": "airport_fee is 7.00, among trips that pay it",
+    "before": 0.1728,
+    "after": 0.4257
+   }
+  ],
+  "2026-05": [
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": false,
+    "what": "cbd_congestion_fee = 0",
+    "before": 0.2904,
+    "after": 0.4555
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": false,
+    "what": "cbd_congestion_fee = 0.75",
+    "before": 0.7096,
+    "after": 0.5445
+   },
+   {
+    "kind": "share moved",
+    "vendor": 2,
+    "has_payment_code": false,
+    "what": "cbd_congestion_fee = 0",
+    "before": 0.246,
+    "after": 0.4837
+   },
+   {
+    "kind": "share moved",
+    "vendor": 2,
+    "has_payment_code": false,
+    "what": "cbd_congestion_fee = 0.75",
+    "before": 0.754,
+    "after": 0.5163
+   }
+  ],
+  "2026-06": [
+   {
+    "kind": "column added",
+    "what": "request_source"
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": true,
+    "what": "cbd_congestion_fee = 0",
+    "before": 0.4152,
+    "after": 0.2559
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": true,
+    "what": "cbd_congestion_fee = 0.75",
+    "before": 0.5848,
+    "after": 0.7441
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": true,
+    "what": "congestion_surcharge = 0",
+    "before": 0.2533,
+    "after": 0.0657
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": true,
+    "what": "congestion_surcharge = 2.5",
+    "before": 0.7467,
+    "after": 0.9343
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": true,
+    "what": "extra = 0",
+    "before": 0.22,
+    "after": 0.019
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": true,
+    "what": "improvement_surcharge = 0",
+    "before": 0.2071,
+    "after": 0.0028
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": true,
+    "what": "improvement_surcharge = 1",
+    "before": 0.7929,
+    "after": 0.9972
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": true,
+    "what": "ratecodeid = 1",
+    "before": 0.7645,
+    "after": 0.9577
+   },
+   {
+    "kind": "share moved",
+    "vendor": 1,
+    "has_payment_code": true,
+    "what": "ratecodeid = 99",
+    "before": 0.2065,
+    "after": 0.002
+   },
+   {
+    "kind": "share moved",
+    "vendor": 2,
+    "has_payment_code": false,
+    "what": "cbd_congestion_fee = 0",
+    "before": 0.4837,
+    "after": 0.2755
+   },
+   {
+    "kind": "share moved",
+    "vendor": 2,
+    "has_payment_code": false,
+    "what": "cbd_congestion_fee = 0.75",
+    "before": 0.5163,
+    "after": 0.7245
+   }
+  ],
+  "2026-07": [
+   {
+    "kind": "share moved",
+    "vendor": 2,
+    "has_payment_code": false,
+    "what": "request_source = A",
+    "before": 0.0567,
+    "after": 0.2309
+   },
+   {
+    "kind": "share moved",
+    "vendor": 2,
+    "has_payment_code": false,
+    "what": "request_source = HV0003",
+    "before": 0.9426,
+    "after": 0.7684
+   }
+  ],
+  "2026-08": [
+   {
+    "kind": "new code",
+    "vendor": 2,
+    "has_payment_code": false,
+    "what": "request_source = HV0005",
+    "before": 0.0,
+    "after": 0.219
+   }
+  ],
+  "2026-09": [
+   {
+    "kind": "share moved",
+    "vendor": 2,
+    "has_payment_code": false,
+    "what": "request_source = HV0005",
+    "before": 0.219,
+    "after": 0.3802
+   }
+  ]
+ }
+}

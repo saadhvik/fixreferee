@@ -103,6 +103,8 @@ PYTHONPATH=src python -m fixreferee.check_pr --before examples/c01/clean_trips.s
 
 The code is under the [MIT licence](LICENSE). The trip data is not mine. It is published by the [NYC Taxi and Limousine Commission](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page), and the licence does not cover it or the AI models' replies.
 
+**On AWS:** a Terraform design checks for a new TLC file each month, for about $0.29 a month. It is not running. [Design and cost](docs/aws.md)
+
 [The real changes](docs/real-changes.md) · [The data](docs/data-card.md) · [The project's rules](docs/rules.md)
 
 <sub>Every measured number here is filled in from `results/` by `python -m fixreferee.readme`, and a test fails if they drift apart.</sub>

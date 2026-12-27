@@ -9,3 +9,7 @@ __pycache__/
 .tmp/
 tlc/
 out/
+.terraform/
+*.tfstate*
+*.tfplan
+*.tfvars
