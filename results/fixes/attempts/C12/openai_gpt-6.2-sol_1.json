@@ -1,0 +1,116 @@
+{
+ "change": "C12",
+ "model": "openai/gpt-6.2-sol",
+ "try": 1,
+ "sent": "2026-12-27T01:00:58+00:00",
+ "prompt_file": "results/fixes/prompts/C12.txt",
+ "prompt_sha256": "fd016ea848646530a87057a6815ad6fbec860133cbaeed9411eb50fbf9da694c",
+ "max_tokens": 32000,
+ "status": 200,
+ "finish_reason": "stop",
+ "text": "{\n  \"what_changed\": \"No columns changed. Vendor 2 trips without a payment code began reporting request_source = 'HV0005' in August. The request-source failures began on August 10 and continued in September.\",\n  \"why_this_fix\": \"Accept HV0005 as a valid request-source code and preserve it unchanged in request_source_clean. Its frequency accounts for the new failures, and it fits the TLC's documented high-volume ID format. EH0010 already passes the existing check. The observed change does not require broadening the check to unobserved IDs or changing the existing fare and surcharge logic.\",\n  \"sql\": \"with raw as (\\n  select * from read_parquet(getvariable('files'), filename = true, file_row_number = true, union_by_name = true)\\n),\\ncleaned as (\\n  select *,\\n    cast(passenger_count as bigint) as passenger_count_clean,\\n    cast(ratecodeid as bigint) as rate_code_clean,\\n    case when vendorid = 7 then null else extra end as extra_clean,\\n    mta_tax as mta_tax_clean,\\n    improvement_surcharge as improvement_surcharge_clean,\\n    case when vendorid = 7 then null else date_diff('second', tpep_pickup_datetime, tpep_dropoff_datetime) / 60.0 end as trip_minutes_clean,\\n    airport_fee as airport_fee_clean,\\n    cbd_congestion_fee as cbd_congestion_fee_clean,\\n    request_source as request_source_clean\\n  from raw\\n),\\nparts as (\\n  select *,\\n    case when coalesce(payment_type, 0) = 0 then null\\n      else fare_amount + extra_clean + mta_tax_clean + tip_amount + tolls_amount\\n        + improvement_surcharge_clean\\n        + case when vendorid = 1 then 0\\n            else congestion_surcharge + airport_fee_clean + coalesce(cbd_congestion_fee_clean, 0) end\\n    end as fare_parts_clean\\n  from cleaned\\n)\\nselect *,\\n  (\\n    coalesce(vendorid in (1, 2, 6, 7), true)\\n    and coalesce(rate_code_clean in (1, 2, 3, 4, 5, 6, 99), true)\\n    and coalesce(abs(improvement_surcharge_clean) in (0, case when tpep_pickup_datetime >= timestamp '2022-12-19' then 1.0 else 0.3 end), true)\\n    and coalesce(abs(total_amount - fare_parts_clean) < 0.005, true)\\n    and coalesce(vendorid = 7 or abs(airport_fee_clean) in (0, 1.25, 1.75, 2), true)\\n    and coalesce(request_source_clean in ('CC', 'A', 'HV0003', 'HV0005') or request_source_clean like 'EH____', true)\\n  ) as is_valid\\nfrom parts;\"\n}",
+ "cost_usd": 0.0296435,
+ "cost_is_reported": true,
+ "reply": {
+  "id": "gen_01MATG7Q92CAYEDVF8QE1T0ZMM",
+  "object": "chat.completion",
+  "created": 1798333268,
+  "model": "openai/gpt-6.2-sol",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"what_changed\": \"No columns changed. Vendor 2 trips without a payment code began reporting request_source = 'HV0005' in August. The request-source failures began on August 10 and continued in September.\",\n  \"why_this_fix\": \"Accept HV0005 as a valid request-source code and preserve it unchanged in request_source_clean. Its frequency accounts for the new failures, and it fits the TLC's documented high-volume ID format. EH0010 already passes the existing check. The observed change does not require broadening the check to unobserved IDs or changing the existing fare and surcharge logic.\",\n  \"sql\": \"with raw as (\\n  select * from read_parquet(getvariable('files'), filename = true, file_row_number = true, union_by_name = true)\\n),\\ncleaned as (\\n  select *,\\n    cast(passenger_count as bigint) as passenger_count_clean,\\n    cast(ratecodeid as bigint) as rate_code_clean,\\n    case when vendorid = 7 then null else extra end as extra_clean,\\n    mta_tax as mta_tax_clean,\\n    improvement_surcharge as improvement_surcharge_clean,\\n    case when vendorid = 7 then null else date_diff('second', tpep_pickup_datetime, tpep_dropoff_datetime) / 60.0 end as trip_minutes_clean,\\n    airport_fee as airport_fee_clean,\\n    cbd_congestion_fee as cbd_congestion_fee_clean,\\n    request_source as request_source_clean\\n  from raw\\n),\\nparts as (\\n  select *,\\n    case when coalesce(payment_type, 0) = 0 then null\\n      else fare_amount + extra_clean + mta_tax_clean + tip_amount + tolls_amount\\n        + improvement_surcharge_clean\\n        + case when vendorid = 1 then 0\\n            else congestion_surcharge + airport_fee_clean + coalesce(cbd_congestion_fee_clean, 0) end\\n    end as fare_parts_clean\\n  from cleaned\\n)\\nselect *,\\n  (\\n    coalesce(vendorid in (1, 2, 6, 7), true)\\n    and coalesce(rate_code_clean in (1, 2, 3, 4, 5, 6, 99), true)\\n    and coalesce(abs(improvement_surcharge_clean) in (0, case when tpep_pickup_datetime >= timestamp '2022-12-19' then 1.0 else 0.3 end), true)\\n    and coalesce(abs(total_amount - fare_parts_clean) < 0.005, true)\\n    and coalesce(vendorid = 7 or abs(airport_fee_clean) in (0, 1.25, 1.75, 2), true)\\n    and coalesce(request_source_clean in ('CC', 'A', 'HV0003', 'HV0005') or request_source_clean like 'EH____', true)\\n  ) as is_valid\\nfrom parts;\"\n}",
+     "reasoning_details": [
+      {
+       "type": "reasoning.encrypted",
+       "data": "gAAAAABrMGNMcDy7uH2TOuOMeicWh6-wWI5LkZPnxgds8PdVZwP7sxg_HoH3qwKvnwXP9h5U3WewcwgWS3UlEWFJoq3kDNi4p3GGrWlOtQNe3G6H9bq4UGK8SePHoPT1dTV88_tori9Xy_09a48vqtgqueg7mXxCGAMCAZ5xozjvvkDUOBTShckMYfegtpzEn-3vkDPpnajsbySh6IMbmzn9QrqRZtMPjzGj-bBl4HhPZM0qkxSJCpaZByssP0PM9elxScFV1qy7hBU312cdaoOfHpc1zDZ00EGlvTC3GuQDncn0sdNj0BOuHMzdliDffZwDTa9vvkbr4SU5qkfVFIyxwWBIpwDHJAbDT8RTE7XXE4YIV9TZKpkbrDqPk4bvcQ4cO6Q6kym1Jgpx7raNiVTZ5Wmmore3tPOiKo05Xct1VUnogPNGAs6lzkCnwCZubNNaKEP3ARmq7RPuqK5KgbGCzQAduFySMT6GfmFS_Qs8bTCaJe_hBB3-TsffvYfNZCflqvYrOOpia3ZcStM3I0XC46egr6a0ZvuFPXrMw4G-RqdOUzAuHDSFmszI0ZQkcMTBgqbjO7PdenLi3QeJEl3FT1FeCYOZNZmtlx1uDUH4Fh7ue8oOrPW7jnkhOn0bgQF_on4IGIBCeJVunEX2KtrH65Y-tx5sAwJxmzw0_T0AazQlHp52N3ot_JY_1GawgDglcVEAlqucDoHUQ5ELXO268abcB2xclZ6-BHUstkV4yyGDB7uGo15C9TiVp-DFagoMbjVUBBrFl9cs4VpQmVRCbjglreqMic3cmmqBj_mgDKQLivVVhAL73ZBVTb_dTlMmxUbpckH2DwUTTtzzpySsI3hUqmox1puEULjvSVKH0tnLiTaQnE46JM-uJfg0EjqAwMcF5V6OowqNB0mTzl960qaujSZFwujM1Jl8hhIe4BWadxcf3lcA12zl5NpQWrHQTEION9XJgQCvTXu_6qDIng3kMIkm1Pcav31kK8n3NzwLeFFjYElj1T-1z3ekv4WDq_vXZTbMXuWJgztyI26qhXK3Nll07t7KpRkL1YN93xUxTK3UqOpk5m7LzNeQ6yHBdjOhsOIVA9J8vimRgml0HeIGLd5PfauBmm7tIrL9ZBaqMif_YlAaVs4hG2bMzTIMHF-_O-UyorDnFre7hc1E96TY-fwfOVrTm8FdAyFJUGC2mOJ8c8rsK3g9KHblJVbk05RqFHru1xCrMOdLvmyYDMLqWQM5HtlxIa-kDoV1qc1Nvize5l1ftFFQyY-1VtwFVYUolF9J-jjp_xVSe1H-_7kTGrWWRDde_kvZMC_0Ex0ghyLrwShtuRVYSZVHvvv9yX0qoF3T5_ICSaOH8KnyFFY3ve4w-yBvyZjbGwesiDKtISExovFYXKgUPQv6Ni4wpFngkvxS4amiMjsaRlqAHkvi7YB3Nsc2fS60KF1sxrjYsH7NvgUp9ndHSHDheujnZSfXPiA63gqPXlZW8AfwjNQ5JpPokOsBMgt3Fpy6x1d-mqPdVIyqxT2XLBG4NuWF0hNqEvJ8U1G89_Xcg_NLHX3O9dQNSlyN7wbRxovy_jwyh0lmOhlwKHwqsEYj_2YSauvRT5fTTKayIQueurwS-MaR7UX8SXN7oyQYciyDVzZybAFyr2UY3Yt1Dohvv8-8BWz5AQ_FUP-XVZ03D9Tu7qoKnMgNLet9x10vrlvwltcrbRTI6EhOpmFuSpqdy08mkyeUP2zl5Lx1gtvSE7bJlICdoPjsbCAU2skftIKgunn4nArlpk2naXbw3S0yKX1tTqfakKGuAIYR3KllhZIyFAyiyiqfiBsnDo0P0AgKAIzz4e4Guathd89xukZmIHBZro_q1pjZzlDRP_3TiRUzjbajXnJrWUSSrzocONOiDBtxmyc3m1dJX73p6m23nV1FZJPuRYWbP2dbrqwTzuTKtmgV-5VjSHefLMz90sx_hlupFLyCTlV_sc-yrUKzObOGYQ_dlF8UKhfVCy0wNjZWxLO0HTfUEd7JXUlyoerPEvjh4Y30ykyavtvvlGZhuh6qzrAH7lWlQu2zht6_U9VpO0QvSONmMI_K9yxSvgGovDkgdVZbmxLW9QsIq7WaonCNSvqjbuRNzGp_ZvpdMah5AholPoML630UX3qLbWT7UM_hw6564oMjgABIRn0BmHG3qzJ2bCkD2Sri69FisjP5qCN52pNOGKj7Nb0aoxAethv0ooyeGJ3AZDmyDkGXQ8Jw_MkUzcN4GIip3ecshbRzjc3VzFtf4LecgEDjkaY787hCGNXJ4bmdk5qF4Sb8mf_4AaoxA8uzzqpneoKrs_Hgq_No_maSC7a7p2Zs8-zJf-ICbh9NQhcKltJcX65eCqYkjRFxjbk10Nvbw7z2j4gQt04WIgjsn0GQteYAa2__vMbQ-MrvtEfNBWEVnFTyKctX1h9X587GlTAIir0huST_HiBYpAil8tiuGY-ZtkPppC_3Xyr4GBKy3G_uXy8-XwVckzFyZoUEWPLjxCm5eoOUGfLqArBcSFbHcoZaZ1J5od5_VQIziqaot7YKChTHPcCzmP0zZVxqZgnsP0wGzYcgTAYi6NDPrR09uXy857qJVEBBU8P7aMjEmTiE5OyuvINJaHmT-DDgN5D7mSdlddnxGAZk7iYkZnI57zY_RozwgCmoKG5DKioEEIfkDtOT_9kJsAFeHx0M1YxW64T4RNzcHFS8SZ76PTycPdJ88gaSoqdCD7mX7CwF8wd_0pIBTx_PGiXpHt_TCEzwNxypHzejX4up8mjmLiOpXGMGcwPTB_5yk-YYx2IxEij9Y-GPBRtAXm6FifFpUvLXpOxJgeASrnlwIo7r0JpEOQr_HPRHuQjKYDKYH9ah_Wlk8PmMv3hJFBqBNH7Io5_kFbYxyWrx_FZApzN9ioRt_mJWb2nJSZD1beaHJQTB5L8mqiFes7Yq5OZbWOr0crp8iOQvGA9dk9nBjpHYZdjsD3aC2uAcrpPDKa-W8H_4aUwOY-UmtAbCT-v68PRiPPxNPmHh0HEn2Ee3iYnfDu32AV9VN463KuA2GMtqJ2_Z63vBt5jF6TBgrR21As4Uwai71wj6hgGUd45IKXcSAJoCRsfR91U7sxc6co9qJ5wSYu1-sZy9hXejyDmYO0rZHvgm24PM_GsWnePE9rs9He9-UKjMOQdX7f1X5Fk1kUhxSnwWvKHamgPJjbAEQas-FqB5qfMHM5qMMeCzb2quuNs9tHKdouetCdTF_IbmeDXNibVelrFb3si7ylUn1uYvCzxkV5U-74P3QZAtNVRclynijSFiBEdin3IP0ktEw1PwWlw79_oL6mtWPEXrnF15OBqXFSaVfrRoeXHxKscCZSfbIQSYbOtNgg7kiiCsWSmsube-AyZZ4Djw54TMd4IWIi4fPNgc2ayJnIASIf3Ny4XoflruwBXabE3jNqCf2MW_ikh8CgYZ8GHTufV3uXyV7336D-FtobkvJgxRs_s0ZY65xebIetZtD_7OnaqEv_8WffBio2GG-NDVbfsGCB-EaxjngiCF5LWUNxq98a6W64Ov8kLswB36ox1kC_aZh-jB_1sfpdErXgMd1QZOmKkmMbGSDkELoieirx8ZMjQutXNhlwlb9j9_lIrFfaiqqfR4GBQ0K8GaOtJBB03NvmoBvwSoeWvcenKS1PONclTrspyL2r8PHevGlJRR6OcigGXok19XrS01Se0eIDS2VVeaN-wydDlhz-pKmMZhGJK0kPPQyR1SqA0klSeEW7AX1UnDXe9vioHRA7UB7A7CGDLFmmqnx_W8eUYe-son9m7tNIXEEobGgHG2U2Y2oP5ri-fXhdQ1z4jCvMutpgmIZLXl2TZ7TKz5ga3rKjAODvOXnwTUhtpWF3rl-bfsGFyLkrtwzUGFdVvVwTCjiEhOrbRVNOvLKumfIS2uWk_7adlL-6aGnZN3aHOhDGGtri7ddw759zZ2YiEw7HCUoaz5e4-c",
+       "id": "rs_068ac75501578d3a016b30634cc23487d1842304b3d2d8cf23",
+       "format": "openai-responses-v1",
+       "index": 0
+      }
+     ],
+     "phase": "final_answer",
+     "provider_metadata": {
+      "openai": {
+       "responseId": "resp_068ac75501578d3a016b30634b24ac87d180dc24438baaee3a",
+       "serviceTier": "default",
+       "reasoningContext": "all_turns"
+      },
+      "gateway": {
+       "routing": {
+        "originalModelId": "openai/gpt-6.2-sol",
+        "resolvedProvider": "openai",
+        "fallbacksAvailable": [
+         "azure",
+         "bedrock"
+        ],
+        "canonicalSlug": "openai/gpt-6.2-sol",
+        "finalProvider": "openai",
+        "modelAttemptCount": 1,
+        "modelAttempts": [
+         {
+          "canonicalSlug": "openai/gpt-6.2-sol",
+          "success": true,
+          "providerAttemptCount": 1,
+          "providerAttempts": [
+           {
+            "provider": "openai",
+            "credentialType": "system",
+            "success": true,
+            "startTime": 1798333259080,
+            "endTime": 1798333268083,
+            "statusCode": 200
+           }
+          ]
+         }
+        ],
+        "totalProviderAttemptCount": 1,
+        "clientSessionId": "1128dd8e83ad6eefdb7298955f291370",
+        "clientSessionIdSource": "fingerprint"
+       },
+       "cost": "0.0296435",
+       "marketCost": "0.0296435",
+       "surchargeCost": "0",
+       "gatewayCost": "0.0296435",
+       "inferenceCost": "0.0296435",
+       "inputInferenceCost": "0.0220535",
+       "outputInferenceCost": "0.00759",
+       "generationId": "gen_01MATG7Q92CAYEDVF8QE1T0ZMM"
+      }
+     }
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 8822,
+   "completion_tokens": 759,
+   "total_tokens": 9581,
+   "cost": 0.0296435,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": null,
+    "upstream_inference_prompt_cost": 0,
+    "upstream_inference_completions_cost": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 116,
+    "image_tokens": 0
+   },
+   "cache_creation_input_tokens": 8819,
+   "market_cost": 0.0296435,
+   "gateway_cost": 0.0296435
+  },
+  "system_fingerprint": "fp_m7c41takop",
+  "service_tier": "default",
+  "generationId": "gen_01MATG7Q92CAYEDVF8QE1T0ZMM"
+ }
+}

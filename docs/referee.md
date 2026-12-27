@@ -76,7 +76,7 @@ Version 1 labels:
 | dbt tests + genuine test | 22 of 25 | 0 of 14 | 0 of 39 | 5 of 5 |
 | FixReferee | 3 of 25 | 1 of 14 | 22 of 39 | 1 of 5 |
 
-The two versions differ on 18 fixes, mostly over trips that no total can settle. Version 1 scored them
+The two versions differ on 18 of the fixes both could score, mostly over trips that no total can settle. Version 1 scored them
 and version 2 leaves them out: 2,797 trips in C03 and C04, 1,953 in C08, and 29 with an $0.80 tax in C01.
 The three fixes FixReferee approves that version 1 calls bad are C01 fixes that differ only on those 29
 trips. The one it rejects that version 1 calls good is the C01 Mistral fix, which rejects $1.00 trips from

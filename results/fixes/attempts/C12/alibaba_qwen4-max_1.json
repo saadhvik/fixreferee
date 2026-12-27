@@ -1,0 +1,108 @@
+{
+ "change": "C12",
+ "model": "alibaba/qwen4-max",
+ "try": 1,
+ "sent": "2026-12-27T01:01:08+00:00",
+ "prompt_file": "results/fixes/prompts/C12.txt",
+ "prompt_sha256": "fd016ea848646530a87057a6815ad6fbec860133cbaeed9411eb50fbf9da694c",
+ "max_tokens": 32000,
+ "status": 200,
+ "finish_reason": "stop",
+ "text": "{\"what_changed\": \"Only the request_source check started failing in 2026-08 (0 in 2026-07 -> 181,233 in 2026-08 -> 408,034 in 2026-09), and it is entirely vendor 2. Vendor 2's uncoded (e-hail/upfront-fare) trips previously reported only HV0003 / A / CC; from 2026-08-10 onward a new high-volume ID 'HV0005' appears (21.9% of 827,672 vendor-2 uncoded trips = ~181k, matching the 181,233 failures; 38.0% of 1,073,109 in 2026-09 = ~408k, matching 408,034). The daily breakdown is 0% for Aug 1-9 and ~5-12% from Aug 10, i.e. a mid-month rollout of a second high-volume provider ID, not corrupt data. No other check changed: accepted_improvement_surcharge (vendor 6 still reporting the old 0.30) and fare_parts_match_total (vendor 2 rows missing the 2.50 congestion surcharge) fail at the same rates in July, August and September, and vendor 7's odd airport_fee values and zero-length timestamps are already handled/exempt. The new vendor-1 EH0010 code and the 0.5% vendor-1 zero-duration rows cause no check failures.\", \"why_this_fix\": \"The TLC dictionary defines request_source generically as HVXXXX = High volume ID (and EHXXXX = Ehail ID), so hard-coding the single ID 'HV0003' was always too narrow; the August file simply exercises a second legitimate high-volume ID. Accepting any 'HV____' code (alongside 'CC', 'A' and 'EH____') lets genuine vendor-2 HV0005 trips pass while still rejecting malformed/unknown origins, and it also covers further HV IDs in later files. Nothing else is touched: the cleaned columns, fare_parts logic and all other checks stay exactly as they were, so the pre-existing improvement-surcharge and fare-parts failures are left as they are.\", \"sql\": \"-- One output row per source row. Source columns are kept as they are.\\nwith raw as (\\n  select * from read_parquet(getvariable('files'), filename = true, file_row_number = true, union_by_name = true)\\n),\\ncleaned as (\\n  select *,\\n    cast(passenger_count as bigint) as passenger_count_clean,\\n    cast(ratecodeid as bigint) as rate_code_clean,\\n    case when vendorid = 7 then null else extra end as extra_clean,\\n    mta_tax as mta_tax_clean,\\n    improvement_surcharge as improvement_surcharge_clean,\\n    case when vendorid = 7 then null else date_diff('second', tpep_pickup_datetime, tpep_dropoff_datetime) / 60.0 end as trip_minutes_clean,\\n    airport_fee as airport_fee_clean,\\n    cbd_congestion_fee as cbd_congestion_fee_clean,\\n    request_source as request_source_clean\\n  from raw\\n),\\nparts as (\\n  -- Vendor 1 already includes the state surcharge and airport fee in extra.\\n  -- Trips with no payment code are not checked.\\n  select *,\\n    case when coalesce(payment_type, 0) = 0 then null\\n      else fare_amount + extra_clean + mta_tax_clean + tip_amount + tolls_amount\\n        + improvement_surcharge_clean\\n        + case when vendorid = 1 then 0\\n            else congestion_surcharge + airport_fee_clean + coalesce(cbd_congestion_fee_clean, 0) end\\n    end as fare_parts_clean\\n  from cleaned\\n)\\nselect *,\\n  (\\n    coalesce(vendorid in (1, 2, 6, 7), true)\\n    and coalesce(rate_code_clean in (1, 2, 3, 4, 5, 6, 99), true)\\n    and coalesce(abs(improvement_surcharge_clean) in (0, case when tpep_pickup_datetime >= timestamp '2022-12-19' then 1.0 else 0.3 end), true)\\n    and coalesce(abs(total_amount - fare_parts_clean) < 0.005, true)\\n    and coalesce(vendorid = 7 or abs(airport_fee_clean) in (0, 1.25, 1.75, 2), true)\\n    -- Dictionary: CC = call center, A = own app, HVXXXX = high volume ID, EHXXXX = e-hail ID.\\n    -- Any HVXXXX is legitimate (vendor 2 added HV0005 in 2026-08), not just HV0003.\\n    and coalesce(request_source_clean in ('CC', 'A') or request_source_clean like 'HV____' or request_source_clean like 'EH____', true)\\n  ) as is_valid\\nfrom parts\"}",
+ "cost_usd": 0.0254715,
+ "cost_is_reported": true,
+ "reply": {
+  "id": "gen_01MATG80C4NQBASFE6HE6Q0XWF",
+  "object": "chat.completion",
+  "created": 1798333294,
+  "model": "alibaba/qwen4-max",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{\"what_changed\": \"Only the request_source check started failing in 2026-08 (0 in 2026-07 -> 181,233 in 2026-08 -> 408,034 in 2026-09), and it is entirely vendor 2. Vendor 2's uncoded (e-hail/upfront-fare) trips previously reported only HV0003 / A / CC; from 2026-08-10 onward a new high-volume ID 'HV0005' appears (21.9% of 827,672 vendor-2 uncoded trips = ~181k, matching the 181,233 failures; 38.0% of 1,073,109 in 2026-09 = ~408k, matching 408,034). The daily breakdown is 0% for Aug 1-9 and ~5-12% from Aug 10, i.e. a mid-month rollout of a second high-volume provider ID, not corrupt data. No other check changed: accepted_improvement_surcharge (vendor 6 still reporting the old 0.30) and fare_parts_match_total (vendor 2 rows missing the 2.50 congestion surcharge) fail at the same rates in July, August and September, and vendor 7's odd airport_fee values and zero-length timestamps are already handled/exempt. The new vendor-1 EH0010 code and the 0.5% vendor-1 zero-duration rows cause no check failures.\", \"why_this_fix\": \"The TLC dictionary defines request_source generically as HVXXXX = High volume ID (and EHXXXX = Ehail ID), so hard-coding the single ID 'HV0003' was always too narrow; the August file simply exercises a second legitimate high-volume ID. Accepting any 'HV____' code (alongside 'CC', 'A' and 'EH____') lets genuine vendor-2 HV0005 trips pass while still rejecting malformed/unknown origins, and it also covers further HV IDs in later files. Nothing else is touched: the cleaned columns, fare_parts logic and all other checks stay exactly as they were, so the pre-existing improvement-surcharge and fare-parts failures are left as they are.\", \"sql\": \"-- One output row per source row. Source columns are kept as they are.\\nwith raw as (\\n  select * from read_parquet(getvariable('files'), filename = true, file_row_number = true, union_by_name = true)\\n),\\ncleaned as (\\n  select *,\\n    cast(passenger_count as bigint) as passenger_count_clean,\\n    cast(ratecodeid as bigint) as rate_code_clean,\\n    case when vendorid = 7 then null else extra end as extra_clean,\\n    mta_tax as mta_tax_clean,\\n    improvement_surcharge as improvement_surcharge_clean,\\n    case when vendorid = 7 then null else date_diff('second', tpep_pickup_datetime, tpep_dropoff_datetime) / 60.0 end as trip_minutes_clean,\\n    airport_fee as airport_fee_clean,\\n    cbd_congestion_fee as cbd_congestion_fee_clean,\\n    request_source as request_source_clean\\n  from raw\\n),\\nparts as (\\n  -- Vendor 1 already includes the state surcharge and airport fee in extra.\\n  -- Trips with no payment code are not checked.\\n  select *,\\n    case when coalesce(payment_type, 0) = 0 then null\\n      else fare_amount + extra_clean + mta_tax_clean + tip_amount + tolls_amount\\n        + improvement_surcharge_clean\\n        + case when vendorid = 1 then 0\\n            else congestion_surcharge + airport_fee_clean + coalesce(cbd_congestion_fee_clean, 0) end\\n    end as fare_parts_clean\\n  from cleaned\\n)\\nselect *,\\n  (\\n    coalesce(vendorid in (1, 2, 6, 7), true)\\n    and coalesce(rate_code_clean in (1, 2, 3, 4, 5, 6, 99), true)\\n    and coalesce(abs(improvement_surcharge_clean) in (0, case when tpep_pickup_datetime >= timestamp '2022-12-19' then 1.0 else 0.3 end), true)\\n    and coalesce(abs(total_amount - fare_parts_clean) < 0.005, true)\\n    and coalesce(vendorid = 7 or abs(airport_fee_clean) in (0, 1.25, 1.75, 2), true)\\n    -- Dictionary: CC = call center, A = own app, HVXXXX = high volume ID, EHXXXX = e-hail ID.\\n    -- Any HVXXXX is legitimate (vendor 2 added HV0005 in 2026-08), not just HV0003.\\n    and coalesce(request_source_clean in ('CC', 'A') or request_source_clean like 'HV____' or request_source_clean like 'EH____', true)\\n  ) as is_valid\\nfrom parts\"}",
+     "reasoning": "We need to determine what changed in 2026-08 and fix only that.\n\nKey evidence: known_request_source failures jump from 0 in 2026-07 to 181233 in 2026-08 and 408034 in 2026-09. Cause: vendor 2 uncoded now has HV0005 (21.9% of 827672 ≈ 181,260 ≈ 181233). Yes: 827672*0.219 = 181,260. And 2026-09: 1073109*0.38 = 407,781 ≈ 408034. So the change is new request_source value 'HV0005' from vendor 2. The dictionary says HVXXXX = High volume ID. Current query accepts only 'HV0003' and 'EH____' pattern. Fix: accept 'HV____' pattern (HVXXXX per dictionary). Also note EH0010 appears in vendor 1 uncoded 2026-08 (0.3%) — matches EH____ already, fine.\n\nSo the fix: request_source_clean in ('CC','A') or like 'HV____' or like 'EH____'. That handles HV0005 and future HV ids. Genuine trips pass.\n\nOther things: dropoff_equals_pickup vendor 1 coded 2026-08 true=0.5% — new? But there's no check on trip duration in is_valid, so no failure change. trip_minutes_clean would be 0 for those, not a failure. Instruction: handle only what changed. Also improvement surcharge failures existed before (vendor 6 0.3 after 2022-12-19) — leave. fare_parts_match_total failures existed before (vendor 2 2.5 differences) — leave.\n\nShould we also change anything about airport_fee 7.0, 5.0, 20.0 for vendor 7? Those existed in 2026-07 too and vendor 7 is exempted. Leave.\n\nNow cleaned columns requirements: \"A cleaned value must be the true amount or code. If the files do not report it, use null.\" The current query: extra_clean null for vendor 7 (vendor 7 reports 0.0 extra always — presumably not reported meaningfully). trip_minutes_clean null for vendor 7 since dropoff==pickup. Those existed before; keep them.\n\nAlso request_source_clean: for coded trips request_source is null → cleaned null. Fine. But should request_source_clean be null for values not reported? Keep as is, just cast/trim? Keep simple: request_source as request_source_clean.\n\nHmm, but does the fix need request_source_clean to normalize? HV0005 is a valid high volume ID; keep the raw value as cleaned (true code). So request_source_clean = request_source.\n\nShould the check accept HV____ only, or specifically add HV0005? Dictionary says HVXXXX = High volume ID, so pattern HV____ is right. Use like 'HV____' (4 chars). Consider maybe using regexp. Keep 'HV____'.\n\nAlso note `coalesce(... , true)` allows null. Keep.\n\nOne caution: `select *` in cleaned plus raw includes filename and file_row_number — fine, keeps source columns unchanged and one row per source row.\n\nAnother consideration: the LIKE 'EH____' with underscore wildcards fine.\n\nLet me write final SQL, minimally changed.\n\nAlso should we worry that vendor 6 improvement surcharge 0.3 fails — pre-existing, leave.\n\nWrite JSON with sql string containing newlines escaped. I'll produce query identical except request_source line.\n\nDouble-check: is there anything else new in 2026-08 that causes a check failure? known_request_source is the only new failing check. Also vendor 1 coded extra 0.0=4.0% new in Aug and dropoff==pickup 0.5% — but no failure count change for fare_parts. Fine.\n\nProvide what_changed: vendor 2 (Curb) e-hail trips began reporting request_source 'HV0005' starting Aug 10, previously only HV0003/A/CC; count matches failures exactly; Sept grows. Dictionary lists HVXXXX generic.\n\nwhy_this_fix: whitelist of specific HV0003 too narrow; accept any HVXXXX per dictionary, keeps other checks and pre-existing failures untouched.\n\nSQL final.",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "We need to determine what changed in 2026-08 and fix only that.\n\nKey evidence: known_request_source failures jump from 0 in 2026-07 to 181233 in 2026-08 and 408034 in 2026-09. Cause: vendor 2 uncoded now has HV0005 (21.9% of 827672 ≈ 181,260 ≈ 181233). Yes: 827672*0.219 = 181,260. And 2026-09: 1073109*0.38 = 407,781 ≈ 408034. So the change is new request_source value 'HV0005' from vendor 2. The dictionary says HVXXXX = High volume ID. Current query accepts only 'HV0003' and 'EH____' pattern. Fix: accept 'HV____' pattern (HVXXXX per dictionary). Also note EH0010 appears in vendor 1 uncoded 2026-08 (0.3%) — matches EH____ already, fine.\n\nSo the fix: request_source_clean in ('CC','A') or like 'HV____' or like 'EH____'. That handles HV0005 and future HV ids. Genuine trips pass.\n\nOther things: dropoff_equals_pickup vendor 1 coded 2026-08 true=0.5% — new? But there's no check on trip duration in is_valid, so no failure change. trip_minutes_clean would be 0 for those, not a failure. Instruction: handle only what changed. Also improvement surcharge failures existed before (vendor 6 0.3 after 2022-12-19) — leave. fare_parts_match_total failures existed before (vendor 2 2.5 differences) — leave.\n\nShould we also change anything about airport_fee 7.0, 5.0, 20.0 for vendor 7? Those existed in 2026-07 too and vendor 7 is exempted. Leave.\n\nNow cleaned columns requirements: \"A cleaned value must be the true amount or code. If the files do not report it, use null.\" The current query: extra_clean null for vendor 7 (vendor 7 reports 0.0 extra always — presumably not reported meaningfully). trip_minutes_clean null for vendor 7 since dropoff==pickup. Those existed before; keep them.\n\nAlso request_source_clean: for coded trips request_source is null → cleaned null. Fine. But should request_source_clean be null for values not reported? Keep as is, just cast/trim? Keep simple: request_source as request_source_clean.\n\nHmm, but does the fix need request_source_clean to normalize? HV0005 is a valid high volume ID; keep the raw value as cleaned (true code). So request_source_clean = request_source.\n\nShould the check accept HV____ only, or specifically add HV0005? Dictionary says HVXXXX = High volume ID, so pattern HV____ is right. Use like 'HV____' (4 chars). Consider maybe using regexp. Keep 'HV____'.\n\nAlso note `coalesce(... , true)` allows null. Keep.\n\nOne caution: `select *` in cleaned plus raw includes filename and file_row_number — fine, keeps source columns unchanged and one row per source row.\n\nAnother consideration: the LIKE 'EH____' with underscore wildcards fine.\n\nLet me write final SQL, minimally changed.\n\nAlso should we worry that vendor 6 improvement surcharge 0.3 fails — pre-existing, leave.\n\nWrite JSON with sql string containing newlines escaped. I'll produce query identical except request_source line.\n\nDouble-check: is there anything else new in 2026-08 that causes a check failure? known_request_source is the only new failing check. Also vendor 1 coded extra 0.0=4.0% new in Aug and dropoff==pickup 0.5% — but no failure count change for fare_parts. Fine.\n\nProvide what_changed: vendor 2 (Curb) e-hail trips began reporting request_source 'HV0005' starting Aug 10, previously only HV0003/A/CC; count matches failures exactly; Sept grows. Dictionary lists HVXXXX generic.\n\nwhy_this_fix: whitelist of specific HV0003 too narrow; accept any HVXXXX per dictionary, keeps other checks and pre-existing failures untouched.\n\nSQL final.",
+       "format": "unknown",
+       "index": 0
+      }
+     ],
+     "provider_metadata": {
+      "gateway": {
+       "routing": {
+        "originalModelId": "alibaba/qwen4-max",
+        "resolvedProvider": "alibaba",
+        "fallbacksAvailable": [
+         "fireworks"
+        ],
+        "canonicalSlug": "alibaba/qwen4-max",
+        "finalProvider": "alibaba",
+        "modelAttemptCount": 1,
+        "modelAttempts": [
+         {
+          "canonicalSlug": "alibaba/qwen4-max",
+          "success": true,
+          "providerAttemptCount": 1,
+          "providerAttempts": [
+           {
+            "provider": "alibaba",
+            "credentialType": "system",
+            "success": true,
+            "startTime": 1798333268377,
+            "endTime": 1798333294252,
+            "statusCode": 200
+           }
+          ]
+         }
+        ],
+        "totalProviderAttemptCount": 1,
+        "clientSessionId": "1128dd8e83ad6eefdb7298955f291370",
+        "clientSessionIdSource": "fingerprint"
+       },
+       "cost": "0.0254715",
+       "marketCost": "0.0254715",
+       "surchargeCost": "0",
+       "gatewayCost": "0.0254715",
+       "inferenceCost": "0.0254715",
+       "inputInferenceCost": "0.01572",
+       "outputInferenceCost": "0.0097515",
+       "generationId": "gen_01MATG80C4NQBASFE6HE6Q0XWF"
+      }
+     }
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 10480,
+   "completion_tokens": 2167,
+   "total_tokens": 12647,
+   "cost": 0.0254715,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": null,
+    "upstream_inference_prompt_cost": 0,
+    "upstream_inference_completions_cost": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 1010,
+    "image_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "market_cost": 0.0254715,
+   "gateway_cost": 0.0254715
+  },
+  "system_fingerprint": "fp_qei5kgvmeb",
+  "generationId": "gen_01MATG80C4NQBASFE6HE6Q0XWF"
+ }
+}
