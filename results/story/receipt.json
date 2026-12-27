@@ -1,0 +1,43 @@
+{
+ "file": "yellow_tripdata_2022-12.parquet",
+ "row": 2128627,
+ "pickup": "2022-12-19 00:25:06",
+ "miles": 1.76,
+ "charges": [
+  {
+   "name": "Metered fare",
+   "amount": 12.1
+  },
+  {
+   "name": "Extras",
+   "amount": 1.0
+  },
+  {
+   "name": "MTA tax",
+   "amount": 0.5
+  },
+  {
+   "name": "Improvement surcharge",
+   "amount": 1.0
+  },
+  {
+   "name": "Congestion surcharge",
+   "amount": 2.5
+  },
+  {
+   "name": "Airport fee",
+   "amount": 0.0
+  },
+  {
+   "name": "Tolls",
+   "amount": 0.0
+  },
+  {
+   "name": "Tip",
+   "amount": 3.42
+  }
+ ],
+ "total": 20.52,
+ "old_query_says_valid": false,
+ "gpt_fix_says_valid": false
+}

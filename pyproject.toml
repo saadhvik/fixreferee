@@ -29,7 +29,7 @@ select = ["E", "F", "I", "B", "UP", "S"]
 "referee/*" = ["S608"]
 "tests/*" = ["S101", "S603", "S607", "S608"]
 # These build SQL from constants in this repository, never from outside text.
-"src/fixreferee/{baseline,late_surcharge,pipeline,prompts,reference,review,score,score2,story,version2}.py" = ["S101", "S608"]
+"src/fixreferee/{baseline,late_surcharge,pipeline,prompts,reference,review,score,score2,story,receipt,version2}.py" = ["S101", "S608"]
 
 [tool.mypy]
 strict = true

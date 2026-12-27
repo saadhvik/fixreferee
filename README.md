@@ -14,7 +14,7 @@ In December 2022, New York's taxi improvement surcharge rose from $0.30 to $1.00
 | **dbt's 9 ordinary tests** | ✅ all passed |
 | **FixReferee** | ❌ **REJECT**: 1,129,426 genuine trips in the new file still fail, and 10,627 trips are accepted with totals that don't add up |
 
-FixReferee checks a proposed fix against the original files and answers **APPROVE**, **REJECT** or **NEEDS HUMAN**. It never merges anything. All data is real: NYC taxi files, real changes and unedited AI replies.
+FixReferee checks a proposed fix against the original files and answers **APPROVE**, **REJECT** or **NEEDS HUMAN**. It never merges anything. **[See it reject this fix on a live pull request](https://github.com/saadhvik/fixreferee/pull/1).** All data is real: NYC taxi files, real changes and unedited AI replies.
 
 ## Results
 
@@ -46,7 +46,7 @@ The main idea: each trip reports its total. If the charges add up to it, the tri
 
 ## On a pull request
 
-The [GitHub Action](action.yml) runs the proposed query in the sandbox and comments the verdict. This is its comment on GPT's fix, from a local run:
+The [GitHub Action](action.yml) runs the proposed query in the sandbox and comments the verdict. This is its comment on GPT's fix, on [the live pull request](https://github.com/saadhvik/fixreferee/pull/1), which stays open and unmerged:
 
 <blockquote>
 

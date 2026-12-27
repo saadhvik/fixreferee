@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FixReferee: can you trust an AI’s data fix?</title>
+<meta name="description" content="An independent check on whether a proposed data pipeline fix can be trusted, tested on real NYC taxi data changes.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <nav aria-label="Main">
+    <a class="name" href="#story">FixReferee</a>
+    <a href="#scoreboard">Scoreboard</a>
+    <a href="#timeline">Timeline</a>
+    <a href="https://github.com/saadhvik/fixreferee">Code</a>
+  </nav>
+</header>
+<main>
+<section id="story" class="story">
+  <div class="lead">
+    <h1>The AI said it fixed the pipeline. This trip stayed “invalid”.</h1>
+    <p>In December 2022, New York’s taxi improvement surcharge rose from $0.30 to $1.00. A data-cleaning query began marking every trip that charged it as invalid. I asked six AI models for a fix.</p>
+    <p>GPT’s fix claimed to accept the new surcharge. It still marked <strong>{millions_of_trips} real trips, worth {money},</strong> as invalid, just as the old query did.</p>
+    <p class="go"><a href="https://github.com/saadhvik/fixreferee/pull/1">See FixReferee reject it on a live pull request</a></p>
+  </div>
+  <div class="receipt">{receipt}
+    <ul>
+      <li><span>Old query</span> <b class="no">invalid</b></li>
+      <li><span>GPT’s fix</span> <b class="no">invalid</b></li>
+      <li><span>The charges add up</span> <b class="yes">genuine</b></li>
+    </ul>
+  </div>
+</section>
+
+<section class="claim" aria-label="What GPT said and what its code did">
+  <figure><figcaption>What it said</figcaption><blockquote>{said}…</blockquote></figure>
+  <figure><figcaption>What its code did</figcaption><pre><code>{query_line}</code></pre><p>Only 0 and 0.30 are allowed. $1.00 is not.</p></figure>
+</section>
+
+<section class="caught">
+  <h2>Who caught it</h2>
+  <dl>
+    <div><dt>dbt’s {dbt_tests} ordinary tests</dt><dd>All passed.</dd></div>
+    <div><dt>dbt with one extra test, “accepted totals must add up”</dt><dd>Caught it, but approved {total_test_misses} bad fixes overall.</dd></div>
+    <div class="us"><dt>FixReferee</dt><dd>Rejected it. {still_failing} genuine trips in the new file still fail, and {wrong_totals} trips are accepted with totals that don’t add up.</dd></div>
+  </dl>
+  <p>FixReferee uses no AI. Every trip reports its own total. If the charges add up to it, the trip is genuine, and a fix that marks it invalid is wrong.</p>
+</section>
+
+<section id="scoreboard">
+  <h2>Scoreboard</h2>
+  <p>AI-written fixes to real changes, each judged by three dbt setups and by FixReferee.</p>
+  <div class="tabs">
+    <input type="radio" name="view" id="v1" checked><label for="v1">Changes it was built on</label>
+    <input type="radio" name="view" id="v2"><label for="v2">Held-out changes</label>
+    <input type="radio" name="view" id="v3"><label for="v3">Held-out, recounted</label>
+    <div class="panel p1"><p>Not a fair test. These answers were known while the referee was being built.</p>{built}</div>
+    <div class="panel p2"><p>Scored once with frozen rules. All {challenged} “bad” labels here can be challenged, so this does not settle it.</p>{held}</div>
+    <div class="panel p3"><p><strong>Decided after scoring.</strong> The {challenged} challenged labels become “unknown”. That leaves {after_bad} bad fixes, so this says nothing about false approvals.</p>{after}</div>
+  </div>
+
+  <h3>Where FixReferee loses</h3>
+  <ul class="loses">
+    <li><b>{good_alone}</b> good fixes got through without a person, on the changes it was built on. dbt let through {good_all}.</li>
+    <li><b>{built_on_human}</b> fixes went to a person there. dbt sent none.</li>
+    <li><b>{groups_upper}</b> is how high its true false-approval rate by group could still be. Only {bad_groups} independent groups had a bad fix.</li>
+  </ul>
+  <p><a href="https://github.com/saadhvik/fixreferee/blob/main/docs/limits.md">All the limits</a></p>
+</section>
+
+<section id="timeline">
+  <h2>{changes} real changes in the taxi data</h2>
+  <p>Nothing here is made up or injected. Each one is in the files New York’s Taxi and Limousine Commission publishes. The columns show the share of trips with the change, month by month.</p>
+  {timeline}
+</section>
+</main>
+<footer>
+  <p>By <a href="https://github.com/saadhvik">Saadhvik Muddana</a>. I directed the project, set the rules and approved the reference fixes. AI (Claude) wrote much of the code and drafted the references.</p>
+  <p>Trip data: <a href="https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page">NYC Taxi and Limousine Commission</a>. It is not mine. The code is under the MIT licence. Every measured number on this page is filled in from the project’s results files.</p>
+</footer>
+</body>
+</html>
