@@ -1,14 +1,16 @@
 # FixReferee
 
-**An AI said it fixed the pipeline. dbt's tests passed. The fix still threw out $112.4 million of real taxi trips.**
+By **Saadhvik Muddana** · [github.com/saadhvik](https://github.com/saadhvik)
 
-In December 2022, New York's taxi improvement surcharge rose from $0.30 to $1.00, and a data-cleaning query began rejecting every trip that charged it. We asked six AI models for a fix. This is GPT's:
+**An AI said it fixed the pipeline. dbt's ordinary tests passed. The fix still marked 4.1 million real trips, worth $112.4 million, as invalid.**
+
+In December 2022, New York's taxi improvement surcharge rose from $0.30 to $1.00, and a data-cleaning query began marking every trip that charged it as invalid. I asked six AI models for a fix. GPT's fix left those trips just as the old query did, invalid, while claiming to accept them:
 
 | | |
 |---|---|
 | **What it said** | “Accept the signed $1.00 improvement surcharge without rewriting it…” |
-| **What its code did** | `abs(improvement_surcharge_clean) IN (0, 0.30)`, which still rejects $1.00 |
-| **What it left broken** | 4,118,277 genuine trips still rejected, worth $112,406,318.26 in total charges, net of refunds |
+| **What its code did** | `abs(improvement_surcharge_clean) IN (0, 0.30)`, which still does not allow $1.00 |
+| **What it left broken** | 4,118,277 genuine trips still marked invalid, worth $112,406,318.26 in total charges, net of refunds |
 | **dbt's 9 ordinary tests** | ✅ all passed |
 | **FixReferee** | ❌ **REJECT**: 1,129,426 genuine trips in the new file still fail, and 10,627 trips are accepted with totals that don't add up |
 
@@ -70,15 +72,21 @@ Only that query was checked, not other files in this pull request. The referee c
 
 The Action and the referee come from the base branch, so a pull request can't change its own judge. [Why it is built this way](docs/adr/0001-pull-request-check.md).
 
-## Honest limits
+## The three limits that matter most
 
-- **The chart is not a fair test.** Those fixes were used to build the referee. Only 3 independent groups of changes had a bad fix, so its true false-approval rate by group could still be as high as 71%.
-- **The held-out test doesn't settle it.** On 17 later fixes it approved 0 of 6 bad ones (dbt: 6 of 6), rejected 0 of 9 good ones and sent 10 of 17 to a person. But all 6 "bad" labels can be challenged. A second count, **decided after scoring**, marks them unknown. That leaves 0 bad fixes, so it says nothing about false approvals. [Both counts](docs/held-out.md).
-- **One extra dbt test also catches the GPT fix:** "accepted trips must add up to their total". It approves 9 of 10 bad fixes in the chart.
-- **GPT's fix didn't break those trips.** The old query already rejected them. The fix claimed to repair them and didn't.
-- **The labels and the referee share a rule,** that a trip whose total adds up is genuine, so some agreement is built in. Against the older labels it approved 3 of 25 bad fixes and rejected 1 of 14 good ones.
-- **The builder is also a contestant.** Claude Opus 5.6 drafted the reference fixes and the referee, and is one of the six models tested. A person approved the references.
-- **It only knows NYC taxi files.** The Action has not run on GitHub yet.
+1. **It has not passed a fair test yet.** The chart shows the fixes it was built on. On 17 later fixes it approved 0 of 6 "bad" ones, but all 6 of those labels can be challenged. A second count, **decided after scoring**, marks them unknown and leaves 0 bad fixes. That says nothing about false approvals.
+2. **One extra dbt test also catches the GPT fix:** "accepted trips must add up to their total". It approves 9 of 10 bad fixes in the chart.
+3. **Some of its agreement with the labels is built in.** Both use the rule that a trip whose total adds up is genuine. Claude, which drafted the references and the referee, is also one of the models tested.
+
+[All the limits, with numbers](docs/limits.md)
+
+## What this shows
+
+- **Data engineering:** handling real schema and fee changes in monthly files, running untrusted SQL in a locked-down container, and a pull request check that can't be changed by the pull request it judges.
+- **Data science:** rules and answers frozen before a held-out test, exact confidence intervals on independent groups, and a result I report even though it doesn't settle the question.
+- **Analytics:** reconciling every trip's charges to its total, turning a one-line mistake into a dollar figure, and tracing each published number to a file.
+
+**How it was made:** I directed the project, set the rules and approved the reference fixes. AI (Claude) wrote much of the code and drafted the references.
 
 ## Try it
 
@@ -90,6 +98,10 @@ python src/fixreferee/fetch.py tlc yellow_tripdata_2022-11.parquet yellow_tripda
 PYTHONPATH=src python -m fixreferee.check_pr --before examples/c01/clean_trips.sql --after examples/c01/gpt_fix.sql \
   --path examples/c01/clean_trips.sql --data tlc --new-file yellow_tripdata_2022-12.parquet --out out
 ```
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). The trip data is not mine. It is published by the [NYC Taxi and Limousine Commission](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page), and the licence does not cover it or the AI models' replies.
 
 [The real changes](docs/real-changes.md) · [The data](docs/data-card.md) · [The project's rules](docs/rules.md)
 

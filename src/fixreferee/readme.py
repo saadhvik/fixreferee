@@ -1,6 +1,7 @@
-"""Write README.md and its chart from the results files.
+"""Write README.md, docs/limits.md and the chart from the results files.
 
-`docs/README.template.md` holds the words. Every measured number in it is a {name} filled in here.
+The two `.template.md` files hold the words. Every measured number in them is a {name} filled in
+here.
 """
 
 from __future__ import annotations
@@ -10,7 +11,8 @@ from pathlib import Path
 from typing import Any
 
 TEMPLATE = Path("docs/README.template.md")
-README = Path("README.md")
+LIMITS = Path("docs/limits.template.md")
+PAGES = {TEMPLATE: Path("README.md"), LIMITS: Path("docs/limits.md")}
 CHART = "docs/img/results-{}.svg"
 NAMES = {
     "dbt tests": "dbt tests",
@@ -108,6 +110,7 @@ def values() -> dict[str, str]:
         "said": story["said"],
         "query_line": story["query_line"],
         "trips": f"{wrong['trips']:,}",
+        "millions_of_trips": f"{wrong['trips'] / 1e6:.1f} million",
         "money": f"${wrong['net_total_usd'] / 1e6:.1f} million",
         "exact_money": f"${wrong['net_total_usd']:,.2f}",
         "dbt_tests": str(dbt["tests_run"] - 2),
@@ -134,13 +137,13 @@ def values() -> dict[str, str]:
 
 
 def build() -> dict[Path, str]:
-    text = TEMPLATE.read_text("utf-8")
+    pages = {out: source.read_text("utf-8") for source, out in PAGES.items()}
     for name, value in values().items():
-        if "{" + name + "}" not in text:
-            raise SystemExit(f"{{{name}}} is not used in the template")
-        text = text.replace("{" + name + "}", value)
+        if not any("{" + name + "}" in text for text in pages.values()):
+            raise SystemExit(f"{{{name}}} is not used")
+        pages = {out: text.replace("{" + name + "}", value) for out, text in pages.items()}
     systems = load("results/referee/summary.json")["version_2"]["tuning"]["systems"]
-    return {README: text} | {
+    return pages | {
         Path(CHART.format(mode)): chart(systems, theme) for mode, theme in THEMES.items()
     }
 
