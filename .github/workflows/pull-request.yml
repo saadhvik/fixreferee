@@ -1,0 +1,17 @@
+name: Pull request
+
+# Does no work. It only tells GitHub that a pull request changed the query, which starts
+# fixreferee.yml from the main branch. A pull request can edit this file, but not that one.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths: [examples/c01/clean_trips.sql]
+
+permissions: {}
+
+jobs:
+  notice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - run: echo "FixReferee will judge this query from the main branch."

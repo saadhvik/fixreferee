@@ -102,7 +102,7 @@ def comment(result: dict[str, Any], path: str, files: list[Path], new_file: str)
         f"Checked `{path}` against {len(files)} original TLC files. The new one is `{new_file}`.",
         "",
         "Only that query was checked, not other files in this pull request. The referee comes from "
-        "the base branch, so this pull request cannot change it. It never merges anything. "
+        "the main branch, so this pull request cannot change it. It never merges anything. "
         "A person decides.",
         "",
         f"<sub>Referee `{hashlib.sha256(JUDGE.read_bytes()).hexdigest()[:12]}`</sub>",

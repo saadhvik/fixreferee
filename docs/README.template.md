@@ -53,7 +53,7 @@ The [GitHub Action](action.yml) runs the proposed query in the sandbox and comme
 {comment}
 </blockquote>
 
-The Action and the referee come from the base branch, so a pull request can't change its own judge. [Why it is built this way](docs/adr/0001-pull-request-check.md).
+The Action and the referee come from the main branch, so a pull request can't change its own judge. [Why it is built this way](docs/adr/0001-pull-request-check.md).
 
 ## The three limits that matter most
 
