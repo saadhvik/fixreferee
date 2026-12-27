@@ -1,9 +1,10 @@
 """Send each saved request to each model twice and keep every reply.
 
 Approved on 2026-12-26: 144 requests, at most $23.50, sent in stages. The current stage is the first
-tries on seven tuning changes, at most two at a time, stopping at $9.00 in total. Before a request
-goes out, the most it could cost is set aside, so requests already under way can never add up to
-more than the limit.
+tries on the four held-out changes from the five models that are not paused: 20 requests, at most
+two at a time, stopping at $3.00 for the stage. Earlier stages: C02, then C01 and C03 to C08.
+Before a request goes out, the most it could cost is set aside, so requests already under way can
+never add up to more than the limit.
 A request that may have been billed is never sent again.
 """
 
@@ -29,8 +30,8 @@ from fixreferee.freeze import changed
 URL = "https://ai-gateway.vercel.sh/v1"
 ATTEMPTS = Path("results/fixes/attempts")
 LIMIT_USD = 23.50
-STAGE = ["C01", "C03", "C04", "C05", "C06", "C07", "C08"]
-STAGE_LIMIT_USD = 9.00
+STAGE = ["C09", "C10", "C11", "C12"]
+STAGE_LIMIT_USD = 3.00  # For this stage alone.
 REPLY_LIMIT = 32_000  # The C02 test used 16,000. Each saved reply records its own limit.
 PAUSE_AFTER = 2  # Incomplete replies at the current limit before a model is paused.
 TRIES = 2
@@ -223,8 +224,11 @@ def main() -> None:
         named = sys.argv[sys.argv.index("--models") + 1].split(",")
         todo = [next(j for j in todo if j[1] == m) for m in named]
     saved = [json.loads(f.read_text("utf-8")) for f in ATTEMPTS.glob("*/*.json")]
-    budget = Budget(STAGE_LIMIT_USD, sum(r["cost_usd"] for r in saved))
     queue = Queue(todo, saved)
+    todo = queue.todo = [j for j in todo if j[1] not in queue.paused()]
+    before = sum(r["cost_usd"] for r in saved if r["change"] not in STAGE)
+    limit = min(STAGE_LIMIT_USD, LIMIT_USD - before)
+    budget = Budget(limit, sum(r["cost_usd"] for r in saved if r["change"] in STAGE))
     status, catalog = call("/models")
     if status != 200:
         sys.exit(f"Could not read prices: {status}")
@@ -239,7 +243,9 @@ def main() -> None:
         return
     if not key:
         sys.exit("AI_GATEWAY_API_KEY is not set. Nothing sent.")
-    if moved := changed():
+    from fixreferee import freeze_referee, version2  # These import this file.
+
+    if moved := [*changed(), *version2.changed(), *freeze_referee.changed()]:
         sys.exit("Changed since the freeze, nothing sent: " + ", ".join(moved))
     status, credit = call("/credits", key)
     if status != 200:

@@ -1,13 +1,22 @@
 {
- "frozen": "2026-12-26T23:53:17+00:00",
- "judge_sha256": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c",
+ "frozen": "2026-12-27T00:49:41+00:00",
+ "judge_sha256": "a79a15dfacd4d7010c72aca54e495957d76805238d8716205d82b4cade049a73",
  "sha256": {
-  "referee/judge.py": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c",
+  "referee/judge.py": "a79a15dfacd4d7010c72aca54e495957d76805238d8716205d82b4cade049a73",
   "src/fixreferee/judge_all.py": "b28cac3439873441259bb4296c6b8063f2e6143a4290dec4fa67653feddcf71d",
-  "src/fixreferee/baseline.py": "5ea37e8ab7a3980b2316177cbcb3cc31df16c119ed068b1f1967831a915b43d4",
+  "src/fixreferee/baseline.py": "5ae3f51dd2c0852111847ec9a9a2768be5a749c4e7ee7656a0a65cfc6a2b2887",
   "dbt_baseline/models/trips.sql": "07346cf96cccd77bec7c6227d14291212e720b5c1cff077bb89b4a3cf1b95744",
   "dbt_baseline/models/trips.yml": "c4446907e448211718c7b1389da71d02d4c3c29c3fffc8c3b37dd8aaa38f16c5",
   "dbt_baseline/tests/same_number_of_rows.sql": "477bf8eb22a1f3bc7a2a0ab1507dc29ff427450371194ebe70882c91dc55a8bf",
-  "dbt_baseline/tests/extra_total_adds_up.sql": "b2b4053e3464cdb33d5000aa26aa76f933f236adb2f335d1d70043a48cd69fa8"
+  "dbt_baseline/tests/extra_total_adds_up.sql": "b2b4053e3464cdb33d5000aa26aa76f933f236adb2f335d1d70043a48cd69fa8",
+  "dbt_baseline/tests/extra_genuine_is_valid.sql": "2be74782ddf93e4251f2acafa5266c60fc83247f578d830a7b0eb0d615e35134",
+  "dbt_baseline/dbt_project.yml": "413f8b3fe97525b0e1e51e9e4690abcf269a50a398b555aa3a9524b5ab58042d",
+  "dbt_baseline/profiles.yml": "a0a855428a15571292882f6bb9e9bd19984aeaafad7c15e88e795abf3dee514f",
+  "src/fixreferee/evaluate.py": "8d3e63df075b12be2c3d4be52e578b98db679d6eec3477e6bcfd3305860a7db9",
+  "src/fixreferee/score.py": "93cf2da901bea8be33efbe118d5658881dab80381d3ca23bcbfb485d1437c509",
+  "src/fixreferee/score2.py": "721eb92ec9535cea33b07101730bf287352c688127a1342af8574ef5747698b0",
+  "src/fixreferee/sandbox.py": "18eb56c60262323490c2d7d8496eee6b5652763f5fbaf453086596ef97c657ce",
+  "sandbox/run.py": "8376a0954e4d6c785ca26e6ce3741f71a63b8aa1156f0ef690c6175eeaaab9cd",
+  "sandbox/Dockerfile": "051ee0d9216c5dc56dfba9cbdfb7181e5e70a73f80b7b6b56e9855ee34b17474"
  }
 }

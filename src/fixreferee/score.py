@@ -181,12 +181,15 @@ def label(path: Path) -> dict[str, Any]:
     sql = extract(r["text"])
     if sql is None:
         return out | {"label": "could not run", "reason": "no query found in the reply"}
-    made = WORK / "fix.parquet"
-    result = run(sql, pipeline.files(pipeline.BY_ID[r["change"]]), made)
+    made = WORK / "fixes" / f"{path.parent.name}_{path.stem}.parquet"
+    note = made.with_suffix(".json")
+    if note.exists():  # Already run in the sandbox by score2.
+        result = json.loads(note.read_text("utf-8"))
+    else:
+        result = run(sql, pipeline.files(pipeline.BY_ID[r["change"]]), made)
     if not result["ran"]:
         return out | {"label": "could not run", "reason": result["error"]}
     checked = compare(made, reference(r["change"]), TABLES / f"{r['change']}.parquet")
-    made.unlink()
     names = {True: "good", False: "bad", None: "not labelled"}
     return out | {"label": names[checked.pop("good")], **checked}
 

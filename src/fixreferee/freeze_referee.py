@@ -1,4 +1,7 @@
-"""Freeze the referee and the dbt tests before any model sees C09 to C12."""
+"""Freeze the referee, the dbt tests and the scoring code before any model sees C09 to C12.
+
+The first freeze, from before the text-code gap was closed, is kept in `results/referee/freeze1/`.
+"""
 
 from __future__ import annotations
 
@@ -13,7 +16,12 @@ from fixreferee.judge_all import FROZEN, JUDGE, OUT, version
 FILES = [JUDGE, Path("src/fixreferee/judge_all.py"), Path("src/fixreferee/baseline.py"),
          Path("dbt_baseline/models/trips.sql"), Path("dbt_baseline/models/trips.yml"),
          Path("dbt_baseline/tests/same_number_of_rows.sql"),
-         Path("dbt_baseline/tests/extra_total_adds_up.sql")]  # fmt: skip
+         Path("dbt_baseline/tests/extra_total_adds_up.sql"),
+         Path("dbt_baseline/tests/extra_genuine_is_valid.sql"),
+         Path("dbt_baseline/dbt_project.yml"), Path("dbt_baseline/profiles.yml"),
+         Path("src/fixreferee/evaluate.py"), Path("src/fixreferee/score.py"),
+         Path("src/fixreferee/score2.py"), Path("src/fixreferee/sandbox.py"),
+         Path("sandbox/run.py"), Path("sandbox/Dockerfile")]  # fmt: skip
 
 
 def changed() -> list[str]:

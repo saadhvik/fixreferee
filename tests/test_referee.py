@@ -18,7 +18,20 @@ def test_the_referee_imports_nothing_from_this_project() -> None:
 
 def test_no_change_id_date_or_amount_is_written_into_the_referee() -> None:
     text = Path("referee/judge.py").read_text("utf-8")
-    for clue in ("C0", "C1", "2022", "2023", "2025", "2026", "1.75", "1.25", "0.75", "1.0,"):
+    for clue in (
+        "C0",
+        "C1",
+        "2022",
+        "2023",
+        "2025",
+        "2026",
+        "1.75",
+        "1.25",
+        "0.75",
+        "1.0,",
+        "request",
+        "HV0",
+    ):
         assert clue not in text
 
 

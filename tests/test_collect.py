@@ -8,11 +8,13 @@ from fixreferee.collect import LIMIT_USD, STAGE, STAGE_LIMIT_USD, Budget, Queue,
 PRICE = (4e-6, 20e-6)
 
 
-def test_this_stage_is_42_first_tries_without_held_out_changes(tmp_path):
-    stage = [j for j in jobs(tmp_path) if j[2].stem in STAGE and j[3] == 1]
-    assert len(stage) == 42
-    assert STAGE_LIMIT_USD == 9.00
-    assert not {"C09", "C10", "C11", "C12"} & {j[2].stem for j in stage}
+def test_this_stage_is_20_first_tries_on_the_held_out_changes(tmp_path):
+    cut = {"status": 200, "finish_reason": "length", "text": "", "max_tokens": 32_000}
+    paused = Queue([], [cut | {"model": "google/gemini-4-neon"}] * 2).paused()
+    stage = [j for j in jobs(tmp_path) if j[2].stem in STAGE and j[3] == 1 and j[1] not in paused]
+    assert len(stage) == 20
+    assert STAGE_LIMIT_USD == 3.00
+    assert {j[2].stem for j in stage} == {"C09", "C10", "C11", "C12"}
 
 
 def test_a_model_is_paused_after_two_incomplete_replies(tmp_path):

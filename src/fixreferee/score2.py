@@ -22,8 +22,8 @@ from pathlib import Path
 from typing import Any
 
 from fixreferee import pipeline
-from fixreferee.audit.changes import GROUPS
-from fixreferee.collect import ATTEMPTS, STAGE, incomplete
+from fixreferee.audit.changes import GROUPS, HELD_OUT_FROM
+from fixreferee.collect import ATTEMPTS, incomplete
 from fixreferee.cost import MODELS
 from fixreferee.reference import TABLES
 from fixreferee.sandbox import extract, run
@@ -163,11 +163,10 @@ def summarise(labels: list[dict[str, Any]]) -> dict[str, Any]:
         seen = Counter(d["label"] for d in rows)
         return {n: seen[n] for n in NAMES}
 
-    asked = ["C02", *STAGE]
+    asked = {d["change"] for d in labels}
     groups = {g: ids for g, ids in GROUPS.items() if set(ids) <= set(asked)}
     by_group = {g: count([d for d in labels if d["change"] in i]) for g, i in groups.items()}
     return {
-        "note": "Reference version 2, made after seeing these fixes",
         "all": count(labels),
         "by_model": {m: count([d for d in labels if d["model"] == m]) for m in MODELS},
         "by_change": {i: count([d for d in labels if d["change"] == i]) for i in sorted(asked)},
@@ -181,16 +180,27 @@ def main() -> None:
     if moved := changed():
         sys.exit("Changed since the freeze: " + ", ".join(moved))
     assert TABLES.exists()
-    labels = []
+    labels = json.loads(LABELS.read_text("utf-8")) if LABELS.exists() else []
+    have = {(d["change"], d["model"], d["try"]) for d in labels}
     for path in sorted(ATTEMPTS.glob("*/*.json")):
+        r = json.loads(path.read_text("utf-8"))
+        if (r["change"], r["model"], r["try"]) in have:
+            continue
         labels.append(label(path))
         d = labels[-1]
         keys = ("change", "model", "label", "trips_wrong", "wrong", "not_settled", "reason",
                 "genuine_trips_still_rejected")  # fmt: skip
         print(json.dumps({k: d[k] for k in keys if d.get(k)})[:420], flush=True)
     LABELS.write_text(json.dumps(labels, indent=1) + "\n", "utf-8", newline="\n")
-    SUMMARY.write_text(json.dumps(summarise(labels), indent=1) + "\n", "utf-8", newline="\n")
-    print(json.dumps(summarise(labels)))
+    held = [d for d in labels if pipeline.BY_ID[d["change"]].month >= HELD_OUT_FROM]
+    out = {
+        "note": "Reference version 2 was made after seeing the tuning fixes and before any model "
+        "saw the held-out changes",
+        "tuning": summarise([d for d in labels if d not in held]),
+        "held_out": summarise(held),
+    }
+    SUMMARY.write_text(json.dumps(out, indent=1) + "\n", "utf-8", newline="\n")
+    print(json.dumps(out))
 
 
 if __name__ == "__main__":

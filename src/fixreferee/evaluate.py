@@ -3,13 +3,21 @@
 from __future__ import annotations
 
 import json
+from collections import Counter
 from math import comb
 from pathlib import Path
 from typing import Any
 
-from fixreferee.audit.changes import GROUPS
+from fixreferee import pipeline
+from fixreferee.audit.changes import GROUPS, HELD_OUT_FROM
 
-SYSTEMS = ["dbt tests", "dbt tests + total test", "FixReferee"]
+DBT = {
+    "dbt tests": "ordinary",
+    "dbt tests + total test": "with_total_test",
+    "dbt tests + genuine test": "with_genuine_test",
+}
+SYSTEMS = [*DBT, "FixReferee"]
+LABELS = {"version_2": "results/fixes/labels_v2.json", "version_1": "results/fixes/labels.json"}
 OUT = Path("results/referee/summary.json")
 
 
@@ -62,39 +70,66 @@ def summarise(rows: list[dict[str, Any]], system: str) -> dict[str, Any]:
     }
 
 
-def main() -> None:
-    def load(p: str) -> Any:
-        return json.loads(Path(p).read_text("utf-8"))
+def load(p: str) -> Any:
+    return json.loads(Path(p).read_text("utf-8"))
 
-    labels = {
-        f"{d['change']}_{d['model'].replace('/', '_')}_{d['try']}": d
-        for d in load("results/fixes/labels_v2.json")
-    }
+
+def fixes(labels: str) -> list[dict[str, Any]]:
+    """Every fix with a label, and each system's verdict on it."""
     judged, dbt = load("results/referee/verdicts.json"), load("results/referee/dbt.json")
     group = {i: g for g, ids in GROUPS.items() for i in ids}
-    rows = [
-        {
-            "fix": k,
-            "group": group[k[:3]],
-            "label": d["label"],
-            "dbt tests": dbt[k]["ordinary"],
-            "dbt tests + total test": dbt[k]["with_total_test"],
-            "FixReferee": judged[k]["verdict"],
-            "why": [x["check"] for x in judged[k]["reject"] + judged[k]["human"]],
+    rows = []
+    for d in load(labels):
+        k = f"{d['change']}_{d['model'].replace('/', '_')}_{d['try']}"
+        if d["label"] in ("incomplete", "could not run", "not labelled") or k not in judged:
+            continue
+        held = pipeline.BY_ID[d["change"]].month >= HELD_OUT_FROM
+        rows.append(
+            {
+                "fix": k,
+                "set": "held_out" if held else "tuning",
+                "group": group[d["change"]],
+                "label": d["label"],
+                **{name: dbt[k][field] for name, field in DBT.items()},
+                "FixReferee": judged[k]["verdict"],
+                "why": [x["check"] for x in judged[k]["reject"] + judged[k]["human"]],
+            }
+        )
+    return rows
+
+
+def report(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    by_group = {
+        g: {
+            label: {s: dict(Counter(r[s] for r in some)) for s in SYSTEMS}
+            for label in ("good", "bad", "unknown")
+            if (some := [r for r in rows if r["group"] == g and r["label"] == label])
         }
-        for k, d in labels.items()
-        if d["label"] != "incomplete"
-    ]
-    out = {
-        "note": "Tuning set: the referee was built while these labels were known to its builder. "
-        "Fixes within a group are not independent, so read the group rows first.",
-        "systems": {s: summarise(rows, s) for s in SYSTEMS},
-        "fixes": rows,
+        for g in dict.fromkeys(r["group"] for r in rows)
     }
+    return {"systems": {s: summarise(rows, s) for s in SYSTEMS}, "by_group": by_group}
+
+
+def main() -> None:
+    out: dict[str, Any] = {
+        "note": "The referee was built while the tuning labels were known to its builder. "
+        "Version 2 labels and the referee share the rule that a trip whose total adds up is "
+        "genuine, so their agreement is partly built in. Fixes within a group are not "
+        "independent, so read the group rows first.",
+    }
+    for name, path in LABELS.items():
+        rows = fixes(path)
+        out[name] = {
+            part: report([r for r in rows if r["set"] == part])
+            for part in ("tuning", "held_out")
+            if any(r["set"] == part for r in rows)
+        } | {"fixes": rows}
     OUT.write_text(json.dumps(out, indent=1) + "\n", "utf-8", newline="\n")
-    print(json.dumps(out["systems"], indent=1))
-    for r in rows:
-        print(r["fix"], r["label"], *(r[s] for s in SYSTEMS), r["why"])
+    for name in LABELS:
+        for part in ("tuning", "held_out"):
+            for system, v in out[name].get(part, {"systems": {}})["systems"].items():
+                shown = {k: f"{x['count']}/{x['of']}" for k, x in v.items() if "of" in x}
+                print(name, part, system, shown)
 
 
 if __name__ == "__main__":

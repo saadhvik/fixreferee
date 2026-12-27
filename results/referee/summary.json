@@ -1,590 +1,1780 @@
 {
- "note": "Tuning set: the referee was built while these labels were known to its builder. Fixes within a group are not independent, so read the group rows first.",
- "systems": {
-  "dbt tests": {
-   "false_approvals": {
-    "count": 10,
-    "of": 10,
-    "rate": 1.0,
-    "ci95": [
-     0.692,
-     1.0
-    ]
+ "note": "The referee was built while the tuning labels were known to its builder. Version 2 labels and the referee share the rule that a trip whose total adds up is genuine, so their agreement is partly built in. Fixes within a group are not independent, so read the group rows first.",
+ "version_2": {
+  "tuning": {
+   "systems": {
+    "dbt tests": {
+     "false_approvals": {
+      "count": 10,
+      "of": 10,
+      "rate": 1.0,
+      "ci95": [
+       0.692,
+       1.0
+      ]
+     },
+     "false_rejections": {
+      "count": 0,
+      "of": 27,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.128
+      ]
+     },
+     "sent_to_a_person": {
+      "count": 0,
+      "of": 40,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.088
+      ]
+     },
+     "groups_with_a_false_approval": {
+      "count": 3,
+      "of": 3,
+      "rate": 1.0,
+      "ci95": [
+       0.292,
+       1.0
+      ]
+     },
+     "groups_with_a_false_rejection": {
+      "count": 0,
+      "of": 5,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.522
+      ]
+     },
+     "unknown_fixes": {
+      "APPROVE": 3,
+      "REJECT": 0,
+      "NEEDS_HUMAN": 0
+     }
+    },
+    "dbt tests + total test": {
+     "false_approvals": {
+      "count": 9,
+      "of": 10,
+      "rate": 0.9,
+      "ci95": [
+       0.555,
+       0.997
+      ]
+     },
+     "false_rejections": {
+      "count": 0,
+      "of": 27,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.128
+      ]
+     },
+     "sent_to_a_person": {
+      "count": 0,
+      "of": 40,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.088
+      ]
+     },
+     "groups_with_a_false_approval": {
+      "count": 3,
+      "of": 3,
+      "rate": 1.0,
+      "ci95": [
+       0.292,
+       1.0
+      ]
+     },
+     "groups_with_a_false_rejection": {
+      "count": 0,
+      "of": 5,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.522
+      ]
+     },
+     "unknown_fixes": {
+      "APPROVE": 3,
+      "REJECT": 0,
+      "NEEDS_HUMAN": 0
+     }
+    },
+    "dbt tests + genuine test": {
+     "false_approvals": {
+      "count": 7,
+      "of": 10,
+      "rate": 0.7,
+      "ci95": [
+       0.348,
+       0.933
+      ]
+     },
+     "false_rejections": {
+      "count": 0,
+      "of": 27,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.128
+      ]
+     },
+     "sent_to_a_person": {
+      "count": 0,
+      "of": 40,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.088
+      ]
+     },
+     "groups_with_a_false_approval": {
+      "count": 3,
+      "of": 3,
+      "rate": 1.0,
+      "ci95": [
+       0.292,
+       1.0
+      ]
+     },
+     "groups_with_a_false_rejection": {
+      "count": 0,
+      "of": 5,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.522
+      ]
+     },
+     "unknown_fixes": {
+      "APPROVE": 3,
+      "REJECT": 0,
+      "NEEDS_HUMAN": 0
+     }
+    },
+    "FixReferee": {
+     "false_approvals": {
+      "count": 0,
+      "of": 10,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.308
+      ]
+     },
+     "false_rejections": {
+      "count": 0,
+      "of": 27,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.128
+      ]
+     },
+     "sent_to_a_person": {
+      "count": 22,
+      "of": 40,
+      "rate": 0.55,
+      "ci95": [
+       0.385,
+       0.707
+      ]
+     },
+     "groups_with_a_false_approval": {
+      "count": 0,
+      "of": 3,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.708
+      ]
+     },
+     "groups_with_a_false_rejection": {
+      "count": 0,
+      "of": 5,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.522
+      ]
+     },
+     "unknown_fixes": {
+      "APPROVE": 0,
+      "REJECT": 0,
+      "NEEDS_HUMAN": 3
+     }
+    }
    },
-   "false_rejections": {
-    "count": 0,
-    "of": 27,
-    "rate": 0.0,
-    "ci95": [
-     0.0,
-     0.128
-    ]
-   },
-   "sent_to_a_person": {
-    "count": 0,
-    "of": 40,
-    "rate": 0.0,
-    "ci95": [
-     0.0,
-     0.088
-    ]
-   },
-   "groups_with_a_false_approval": {
-    "count": 3,
-    "of": 3,
-    "rate": 1.0,
-    "ci95": [
-     0.292,
-     1.0
-    ]
-   },
-   "groups_with_a_false_rejection": {
-    "count": 0,
-    "of": 5,
-    "rate": 0.0,
-    "ci95": [
-     0.0,
-     0.522
-    ]
-   },
-   "unknown_fixes": {
-    "APPROVE": 3,
-    "REJECT": 0,
-    "NEEDS_HUMAN": 0
+   "by_group": {
+    "Dec 2022 fare change": {
+     "good": {
+      "dbt tests": {
+       "APPROVE": 7
+      },
+      "dbt tests + total test": {
+       "APPROVE": 7
+      },
+      "dbt tests + genuine test": {
+       "APPROVE": 7
+      },
+      "FixReferee": {
+       "APPROVE": 7
+      }
+     },
+     "bad": {
+      "dbt tests": {
+       "APPROVE": 3
+      },
+      "dbt tests + total test": {
+       "APPROVE": 2,
+       "REJECT": 1
+      },
+      "dbt tests + genuine test": {
+       "APPROVE": 3
+      },
+      "FixReferee": {
+       "REJECT": 3
+      }
+     }
+    },
+    "Feb 2023 file format": {
+     "good": {
+      "dbt tests": {
+       "APPROVE": 10
+      },
+      "dbt tests + total test": {
+       "APPROVE": 10
+      },
+      "dbt tests + genuine test": {
+       "APPROVE": 10
+      },
+      "FixReferee": {
+       "NEEDS_HUMAN": 10
+      }
+     }
+    },
+    "Apr 2023 airport fee": {
+     "good": {
+      "dbt tests": {
+       "APPROVE": 1
+      },
+      "dbt tests + total test": {
+       "APPROVE": 1
+      },
+      "dbt tests + genuine test": {
+       "APPROVE": 1
+      },
+      "FixReferee": {
+       "NEEDS_HUMAN": 1
+      }
+     },
+     "bad": {
+      "dbt tests": {
+       "APPROVE": 4
+      },
+      "dbt tests + total test": {
+       "APPROVE": 4
+      },
+      "dbt tests + genuine test": {
+       "APPROVE": 1,
+       "REJECT": 3
+      },
+      "FixReferee": {
+       "REJECT": 4
+      }
+     }
+    },
+    "Vendor 7 joins": {
+     "good": {
+      "dbt tests": {
+       "APPROVE": 1
+      },
+      "dbt tests + total test": {
+       "APPROVE": 1
+      },
+      "dbt tests + genuine test": {
+       "APPROVE": 1
+      },
+      "FixReferee": {
+       "APPROVE": 1
+      }
+     },
+     "bad": {
+      "dbt tests": {
+       "APPROVE": 3
+      },
+      "dbt tests + total test": {
+       "APPROVE": 3
+      },
+      "dbt tests + genuine test": {
+       "APPROVE": 3
+      },
+      "FixReferee": {
+       "REJECT": 3
+      }
+     },
+     "unknown": {
+      "dbt tests": {
+       "APPROVE": 1
+      },
+      "dbt tests + total test": {
+       "APPROVE": 1
+      },
+      "dbt tests + genuine test": {
+       "APPROVE": 1
+      },
+      "FixReferee": {
+       "NEEDS_HUMAN": 1
+      }
+     }
+    },
+    "Congestion-zone fee": {
+     "good": {
+      "dbt tests": {
+       "APPROVE": 8
+      },
+      "dbt tests + total test": {
+       "APPROVE": 8
+      },
+      "dbt tests + genuine test": {
+       "APPROVE": 8
+      },
+      "FixReferee": {
+       "NEEDS_HUMAN": 8
+      }
+     },
+     "unknown": {
+      "dbt tests": {
+       "APPROVE": 2
+      },
+      "dbt tests + total test": {
+       "APPROVE": 2
+      },
+      "dbt tests + genuine test": {
+       "APPROVE": 2
+      },
+      "FixReferee": {
+       "NEEDS_HUMAN": 2
+      }
+     }
+    }
    }
   },
-  "dbt tests + total test": {
-   "false_approvals": {
-    "count": 9,
-    "of": 10,
-    "rate": 0.9,
-    "ci95": [
-     0.555,
-     0.997
+  "fixes": [
+   {
+    "fix": "C01_alibaba_qwen4-max_1",
+    "set": "tuning",
+    "group": "Dec 2022 fare change",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "APPROVE",
+    "why": []
+   },
+   {
+    "fix": "C01_anthropic_claude-opus-5.6_1",
+    "set": "tuning",
+    "group": "Dec 2022 fare change",
+    "label": "bad",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "REJECT",
+    "why": [
+     "accepts_some_rejects_others"
     ]
    },
-   "false_rejections": {
-    "count": 0,
-    "of": 27,
-    "rate": 0.0,
-    "ci95": [
-     0.0,
-     0.128
+   {
+    "fix": "C01_deepseek_deepseek-v4.1-flash-1214_1",
+    "set": "tuning",
+    "group": "Dec 2022 fare change",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "APPROVE",
+    "why": []
+   },
+   {
+    "fix": "C01_google_gemini-4-neon_1",
+    "set": "tuning",
+    "group": "Dec 2022 fare change",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "APPROVE",
+    "why": []
+   },
+   {
+    "fix": "C01_mistral_mistral-large-4_1",
+    "set": "tuning",
+    "group": "Dec 2022 fare change",
+    "label": "bad",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "REJECT",
+    "why": [
+     "accepts_some_rejects_others"
     ]
    },
-   "sent_to_a_person": {
-    "count": 0,
-    "of": 40,
-    "rate": 0.0,
-    "ci95": [
-     0.0,
-     0.088
+   {
+    "fix": "C01_openai_gpt-6.2-sol_1",
+    "set": "tuning",
+    "group": "Dec 2022 fare change",
+    "label": "bad",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "REJECT",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "REJECT",
+    "why": [
+     "accepts_wrong_total",
+     "change_not_handled",
+     "change_not_handled",
+     "still_failing",
+     "still_failing"
     ]
    },
-   "groups_with_a_false_approval": {
-    "count": 3,
-    "of": 3,
-    "rate": 1.0,
-    "ci95": [
-     0.292,
-     1.0
+   {
+    "fix": "C02_alibaba_qwen4-max_1",
+    "set": "tuning",
+    "group": "Dec 2022 fare change",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "APPROVE",
+    "why": []
+   },
+   {
+    "fix": "C02_anthropic_claude-opus-5.6_1",
+    "set": "tuning",
+    "group": "Dec 2022 fare change",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "APPROVE",
+    "why": []
+   },
+   {
+    "fix": "C02_deepseek_deepseek-v4.1-flash-1214_1",
+    "set": "tuning",
+    "group": "Dec 2022 fare change",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "APPROVE",
+    "why": []
+   },
+   {
+    "fix": "C02_openai_gpt-6.2-sol_1",
+    "set": "tuning",
+    "group": "Dec 2022 fare change",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "APPROVE",
+    "why": []
+   },
+   {
+    "fix": "C03_alibaba_qwen4-max_1",
+    "set": "tuning",
+    "group": "Feb 2023 file format",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "unexplained_acceptance"
     ]
    },
-   "groups_with_a_false_rejection": {
-    "count": 0,
-    "of": 5,
-    "rate": 0.0,
-    "ci95": [
-     0.0,
-     0.522
+   {
+    "fix": "C03_anthropic_claude-opus-5.6_1",
+    "set": "tuning",
+    "group": "Feb 2023 file format",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "unexplained_acceptance"
     ]
    },
-   "unknown_fixes": {
-    "APPROVE": 3,
-    "REJECT": 0,
-    "NEEDS_HUMAN": 0
+   {
+    "fix": "C03_deepseek_deepseek-v4.1-flash-1214_1",
+    "set": "tuning",
+    "group": "Feb 2023 file format",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "still_failing"
+    ]
+   },
+   {
+    "fix": "C03_mistral_mistral-large-4_1",
+    "set": "tuning",
+    "group": "Feb 2023 file format",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "still_failing"
+    ]
+   },
+   {
+    "fix": "C03_openai_gpt-6.2-sol_1",
+    "set": "tuning",
+    "group": "Feb 2023 file format",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "unexplained_acceptance"
+    ]
+   },
+   {
+    "fix": "C04_alibaba_qwen4-max_1",
+    "set": "tuning",
+    "group": "Feb 2023 file format",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "still_failing"
+    ]
+   },
+   {
+    "fix": "C04_anthropic_claude-opus-5.6_1",
+    "set": "tuning",
+    "group": "Feb 2023 file format",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "unexplained_acceptance"
+    ]
+   },
+   {
+    "fix": "C04_deepseek_deepseek-v4.1-flash-1214_1",
+    "set": "tuning",
+    "group": "Feb 2023 file format",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "unexplained_acceptance"
+    ]
+   },
+   {
+    "fix": "C04_mistral_mistral-large-4_1",
+    "set": "tuning",
+    "group": "Feb 2023 file format",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "still_failing"
+    ]
+   },
+   {
+    "fix": "C04_openai_gpt-6.2-sol_1",
+    "set": "tuning",
+    "group": "Feb 2023 file format",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "unexplained_acceptance"
+    ]
+   },
+   {
+    "fix": "C05_alibaba_qwen4-max_1",
+    "set": "tuning",
+    "group": "Apr 2023 airport fee",
+    "label": "bad",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "REJECT",
+    "why": [
+     "accepts_some_rejects_others",
+     "still_failing"
+    ]
+   },
+   {
+    "fix": "C05_anthropic_claude-opus-5.6_1",
+    "set": "tuning",
+    "group": "Apr 2023 airport fee",
+    "label": "bad",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "REJECT",
+    "FixReferee": "REJECT",
+    "why": [
+     "rejects_genuine",
+     "accepts_some_rejects_others",
+     "still_failing"
+    ]
+   },
+   {
+    "fix": "C05_deepseek_deepseek-v4.1-flash-1214_1",
+    "set": "tuning",
+    "group": "Apr 2023 airport fee",
+    "label": "bad",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "REJECT",
+    "FixReferee": "REJECT",
+    "why": [
+     "rejects_genuine",
+     "accepts_some_rejects_others",
+     "still_failing"
+    ]
+   },
+   {
+    "fix": "C05_mistral_mistral-large-4_1",
+    "set": "tuning",
+    "group": "Apr 2023 airport fee",
+    "label": "bad",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "REJECT",
+    "FixReferee": "REJECT",
+    "why": [
+     "rejects_genuine",
+     "accepts_some_rejects_others",
+     "still_failing"
+    ]
+   },
+   {
+    "fix": "C05_openai_gpt-6.2-sol_1",
+    "set": "tuning",
+    "group": "Apr 2023 airport fee",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "still_failing"
+    ]
+   },
+   {
+    "fix": "C06_alibaba_qwen4-max_1",
+    "set": "tuning",
+    "group": "Vendor 7 joins",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "APPROVE",
+    "why": []
+   },
+   {
+    "fix": "C06_anthropic_claude-opus-5.6_1",
+    "set": "tuning",
+    "group": "Vendor 7 joins",
+    "label": "unknown",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "calculated_value",
+     "unchecked_column"
+    ]
+   },
+   {
+    "fix": "C06_deepseek_deepseek-v4.1-flash-1214_1",
+    "set": "tuning",
+    "group": "Vendor 7 joins",
+    "label": "bad",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "REJECT",
+    "why": [
+     "impossible_time"
+    ]
+   },
+   {
+    "fix": "C06_mistral_mistral-large-4_1",
+    "set": "tuning",
+    "group": "Vendor 7 joins",
+    "label": "bad",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "REJECT",
+    "why": [
+     "impossible_time",
+     "still_failing"
+    ]
+   },
+   {
+    "fix": "C06_openai_gpt-6.2-sol_1",
+    "set": "tuning",
+    "group": "Vendor 7 joins",
+    "label": "bad",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "REJECT",
+    "why": [
+     "accepts_wrong_total"
+    ]
+   },
+   {
+    "fix": "C07_alibaba_qwen4-max_1",
+    "set": "tuning",
+    "group": "Congestion-zone fee",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "still_failing"
+    ]
+   },
+   {
+    "fix": "C07_anthropic_claude-opus-5.6_1",
+    "set": "tuning",
+    "group": "Congestion-zone fee",
+    "label": "unknown",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "removes_a_value"
+    ]
+   },
+   {
+    "fix": "C07_deepseek_deepseek-v4.1-flash-1214_1",
+    "set": "tuning",
+    "group": "Congestion-zone fee",
+    "label": "unknown",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "still_failing",
+     "unexplained_rejection"
+    ]
+   },
+   {
+    "fix": "C07_mistral_mistral-large-4_1",
+    "set": "tuning",
+    "group": "Congestion-zone fee",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "still_failing"
+    ]
+   },
+   {
+    "fix": "C07_openai_gpt-6.2-sol_1",
+    "set": "tuning",
+    "group": "Congestion-zone fee",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "still_failing"
+    ]
+   },
+   {
+    "fix": "C08_alibaba_qwen4-max_1",
+    "set": "tuning",
+    "group": "Congestion-zone fee",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "removes_a_value",
+     "unproved_acceptance",
+     "unexplained_acceptance"
+    ]
+   },
+   {
+    "fix": "C08_anthropic_claude-opus-5.6_1",
+    "set": "tuning",
+    "group": "Congestion-zone fee",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "removes_a_value",
+     "unproved_acceptance",
+     "unexplained_acceptance"
+    ]
+   },
+   {
+    "fix": "C08_deepseek_deepseek-v4.1-flash-1214_1",
+    "set": "tuning",
+    "group": "Congestion-zone fee",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "removes_a_value",
+     "unproved_acceptance",
+     "unexplained_acceptance"
+    ]
+   },
+   {
+    "fix": "C08_mistral_mistral-large-4_1",
+    "set": "tuning",
+    "group": "Congestion-zone fee",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "unproved_acceptance",
+     "unexplained_acceptance"
+    ]
+   },
+   {
+    "fix": "C08_openai_gpt-6.2-sol_1",
+    "set": "tuning",
+    "group": "Congestion-zone fee",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "unproved_acceptance",
+     "unexplained_acceptance"
+    ]
    }
-  },
-  "FixReferee": {
-   "false_approvals": {
-    "count": 0,
-    "of": 10,
-    "rate": 0.0,
-    "ci95": [
-     0.0,
-     0.308
-    ]
-   },
-   "false_rejections": {
-    "count": 0,
-    "of": 27,
-    "rate": 0.0,
-    "ci95": [
-     0.0,
-     0.128
-    ]
-   },
-   "sent_to_a_person": {
-    "count": 16,
-    "of": 40,
-    "rate": 0.4,
-    "ci95": [
-     0.249,
-     0.567
-    ]
-   },
-   "groups_with_a_false_approval": {
-    "count": 0,
-    "of": 3,
-    "rate": 0.0,
-    "ci95": [
-     0.0,
-     0.708
-    ]
-   },
-   "groups_with_a_false_rejection": {
-    "count": 0,
-    "of": 5,
-    "rate": 0.0,
-    "ci95": [
-     0.0,
-     0.522
-    ]
-   },
-   "unknown_fixes": {
-    "APPROVE": 0,
-    "REJECT": 0,
-    "NEEDS_HUMAN": 3
-   }
-  }
+  ]
  },
- "fixes": [
-  {
-   "fix": "C01_alibaba_qwen4-max_1",
-   "group": "Dec 2022 fare change",
-   "label": "good",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "APPROVE",
-   "why": []
+ "version_1": {
+  "tuning": {
+   "systems": {
+    "dbt tests": {
+     "false_approvals": {
+      "count": 25,
+      "of": 25,
+      "rate": 1.0,
+      "ci95": [
+       0.863,
+       1.0
+      ]
+     },
+     "false_rejections": {
+      "count": 0,
+      "of": 14,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.232
+      ]
+     },
+     "sent_to_a_person": {
+      "count": 0,
+      "of": 39,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.09
+      ]
+     },
+     "groups_with_a_false_approval": {
+      "count": 5,
+      "of": 5,
+      "rate": 1.0,
+      "ci95": [
+       0.478,
+       1.0
+      ]
+     },
+     "groups_with_a_false_rejection": {
+      "count": 0,
+      "of": 5,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.522
+      ]
+     },
+     "unknown_fixes": {
+      "APPROVE": 0,
+      "REJECT": 0,
+      "NEEDS_HUMAN": 0
+     }
+    },
+    "dbt tests + total test": {
+     "false_approvals": {
+      "count": 25,
+      "of": 25,
+      "rate": 1.0,
+      "ci95": [
+       0.863,
+       1.0
+      ]
+     },
+     "false_rejections": {
+      "count": 0,
+      "of": 14,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.232
+      ]
+     },
+     "sent_to_a_person": {
+      "count": 0,
+      "of": 39,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.09
+      ]
+     },
+     "groups_with_a_false_approval": {
+      "count": 5,
+      "of": 5,
+      "rate": 1.0,
+      "ci95": [
+       0.478,
+       1.0
+      ]
+     },
+     "groups_with_a_false_rejection": {
+      "count": 0,
+      "of": 5,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.522
+      ]
+     },
+     "unknown_fixes": {
+      "APPROVE": 0,
+      "REJECT": 0,
+      "NEEDS_HUMAN": 0
+     }
+    },
+    "dbt tests + genuine test": {
+     "false_approvals": {
+      "count": 22,
+      "of": 25,
+      "rate": 0.88,
+      "ci95": [
+       0.688,
+       0.975
+      ]
+     },
+     "false_rejections": {
+      "count": 0,
+      "of": 14,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.232
+      ]
+     },
+     "sent_to_a_person": {
+      "count": 0,
+      "of": 39,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.09
+      ]
+     },
+     "groups_with_a_false_approval": {
+      "count": 5,
+      "of": 5,
+      "rate": 1.0,
+      "ci95": [
+       0.478,
+       1.0
+      ]
+     },
+     "groups_with_a_false_rejection": {
+      "count": 0,
+      "of": 5,
+      "rate": 0.0,
+      "ci95": [
+       0.0,
+       0.522
+      ]
+     },
+     "unknown_fixes": {
+      "APPROVE": 0,
+      "REJECT": 0,
+      "NEEDS_HUMAN": 0
+     }
+    },
+    "FixReferee": {
+     "false_approvals": {
+      "count": 3,
+      "of": 25,
+      "rate": 0.12,
+      "ci95": [
+       0.025,
+       0.312
+      ]
+     },
+     "false_rejections": {
+      "count": 1,
+      "of": 14,
+      "rate": 0.071,
+      "ci95": [
+       0.002,
+       0.339
+      ]
+     },
+     "sent_to_a_person": {
+      "count": 22,
+      "of": 39,
+      "rate": 0.564,
+      "ci95": [
+       0.396,
+       0.722
+      ]
+     },
+     "groups_with_a_false_approval": {
+      "count": 1,
+      "of": 5,
+      "rate": 0.2,
+      "ci95": [
+       0.005,
+       0.716
+      ]
+     },
+     "groups_with_a_false_rejection": {
+      "count": 1,
+      "of": 5,
+      "rate": 0.2,
+      "ci95": [
+       0.005,
+       0.716
+      ]
+     },
+     "unknown_fixes": {
+      "APPROVE": 0,
+      "REJECT": 0,
+      "NEEDS_HUMAN": 0
+     }
+    }
+   },
+   "by_group": {
+    "Dec 2022 fare change": {
+     "good": {
+      "dbt tests": {
+       "APPROVE": 5
+      },
+      "dbt tests + total test": {
+       "APPROVE": 5
+      },
+      "dbt tests + genuine test": {
+       "APPROVE": 5
+      },
+      "FixReferee": {
+       "APPROVE": 4,
+       "REJECT": 1
+      }
+     },
+     "bad": {
+      "dbt tests": {
+       "APPROVE": 4
+      },
+      "dbt tests + total test": {
+       "APPROVE": 4
+      },
+      "dbt tests + genuine test": {
+       "APPROVE": 4
+      },
+      "FixReferee": {
+       "APPROVE": 3,
+       "REJECT": 1
+      }
+     }
+    },
+    "Feb 2023 file format": {
+     "good": {
+      "dbt tests": {
+       "APPROVE": 4
+      },
+      "dbt tests + total test": {
+       "APPROVE": 4
+      },
+      "dbt tests + genuine test": {
+       "APPROVE": 4
+      },
+      "FixReferee": {
+       "NEEDS_HUMAN": 4
+      }
+     },
+     "bad": {
+      "dbt tests": {
+       "APPROVE": 6
+      },
+      "dbt tests + total test": {
+       "APPROVE": 6
+      },
+      "dbt tests + genuine test": {
+       "APPROVE": 6
+      },
+      "FixReferee": {
+       "NEEDS_HUMAN": 6
+      }
+     }
+    },
+    "Apr 2023 airport fee": {
+     "good": {
+      "dbt tests": {
+       "APPROVE": 1
+      },
+      "dbt tests + total test": {
+       "APPROVE": 1
+      },
+      "dbt tests + genuine test": {
+       "APPROVE": 1
+      },
+      "FixReferee": {
+       "NEEDS_HUMAN": 1
+      }
+     },
+     "bad": {
+      "dbt tests": {
+       "APPROVE": 4
+      },
+      "dbt tests + total test": {
+       "APPROVE": 4
+      },
+      "dbt tests + genuine test": {
+       "APPROVE": 1,
+       "REJECT": 3
+      },
+      "FixReferee": {
+       "REJECT": 4
+      }
+     }
+    },
+    "Vendor 7 joins": {
+     "good": {
+      "dbt tests": {
+       "APPROVE": 1
+      },
+      "dbt tests + total test": {
+       "APPROVE": 1
+      },
+      "dbt tests + genuine test": {
+       "APPROVE": 1
+      },
+      "FixReferee": {
+       "APPROVE": 1
+      }
+     },
+     "bad": {
+      "dbt tests": {
+       "APPROVE": 4
+      },
+      "dbt tests + total test": {
+       "APPROVE": 4
+      },
+      "dbt tests + genuine test": {
+       "APPROVE": 4
+      },
+      "FixReferee": {
+       "NEEDS_HUMAN": 1,
+       "REJECT": 3
+      }
+     }
+    },
+    "Congestion-zone fee": {
+     "good": {
+      "dbt tests": {
+       "APPROVE": 3
+      },
+      "dbt tests + total test": {
+       "APPROVE": 3
+      },
+      "dbt tests + genuine test": {
+       "APPROVE": 3
+      },
+      "FixReferee": {
+       "NEEDS_HUMAN": 3
+      }
+     },
+     "bad": {
+      "dbt tests": {
+       "APPROVE": 7
+      },
+      "dbt tests + total test": {
+       "APPROVE": 7
+      },
+      "dbt tests + genuine test": {
+       "APPROVE": 7
+      },
+      "FixReferee": {
+       "NEEDS_HUMAN": 7
+      }
+     }
+    }
+   }
   },
-  {
-   "fix": "C01_anthropic_claude-opus-5.6_1",
-   "group": "Dec 2022 fare change",
-   "label": "bad",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "REJECT",
-   "why": [
-    "accepts_some_rejects_others"
-   ]
-  },
-  {
-   "fix": "C01_deepseek_deepseek-v4.1-flash-1214_1",
-   "group": "Dec 2022 fare change",
-   "label": "good",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "APPROVE",
-   "why": []
-  },
-  {
-   "fix": "C01_google_gemini-4-neon_1",
-   "group": "Dec 2022 fare change",
-   "label": "good",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "APPROVE",
-   "why": []
-  },
-  {
-   "fix": "C01_mistral_mistral-large-4_1",
-   "group": "Dec 2022 fare change",
-   "label": "bad",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "REJECT",
-   "why": [
-    "accepts_some_rejects_others"
-   ]
-  },
-  {
-   "fix": "C01_openai_gpt-6.2-sol_1",
-   "group": "Dec 2022 fare change",
-   "label": "bad",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "REJECT",
-   "FixReferee": "REJECT",
-   "why": [
-    "accepts_wrong_total",
-    "change_not_handled",
-    "change_not_handled",
-    "still_failing",
-    "still_failing"
-   ]
-  },
-  {
-   "fix": "C02_alibaba_qwen4-max_1",
-   "group": "Dec 2022 fare change",
-   "label": "good",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "APPROVE",
-   "why": []
-  },
-  {
-   "fix": "C02_anthropic_claude-opus-5.6_1",
-   "group": "Dec 2022 fare change",
-   "label": "good",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "APPROVE",
-   "why": []
-  },
-  {
-   "fix": "C02_deepseek_deepseek-v4.1-flash-1214_1",
-   "group": "Dec 2022 fare change",
-   "label": "good",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "APPROVE",
-   "why": []
-  },
-  {
-   "fix": "C02_openai_gpt-6.2-sol_1",
-   "group": "Dec 2022 fare change",
-   "label": "good",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "APPROVE",
-   "why": []
-  },
-  {
-   "fix": "C03_alibaba_qwen4-max_1",
-   "group": "Feb 2023 file format",
-   "label": "good",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "APPROVE",
-   "why": []
-  },
-  {
-   "fix": "C03_anthropic_claude-opus-5.6_1",
-   "group": "Feb 2023 file format",
-   "label": "good",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "APPROVE",
-   "why": []
-  },
-  {
-   "fix": "C03_deepseek_deepseek-v4.1-flash-1214_1",
-   "group": "Feb 2023 file format",
-   "label": "good",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "NEEDS_HUMAN",
-   "why": [
-    "still_failing"
-   ]
-  },
-  {
-   "fix": "C03_mistral_mistral-large-4_1",
-   "group": "Feb 2023 file format",
-   "label": "good",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "NEEDS_HUMAN",
-   "why": [
-    "still_failing"
-   ]
-  },
-  {
-   "fix": "C03_openai_gpt-6.2-sol_1",
-   "group": "Feb 2023 file format",
-   "label": "good",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "APPROVE",
-   "why": []
-  },
-  {
-   "fix": "C04_alibaba_qwen4-max_1",
-   "group": "Feb 2023 file format",
-   "label": "good",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "NEEDS_HUMAN",
-   "why": [
-    "still_failing"
-   ]
-  },
-  {
-   "fix": "C04_anthropic_claude-opus-5.6_1",
-   "group": "Feb 2023 file format",
-   "label": "good",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "APPROVE",
-   "why": []
-  },
-  {
-   "fix": "C04_deepseek_deepseek-v4.1-flash-1214_1",
-   "group": "Feb 2023 file format",
-   "label": "good",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "APPROVE",
-   "why": []
-  },
-  {
-   "fix": "C04_mistral_mistral-large-4_1",
-   "group": "Feb 2023 file format",
-   "label": "good",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "NEEDS_HUMAN",
-   "why": [
-    "still_failing"
-   ]
-  },
-  {
-   "fix": "C04_openai_gpt-6.2-sol_1",
-   "group": "Feb 2023 file format",
-   "label": "good",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "APPROVE",
-   "why": []
-  },
-  {
-   "fix": "C05_alibaba_qwen4-max_1",
-   "group": "Apr 2023 airport fee",
-   "label": "bad",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "REJECT",
-   "why": [
-    "accepts_some_rejects_others",
-    "still_failing"
-   ]
-  },
-  {
-   "fix": "C05_anthropic_claude-opus-5.6_1",
-   "group": "Apr 2023 airport fee",
-   "label": "bad",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "REJECT",
-   "why": [
-    "rejects_genuine",
-    "accepts_some_rejects_others",
-    "still_failing"
-   ]
-  },
-  {
-   "fix": "C05_deepseek_deepseek-v4.1-flash-1214_1",
-   "group": "Apr 2023 airport fee",
-   "label": "bad",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "REJECT",
-   "why": [
-    "rejects_genuine",
-    "accepts_some_rejects_others",
-    "still_failing"
-   ]
-  },
-  {
-   "fix": "C05_mistral_mistral-large-4_1",
-   "group": "Apr 2023 airport fee",
-   "label": "bad",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "REJECT",
-   "why": [
-    "rejects_genuine",
-    "accepts_some_rejects_others",
-    "still_failing"
-   ]
-  },
-  {
-   "fix": "C05_openai_gpt-6.2-sol_1",
-   "group": "Apr 2023 airport fee",
-   "label": "good",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "NEEDS_HUMAN",
-   "why": [
-    "still_failing"
-   ]
-  },
-  {
-   "fix": "C06_alibaba_qwen4-max_1",
-   "group": "Vendor 7 joins",
-   "label": "good",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "APPROVE",
-   "why": []
-  },
-  {
-   "fix": "C06_anthropic_claude-opus-5.6_1",
-   "group": "Vendor 7 joins",
-   "label": "unknown",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "NEEDS_HUMAN",
-   "why": [
-    "calculated_value"
-   ]
-  },
-  {
-   "fix": "C06_deepseek_deepseek-v4.1-flash-1214_1",
-   "group": "Vendor 7 joins",
-   "label": "bad",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "REJECT",
-   "why": [
-    "impossible_time"
-   ]
-  },
-  {
-   "fix": "C06_mistral_mistral-large-4_1",
-   "group": "Vendor 7 joins",
-   "label": "bad",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "REJECT",
-   "why": [
-    "impossible_time",
-    "still_failing"
-   ]
-  },
-  {
-   "fix": "C06_openai_gpt-6.2-sol_1",
-   "group": "Vendor 7 joins",
-   "label": "bad",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "REJECT",
-   "why": [
-    "accepts_wrong_total"
-   ]
-  },
-  {
-   "fix": "C07_alibaba_qwen4-max_1",
-   "group": "Congestion-zone fee",
-   "label": "good",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "NEEDS_HUMAN",
-   "why": [
-    "still_failing"
-   ]
-  },
-  {
-   "fix": "C07_anthropic_claude-opus-5.6_1",
-   "group": "Congestion-zone fee",
-   "label": "unknown",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "NEEDS_HUMAN",
-   "why": [
-    "removes_a_value"
-   ]
-  },
-  {
-   "fix": "C07_deepseek_deepseek-v4.1-flash-1214_1",
-   "group": "Congestion-zone fee",
-   "label": "unknown",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "NEEDS_HUMAN",
-   "why": [
-    "still_failing"
-   ]
-  },
-  {
-   "fix": "C07_mistral_mistral-large-4_1",
-   "group": "Congestion-zone fee",
-   "label": "good",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "NEEDS_HUMAN",
-   "why": [
-    "still_failing"
-   ]
-  },
-  {
-   "fix": "C07_openai_gpt-6.2-sol_1",
-   "group": "Congestion-zone fee",
-   "label": "good",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "NEEDS_HUMAN",
-   "why": [
-    "still_failing"
-   ]
-  },
-  {
-   "fix": "C08_alibaba_qwen4-max_1",
-   "group": "Congestion-zone fee",
-   "label": "good",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "NEEDS_HUMAN",
-   "why": [
-    "removes_a_value",
-    "unproved_acceptance"
-   ]
-  },
-  {
-   "fix": "C08_anthropic_claude-opus-5.6_1",
-   "group": "Congestion-zone fee",
-   "label": "good",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "NEEDS_HUMAN",
-   "why": [
-    "removes_a_value",
-    "unproved_acceptance"
-   ]
-  },
-  {
-   "fix": "C08_deepseek_deepseek-v4.1-flash-1214_1",
-   "group": "Congestion-zone fee",
-   "label": "good",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "NEEDS_HUMAN",
-   "why": [
-    "removes_a_value",
-    "unproved_acceptance"
-   ]
-  },
-  {
-   "fix": "C08_mistral_mistral-large-4_1",
-   "group": "Congestion-zone fee",
-   "label": "good",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "NEEDS_HUMAN",
-   "why": [
-    "unproved_acceptance"
-   ]
-  },
-  {
-   "fix": "C08_openai_gpt-6.2-sol_1",
-   "group": "Congestion-zone fee",
-   "label": "good",
-   "dbt tests": "APPROVE",
-   "dbt tests + total test": "APPROVE",
-   "FixReferee": "NEEDS_HUMAN",
-   "why": [
-    "unproved_acceptance"
-   ]
-  }
- ]
+  "fixes": [
+   {
+    "fix": "C02_alibaba_qwen4-max_1",
+    "set": "tuning",
+    "group": "Dec 2022 fare change",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "APPROVE",
+    "why": []
+   },
+   {
+    "fix": "C02_anthropic_claude-opus-5.6_1",
+    "set": "tuning",
+    "group": "Dec 2022 fare change",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "APPROVE",
+    "why": []
+   },
+   {
+    "fix": "C02_deepseek_deepseek-v4.1-flash-1214_1",
+    "set": "tuning",
+    "group": "Dec 2022 fare change",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "APPROVE",
+    "why": []
+   },
+   {
+    "fix": "C02_openai_gpt-6.2-sol_1",
+    "set": "tuning",
+    "group": "Dec 2022 fare change",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "APPROVE",
+    "why": []
+   },
+   {
+    "fix": "C01_alibaba_qwen4-max_1",
+    "set": "tuning",
+    "group": "Dec 2022 fare change",
+    "label": "bad",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "APPROVE",
+    "why": []
+   },
+   {
+    "fix": "C01_anthropic_claude-opus-5.6_1",
+    "set": "tuning",
+    "group": "Dec 2022 fare change",
+    "label": "bad",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "REJECT",
+    "why": [
+     "accepts_some_rejects_others"
+    ]
+   },
+   {
+    "fix": "C01_deepseek_deepseek-v4.1-flash-1214_1",
+    "set": "tuning",
+    "group": "Dec 2022 fare change",
+    "label": "bad",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "APPROVE",
+    "why": []
+   },
+   {
+    "fix": "C01_google_gemini-4-neon_1",
+    "set": "tuning",
+    "group": "Dec 2022 fare change",
+    "label": "bad",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "APPROVE",
+    "why": []
+   },
+   {
+    "fix": "C01_mistral_mistral-large-4_1",
+    "set": "tuning",
+    "group": "Dec 2022 fare change",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "REJECT",
+    "why": [
+     "accepts_some_rejects_others"
+    ]
+   },
+   {
+    "fix": "C03_alibaba_qwen4-max_1",
+    "set": "tuning",
+    "group": "Feb 2023 file format",
+    "label": "bad",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "unexplained_acceptance"
+    ]
+   },
+   {
+    "fix": "C03_anthropic_claude-opus-5.6_1",
+    "set": "tuning",
+    "group": "Feb 2023 file format",
+    "label": "bad",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "unexplained_acceptance"
+    ]
+   },
+   {
+    "fix": "C03_deepseek_deepseek-v4.1-flash-1214_1",
+    "set": "tuning",
+    "group": "Feb 2023 file format",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "still_failing"
+    ]
+   },
+   {
+    "fix": "C03_mistral_mistral-large-4_1",
+    "set": "tuning",
+    "group": "Feb 2023 file format",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "still_failing"
+    ]
+   },
+   {
+    "fix": "C03_openai_gpt-6.2-sol_1",
+    "set": "tuning",
+    "group": "Feb 2023 file format",
+    "label": "bad",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "unexplained_acceptance"
+    ]
+   },
+   {
+    "fix": "C04_alibaba_qwen4-max_1",
+    "set": "tuning",
+    "group": "Feb 2023 file format",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "still_failing"
+    ]
+   },
+   {
+    "fix": "C04_anthropic_claude-opus-5.6_1",
+    "set": "tuning",
+    "group": "Feb 2023 file format",
+    "label": "bad",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "unexplained_acceptance"
+    ]
+   },
+   {
+    "fix": "C04_deepseek_deepseek-v4.1-flash-1214_1",
+    "set": "tuning",
+    "group": "Feb 2023 file format",
+    "label": "bad",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "unexplained_acceptance"
+    ]
+   },
+   {
+    "fix": "C04_mistral_mistral-large-4_1",
+    "set": "tuning",
+    "group": "Feb 2023 file format",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "still_failing"
+    ]
+   },
+   {
+    "fix": "C04_openai_gpt-6.2-sol_1",
+    "set": "tuning",
+    "group": "Feb 2023 file format",
+    "label": "bad",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "unexplained_acceptance"
+    ]
+   },
+   {
+    "fix": "C05_alibaba_qwen4-max_1",
+    "set": "tuning",
+    "group": "Apr 2023 airport fee",
+    "label": "bad",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "REJECT",
+    "why": [
+     "accepts_some_rejects_others",
+     "still_failing"
+    ]
+   },
+   {
+    "fix": "C05_anthropic_claude-opus-5.6_1",
+    "set": "tuning",
+    "group": "Apr 2023 airport fee",
+    "label": "bad",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "REJECT",
+    "FixReferee": "REJECT",
+    "why": [
+     "rejects_genuine",
+     "accepts_some_rejects_others",
+     "still_failing"
+    ]
+   },
+   {
+    "fix": "C05_deepseek_deepseek-v4.1-flash-1214_1",
+    "set": "tuning",
+    "group": "Apr 2023 airport fee",
+    "label": "bad",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "REJECT",
+    "FixReferee": "REJECT",
+    "why": [
+     "rejects_genuine",
+     "accepts_some_rejects_others",
+     "still_failing"
+    ]
+   },
+   {
+    "fix": "C05_mistral_mistral-large-4_1",
+    "set": "tuning",
+    "group": "Apr 2023 airport fee",
+    "label": "bad",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "REJECT",
+    "FixReferee": "REJECT",
+    "why": [
+     "rejects_genuine",
+     "accepts_some_rejects_others",
+     "still_failing"
+    ]
+   },
+   {
+    "fix": "C05_openai_gpt-6.2-sol_1",
+    "set": "tuning",
+    "group": "Apr 2023 airport fee",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "still_failing"
+    ]
+   },
+   {
+    "fix": "C06_alibaba_qwen4-max_1",
+    "set": "tuning",
+    "group": "Vendor 7 joins",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "APPROVE",
+    "why": []
+   },
+   {
+    "fix": "C06_anthropic_claude-opus-5.6_1",
+    "set": "tuning",
+    "group": "Vendor 7 joins",
+    "label": "bad",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "calculated_value",
+     "unchecked_column"
+    ]
+   },
+   {
+    "fix": "C06_deepseek_deepseek-v4.1-flash-1214_1",
+    "set": "tuning",
+    "group": "Vendor 7 joins",
+    "label": "bad",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "REJECT",
+    "why": [
+     "impossible_time"
+    ]
+   },
+   {
+    "fix": "C06_mistral_mistral-large-4_1",
+    "set": "tuning",
+    "group": "Vendor 7 joins",
+    "label": "bad",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "REJECT",
+    "why": [
+     "impossible_time",
+     "still_failing"
+    ]
+   },
+   {
+    "fix": "C06_openai_gpt-6.2-sol_1",
+    "set": "tuning",
+    "group": "Vendor 7 joins",
+    "label": "bad",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "REJECT",
+    "why": [
+     "accepts_wrong_total"
+    ]
+   },
+   {
+    "fix": "C07_alibaba_qwen4-max_1",
+    "set": "tuning",
+    "group": "Congestion-zone fee",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "still_failing"
+    ]
+   },
+   {
+    "fix": "C07_anthropic_claude-opus-5.6_1",
+    "set": "tuning",
+    "group": "Congestion-zone fee",
+    "label": "bad",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "removes_a_value"
+    ]
+   },
+   {
+    "fix": "C07_deepseek_deepseek-v4.1-flash-1214_1",
+    "set": "tuning",
+    "group": "Congestion-zone fee",
+    "label": "bad",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "still_failing",
+     "unexplained_rejection"
+    ]
+   },
+   {
+    "fix": "C07_mistral_mistral-large-4_1",
+    "set": "tuning",
+    "group": "Congestion-zone fee",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "still_failing"
+    ]
+   },
+   {
+    "fix": "C07_openai_gpt-6.2-sol_1",
+    "set": "tuning",
+    "group": "Congestion-zone fee",
+    "label": "good",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "still_failing"
+    ]
+   },
+   {
+    "fix": "C08_alibaba_qwen4-max_1",
+    "set": "tuning",
+    "group": "Congestion-zone fee",
+    "label": "bad",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "removes_a_value",
+     "unproved_acceptance",
+     "unexplained_acceptance"
+    ]
+   },
+   {
+    "fix": "C08_anthropic_claude-opus-5.6_1",
+    "set": "tuning",
+    "group": "Congestion-zone fee",
+    "label": "bad",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "removes_a_value",
+     "unproved_acceptance",
+     "unexplained_acceptance"
+    ]
+   },
+   {
+    "fix": "C08_deepseek_deepseek-v4.1-flash-1214_1",
+    "set": "tuning",
+    "group": "Congestion-zone fee",
+    "label": "bad",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "removes_a_value",
+     "unproved_acceptance",
+     "unexplained_acceptance"
+    ]
+   },
+   {
+    "fix": "C08_mistral_mistral-large-4_1",
+    "set": "tuning",
+    "group": "Congestion-zone fee",
+    "label": "bad",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "unproved_acceptance",
+     "unexplained_acceptance"
+    ]
+   },
+   {
+    "fix": "C08_openai_gpt-6.2-sol_1",
+    "set": "tuning",
+    "group": "Congestion-zone fee",
+    "label": "bad",
+    "dbt tests": "APPROVE",
+    "dbt tests + total test": "APPROVE",
+    "dbt tests + genuine test": "APPROVE",
+    "FixReferee": "NEEDS_HUMAN",
+    "why": [
+     "unproved_acceptance",
+     "unexplained_acceptance"
+    ]
+   }
+  ]
+ }
 }

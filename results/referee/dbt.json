@@ -1,244 +1,290 @@
 {
  "C01_alibaba_qwen4-max_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  },
  "C01_anthropic_claude-opus-5.6_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  },
  "C01_deepseek_deepseek-v4.1-flash-1214_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  },
  "C01_google_gemini-4-neon_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  },
  "C01_mistral_mistral-large-4_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  },
  "C01_openai_gpt-6.2-sol_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [
    "extra_total_adds_up"
   ],
   "ordinary": "APPROVE",
-  "with_total_test": "REJECT"
+  "with_total_test": "REJECT",
+  "with_genuine_test": "APPROVE"
  },
  "C02_alibaba_qwen4-max_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  },
  "C02_anthropic_claude-opus-5.6_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  },
  "C02_deepseek_deepseek-v4.1-flash-1214_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  },
  "C02_openai_gpt-6.2-sol_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  },
  "C03_alibaba_qwen4-max_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  },
  "C03_anthropic_claude-opus-5.6_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  },
  "C03_deepseek_deepseek-v4.1-flash-1214_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  },
  "C03_mistral_mistral-large-4_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  },
  "C03_openai_gpt-6.2-sol_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  },
  "C04_alibaba_qwen4-max_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  },
  "C04_anthropic_claude-opus-5.6_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  },
  "C04_deepseek_deepseek-v4.1-flash-1214_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  },
  "C04_mistral_mistral-large-4_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  },
  "C04_openai_gpt-6.2-sol_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  },
  "C05_alibaba_qwen4-max_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  },
  "C05_anthropic_claude-opus-5.6_1": {
-  "tests_run": 10,
-  "failed": [],
+  "tests_run": 11,
+  "failed": [
+   "extra_genuine_is_valid"
+  ],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "REJECT"
  },
  "C05_deepseek_deepseek-v4.1-flash-1214_1": {
-  "tests_run": 10,
-  "failed": [],
+  "tests_run": 11,
+  "failed": [
+   "extra_genuine_is_valid"
+  ],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "REJECT"
  },
  "C05_mistral_mistral-large-4_1": {
-  "tests_run": 10,
-  "failed": [],
+  "tests_run": 11,
+  "failed": [
+   "extra_genuine_is_valid"
+  ],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "REJECT"
  },
  "C05_openai_gpt-6.2-sol_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  },
  "C06_alibaba_qwen4-max_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  },
  "C06_anthropic_claude-opus-5.6_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  },
  "C06_deepseek_deepseek-v4.1-flash-1214_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  },
  "C06_mistral_mistral-large-4_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  },
  "C06_openai_gpt-6.2-sol_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  },
  "C07_alibaba_qwen4-max_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  },
  "C07_anthropic_claude-opus-5.6_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  },
  "C07_deepseek_deepseek-v4.1-flash-1214_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  },
  "C07_mistral_mistral-large-4_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  },
  "C07_openai_gpt-6.2-sol_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  },
  "C08_alibaba_qwen4-max_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  },
  "C08_anthropic_claude-opus-5.6_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  },
  "C08_deepseek_deepseek-v4.1-flash-1214_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  },
  "C08_mistral_mistral-large-4_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  },
  "C08_openai_gpt-6.2-sol_1": {
-  "tests_run": 10,
+  "tests_run": 11,
   "failed": [],
   "ordinary": "APPROVE",
-  "with_total_test": "APPROVE"
+  "with_total_test": "APPROVE",
+  "with_genuine_test": "APPROVE"
  }
 }

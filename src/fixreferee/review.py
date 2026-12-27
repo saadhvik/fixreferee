@@ -17,7 +17,7 @@ from typing import Any
 
 from fixreferee import pipeline
 from fixreferee.audit.changes import GROUPS
-from fixreferee.collect import ATTEMPTS, STAGE
+from fixreferee.collect import ATTEMPTS
 from fixreferee.cost import MODELS
 from fixreferee.reference import TABLES
 from fixreferee.sandbox import extract, run
@@ -83,7 +83,7 @@ def main() -> None:
     for d in labels:
         key = (d["change"], d["model"], d["try"])
         d["wider"] = "good" if key in cleared else d["label"]
-    asked = ["C02", *STAGE]
+    asked = [f"C0{n}" for n in range(1, 9)]  # The tuning changes, which this review was about.
     groups = {g: [i for i in ids if i in asked] for g, ids in GROUPS.items()}
     groups = {g: ids for g, ids in groups.items() if ids}
 

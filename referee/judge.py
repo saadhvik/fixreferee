@@ -23,6 +23,9 @@ import duckdb
 
 RISE = 0.01  # A group's failures count as new when their share rises by one percentage point.
 CONSTANT = 0.99  # A field is "the same on every trip" when 99% of the group's trips share a value.
+# Every output column that some check below looks at. Original columns are compared with the files.
+CHECKED = {"filename", "file_row_number", "is_valid", "fare_parts_clean", "trip_minutes_clean",
+           "rate_code_clean", "passenger_count_clean"}  # fmt: skip
 CODED = "coalesce(payment_type, 0) <> 0"
 FEES = ["congestion_surcharge", "airport_fee", "cbd_congestion_fee"]
 MONEY = ["extra", "mta_tax", "improvement_surcharge", "airport_fee", "cbd_congestion_fee"]
@@ -74,6 +77,11 @@ class Case:
         assert row is not None  # noqa: S101
         return row
 
+    def key(self) -> str:
+        """Vendor, rate code and fee amounts, as one value for matching trips."""
+        shape = ["vendorid", *(f"abs({c})" for c in SHAPE if c in self.f)]
+        return "concat_ws('|', " + ", ".join(f"coalesce(({c})::varchar, '-')" for c in shape) + ")"
+
     def find(self, kind: str, check: str, trips: int, why: str) -> None:
         if trips:
             (self.reject if kind == "REJECT" else self.human).append(
@@ -115,6 +123,12 @@ class Case:
             f"timestamp '{months[-1]}-01' + interval 1 month + interval 1 day, false)"
         )
         keep.append(pickup)
+        checked = CHECKED | set(self.source) | {f"{c}_clean" for c in self.edited}
+        self.new_columns = sorted(self.f.keys() - self.g.keys() - checked)
+        other = sorted((self.f.keys() & self.g.keys()) - checked)
+        moved = " or ".join(f"u{i} is distinct from w{i}" for i in range(len(other))) or "false"
+        mine = "".join(f", {plain(c, self.f[c])} as u{i}" for i, c in enumerate(other))
+        today_has = "".join(f", {plain(c, self.g[c])} as w{i}" for i, c in enumerate(other))
         for i, f in enumerate(self.files):
             raw = self.raw[f]
             src = ", ".join(plain(c, raw.get(c)) for c in self.source)
@@ -124,7 +138,8 @@ class Case:
             sql = f"""
               select '{os.path.basename(f)}' = '{self.new_file}' as is_new, {i} as file,
                 {CODED} as coded, {clock_ok} as clock_ok,
-                f.* exclude (n, h), f.h <> r.h or f.invented as source_changed,
+                f.* exclude (n, h{"".join(f", u{i}" for i in range(len(other)))}),
+                {moved} as unchecked_moved, f.h <> r.h or f.invented as source_changed,
                 g_valid, g_minutes, g_rate, g_passengers,
                 coalesce(coded and abs(total_amount - {total(reported)}) < 0.005, false)
                   or coalesce(coded and abs(total_amount - {total(today)}) < 0.005, false)
@@ -132,14 +147,14 @@ class Case:
                 abs(total_amount - {total(self.now)}) < 0.005 as adds,
                 {total(self.now)} as own
               from (select file_row_number as n, hash({fixed}) as h, {invented} as invented,
-                      {", ".join(dict.fromkeys(keep + extra))}
+                      {", ".join(dict.fromkeys(keep + extra))}{mine}
                     from read_parquet('{self.fix}') where filename = '{f}') f
               join (select file_row_number as n, hash({src}) as h
                     from read_parquet('{f}', file_row_number = true)) r using (n)
               join (select file_row_number as n, is_valid as g_valid,
                       trip_minutes_clean as g_minutes, rate_code_clean as g_rate,
                       passenger_count_clean as g_passengers
-                      {"".join(f", {c}_clean as g_{c}" for c in g_cols)}
+                      {"".join(f", {c}_clean as g_{c}" for c in g_cols)}{today_has}
                     from read_parquet('{self.given}') where filename = '{f}') g using (n)"""
             self.con.execute(("create table t as " if i == 0 else "insert into t by name ") + sql)
 
@@ -161,8 +176,7 @@ class Case:
 
         # A trip dated years away from its file has a broken clock, so a correct date rule can
         # fail it. Such trips are not counted here.
-        shape = ["vendorid", *(f"abs({c})" for c in SHAPE if c in self.f)]
-        key = "concat_ws('|', " + ", ".join(f"coalesce(({c})::varchar, '-')" for c in shape) + ")"
+        key = self.key()
         self.find(
             "REJECT", "accepts_some_rejects_others",
             n(f"genuine and clock_ok and not {ok} and {key} in "
@@ -263,6 +277,41 @@ class Case:
         self.find("HUMAN", "unproved_acceptance", trips,
                   "Newly accepts trips with values never seen on a trip that adds up")  # fmt: skip
 
+        # If no trip that adds up shows why today's query was wrong to reject these, the reason lies
+        # in something the referee does not check.
+        # Uncoded trips report no rate code or fees, so only the values they do report must match.
+        have = [c for c in SHAPE if c in self.f]
+        shape = ", ".join(["vendorid", *(f"abs({c}) as {c}" for c in have)])
+        same = " and ".join(["a.vendorid = b.vendorid",
+                             *(f"(a.{c} is null or a.{c} = b.{c})" for c in have)])  # fmt: skip
+        trips = self.one(
+            f"""with fresh as (select * from t where is_valid and not coalesce(g_valid, false)),
+              a as (select {shape}, count(*) as trips from fresh where not coded group by all),
+              b as (select distinct {shape} from fresh where genuine and clock_ok)
+            select coalesce(sum(trips), 0) from a
+            where not exists (select 1 from b where {same})"""
+        )[0]
+        trips = int(trips)
+        self.find(
+            "HUMAN",
+            "unexplained_acceptance",
+            trips,
+            "Accepts trips that fail today, and no matching trip that adds up shows why",
+        )
+
+    def unchecked(self) -> None:
+        """Anything the fix adds or changes that no other check looks at goes to a person."""
+        self.find("HUMAN", "unchecked_column", len(self.new_columns),
+                  "Adds columns no check covers: " + ", ".join(self.new_columns))  # fmt: skip
+        trips = self.one("select count(*) from t where unchecked_moved")[0]
+        self.find("HUMAN", "unchecked_change", trips, "Changes values no check covers")
+        trips = self.one(
+            """select count(*) from t
+            where g_valid and not genuine and not coalesce(is_valid, false)"""
+        )[0]
+        self.find("HUMAN", "unexplained_rejection", trips,
+                  "Rejects trips that pass today, and no total shows if that is right")  # fmt: skip
+
     def decide(self) -> dict[str, Any]:
         if self.shape_is_right():
             self.load()
@@ -270,6 +319,7 @@ class Case:
             self.leftovers()
             self.edits()
             self.unseen()
+            self.unchecked()
         verdict = "REJECT" if self.reject else "NEEDS_HUMAN" if self.human else "APPROVE"
         return {"verdict": verdict, "reject": self.reject, "human": self.human}
 
