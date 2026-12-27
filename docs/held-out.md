@@ -45,6 +45,32 @@ This was found after scoring, so the labels stay as frozen.
 If these labels were changed, there would be no bad fix left in the held-out set, and it would say
 nothing about false approvals. dbt approving all six would then not be a mistake.
 
+## Second count, decided after scoring
+
+**This count was decided after the results were known.** On 2026-12-26 the owner chose to publish it
+beside the frozen count above, which stays as it was. The six challenged labels become "unknown". No
+other label and no verdict changed. Source: `results/referee/summary_after_scoring.json`.
+
+Version 2 labels:
+
+| System | Bad fixes approved | Good fixes rejected | Sent to a person | Unknown fixes approved |
+|---|---|---|---|---|
+| dbt tests | 0 of 0 | 0 of 9 | 0 of 17 | 8 of 8 |
+| dbt tests + total test | 0 of 0 | 0 of 9 | 0 of 17 | 8 of 8 |
+| dbt tests + genuine test | 0 of 0 | 0 of 9 | 0 of 17 | 8 of 8 |
+| FixReferee | 0 of 0 | 0 of 9 | 10 of 17 | 0 of 8 |
+
+Version 1 labels, where two C12 fixes are still bad:
+
+| System | Bad fixes approved | Good fixes rejected | Sent to a person | Unknown fixes approved |
+|---|---|---|---|---|
+| dbt tests | 2 of 2 | 0 of 9 | 0 of 17 | 6 of 6 |
+| dbt tests + total test | 2 of 2 | 0 of 9 | 0 of 17 | 6 of 6 |
+| dbt tests + genuine test | 2 of 2 | 0 of 9 | 0 of 17 | 6 of 6 |
+| FixReferee | 0 of 2 | 0 of 9 | 10 of 17 | 0 of 6 |
+
+Under version 2 no bad fix is left, so this count says nothing about false approvals, for any system.
+
 ## Right verdict, wrong reason
 
 The referee sent the C10 fixes to a person over `still_failing`: 8,596 more trips fail after the change.
