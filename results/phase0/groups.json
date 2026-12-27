@@ -1,0 +1,48 @@
+{
+ "groups": {
+  "Dec 2022 fare change": [
+   "C01",
+   "C02"
+  ],
+  "Feb 2023 file format": [
+   "C03",
+   "C04"
+  ],
+  "Apr 2023 airport fee": [
+   "C05"
+  ],
+  "Vendor 7 joins": [
+   "C06"
+  ],
+  "Congestion-zone fee": [
+   "C07",
+   "C08"
+  ],
+  "Mar 2026 airport fee": [
+   "C09"
+  ],
+  "Request source column": [
+   "C10",
+   "C12"
+  ],
+  "Vendor 1 rate code 99": [
+   "C11"
+  ]
+ },
+ "tuning": [
+  "Dec 2022 fare change",
+  "Feb 2023 file format",
+  "Apr 2023 airport fee",
+  "Vendor 7 joins",
+  "Congestion-zone fee"
+ ],
+ "held_out": [
+  "Mar 2026 airport fee",
+  "Request source column",
+  "Vendor 1 rate code 99"
+ ],
+ "upper_limit_if_no_errors": {
+  "all_groups": 0.36941664755281933,
+  "held_out": 0.7075982261787134
+ }
+}

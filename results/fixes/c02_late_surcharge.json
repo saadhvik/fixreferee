@@ -1,0 +1,32 @@
+{
+ "reference": {
+  "late_trips": 6713,
+  "left_out_of_scores": 6713,
+  "accepted": 0,
+  "parts_match_total": 6558
+ },
+ "alibaba/qwen4-max": {
+  "late_trips": 6713,
+  "left_out_of_scores": 6713,
+  "accepted": 6711,
+  "parts_match_total": 6558
+ },
+ "anthropic/claude-opus-5.6": {
+  "late_trips": 6713,
+  "left_out_of_scores": 6713,
+  "accepted": 6711,
+  "parts_match_total": 6558
+ },
+ "deepseek/deepseek-v4.1-flash-1214": {
+  "late_trips": 6713,
+  "left_out_of_scores": 6713,
+  "accepted": 6711,
+  "parts_match_total": 6558
+ },
+ "openai/gpt-6.2-sol": {
+  "late_trips": 6713,
+  "left_out_of_scores": 6713,
+  "accepted": 6711,
+  "parts_match_total": 6558
+ }
+}

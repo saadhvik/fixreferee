@@ -1,0 +1,352 @@
+[
+ {
+  "taxi": "green",
+  "vendor": 2,
+  "no_payment_code": true,
+  "month": "2023-06",
+  "previous_month": "2023-05",
+  "signal": "tip_amount zero",
+  "before": 0.1339,
+  "after": 0.2967
+ },
+ {
+  "taxi": "green",
+  "vendor": 2,
+  "no_payment_code": true,
+  "month": "2024-03",
+  "previous_month": "2024-02",
+  "signal": "tip_amount zero",
+  "before": 0.4487,
+  "after": 0.1047
+ },
+ {
+  "taxi": "green",
+  "vendor": 2,
+  "no_payment_code": true,
+  "month": "2024-10",
+  "previous_month": "2024-09",
+  "signal": "mta_tax zero",
+  "before": 0.9146,
+  "after": 0.3182
+ },
+ {
+  "taxi": "green",
+  "vendor": 2,
+  "no_payment_code": true,
+  "month": "2024-11",
+  "previous_month": "2024-10",
+  "signal": "mta_tax zero",
+  "before": 0.3182,
+  "after": 0.0509
+ },
+ {
+  "taxi": "green",
+  "vendor": 2,
+  "no_payment_code": true,
+  "month": "2025-02",
+  "previous_month": "2025-01",
+  "signal": "cbd_congestion_fee missing",
+  "before": 1.0,
+  "after": 0.7994
+ },
+ {
+  "taxi": "green",
+  "vendor": 2,
+  "no_payment_code": true,
+  "month": "2025-02",
+  "previous_month": "2025-01",
+  "signal": "cbd_congestion_fee zero",
+  "before": 0.0,
+  "after": 0.168
+ },
+ {
+  "taxi": "green",
+  "vendor": 2,
+  "no_payment_code": true,
+  "month": "2025-03",
+  "previous_month": "2025-02",
+  "signal": "cbd_congestion_fee missing",
+  "before": 0.7994,
+  "after": 0.0
+ },
+ {
+  "taxi": "green",
+  "vendor": 2,
+  "no_payment_code": true,
+  "month": "2025-03",
+  "previous_month": "2025-02",
+  "signal": "cbd_congestion_fee zero",
+  "before": 0.168,
+  "after": 0.8047
+ },
+ {
+  "taxi": "green",
+  "vendor": 6,
+  "no_payment_code": true,
+  "month": "2025-03",
+  "previous_month": "2025-02",
+  "signal": "cbd_congestion_fee missing",
+  "before": 0.7811,
+  "after": 0.0
+ },
+ {
+  "taxi": "green",
+  "vendor": 6,
+  "no_payment_code": true,
+  "month": "2025-03",
+  "previous_month": "2025-02",
+  "signal": "cbd_congestion_fee zero",
+  "before": 0.2175,
+  "after": 0.9975
+ },
+ {
+  "taxi": "green",
+  "vendor": 2,
+  "no_payment_code": true,
+  "month": "2026-05",
+  "previous_month": "2026-04",
+  "signal": "tip_amount zero",
+  "before": 0.31,
+  "after": 0.4646
+ },
+ {
+  "taxi": "green",
+  "vendor": 2,
+  "no_payment_code": true,
+  "month": "2026-07",
+  "previous_month": "2026-06",
+  "signal": "tip_amount zero",
+  "before": 0.33,
+  "after": 0.5957
+ },
+ {
+  "taxi": "yellow",
+  "vendor": 1,
+  "no_payment_code": true,
+  "month": "2022-11",
+  "previous_month": "2022-10",
+  "signal": "tip_amount zero",
+  "before": 0.2504,
+  "after": 0.4518
+ },
+ {
+  "taxi": "yellow",
+  "vendor": 1,
+  "no_payment_code": true,
+  "month": "2022-11",
+  "previous_month": "2022-10",
+  "signal": "trip_distance zero",
+  "before": 0.3154,
+  "after": 0.5007
+ },
+ {
+  "taxi": "yellow",
+  "vendor": 1,
+  "no_payment_code": true,
+  "month": "2023-07",
+  "previous_month": "2023-06",
+  "signal": "tip_amount zero",
+  "before": 0.1887,
+  "after": 0.3941
+ },
+ {
+  "taxi": "yellow",
+  "vendor": 1,
+  "no_payment_code": true,
+  "month": "2023-07",
+  "previous_month": "2023-06",
+  "signal": "trip_distance zero",
+  "before": 0.2149,
+  "after": 0.4191
+ },
+ {
+  "taxi": "yellow",
+  "vendor": 1,
+  "no_payment_code": true,
+  "month": "2023-08",
+  "previous_month": "2023-07",
+  "signal": "tip_amount zero",
+  "before": 0.3941,
+  "after": 0.5574
+ },
+ {
+  "taxi": "yellow",
+  "vendor": 1,
+  "no_payment_code": true,
+  "month": "2023-09",
+  "previous_month": "2023-08",
+  "signal": "tip_amount zero",
+  "before": 0.5574,
+  "after": 0.7667
+ },
+ {
+  "taxi": "yellow",
+  "vendor": 1,
+  "no_payment_code": true,
+  "month": "2023-09",
+  "previous_month": "2023-08",
+  "signal": "trip_distance zero",
+  "before": 0.565,
+  "after": 0.7741
+ },
+ {
+  "taxi": "yellow",
+  "vendor": 1,
+  "no_payment_code": true,
+  "month": "2023-12",
+  "previous_month": "2023-11",
+  "signal": "trip_distance zero",
+  "before": 0.7509,
+  "after": 0.5179
+ },
+ {
+  "taxi": "yellow",
+  "vendor": 2,
+  "no_payment_code": true,
+  "month": "2023-12",
+  "previous_month": "2023-11",
+  "signal": "tip_amount zero",
+  "before": 0.1891,
+  "after": 0.6479
+ },
+ {
+  "taxi": "yellow",
+  "vendor": 1,
+  "no_payment_code": true,
+  "month": "2024-04",
+  "previous_month": "2024-03",
+  "signal": "trip_distance zero",
+  "before": 0.4236,
+  "after": 0.0331
+ },
+ {
+  "taxi": "yellow",
+  "vendor": 2,
+  "no_payment_code": true,
+  "month": "2025-01",
+  "previous_month": "2024-12",
+  "signal": "tip_amount zero",
+  "before": 0.7575,
+  "after": 0.9236
+ },
+ {
+  "taxi": "yellow",
+  "vendor": 6,
+  "no_payment_code": true,
+  "month": "2025-07",
+  "previous_month": "2025-06",
+  "signal": "drop-off before pickup",
+  "before": 0.1517,
+  "after": 0.0
+ },
+ {
+  "taxi": "yellow",
+  "vendor": 1,
+  "no_payment_code": true,
+  "month": "2025-12",
+  "previous_month": "2025-11",
+  "signal": "tip_amount zero",
+  "before": 0.8578,
+  "after": 0.701
+ },
+ {
+  "taxi": "yellow",
+  "vendor": 1,
+  "no_payment_code": true,
+  "month": "2026-05",
+  "previous_month": "2026-04",
+  "signal": "cbd_congestion_fee zero",
+  "before": 0.2904,
+  "after": 0.4555
+ },
+ {
+  "taxi": "yellow",
+  "vendor": 2,
+  "no_payment_code": true,
+  "month": "2026-05",
+  "previous_month": "2026-04",
+  "signal": "cbd_congestion_fee zero",
+  "before": 0.246,
+  "after": 0.4837
+ },
+ {
+  "taxi": "yellow",
+  "vendor": 1,
+  "no_payment_code": false,
+  "month": "2026-06",
+  "previous_month": "2026-05",
+  "signal": "extra zero",
+  "before": 0.22,
+  "after": 0.019
+ },
+ {
+  "taxi": "yellow",
+  "vendor": 1,
+  "no_payment_code": false,
+  "month": "2026-06",
+  "previous_month": "2026-05",
+  "signal": "tip_amount zero",
+  "before": 0.3441,
+  "after": 0.1794
+ },
+ {
+  "taxi": "yellow",
+  "vendor": 1,
+  "no_payment_code": false,
+  "month": "2026-06",
+  "previous_month": "2026-05",
+  "signal": "improvement_surcharge zero",
+  "before": 0.2071,
+  "after": 0.0028
+ },
+ {
+  "taxi": "yellow",
+  "vendor": 1,
+  "no_payment_code": false,
+  "month": "2026-06",
+  "previous_month": "2026-05",
+  "signal": "congestion_surcharge zero",
+  "before": 0.2533,
+  "after": 0.0657
+ },
+ {
+  "taxi": "yellow",
+  "vendor": 1,
+  "no_payment_code": false,
+  "month": "2026-06",
+  "previous_month": "2026-05",
+  "signal": "cbd_congestion_fee zero",
+  "before": 0.4152,
+  "after": 0.2559
+ },
+ {
+  "taxi": "yellow",
+  "vendor": 1,
+  "no_payment_code": false,
+  "month": "2026-06",
+  "previous_month": "2026-05",
+  "signal": "ratecodeid = 1",
+  "before": 0.7645,
+  "after": 0.9577
+ },
+ {
+  "taxi": "yellow",
+  "vendor": 1,
+  "no_payment_code": false,
+  "month": "2026-06",
+  "previous_month": "2026-05",
+  "signal": "ratecodeid = 99",
+  "before": 0.2065,
+  "after": 0.002
+ },
+ {
+  "taxi": "yellow",
+  "vendor": 2,
+  "no_payment_code": true,
+  "month": "2026-06",
+  "previous_month": "2026-05",
+  "signal": "cbd_congestion_fee zero",
+  "before": 0.4837,
+  "after": 0.2755
+ }
+]

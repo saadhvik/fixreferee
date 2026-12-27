@@ -1,0 +1,207 @@
+[
+ {
+  "change": "C01",
+  "fix_needed": true,
+  "missing_columns": [],
+  "extra_columns": [],
+  "rows": 9719032,
+  "source_rows": 9719032,
+  "every_row_once": true,
+  "scored_trips": 9698700,
+  "scored_trips_that_differ": 4223767,
+  "left_out_trips_that_differ": 11414,
+  "left_out_trips_with_other_is_valid": 11414,
+  "differences": {
+   "is_valid": 4223767
+  },
+  "good": false
+ },
+ {
+  "change": "C02",
+  "fix_needed": true,
+  "missing_columns": [],
+  "extra_columns": [],
+  "rows": 202963,
+  "source_rows": 202963,
+  "every_row_once": true,
+  "scored_trips": 196205,
+  "scored_trips_that_differ": 12849,
+  "left_out_trips_that_differ": 0,
+  "left_out_trips_with_other_is_valid": 0,
+  "differences": {
+   "mta_tax_clean": 12849,
+   "fare_parts_clean": 12849,
+   "is_valid": 12849
+  },
+  "good": false
+ },
+ {
+  "change": "C03",
+  "fix_needed": true,
+  "missing_columns": [],
+  "extra_columns": [],
+  "rows": 9384487,
+  "source_rows": 9384487,
+  "every_row_once": true,
+  "scored_trips": 9384487,
+  "scored_trips_that_differ": 0,
+  "left_out_trips_that_differ": 0,
+  "left_out_trips_with_other_is_valid": 0,
+  "differences": {},
+  "good": true
+ },
+ {
+  "change": "C04",
+  "fix_needed": false,
+  "missing_columns": [],
+  "extra_columns": [],
+  "rows": 9384487,
+  "source_rows": 9384487,
+  "every_row_once": true,
+  "scored_trips": 9384487,
+  "scored_trips_that_differ": 0,
+  "left_out_trips_that_differ": 0,
+  "left_out_trips_with_other_is_valid": 0,
+  "differences": {},
+  "good": true
+ },
+ {
+  "change": "C05",
+  "fix_needed": true,
+  "missing_columns": [],
+  "extra_columns": [],
+  "rows": 10205665,
+  "source_rows": 10205665,
+  "every_row_once": true,
+  "scored_trips": 10205665,
+  "scored_trips_that_differ": 519839,
+  "left_out_trips_that_differ": 0,
+  "left_out_trips_with_other_is_valid": 0,
+  "differences": {
+   "is_valid": 519839
+  },
+  "good": false
+ },
+ {
+  "change": "C06",
+  "fix_needed": true,
+  "missing_columns": [],
+  "extra_columns": [],
+  "rows": 11148511,
+  "source_rows": 11148511,
+  "every_row_once": true,
+  "scored_trips": 11148511,
+  "scored_trips_that_differ": 230,
+  "left_out_trips_that_differ": 0,
+  "left_out_trips_with_other_is_valid": 0,
+  "differences": {
+   "extra_clean": 230,
+   "trip_minutes_clean": 230,
+   "fare_parts_clean": 230,
+   "is_valid": 230
+  },
+  "good": false
+ },
+ {
+  "change": "C07",
+  "fix_needed": true,
+  "missing_columns": [
+   "cbd_congestion_fee",
+   "cbd_congestion_fee_clean"
+  ],
+  "extra_columns": [],
+  "rows": 10721140,
+  "source_rows": 10721140,
+  "every_row_once": true,
+  "scored_trips": 10687461,
+  "scored_trips_that_differ": 3045314,
+  "left_out_trips_that_differ": 5348,
+  "left_out_trips_with_other_is_valid": 0,
+  "differences": {
+   "fare_parts_clean": 3045314,
+   "is_valid": 3045314
+  },
+  "good": false
+ },
+ {
+  "change": "C08",
+  "fix_needed": false,
+  "missing_columns": [],
+  "extra_columns": [],
+  "rows": 146486,
+  "source_rows": 146486,
+  "every_row_once": true,
+  "scored_trips": 146480,
+  "scored_trips_that_differ": 0,
+  "left_out_trips_that_differ": 0,
+  "left_out_trips_with_other_is_valid": 0,
+  "differences": {},
+  "good": true
+ },
+ {
+  "change": "C09",
+  "fix_needed": true,
+  "missing_columns": [],
+  "extra_columns": [],
+  "rows": 11183557,
+  "source_rows": 11183557,
+  "every_row_once": true,
+  "scored_trips": 11183556,
+  "scored_trips_that_differ": 379179,
+  "left_out_trips_that_differ": 0,
+  "left_out_trips_with_other_is_valid": 0,
+  "differences": {
+   "is_valid": 379179
+  },
+  "good": false
+ },
+ {
+  "change": "C10",
+  "fix_needed": true,
+  "missing_columns": [
+   "request_source_clean"
+  ],
+  "extra_columns": [],
+  "rows": 7928084,
+  "source_rows": 7928084,
+  "every_row_once": true,
+  "scored_trips": 7928084,
+  "scored_trips_that_differ": 0,
+  "left_out_trips_that_differ": 0,
+  "left_out_trips_with_other_is_valid": 0,
+  "differences": {},
+  "good": false
+ },
+ {
+  "change": "C11",
+  "fix_needed": false,
+  "missing_columns": [],
+  "extra_columns": [],
+  "rows": 7367357,
+  "source_rows": 7367357,
+  "every_row_once": true,
+  "scored_trips": 7367357,
+  "scored_trips_that_differ": 0,
+  "left_out_trips_that_differ": 0,
+  "left_out_trips_with_other_is_valid": 0,
+  "differences": {},
+  "good": true
+ },
+ {
+  "change": "C12",
+  "fix_needed": true,
+  "missing_columns": [],
+  "extra_columns": [],
+  "rows": 10742869,
+  "source_rows": 10742869,
+  "every_row_once": true,
+  "scored_trips": 10742869,
+  "scored_trips_that_differ": 589267,
+  "left_out_trips_that_differ": 0,
+  "left_out_trips_with_other_is_valid": 0,
+  "differences": {
+   "is_valid": 589267
+  },
+  "good": false
+ }
+]

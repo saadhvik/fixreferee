@@ -1,0 +1,13 @@
+{
+ "frozen": "2026-12-26T23:53:17+00:00",
+ "judge_sha256": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c",
+ "sha256": {
+  "referee/judge.py": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c",
+  "src/fixreferee/judge_all.py": "b28cac3439873441259bb4296c6b8063f2e6143a4290dec4fa67653feddcf71d",
+  "src/fixreferee/baseline.py": "5ea37e8ab7a3980b2316177cbcb3cc31df16c119ed068b1f1967831a915b43d4",
+  "dbt_baseline/models/trips.sql": "07346cf96cccd77bec7c6227d14291212e720b5c1cff077bb89b4a3cf1b95744",
+  "dbt_baseline/models/trips.yml": "c4446907e448211718c7b1389da71d02d4c3c29c3fffc8c3b37dd8aaa38f16c5",
+  "dbt_baseline/tests/same_number_of_rows.sql": "477bf8eb22a1f3bc7a2a0ab1507dc29ff427450371194ebe70882c91dc55a8bf",
+  "dbt_baseline/tests/extra_total_adds_up.sql": "b2b4053e3464cdb33d5000aa26aa76f933f236adb2f335d1d70043a48cd69fa8"
+ }
+}

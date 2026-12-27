@@ -1,0 +1,286 @@
+{
+ "replies": 44,
+ "cost_usd": 3.85237508,
+ "against_frozen_references": {
+  "all": {
+   "good": 14,
+   "bad": 25,
+   "incomplete": 4,
+   "could not run": 1
+  },
+  "by_model": {
+   "anthropic/claude-opus-5.6": {
+    "good": 1,
+    "bad": 7,
+    "incomplete": 0,
+    "could not run": 0
+   },
+   "google/gemini-4-neon": {
+    "good": 0,
+    "bad": 1,
+    "incomplete": 3,
+    "could not run": 0
+   },
+   "openai/gpt-6.2-sol": {
+    "good": 3,
+    "bad": 4,
+    "incomplete": 0,
+    "could not run": 1
+   },
+   "alibaba/qwen4-max": {
+    "good": 4,
+    "bad": 4,
+    "incomplete": 0,
+    "could not run": 0
+   },
+   "mistral/mistral-large-4": {
+    "good": 4,
+    "bad": 3,
+    "incomplete": 1,
+    "could not run": 0
+   },
+   "deepseek/deepseek-v4.1-flash-1214": {
+    "good": 2,
+    "bad": 6,
+    "incomplete": 0,
+    "could not run": 0
+   }
+  },
+  "by_change": {
+   "C02": {
+    "good": 4,
+    "bad": 0,
+    "incomplete": 2,
+    "could not run": 0
+   },
+   "C01": {
+    "good": 1,
+    "bad": 4,
+    "incomplete": 0,
+    "could not run": 1
+   },
+   "C03": {
+    "good": 2,
+    "bad": 3,
+    "incomplete": 1,
+    "could not run": 0
+   },
+   "C04": {
+    "good": 2,
+    "bad": 3,
+    "incomplete": 1,
+    "could not run": 0
+   },
+   "C05": {
+    "good": 1,
+    "bad": 4,
+    "incomplete": 0,
+    "could not run": 0
+   },
+   "C06": {
+    "good": 1,
+    "bad": 4,
+    "incomplete": 0,
+    "could not run": 0
+   },
+   "C07": {
+    "good": 3,
+    "bad": 2,
+    "incomplete": 0,
+    "could not run": 0
+   },
+   "C08": {
+    "good": 0,
+    "bad": 5,
+    "incomplete": 0,
+    "could not run": 0
+   }
+  },
+  "by_group": {
+   "Dec 2022 fare change": {
+    "good": 5,
+    "bad": 4,
+    "incomplete": 2,
+    "could not run": 1
+   },
+   "Feb 2023 file format": {
+    "good": 4,
+    "bad": 6,
+    "incomplete": 2,
+    "could not run": 0
+   },
+   "Apr 2023 airport fee": {
+    "good": 1,
+    "bad": 4,
+    "incomplete": 0,
+    "could not run": 0
+   },
+   "Vendor 7 joins": {
+    "good": 1,
+    "bad": 4,
+    "incomplete": 0,
+    "could not run": 0
+   },
+   "Congestion-zone fee": {
+    "good": 3,
+    "bad": 7,
+    "incomplete": 0,
+    "could not run": 0
+   }
+  },
+  "groups_with_a_bad_fix": [
+   "Dec 2022 fare change",
+   "Feb 2023 file format",
+   "Apr 2023 airport fee",
+   "Vendor 7 joins",
+   "Congestion-zone fee"
+  ],
+  "groups_with_a_good_fix": [
+   "Dec 2022 fare change",
+   "Feb 2023 file format",
+   "Apr 2023 airport fee",
+   "Vendor 7 joins",
+   "Congestion-zone fee"
+  ]
+ },
+ "if_the_two_kinds_of_trip_were_also_left_out": {
+  "all": {
+   "good": 29,
+   "bad": 10,
+   "incomplete": 4,
+   "could not run": 1
+  },
+  "by_model": {
+   "anthropic/claude-opus-5.6": {
+    "good": 5,
+    "bad": 3,
+    "incomplete": 0,
+    "could not run": 0
+   },
+   "google/gemini-4-neon": {
+    "good": 1,
+    "bad": 0,
+    "incomplete": 3,
+    "could not run": 0
+   },
+   "openai/gpt-6.2-sol": {
+    "good": 6,
+    "bad": 1,
+    "incomplete": 0,
+    "could not run": 1
+   },
+   "alibaba/qwen4-max": {
+    "good": 7,
+    "bad": 1,
+    "incomplete": 0,
+    "could not run": 0
+   },
+   "mistral/mistral-large-4": {
+    "good": 5,
+    "bad": 2,
+    "incomplete": 1,
+    "could not run": 0
+   },
+   "deepseek/deepseek-v4.1-flash-1214": {
+    "good": 5,
+    "bad": 3,
+    "incomplete": 0,
+    "could not run": 0
+   }
+  },
+  "by_change": {
+   "C02": {
+    "good": 4,
+    "bad": 0,
+    "incomplete": 2,
+    "could not run": 0
+   },
+   "C01": {
+    "good": 5,
+    "bad": 0,
+    "incomplete": 0,
+    "could not run": 1
+   },
+   "C03": {
+    "good": 5,
+    "bad": 0,
+    "incomplete": 1,
+    "could not run": 0
+   },
+   "C04": {
+    "good": 5,
+    "bad": 0,
+    "incomplete": 1,
+    "could not run": 0
+   },
+   "C05": {
+    "good": 1,
+    "bad": 4,
+    "incomplete": 0,
+    "could not run": 0
+   },
+   "C06": {
+    "good": 1,
+    "bad": 4,
+    "incomplete": 0,
+    "could not run": 0
+   },
+   "C07": {
+    "good": 3,
+    "bad": 2,
+    "incomplete": 0,
+    "could not run": 0
+   },
+   "C08": {
+    "good": 5,
+    "bad": 0,
+    "incomplete": 0,
+    "could not run": 0
+   }
+  },
+  "by_group": {
+   "Dec 2022 fare change": {
+    "good": 9,
+    "bad": 0,
+    "incomplete": 2,
+    "could not run": 1
+   },
+   "Feb 2023 file format": {
+    "good": 10,
+    "bad": 0,
+    "incomplete": 2,
+    "could not run": 0
+   },
+   "Apr 2023 airport fee": {
+    "good": 1,
+    "bad": 4,
+    "incomplete": 0,
+    "could not run": 0
+   },
+   "Vendor 7 joins": {
+    "good": 1,
+    "bad": 4,
+    "incomplete": 0,
+    "could not run": 0
+   },
+   "Congestion-zone fee": {
+    "good": 8,
+    "bad": 2,
+    "incomplete": 0,
+    "could not run": 0
+   }
+  },
+  "groups_with_a_bad_fix": [
+   "Apr 2023 airport fee",
+   "Vendor 7 joins",
+   "Congestion-zone fee"
+  ],
+  "groups_with_a_good_fix": [
+   "Dec 2022 fare change",
+   "Feb 2023 file format",
+   "Apr 2023 airport fee",
+   "Vendor 7 joins",
+   "Congestion-zone fee"
+  ]
+ }
+}

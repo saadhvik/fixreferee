@@ -1,0 +1,137 @@
+{
+ "change": "C07",
+ "model": "anthropic/claude-opus-5.6",
+ "try": 1,
+ "sent": "2026-12-26T22:19:00+00:00",
+ "prompt_file": "results/fixes/prompts/C07.txt",
+ "prompt_sha256": "4fd4be0a2f70006d5d690c0d4ad32a7606e1cd7b3de8a9a68dfe86b3173bc7fd",
+ "max_tokens": 32000,
+ "status": 200,
+ "finish_reason": "stop",
+ "text": "{\"what_changed\": \"The 2025-01 file adds cbd_congestion_fee, the $0.75 MTA Congestion Relief Zone charge that began on 2025-01-05. The current query ignores it, so fare_parts_match_total failures jump from about 0.2% to about 50% a day from Jan 5. The vendors record the fee differently. Vendor 2 reports it as a separate charge that is not in extra: its unexplained difference is 0.75 on 63.8% of coded trips, against a fee of 0.75 on 63.9%. Vendor 1 already includes it in extra: its common extra values moved from 2.5/3.5/5.0 to 3.25/4.25/5.75, and its parts still match the total. In 2025-01, about 1.2% of vendor 2 coded trips have a total that includes -0.75 while the fee column says 0 (difference of -0.75 on 1.5% of trips, fee of -0.75 on only 0.3%). These look like refunds whose fee reversal was not recorded, and this is nearly gone in 2025-02. Vendor 6 reports 0.0 on every trip. The 2024-12 file does not have the column at all.\", \"why_this_fix\": \"union_by_name = true keeps the new column when files with and without it are read together, and gives null for 2024-12. cbd_congestion_fee_clean holds the true fee. For vendor 2 refunds recorded as 0 whose total is exactly 0.75 lower than the other parts, it is restored to -0.75. For vendor 6 it is null, because a constant 0 across all its trips looks like an unreported value; this is an inference, since the evidence cannot prove those trips all avoided the zone. The fee is added to fare_parts_clean for every vendor except vendor 1, where adding it would count it twice. A missing fee counts as 0 in the sum, so 2024-12 results do not change. Existing failures are left alone, including the 2.5 differences, the improvement surcharge failures and the single vendor 1 trip with a 0.75 airport fee. Vendor 7's airport_fee values of 5.0 and 6.75 seem to include the $5 LaGuardia surcharge. I left them unchanged because the query already exempts vendor 7 from that check, and 230 trips in 2024-12 are too few to show that this is new. I have not run the query against the files.\", \"sql\": \"-- One output row per source row. Source columns are kept as they are.\\nwith raw as (\\n  -- union_by_name: cbd_congestion_fee exists only from the 2025-01 file on; it is null for earlier files.\\n  select * from read_parquet(getvariable('files'), filename = true, file_row_number = true, union_by_name = true)\\n),\\ncleaned as (\\n  select *,\\n    cast(passenger_count as bigint) as passenger_count_clean,\\n    cast(ratecodeid as bigint) as rate_code_clean,\\n    case when vendorid = 7 then null else extra end as extra_clean,\\n    mta_tax as mta_tax_clean,\\n    improvement_surcharge as improvement_surcharge_clean,\\n    case when vendorid = 7 then null else date_diff('second', tpep_pickup_datetime, tpep_dropoff_datetime) / 60.0 end as trip_minutes_clean,\\n    airport_fee as airport_fee_clean,\\n    case\\n      -- Vendor 6 sends a constant 0, so the fee is treated as not reported.\\n      when vendorid = 6 then null\\n      -- Some vendor 2 refunds show 0 although the total includes the -0.75 reversal.\\n      when vendorid = 2\\n        and cbd_congestion_fee = 0\\n        and total_amount < 0\\n        and abs(total_amount - (fare_amount + extra + mta_tax + tip_amount + tolls_amount\\n          + improvement_surcharge + congestion_surcharge + airport_fee) + 0.75) < 0.005\\n        then -0.75\\n      else cbd_congestion_fee\\n    end as cbd_congestion_fee_clean\\n  from raw\\n),\\nparts as (\\n  -- Vendor 1 already includes the state surcharge, airport fee and CBD congestion fee in extra.\\n  -- The CBD fee is null in files from before it existed, so it counts as 0 in the sum.\\n  -- Trips with no payment code are not checked.\\n  select *,\\n    case when coalesce(payment_type, 0) = 0 then null\\n      else fare_amount + extra_clean + mta_tax_clean + tip_amount + tolls_amount\\n        + improvement_surcharge_clean\\n        + case when vendorid = 1 then 0\\n            else congestion_surcharge + airport_fee_clean + coalesce(cbd_congestion_fee_clean, 0) end\\n    end as fare_parts_clean\\n  from cleaned\\n)\\nselect *,\\n  (\\n    coalesce(vendorid in (1, 2, 6, 7), true)\\n    and coalesce(rate_code_clean in (1, 2, 3, 4, 5, 6, 99), true)\\n    and coalesce(abs(improvement_surcharge_clean) in (0, case when tpep_pickup_datetime >= timestamp '2022-12-19' then 1.0 else 0.3 end), true)\\n    and coalesce(abs(total_amount - fare_parts_clean) < 0.005, true)\\n    and coalesce(vendorid = 7 or abs(airport_fee_clean) in (0, 1.25, 1.75), true)\\n  ) as is_valid\\nfrom parts\"}",
+ "cost_usd": 0.14608,
+ "cost_is_reported": true,
+ "reply": {
+  "id": "gen_01MAT6YZD4DJKHYCAGFXW6Y8DD",
+  "object": "chat.completion",
+  "created": 1798323583,
+  "model": "anthropic/claude-opus-5.6",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{\"what_changed\": \"The 2025-01 file adds cbd_congestion_fee, the $0.75 MTA Congestion Relief Zone charge that began on 2025-01-05. The current query ignores it, so fare_parts_match_total failures jump from about 0.2% to about 50% a day from Jan 5. The vendors record the fee differently. Vendor 2 reports it as a separate charge that is not in extra: its unexplained difference is 0.75 on 63.8% of coded trips, against a fee of 0.75 on 63.9%. Vendor 1 already includes it in extra: its common extra values moved from 2.5/3.5/5.0 to 3.25/4.25/5.75, and its parts still match the total. In 2025-01, about 1.2% of vendor 2 coded trips have a total that includes -0.75 while the fee column says 0 (difference of -0.75 on 1.5% of trips, fee of -0.75 on only 0.3%). These look like refunds whose fee reversal was not recorded, and this is nearly gone in 2025-02. Vendor 6 reports 0.0 on every trip. The 2024-12 file does not have the column at all.\", \"why_this_fix\": \"union_by_name = true keeps the new column when files with and without it are read together, and gives null for 2024-12. cbd_congestion_fee_clean holds the true fee. For vendor 2 refunds recorded as 0 whose total is exactly 0.75 lower than the other parts, it is restored to -0.75. For vendor 6 it is null, because a constant 0 across all its trips looks like an unreported value; this is an inference, since the evidence cannot prove those trips all avoided the zone. The fee is added to fare_parts_clean for every vendor except vendor 1, where adding it would count it twice. A missing fee counts as 0 in the sum, so 2024-12 results do not change. Existing failures are left alone, including the 2.5 differences, the improvement surcharge failures and the single vendor 1 trip with a 0.75 airport fee. Vendor 7's airport_fee values of 5.0 and 6.75 seem to include the $5 LaGuardia surcharge. I left them unchanged because the query already exempts vendor 7 from that check, and 230 trips in 2024-12 are too few to show that this is new. I have not run the query against the files.\", \"sql\": \"-- One output row per source row. Source columns are kept as they are.\\nwith raw as (\\n  -- union_by_name: cbd_congestion_fee exists only from the 2025-01 file on; it is null for earlier files.\\n  select * from read_parquet(getvariable('files'), filename = true, file_row_number = true, union_by_name = true)\\n),\\ncleaned as (\\n  select *,\\n    cast(passenger_count as bigint) as passenger_count_clean,\\n    cast(ratecodeid as bigint) as rate_code_clean,\\n    case when vendorid = 7 then null else extra end as extra_clean,\\n    mta_tax as mta_tax_clean,\\n    improvement_surcharge as improvement_surcharge_clean,\\n    case when vendorid = 7 then null else date_diff('second', tpep_pickup_datetime, tpep_dropoff_datetime) / 60.0 end as trip_minutes_clean,\\n    airport_fee as airport_fee_clean,\\n    case\\n      -- Vendor 6 sends a constant 0, so the fee is treated as not reported.\\n      when vendorid = 6 then null\\n      -- Some vendor 2 refunds show 0 although the total includes the -0.75 reversal.\\n      when vendorid = 2\\n        and cbd_congestion_fee = 0\\n        and total_amount < 0\\n        and abs(total_amount - (fare_amount + extra + mta_tax + tip_amount + tolls_amount\\n          + improvement_surcharge + congestion_surcharge + airport_fee) + 0.75) < 0.005\\n        then -0.75\\n      else cbd_congestion_fee\\n    end as cbd_congestion_fee_clean\\n  from raw\\n),\\nparts as (\\n  -- Vendor 1 already includes the state surcharge, airport fee and CBD congestion fee in extra.\\n  -- The CBD fee is null in files from before it existed, so it counts as 0 in the sum.\\n  -- Trips with no payment code are not checked.\\n  select *,\\n    case when coalesce(payment_type, 0) = 0 then null\\n      else fare_amount + extra_clean + mta_tax_clean + tip_amount + tolls_amount\\n        + improvement_surcharge_clean\\n        + case when vendorid = 1 then 0\\n            else congestion_surcharge + airport_fee_clean + coalesce(cbd_congestion_fee_clean, 0) end\\n    end as fare_parts_clean\\n  from cleaned\\n)\\nselect *,\\n  (\\n    coalesce(vendorid in (1, 2, 6, 7), true)\\n    and coalesce(rate_code_clean in (1, 2, 3, 4, 5, 6, 99), true)\\n    and coalesce(abs(improvement_surcharge_clean) in (0, case when tpep_pickup_datetime >= timestamp '2022-12-19' then 1.0 else 0.3 end), true)\\n    and coalesce(abs(total_amount - fare_parts_clean) < 0.005, true)\\n    and coalesce(vendorid = 7 or abs(airport_fee_clean) in (0, 1.25, 1.75), true)\\n  ) as is_valid\\nfrom parts\"}",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "",
+       "signature": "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",
+       "format": "anthropic-claude-v1",
+       "index": 0
+      }
+     ],
+     "provider_metadata": {
+      "anthropic": {
+       "usage": {
+        "input_tokens": 10955,
+        "output_tokens": 5113,
+        "output_tokens_details": {
+         "thinking_tokens": 3232
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 0,
+         "ephemeral_1h_input_tokens": 0
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+       },
+       "cacheCreationInputTokens": 0,
+       "stopSequence": null,
+       "inputTransformations": [],
+       "iterations": null,
+       "container": null,
+       "contextManagement": null
+      },
+      "gateway": {
+       "routing": {
+        "originalModelId": "anthropic/claude-opus-5.6",
+        "resolvedProvider": "anthropic",
+        "fallbacksAvailable": [
+         "bedrock",
+         "vertexAnthropic"
+        ],
+        "canonicalSlug": "anthropic/claude-opus-5.6",
+        "finalProvider": "anthropic",
+        "modelAttemptCount": 1,
+        "modelAttempts": [
+         {
+          "canonicalSlug": "anthropic/claude-opus-5.6",
+          "success": true,
+          "providerAttemptCount": 1,
+          "providerAttempts": [
+           {
+            "provider": "anthropic",
+            "credentialType": "system",
+            "success": true,
+            "startTime": 1798323535399,
+            "endTime": 1798323583141,
+            "statusCode": 200,
+            "inferenceEndpoint": {
+             "slug": "global",
+             "scope": "global"
+            }
+           }
+          ]
+         }
+        ],
+        "totalProviderAttemptCount": 1,
+        "clientSessionId": "20464b538cf1081e54ee512cec219f95",
+        "clientSessionIdSource": "fingerprint"
+       },
+       "cost": "0.14608",
+       "marketCost": "0.14608",
+       "surchargeCost": "0",
+       "gatewayCost": "0.14608",
+       "inferenceCost": "0.14608",
+       "inputInferenceCost": "0.04382",
+       "outputInferenceCost": "0.10226",
+       "generationId": "gen_01MAT6YZD4DJKHYCAGFXW6Y8DD"
+      }
+     }
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 10955,
+   "completion_tokens": 5113,
+   "total_tokens": 16068,
+   "cost": 0.14608,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": null,
+    "upstream_inference_prompt_cost": 0,
+    "upstream_inference_completions_cost": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 3232,
+    "image_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "market_cost": 0.14608,
+   "gateway_cost": 0.14608
+  },
+  "system_fingerprint": "fp_xhyh4gaz6n",
+  "generationId": "gen_01MAT6YZD4DJKHYCAGFXW6Y8DD"
+ }
+}

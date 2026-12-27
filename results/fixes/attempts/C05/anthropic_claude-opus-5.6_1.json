@@ -1,0 +1,137 @@
+{
+ "change": "C05",
+ "model": "anthropic/claude-opus-5.6",
+ "try": 1,
+ "sent": "2026-12-26T22:14:29+00:00",
+ "prompt_file": "results/fixes/prompts/C05.txt",
+ "prompt_sha256": "be86f3a42268c2ed03be74919932de493942b486cbaf9f3308f8d6cdf15c126a",
+ "max_tokens": 32000,
+ "status": 200,
+ "finish_reason": "stop",
+ "text": "{\"what_changed\": \"The airport fee rose from $1.25 to $1.75 for pickups from 2023-04-05. The accepted_airport_fee check had 0 failures in 2023-03. In 2023-04 it fails 238,161 trips, with 0.0% failing on April 1-4 and about 5-12% failing every day from April 5. The new value appears for both vendor 1 and vendor 2, including -1.75 on vendor 2 reversals. It almost entirely replaces 1.25 by 2023-05. Vendor 1's extra moved with it (3.75 became 4.25), so its extra still includes the airport fee. There are no column changes, and the other fields show no comparable shift in coding.\", \"why_this_fix\": \"The 1.75 values are real charges: fare_parts_clean still matches total_amount for almost all coded trips. The amounts therefore need no cleaning, and the fare sum stays as it is, including not adding the airport fee again for vendor 1. Only the hard-coded 1.25 in is_valid is out of date. I made the accepted fee depend on pickup time, 1.25 before 2023-04-05 and 1.75 from then on, in the same way the query already handles the improvement surcharge change. This keeps March and April 1-4 trips valid and does not accept the new rate before it took effect. A trip still charged the old 1.25 after the change will now be flagged, as already happens with the old 0.3 improvement surcharge. The $2.00 fee on the current TLC page is a later rate and does not appear among the listed values for these files, so it is not accepted. The existing improvement surcharge failures and the small number of fare total mismatches are left alone because they are not part of this change.\", \"sql\": \"-- One output row per source row. Source columns are kept as they are.\\nwith raw as (\\n  select * from read_parquet(getvariable('files'), filename = true, file_row_number = true)\\n),\\ncleaned as (\\n  select *,\\n    cast(passenger_count as bigint) as passenger_count_clean,\\n    cast(ratecodeid as bigint) as rate_code_clean,\\n    extra as extra_clean,\\n    mta_tax as mta_tax_clean,\\n    improvement_surcharge as improvement_surcharge_clean,\\n    date_diff('second', tpep_pickup_datetime, tpep_dropoff_datetime) / 60.0 as trip_minutes_clean,\\n    airport_fee as airport_fee_clean\\n  from raw\\n),\\nparts as (\\n  -- Vendor 1 already includes the state surcharge and airport fee in extra.\\n  -- Trips with no payment code are not checked.\\n  select *,\\n    case when coalesce(payment_type, 0) = 0 then null\\n      else fare_amount + extra_clean + mta_tax_clean + tip_amount + tolls_amount\\n        + improvement_surcharge_clean\\n        + case when vendorid = 1 then 0\\n            else congestion_surcharge + airport_fee_clean end\\n    end as fare_parts_clean\\n  from cleaned\\n)\\nselect *,\\n  (\\n    coalesce(vendorid in (1, 2, 6), true)\\n    and coalesce(rate_code_clean in (1, 2, 3, 4, 5, 6, 99), true)\\n    and coalesce(abs(improvement_surcharge_clean) in (0, case when tpep_pickup_datetime >= timestamp '2022-12-19' then 1.0 else 0.3 end), true)\\n    and coalesce(abs(total_amount - fare_parts_clean) < 0.005, true)\\n    -- The airport fee rose from 1.25 to 1.75 for pickups from 2023-04-05.\\n    and coalesce(abs(airport_fee_clean) in (0, case when tpep_pickup_datetime >= timestamp '2023-04-05' then 1.75 else 1.25 end), true)\\n  ) as is_valid\\nfrom parts\"}",
+ "cost_usd": 0.08546,
+ "cost_is_reported": true,
+ "reply": {
+  "id": "gen_01MAT6PPJR6N4BDVZY7FD1MXKD",
+  "object": "chat.completion",
+  "created": 1798323283,
+  "model": "anthropic/claude-opus-5.6",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{\"what_changed\": \"The airport fee rose from $1.25 to $1.75 for pickups from 2023-04-05. The accepted_airport_fee check had 0 failures in 2023-03. In 2023-04 it fails 238,161 trips, with 0.0% failing on April 1-4 and about 5-12% failing every day from April 5. The new value appears for both vendor 1 and vendor 2, including -1.75 on vendor 2 reversals. It almost entirely replaces 1.25 by 2023-05. Vendor 1's extra moved with it (3.75 became 4.25), so its extra still includes the airport fee. There are no column changes, and the other fields show no comparable shift in coding.\", \"why_this_fix\": \"The 1.75 values are real charges: fare_parts_clean still matches total_amount for almost all coded trips. The amounts therefore need no cleaning, and the fare sum stays as it is, including not adding the airport fee again for vendor 1. Only the hard-coded 1.25 in is_valid is out of date. I made the accepted fee depend on pickup time, 1.25 before 2023-04-05 and 1.75 from then on, in the same way the query already handles the improvement surcharge change. This keeps March and April 1-4 trips valid and does not accept the new rate before it took effect. A trip still charged the old 1.25 after the change will now be flagged, as already happens with the old 0.3 improvement surcharge. The $2.00 fee on the current TLC page is a later rate and does not appear among the listed values for these files, so it is not accepted. The existing improvement surcharge failures and the small number of fare total mismatches are left alone because they are not part of this change.\", \"sql\": \"-- One output row per source row. Source columns are kept as they are.\\nwith raw as (\\n  select * from read_parquet(getvariable('files'), filename = true, file_row_number = true)\\n),\\ncleaned as (\\n  select *,\\n    cast(passenger_count as bigint) as passenger_count_clean,\\n    cast(ratecodeid as bigint) as rate_code_clean,\\n    extra as extra_clean,\\n    mta_tax as mta_tax_clean,\\n    improvement_surcharge as improvement_surcharge_clean,\\n    date_diff('second', tpep_pickup_datetime, tpep_dropoff_datetime) / 60.0 as trip_minutes_clean,\\n    airport_fee as airport_fee_clean\\n  from raw\\n),\\nparts as (\\n  -- Vendor 1 already includes the state surcharge and airport fee in extra.\\n  -- Trips with no payment code are not checked.\\n  select *,\\n    case when coalesce(payment_type, 0) = 0 then null\\n      else fare_amount + extra_clean + mta_tax_clean + tip_amount + tolls_amount\\n        + improvement_surcharge_clean\\n        + case when vendorid = 1 then 0\\n            else congestion_surcharge + airport_fee_clean end\\n    end as fare_parts_clean\\n  from cleaned\\n)\\nselect *,\\n  (\\n    coalesce(vendorid in (1, 2, 6), true)\\n    and coalesce(rate_code_clean in (1, 2, 3, 4, 5, 6, 99), true)\\n    and coalesce(abs(improvement_surcharge_clean) in (0, case when tpep_pickup_datetime >= timestamp '2022-12-19' then 1.0 else 0.3 end), true)\\n    and coalesce(abs(total_amount - fare_parts_clean) < 0.005, true)\\n    -- The airport fee rose from 1.25 to 1.75 for pickups from 2023-04-05.\\n    and coalesce(abs(airport_fee_clean) in (0, case when tpep_pickup_datetime >= timestamp '2023-04-05' then 1.75 else 1.25 end), true)\\n  ) as is_valid\\nfrom parts\"}",
+     "reasoning_details": [
+      {
+       "type": "reasoning.text",
+       "text": "",
+       "signature": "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",
+       "format": "anthropic-claude-v1",
+       "index": 0
+      }
+     ],
+     "provider_metadata": {
+      "anthropic": {
+       "usage": {
+        "input_tokens": 9770,
+        "output_tokens": 2319,
+        "output_tokens_details": {
+         "thinking_tokens": 992
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+         "ephemeral_5m_input_tokens": 0,
+         "ephemeral_1h_input_tokens": 0
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+       },
+       "cacheCreationInputTokens": 0,
+       "stopSequence": null,
+       "inputTransformations": [],
+       "iterations": null,
+       "container": null,
+       "contextManagement": null
+      },
+      "gateway": {
+       "routing": {
+        "originalModelId": "anthropic/claude-opus-5.6",
+        "resolvedProvider": "anthropic",
+        "fallbacksAvailable": [
+         "bedrock",
+         "vertexAnthropic"
+        ],
+        "canonicalSlug": "anthropic/claude-opus-5.6",
+        "finalProvider": "anthropic",
+        "modelAttemptCount": 1,
+        "modelAttempts": [
+         {
+          "canonicalSlug": "anthropic/claude-opus-5.6",
+          "success": true,
+          "providerAttemptCount": 1,
+          "providerAttempts": [
+           {
+            "provider": "anthropic",
+            "credentialType": "system",
+            "success": true,
+            "startTime": 1798323264155,
+            "endTime": 1798323283401,
+            "statusCode": 200,
+            "inferenceEndpoint": {
+             "slug": "global",
+             "scope": "global"
+            }
+           }
+          ]
+         }
+        ],
+        "totalProviderAttemptCount": 1,
+        "clientSessionId": "cfaf409c236884cca82035646b1593e2",
+        "clientSessionIdSource": "fingerprint"
+       },
+       "cost": "0.08546",
+       "marketCost": "0.08546",
+       "surchargeCost": "0",
+       "gatewayCost": "0.08546",
+       "inferenceCost": "0.08546",
+       "inputInferenceCost": "0.03908",
+       "outputInferenceCost": "0.04638",
+       "generationId": "gen_01MAT6PPJR6N4BDVZY7FD1MXKD"
+      }
+     }
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 9770,
+   "completion_tokens": 2319,
+   "total_tokens": 12089,
+   "cost": 0.08546,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": null,
+    "upstream_inference_prompt_cost": 0,
+    "upstream_inference_completions_cost": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 992,
+    "image_tokens": 0
+   },
+   "cache_creation_input_tokens": 0,
+   "market_cost": 0.08546,
+   "gateway_cost": 0.08546
+  },
+  "system_fingerprint": "fp_cauou5eaeg",
+  "generationId": "gen_01MAT6PPJR6N4BDVZY7FD1MXKD"
+ }
+}

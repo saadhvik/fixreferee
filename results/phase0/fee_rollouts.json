@@ -1,0 +1,70 @@
+[
+ {
+  "event": "improvement surcharge to $1.00",
+  "taxi": "yellow",
+  "file": "2022-12",
+  "column": "improvement_surcharge",
+  "amount": 1.0,
+  "first_day_by_vendor": {
+   "1": "2022-12-19",
+   "2": "2022-12-19"
+  }
+ },
+ {
+  "event": "improvement surcharge to $1.00",
+  "taxi": "green",
+  "file": "2022-12",
+  "column": "improvement_surcharge",
+  "amount": 1.0,
+  "first_day_by_vendor": {
+   "1": "2022-12-19",
+   "2": "2022-12-19"
+  }
+ },
+ {
+  "event": "airport fee to $1.75",
+  "taxi": "yellow",
+  "file": "2023-04",
+  "column": "airport_fee",
+  "amount": 1.75,
+  "first_day_by_vendor": {
+   "1": "2023-04-05",
+   "2": "2023-04-05"
+  }
+ },
+ {
+  "event": "congestion zone fee of $0.75",
+  "taxi": "yellow",
+  "file": "2025-01",
+  "column": "cbd_congestion_fee",
+  "amount": 0.75,
+  "first_day_by_vendor": {
+   "1": "2025-01-05",
+   "2": "2025-01-05",
+   "7": "2025-01-29"
+  }
+ },
+ {
+  "event": "congestion zone fee of $0.75",
+  "taxi": "green",
+  "file": "2025-01",
+  "column": "cbd_congestion_fee",
+  "amount": 0.75,
+  "first_day_by_vendor": {
+   "1": "2025-01-08",
+   "2": "2025-01-05"
+  }
+ },
+ {
+  "event": "airport fee to $2.00",
+  "taxi": "yellow",
+  "file": "2026-03",
+  "column": "airport_fee",
+  "amount": 2.0,
+  "first_day_by_vendor": {
+   "1": "2026-03-19",
+   "2": "2026-03-15",
+   "7": "2026-03-17"
+  }
+ }
+]

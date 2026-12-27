@@ -1,0 +1,8 @@
+baseline:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('DBT_DB') }}"
+      threads: 1
+      settings: {memory_limit: 800MB, threads: 2}

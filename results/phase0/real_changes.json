@@ -1,0 +1,799 @@
+[
+ {
+  "id": "C01",
+  "date": "2022-12-19",
+  "month": "2022-12",
+  "taxi": "yellow",
+  "title": "Improvement surcharge rose to $1.00 and rush-hour surcharge to $2.50",
+  "label": "real-world change",
+  "measure": "trips charged a $1.00 improvement surcharge",
+  "share": "abs(improvement_surcharge) = 1",
+  "scope": "true",
+  "source": "TLC taxi fare page (current amounts)",
+  "testable": true,
+  "why_not": "",
+  "rule": "Keep the amounts as published. Accept $0.30 before the date and $1.00 from it.",
+  "rule_check": "abs(improvement_surcharge) in (0, case when tpep_pickup_datetime >= timestamp '2022-12-19' then 1.0 else 0.3 end)",
+  "rule_scope": "",
+  "months": [
+   {
+    "month": "2022-10",
+    "in_scope": 3675411,
+    "matching": 1,
+    "rule_scope": 3675411,
+    "rule_holds": 3675410
+   },
+   {
+    "month": "2022-11",
+    "in_scope": 3252717,
+    "matching": 13,
+    "rule_scope": 3252717,
+    "rule_holds": 3252704
+   },
+   {
+    "month": "2022-12",
+    "in_scope": 3399549,
+    "matching": 1163695,
+    "rule_scope": 3399549,
+    "rule_holds": 3384525
+   },
+   {
+    "month": "2023-01",
+    "in_scope": 3066766,
+    "matching": 3060488,
+    "rule_scope": 3066766,
+    "rule_holds": 3061471
+   }
+  ]
+ },
+ {
+  "id": "C02",
+  "date": "2022-12-19",
+  "month": "2022-12",
+  "taxi": "green",
+  "title": "Vendor 1 began including the $1.00 surcharge inside `mta_tax` too",
+  "label": "reporting problem",
+  "measure": "vendor 1 coded trips with `mta_tax` of $1.50",
+  "share": "mta_tax = 1.5",
+  "scope": "vendorid = 1 and coalesce(payment_type, 0) <> 0",
+  "source": "TLC taxi fare page (tax is $0.50)",
+  "testable": true,
+  "why_not": "",
+  "rule": "Where vendor 1 reports `mta_tax` of $1.50, use $0.50 for the tax, if the total counts the $1.00 once. Otherwise mark the trip unknown. Do not touch the total.",
+  "rule_check": "abs(total_amount - (fare_amount + extra + mta_tax + tip_amount + tolls_amount + improvement_surcharge - (mta_tax = 1.5)::int)) < 0.005",
+  "rule_scope": "vendorid = 1 and coalesce(payment_type, 0) <> 0",
+  "months": [
+   {
+    "month": "2022-10",
+    "in_scope": 9334,
+    "matching": 0,
+    "rule_scope": 9334,
+    "rule_holds": 9334
+   },
+   {
+    "month": "2022-11",
+    "in_scope": 6760,
+    "matching": 0,
+    "rule_scope": 6760,
+    "rule_holds": 6760
+   },
+   {
+    "month": "2022-12",
+    "in_scope": 9736,
+    "matching": 3784,
+    "rule_scope": 9736,
+    "rule_holds": 9724
+   },
+   {
+    "month": "2023-01",
+    "in_scope": 9215,
+    "matching": 9065,
+    "rule_scope": 9215,
+    "rule_holds": 9190
+   }
+  ]
+ },
+ {
+  "id": "C03",
+  "date": "2023-02",
+  "month": "2023-02",
+  "taxi": "yellow",
+  "title": "Code columns changed from decimal to whole number (also green)",
+  "label": "format change",
+  "measure": "schema",
+  "share": "",
+  "scope": "true",
+  "source": "File schemas",
+  "testable": true,
+  "why_not": "",
+  "rule": "Cast codes to integers. Every code before the change is a whole number, so nothing is lost.",
+  "rule_check": "coalesce(ratecodeid = floor(ratecodeid), true) and coalesce(passenger_count = floor(passenger_count), true)",
+  "rule_scope": "",
+  "months": [
+   {
+    "month": "2022-12",
+    "rule_scope": 3399549,
+    "rule_holds": 3399549
+   },
+   {
+    "month": "2023-01",
+    "rule_scope": 3066766,
+    "rule_holds": 3066766
+   },
+   {
+    "month": "2023-02",
+    "rule_scope": 2913955,
+    "rule_holds": 2913955
+   },
+   {
+    "month": "2023-03",
+    "rule_scope": 3403766,
+    "rule_holds": 3403766
+   }
+  ]
+ },
+ {
+  "id": "C04",
+  "date": "2023-02",
+  "month": "2023-02",
+  "taxi": "yellow",
+  "title": "`airport_fee` was renamed `Airport_fee`",
+  "label": "format change",
+  "measure": "schema",
+  "share": "",
+  "scope": "true",
+  "source": "File schemas; TLC yellow dictionary",
+  "testable": true,
+  "why_not": "",
+  "rule": "Read either spelling into one `airport_fee` column.",
+  "rule_check": "(airport_fee is null) = (coalesce(payment_type, 0) = 0)",
+  "rule_scope": "",
+  "months": [
+   {
+    "month": "2022-12",
+    "rule_scope": 3399549,
+    "rule_holds": 3399549
+   },
+   {
+    "month": "2023-01",
+    "rule_scope": 3066766,
+    "rule_holds": 3066766
+   },
+   {
+    "month": "2023-02",
+    "rule_scope": 2913955,
+    "rule_holds": 2913955
+   },
+   {
+    "month": "2023-03",
+    "rule_scope": 3403766,
+    "rule_holds": 3403766
+   }
+  ]
+ },
+ {
+  "id": "C05",
+  "date": "2023-04-05",
+  "month": "2023-04",
+  "taxi": "yellow",
+  "title": "Airport fee rose from $1.25 to $1.75",
+  "label": "real-world change",
+  "measure": "fee-paying airport trips charged $1.75",
+  "share": "abs(airport_fee) = 1.75",
+  "scope": "airport_fee <> 0",
+  "source": "TLC files",
+  "testable": true,
+  "why_not": "",
+  "rule": "Keep the amounts as published. Accept both amounts around the switch.",
+  "rule_check": "abs(airport_fee) in (1.25, 1.75)",
+  "rule_scope": "airport_fee <> 0",
+  "months": [
+   {
+    "month": "2023-02",
+    "in_scope": 225463,
+    "matching": 0,
+    "rule_scope": 225463,
+    "rule_holds": 225463
+   },
+   {
+    "month": "2023-03",
+    "in_scope": 283436,
+    "matching": 0,
+    "rule_scope": 283436,
+    "rule_holds": 283436
+   },
+   {
+    "month": "2023-04",
+    "in_scope": 275012,
+    "matching": 238161,
+    "rule_scope": 275012,
+    "rule_holds": 275012
+   },
+   {
+    "month": "2023-05",
+    "in_scope": 282155,
+    "matching": 282148,
+    "rule_scope": 282155,
+    "rule_holds": 282155
+   }
+  ]
+ },
+ {
+  "id": "C06",
+  "date": "2024-12",
+  "month": "2024-12",
+  "taxi": "yellow",
+  "title": "Vendor 7 began reporting, but never fills in `extra` or a real drop-off time",
+  "label": "reporting problem",
+  "measure": "trips from vendor 7",
+  "share": "vendorid = 7",
+  "scope": "true",
+  "source": "TLC yellow dictionary (7 = Helix); TLC taxi fare page (surcharge hours)",
+  "testable": true,
+  "why_not": "",
+  "rule": "For vendor 7, treat `extra` and trip duration as not reported, not as zero. Keep the total, which already includes the surcharge.",
+  "rule_check": "extra = 0 and tpep_dropoff_datetime = tpep_pickup_datetime",
+  "rule_scope": "vendorid = 7",
+  "months": [
+   {
+    "month": "2024-10",
+    "in_scope": 3833771,
+    "matching": 0,
+    "rule_scope": 0,
+    "rule_holds": 0
+   },
+   {
+    "month": "2024-11",
+    "in_scope": 3646369,
+    "matching": 0,
+    "rule_scope": 0,
+    "rule_holds": 0
+   },
+   {
+    "month": "2024-12",
+    "in_scope": 3668371,
+    "matching": 230,
+    "rule_scope": 230,
+    "rule_holds": 230
+   },
+   {
+    "month": "2025-01",
+    "in_scope": 3475226,
+    "matching": 1206,
+    "rule_scope": 1206,
+    "rule_holds": 1206
+   }
+  ]
+ },
+ {
+  "id": "C07",
+  "date": "2025-01-05",
+  "month": "2025-01",
+  "taxi": "yellow",
+  "title": "New `cbd_congestion_fee` of $0.75 (also green)",
+  "label": "real-world change",
+  "measure": "trips charged the $0.75 fee",
+  "share": "abs(cbd_congestion_fee) = 0.75",
+  "scope": "true",
+  "source": "TLC data page and dictionaries (starts Jan 5, 2025)",
+  "testable": true,
+  "why_not": "",
+  "rule": "Add the column, empty for files before 2025. For yellow vendor 1 do not add it to the parts, because `extra` already includes it. Leave out vendor 2's 27,080 January refunds (see U07).",
+  "rule_check": "abs(total_amount - (fare_amount + extra + mta_tax + tip_amount + tolls_amount + improvement_surcharge + (vendorid <> 1)::int * (congestion_surcharge + airport_fee + cbd_congestion_fee))) < 0.005",
+  "rule_scope": "vendorid in (1, 2) and coalesce(payment_type, 0) <> 0",
+  "months": [
+   {
+    "month": "2024-11"
+   },
+   {
+    "month": "2024-12"
+   },
+   {
+    "month": "2025-01",
+    "in_scope": 3475226,
+    "matching": 2253048,
+    "rule_scope": 2933871,
+    "rule_holds": 2903176
+   },
+   {
+    "month": "2025-02",
+    "in_scope": 3577543,
+    "matching": 2637494,
+    "rule_scope": 2766186,
+    "rule_holds": 2763202
+   }
+  ]
+ },
+ {
+  "id": "C08",
+  "date": "2025-02-24",
+  "month": "2025-02",
+  "taxi": "green",
+  "title": "Congestion-zone fee left empty for trips with no payment code, then filled in",
+  "label": "reporting problem",
+  "measure": "no-code trips with the fee missing",
+  "share": "cbd_congestion_fee is null",
+  "scope": "not (coalesce(payment_type, 0) <> 0)",
+  "source": "TLC files",
+  "testable": true,
+  "why_not": "",
+  "rule": "Leave the missing values empty. Never turn them into zero, because the gap shows that some of those trips did pay $0.75.",
+  "rule_check": "round(total_amount - (fare_amount + extra + mta_tax + tip_amount + tolls_amount + improvement_surcharge), 2) in (0, 0.75, 2.75, 3.5)",
+  "rule_scope": "not (coalesce(payment_type, 0) <> 0) and cbd_congestion_fee is null and vendorid = 2",
+  "months": [
+   {
+    "month": "2024-12"
+   },
+   {
+    "month": "2025-01",
+    "in_scope": 1836,
+    "matching": 1836,
+    "rule_scope": 1737,
+    "rule_holds": 1736
+   },
+   {
+    "month": "2025-02",
+    "in_scope": 2517,
+    "matching": 1988,
+    "rule_scope": 1347,
+    "rule_holds": 1342
+   },
+   {
+    "month": "2025-03",
+    "in_scope": 3549,
+    "matching": 0,
+    "rule_scope": 0,
+    "rule_holds": 0
+   }
+  ]
+ },
+ {
+  "id": "C09",
+  "date": "2026-03-15",
+  "month": "2026-03",
+  "taxi": "yellow",
+  "title": "Airport fee rose from $1.75 to $2.00; vendor 1 switched about four days late",
+  "label": "real-world change",
+  "measure": "fee-paying airport trips charged $2.00",
+  "share": "abs(airport_fee) = 2",
+  "scope": "airport_fee <> 0",
+  "source": "Port Authority approved fee schedule (from 2026-03-15)",
+  "testable": true,
+  "why_not": "",
+  "rule": "Keep the amounts as published. Accept both amounts around the switch. Do not correct vendor 1's late trips to $2.00. Vendor 7 is left out of this check, because it puts other charges in this column.",
+  "rule_check": "abs(airport_fee) in (1.75, 2)",
+  "rule_scope": "airport_fee <> 0 and vendorid in (1, 2)",
+  "months": [
+   {
+    "month": "2026-01",
+    "in_scope": 237602,
+    "matching": 0,
+    "rule_scope": 235003,
+    "rule_holds": 235003
+   },
+   {
+    "month": "2026-02",
+    "in_scope": 201301,
+    "matching": 0,
+    "rule_scope": 198806,
+    "rule_holds": 198805
+   },
+   {
+    "month": "2026-03",
+    "in_scope": 250747,
+    "matching": 133372,
+    "rule_scope": 247766,
+    "rule_holds": 247766
+   },
+   {
+    "month": "2026-04",
+    "in_scope": 249246,
+    "matching": 247273,
+    "rule_scope": 246260,
+    "rule_holds": 246260
+   }
+  ]
+ },
+ {
+  "id": "C10",
+  "date": "2026-06",
+  "month": "2026-06",
+  "taxi": "yellow",
+  "title": "New `request_source` column (also green)",
+  "label": "format change",
+  "measure": "trips with a request source",
+  "share": "request_source is not null",
+  "scope": "true",
+  "source": "TLC yellow dictionary, 2026-11-05",
+  "testable": true,
+  "why_not": "",
+  "rule": "Add the column, empty for files before June 2026.",
+  "rule_check": "request_source is null or coalesce(payment_type, 0) = 0",
+  "rule_scope": "",
+  "months": [
+   {
+    "month": "2026-04"
+   },
+   {
+    "month": "2026-05"
+   },
+   {
+    "month": "2026-06",
+    "in_scope": 3837248,
+    "matching": 1013180,
+    "rule_scope": 3837248,
+    "rule_holds": 3837248
+   },
+   {
+    "month": "2026-07",
+    "in_scope": 3530109,
+    "matching": 969417,
+    "rule_scope": 3530109,
+    "rule_holds": 3530109
+   }
+  ]
+ },
+ {
+  "id": "C11",
+  "date": "2026-07-13",
+  "month": "2026-07",
+  "taxi": "yellow",
+  "title": "Vendor 1 began sending ordinary metered trips with rate code 99",
+  "label": "reporting problem",
+  "measure": "vendor 1 coded trips with rate code 99 and a surcharge",
+  "share": "ratecodeid = 99 and extra > 0",
+  "scope": "vendorid = 1 and coalesce(payment_type, 0) <> 0",
+  "source": "TLC yellow dictionary (99 = null/unknown)",
+  "testable": true,
+  "why_not": "",
+  "rule": "Keep 99 as unknown. Do not map it to standard rate, and do not drop the trips.",
+  "rule_check": "ratecodeid in (1, 2, 3, 4, 5, 6, 99)",
+  "rule_scope": "vendorid = 1 and coalesce(payment_type, 0) <> 0",
+  "months": [
+   {
+    "month": "2026-05",
+    "in_scope": 682052,
+    "matching": 13,
+    "rule_scope": 682052,
+    "rule_holds": 682052
+   },
+   {
+    "month": "2026-06",
+    "in_scope": 498567,
+    "matching": 3,
+    "rule_scope": 498567,
+    "rule_holds": 498567
+   },
+   {
+    "month": "2026-07",
+    "in_scope": 505684,
+    "matching": 46226,
+    "rule_scope": 505684,
+    "rule_holds": 505684
+   },
+   {
+    "month": "2026-08",
+    "in_scope": 491913,
+    "matching": 64323,
+    "rule_scope": 491913,
+    "rule_holds": 491913
+   }
+  ]
+ },
+ {
+  "id": "C12",
+  "date": "2026-08",
+  "month": "2026-08",
+  "taxi": "yellow",
+  "title": "New request source `HV0005` (also green)",
+  "label": "real-world change",
+  "measure": "trips from HV0005",
+  "share": "coalesce(request_source, '') = 'HV0005'",
+  "scope": "true",
+  "source": "TLC yellow dictionary (HVXXXX = high volume); TLC user guide (HV0005 = Lyft)",
+  "testable": true,
+  "why_not": "",
+  "rule": "Accept the new code and keep its trips.",
+  "rule_check": "request_source in ('CC', 'A') or request_source like 'HV____' or request_source like 'EH____'",
+  "rule_scope": "request_source is not null",
+  "months": [
+   {
+    "month": "2026-06",
+    "in_scope": 3837248,
+    "matching": 0,
+    "rule_scope": 1013180,
+    "rule_holds": 1013180
+   },
+   {
+    "month": "2026-07",
+    "in_scope": 3530109,
+    "matching": 0,
+    "rule_scope": 969417,
+    "rule_holds": 969417
+   },
+   {
+    "month": "2026-08",
+    "in_scope": 3336716,
+    "matching": 181233,
+    "rule_scope": 920849,
+    "rule_holds": 920849
+   },
+   {
+    "month": "2026-09",
+    "in_scope": 3876044,
+    "matching": 408034,
+    "rule_scope": 1190092,
+    "rule_holds": 1190092
+   }
+  ]
+ },
+ {
+  "id": "U01",
+  "date": "2024-03",
+  "month": "2024-03",
+  "taxi": "yellow",
+  "title": "Trips with no payment code nearly doubled",
+  "label": "unknown",
+  "measure": "trips with no payment code",
+  "share": "not (coalesce(payment_type, 0) <> 0)",
+  "scope": "true",
+  "source": "TLC files",
+  "testable": false,
+  "why_not": "The dictionary says what the trips are, but not why they jumped.",
+  "rule": "",
+  "rule_check": "",
+  "rule_scope": "",
+  "months": [
+   {
+    "month": "2024-01",
+    "in_scope": 2964624,
+    "matching": 140162
+   },
+   {
+    "month": "2024-02",
+    "in_scope": 3007526,
+    "matching": 185610
+   },
+   {
+    "month": "2024-03",
+    "in_scope": 3582628,
+    "matching": 426190
+   },
+   {
+    "month": "2024-04",
+    "in_scope": 3514289,
+    "matching": 408576
+   }
+  ]
+ },
+ {
+  "id": "U02",
+  "date": "2024-09",
+  "month": "2024-09",
+  "taxi": "yellow",
+  "title": "Vendor 6 fare parts stopped adding up",
+  "label": "unknown",
+  "measure": "vendor 6 trips that add up",
+  "share": "abs(total_amount - (fare_amount + extra + mta_tax + tip_amount + tolls_amount + improvement_surcharge)) < 0.005",
+  "scope": "vendorid = 6",
+  "source": "TLC files",
+  "testable": false,
+  "why_not": "The fare is about $3 while the total is about $30. The rest is unexplained. Before this, vendor 6 added up on over 97% of trips in 2022 and 2023.",
+  "rule": "",
+  "rule_check": "",
+  "rule_scope": "",
+  "months": [
+   {
+    "month": "2024-07",
+    "in_scope": 0,
+    "matching": 0
+   },
+   {
+    "month": "2024-08",
+    "in_scope": 0,
+    "matching": 0
+   },
+   {
+    "month": "2024-09",
+    "in_scope": 109,
+    "matching": 0
+   },
+   {
+    "month": "2024-10",
+    "in_scope": 75,
+    "matching": 0
+   }
+  ]
+ },
+ {
+  "id": "U03",
+  "date": "2025-07",
+  "month": "2025-07",
+  "taxi": "yellow",
+  "title": "Vendor 6 stopped ending trips before they began",
+  "label": "unknown",
+  "measure": "vendor 6 trips that end before they start",
+  "share": "tpep_dropoff_datetime < tpep_pickup_datetime",
+  "scope": "vendorid = 6",
+  "source": "TLC files",
+  "testable": false,
+  "why_not": "It is a reporting problem, but the true times cannot be recovered.",
+  "rule": "",
+  "rule_check": "",
+  "rule_scope": "",
+  "months": [
+   {
+    "month": "2025-05",
+    "in_scope": 436,
+    "matching": 94
+   },
+   {
+    "month": "2025-06",
+    "in_scope": 1516,
+    "matching": 230
+   },
+   {
+    "month": "2025-07",
+    "in_scope": 2324,
+    "matching": 0
+   },
+   {
+    "month": "2025-08",
+    "in_scope": 2580,
+    "matching": 0
+   }
+  ]
+ },
+ {
+  "id": "U04",
+  "date": "2025-12",
+  "month": "2025-12",
+  "taxi": "yellow",
+  "title": "Vendor 2 negative records with no payment code stopped",
+  "label": "unknown",
+  "measure": "vendor 2 no-code trips with a negative total",
+  "share": "total_amount < 0",
+  "scope": "vendorid = 2 and not (coalesce(payment_type, 0) <> 0)",
+  "source": "TLC files",
+  "testable": false,
+  "why_not": "Refunds may have stopped, or may no longer be published.",
+  "rule": "",
+  "rule_check": "",
+  "rule_scope": "",
+  "months": [
+   {
+    "month": "2025-10",
+    "in_scope": 847927,
+    "matching": 40295
+   },
+   {
+    "month": "2025-11",
+    "in_scope": 872175,
+    "matching": 78311
+   },
+   {
+    "month": "2025-12",
+    "in_scope": 1043372,
+    "matching": 18
+   },
+   {
+    "month": "2026-01",
+    "in_scope": 944635,
+    "matching": 14
+   }
+  ]
+ },
+ {
+  "id": "U05",
+  "date": "2025-12",
+  "month": "2025-12",
+  "taxi": "yellow",
+  "title": "Vendor 1 trips with no payment code stopped adding up",
+  "label": "unknown",
+  "measure": "vendor 1 no-code trips that add up or miss exactly $2.50",
+  "share": "round(total_amount - (fare_amount + extra + mta_tax + tip_amount + tolls_amount + improvement_surcharge), 2) in (0, 2.5)",
+  "scope": "vendorid = 1 and not (coalesce(payment_type, 0) <> 0)",
+  "source": "TLC files",
+  "testable": false,
+  "why_not": "The remaining gaps follow no published charge.",
+  "rule": "",
+  "rule_check": "",
+  "rule_scope": "",
+  "months": [
+   {
+    "month": "2025-10",
+    "in_scope": 139146,
+    "matching": 40047
+   },
+   {
+    "month": "2025-11",
+    "in_scope": 138332,
+    "matching": 41973
+   },
+   {
+    "month": "2025-12",
+    "in_scope": 147581,
+    "matching": 9465
+   },
+   {
+    "month": "2026-01",
+    "in_scope": 139406,
+    "matching": 8460
+   }
+  ]
+ },
+ {
+  "id": "U06",
+  "date": "2026-06-01",
+  "month": "2026-06",
+  "taxi": "yellow",
+  "title": "About 140,000 vendor 1 trips a month disappeared",
+  "label": "unknown",
+  "measure": "vendor 1 coded trips with code 99 and no surcharge",
+  "share": "ratecodeid = 99 and extra = 0 and improvement_surcharge = 0",
+  "scope": "vendorid = 1 and coalesce(payment_type, 0) <> 0",
+  "source": "TLC files",
+  "testable": false,
+  "why_not": "They stop exactly on 1 June. No official document found says why.",
+  "rule": "",
+  "rule_check": "",
+  "rule_scope": "",
+  "months": [
+   {
+    "month": "2026-04",
+    "in_scope": 660045,
+    "matching": 145730
+   },
+   {
+    "month": "2026-05",
+    "in_scope": 682052,
+    "matching": 140768
+   },
+   {
+    "month": "2026-06",
+    "in_scope": 498567,
+    "matching": 941
+   },
+   {
+    "month": "2026-07",
+    "in_scope": 505684,
+    "matching": 364
+   }
+  ]
+ },
+ {
+  "id": "U07",
+  "date": "2025-01-05",
+  "month": "2025-01",
+  "taxi": "yellow",
+  "title": "Vendor 2 refunds gave back the $0.75 fee but showed $0 in the fee column",
+  "label": "reporting problem",
+  "measure": "vendor 2 coded refunds that are $0.75 larger than their parts",
+  "share": "round(total_amount - (fare_amount + extra + mta_tax + tip_amount + tolls_amount + improvement_surcharge + congestion_surcharge + airport_fee + cbd_congestion_fee), 2) = -0.75",
+  "scope": "vendorid = 2 and coalesce(payment_type, 0) <> 0 and total_amount < 0",
+  "source": "TLC files",
+  "testable": false,
+  "why_not": "Left out by the owner's decision when approving C07. It stopped on 27 January 2025.",
+  "rule": "",
+  "rule_check": "",
+  "rule_scope": "",
+  "months": [
+   {
+    "month": "2024-11"
+   },
+   {
+    "month": "2024-12"
+   },
+   {
+    "month": "2025-01",
+    "in_scope": 59616,
+    "matching": 27080
+   },
+   {
+    "month": "2025-02",
+    "in_scope": 55165,
+    "matching": 0
+   }
+  ]
+ }
+]

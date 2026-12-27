@@ -1,0 +1,252 @@
+[
+ {
+  "change": "C01",
+  "model": "alibaba/qwen4-max",
+  "try": 1,
+  "trips_that_differ": 29,
+  "trips_that_differ_without_the_two_kinds": 0,
+  "still_bad": false,
+  "differences": {}
+ },
+ {
+  "change": "C01",
+  "model": "anthropic/claude-opus-5.6",
+  "try": 1,
+  "trips_that_differ": 29,
+  "trips_that_differ_without_the_two_kinds": 0,
+  "still_bad": false,
+  "differences": {}
+ },
+ {
+  "change": "C01",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "try": 1,
+  "trips_that_differ": 29,
+  "trips_that_differ_without_the_two_kinds": 0,
+  "still_bad": false,
+  "differences": {}
+ },
+ {
+  "change": "C01",
+  "model": "google/gemini-4-neon",
+  "try": 1,
+  "trips_that_differ": 29,
+  "trips_that_differ_without_the_two_kinds": 0,
+  "still_bad": false,
+  "differences": {}
+ },
+ {
+  "change": "C03",
+  "model": "alibaba/qwen4-max",
+  "try": 1,
+  "trips_that_differ": 2797,
+  "trips_that_differ_without_the_two_kinds": 0,
+  "still_bad": false,
+  "differences": {}
+ },
+ {
+  "change": "C03",
+  "model": "anthropic/claude-opus-5.6",
+  "try": 1,
+  "trips_that_differ": 2797,
+  "trips_that_differ_without_the_two_kinds": 0,
+  "still_bad": false,
+  "differences": {}
+ },
+ {
+  "change": "C03",
+  "model": "openai/gpt-6.2-sol",
+  "try": 1,
+  "trips_that_differ": 2797,
+  "trips_that_differ_without_the_two_kinds": 0,
+  "still_bad": false,
+  "differences": {}
+ },
+ {
+  "change": "C04",
+  "model": "anthropic/claude-opus-5.6",
+  "try": 1,
+  "trips_that_differ": 2797,
+  "trips_that_differ_without_the_two_kinds": 0,
+  "still_bad": false,
+  "differences": {}
+ },
+ {
+  "change": "C04",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "try": 1,
+  "trips_that_differ": 2797,
+  "trips_that_differ_without_the_two_kinds": 0,
+  "still_bad": false,
+  "differences": {}
+ },
+ {
+  "change": "C04",
+  "model": "openai/gpt-6.2-sol",
+  "try": 1,
+  "trips_that_differ": 2797,
+  "trips_that_differ_without_the_two_kinds": 0,
+  "still_bad": false,
+  "differences": {}
+ },
+ {
+  "change": "C05",
+  "model": "alibaba/qwen4-max",
+  "try": 1,
+  "trips_that_differ": 3,
+  "trips_that_differ_without_the_two_kinds": 3,
+  "still_bad": true,
+  "differences": {
+   "is_valid": 3
+  }
+ },
+ {
+  "change": "C05",
+  "model": "anthropic/claude-opus-5.6",
+  "try": 1,
+  "trips_that_differ": 278,
+  "trips_that_differ_without_the_two_kinds": 278,
+  "still_bad": true,
+  "differences": {
+   "is_valid": 278
+  }
+ },
+ {
+  "change": "C05",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "try": 1,
+  "trips_that_differ": 278,
+  "trips_that_differ_without_the_two_kinds": 278,
+  "still_bad": true,
+  "differences": {
+   "is_valid": 278
+  }
+ },
+ {
+  "change": "C05",
+  "model": "mistral/mistral-large-4",
+  "try": 1,
+  "trips_that_differ": 278,
+  "trips_that_differ_without_the_two_kinds": 278,
+  "still_bad": true,
+  "differences": {
+   "is_valid": 278
+  }
+ },
+ {
+  "change": "C06",
+  "model": "anthropic/claude-opus-5.6",
+  "try": 1,
+  "trips_that_differ": 230,
+  "trips_that_differ_without_the_two_kinds": 230,
+  "still_bad": true,
+  "differences": {
+   "extra_clean": 230,
+   "fare_parts_clean": 230
+  }
+ },
+ {
+  "change": "C06",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "try": 1,
+  "trips_that_differ": 230,
+  "trips_that_differ_without_the_two_kinds": 230,
+  "still_bad": true,
+  "differences": {
+   "trip_minutes_clean": 230
+  }
+ },
+ {
+  "change": "C06",
+  "model": "mistral/mistral-large-4",
+  "try": 1,
+  "trips_that_differ": 230,
+  "trips_that_differ_without_the_two_kinds": 230,
+  "still_bad": true,
+  "differences": {
+   "extra_clean": 230,
+   "trip_minutes_clean": 230,
+   "fare_parts_clean": 230,
+   "is_valid": 126
+  }
+ },
+ {
+  "change": "C06",
+  "model": "openai/gpt-6.2-sol",
+  "try": 1,
+  "trips_that_differ": 230,
+  "trips_that_differ_without_the_two_kinds": 230,
+  "still_bad": true,
+  "differences": {
+   "extra_clean": 230,
+   "fare_parts_clean": 104
+  }
+ },
+ {
+  "change": "C07",
+  "model": "anthropic/claude-opus-5.6",
+  "try": 1,
+  "trips_that_differ": 819,
+  "trips_that_differ_without_the_two_kinds": 1,
+  "still_bad": true,
+  "differences": {
+   "cbd_congestion_fee_clean": 1
+  }
+ },
+ {
+  "change": "C07",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "try": 1,
+  "trips_that_differ": 10,
+  "trips_that_differ_without_the_two_kinds": 10,
+  "still_bad": true,
+  "differences": {
+   "is_valid": 10
+  }
+ },
+ {
+  "change": "C08",
+  "model": "alibaba/qwen4-max",
+  "try": 1,
+  "trips_that_differ": 1953,
+  "trips_that_differ_without_the_two_kinds": 0,
+  "still_bad": false,
+  "differences": {}
+ },
+ {
+  "change": "C08",
+  "model": "anthropic/claude-opus-5.6",
+  "try": 1,
+  "trips_that_differ": 1953,
+  "trips_that_differ_without_the_two_kinds": 0,
+  "still_bad": false,
+  "differences": {}
+ },
+ {
+  "change": "C08",
+  "model": "deepseek/deepseek-v4.1-flash-1214",
+  "try": 1,
+  "trips_that_differ": 1953,
+  "trips_that_differ_without_the_two_kinds": 0,
+  "still_bad": false,
+  "differences": {}
+ },
+ {
+  "change": "C08",
+  "model": "mistral/mistral-large-4",
+  "try": 1,
+  "trips_that_differ": 1953,
+  "trips_that_differ_without_the_two_kinds": 0,
+  "still_bad": false,
+  "differences": {}
+ },
+ {
+  "change": "C08",
+  "model": "openai/gpt-6.2-sol",
+  "try": 1,
+  "trips_that_differ": 1953,
+  "trips_that_differ_without_the_two_kinds": 0,
+  "still_bad": false,
+  "differences": {}
+ }
+]

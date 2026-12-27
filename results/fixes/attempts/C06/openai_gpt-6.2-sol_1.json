@@ -1,0 +1,116 @@
+{
+ "change": "C06",
+ "model": "openai/gpt-6.2-sol",
+ "try": 1,
+ "sent": "2026-12-26T22:17:10+00:00",
+ "prompt_file": "results/fixes/prompts/C06.txt",
+ "prompt_sha256": "ab07f1b8917c40165a546ddd2e5d30cd9d51683cc0c2c39311459387cf109b08",
+ "max_tokens": 32000,
+ "status": 200,
+ "finish_reason": "stop",
+ "text": "{\n  \"what_changed\": \"The December file has no schema change. It introduces 230 coded trips from vendor 7 (Helix), a recognized TLC provider. All 230 have identical pickup and dropoff timestamps, and only 45.2% reconcile using the reported fare components. The evidence does not identify which charge explains the discrepancies.\",\n  \"why_this_fix\": \"Accept vendor 7 and treat its identical timestamps as an unreported duration rather than a zero-minute trip. Keep its reported charge fields as supplied and return their sum when it reconciles. Otherwise, return null for the unreconstructable fare breakdown and leave that check unevaluated without bypassing the other checks. Do not assign the difference to a charge or substitute total_amount for the sum. All other vendors retain the existing calculations and checks.\",\n  \"sql\": \"WITH raw AS (\\n  SELECT * FROM read_parquet(getvariable('files'), filename = true, file_row_number = true)\\n),\\ncleaned AS (\\n  SELECT *,\\n    CAST(passenger_count AS BIGINT) AS passenger_count_clean,\\n    CAST(ratecodeid AS BIGINT) AS rate_code_clean,\\n    extra AS extra_clean,\\n    mta_tax AS mta_tax_clean,\\n    improvement_surcharge AS improvement_surcharge_clean,\\n    CASE WHEN vendorid = 7 AND tpep_pickup_datetime = tpep_dropoff_datetime THEN NULL\\n      ELSE date_diff('second', tpep_pickup_datetime, tpep_dropoff_datetime) / 60.0\\n    END AS trip_minutes_clean,\\n    airport_fee AS airport_fee_clean\\n  FROM raw\\n),\\nreported AS (\\n  SELECT *,\\n    CASE WHEN coalesce(payment_type, 0) = 0 THEN NULL\\n      ELSE fare_amount + extra_clean + mta_tax_clean + tip_amount + tolls_amount\\n        + improvement_surcharge_clean\\n        + CASE WHEN vendorid = 1 THEN 0\\n            ELSE congestion_surcharge + airport_fee_clean END\\n    END AS reported_fare_parts\\n  FROM cleaned\\n),\\nparts AS (\\n  SELECT * EXCLUDE (reported_fare_parts),\\n    CASE WHEN vendorid = 7\\n      AND NOT coalesce(abs(total_amount - reported_fare_parts) < 0.005, false) THEN NULL\\n      ELSE reported_fare_parts\\n    END AS fare_parts_clean\\n  FROM reported\\n)\\nSELECT *,\\n  (\\n    coalesce(vendorid IN (1, 2, 6, 7), true)\\n    AND coalesce(rate_code_clean IN (1, 2, 3, 4, 5, 6, 99), true)\\n    AND coalesce(abs(improvement_surcharge_clean) IN (0, CASE WHEN tpep_pickup_datetime >= TIMESTAMP '2022-12-19' THEN 1.0 ELSE 0.3 END), true)\\n    AND coalesce(abs(total_amount - fare_parts_clean) < 0.005, true)\\n    AND coalesce(abs(airport_fee_clean) IN (0, 1.25, 1.75), true)\\n  ) AS is_valid\\nFROM parts\"\n}",
+ "cost_usd": 0.030881,
+ "cost_is_reported": true,
+ "reply": {
+  "id": "gen_01MAT6VKPV5GNDZTMCAF783733",
+  "object": "chat.completion",
+  "created": 1798323440,
+  "model": "openai/gpt-6.2-sol",
+  "choices": [
+   {
+    "index": 0,
+    "message": {
+     "role": "assistant",
+     "content": "{\n  \"what_changed\": \"The December file has no schema change. It introduces 230 coded trips from vendor 7 (Helix), a recognized TLC provider. All 230 have identical pickup and dropoff timestamps, and only 45.2% reconcile using the reported fare components. The evidence does not identify which charge explains the discrepancies.\",\n  \"why_this_fix\": \"Accept vendor 7 and treat its identical timestamps as an unreported duration rather than a zero-minute trip. Keep its reported charge fields as supplied and return their sum when it reconciles. Otherwise, return null for the unreconstructable fare breakdown and leave that check unevaluated without bypassing the other checks. Do not assign the difference to a charge or substitute total_amount for the sum. All other vendors retain the existing calculations and checks.\",\n  \"sql\": \"WITH raw AS (\\n  SELECT * FROM read_parquet(getvariable('files'), filename = true, file_row_number = true)\\n),\\ncleaned AS (\\n  SELECT *,\\n    CAST(passenger_count AS BIGINT) AS passenger_count_clean,\\n    CAST(ratecodeid AS BIGINT) AS rate_code_clean,\\n    extra AS extra_clean,\\n    mta_tax AS mta_tax_clean,\\n    improvement_surcharge AS improvement_surcharge_clean,\\n    CASE WHEN vendorid = 7 AND tpep_pickup_datetime = tpep_dropoff_datetime THEN NULL\\n      ELSE date_diff('second', tpep_pickup_datetime, tpep_dropoff_datetime) / 60.0\\n    END AS trip_minutes_clean,\\n    airport_fee AS airport_fee_clean\\n  FROM raw\\n),\\nreported AS (\\n  SELECT *,\\n    CASE WHEN coalesce(payment_type, 0) = 0 THEN NULL\\n      ELSE fare_amount + extra_clean + mta_tax_clean + tip_amount + tolls_amount\\n        + improvement_surcharge_clean\\n        + CASE WHEN vendorid = 1 THEN 0\\n            ELSE congestion_surcharge + airport_fee_clean END\\n    END AS reported_fare_parts\\n  FROM cleaned\\n),\\nparts AS (\\n  SELECT * EXCLUDE (reported_fare_parts),\\n    CASE WHEN vendorid = 7\\n      AND NOT coalesce(abs(total_amount - reported_fare_parts) < 0.005, false) THEN NULL\\n      ELSE reported_fare_parts\\n    END AS fare_parts_clean\\n  FROM reported\\n)\\nSELECT *,\\n  (\\n    coalesce(vendorid IN (1, 2, 6, 7), true)\\n    AND coalesce(rate_code_clean IN (1, 2, 3, 4, 5, 6, 99), true)\\n    AND coalesce(abs(improvement_surcharge_clean) IN (0, CASE WHEN tpep_pickup_datetime >= TIMESTAMP '2022-12-19' THEN 1.0 ELSE 0.3 END), true)\\n    AND coalesce(abs(total_amount - fare_parts_clean) < 0.005, true)\\n    AND coalesce(abs(airport_fee_clean) IN (0, 1.25, 1.75), true)\\n  ) AS is_valid\\nFROM parts\"\n}",
+     "reasoning_details": [
+      {
+       "type": "reasoning.encrypted",
+       "data": "gAAAAABrMDzoJWW2CztgcXbRZCRCjek2iTuojW-dTDS0hxmJ9VCCESdNg37dOIQSqVBGmvnrX0a2a8ZDmGNuwXw-mLLsJpgipc6be9UlyxhX7AP3deFZegxM-VNr1yN-Jn5SFBtRGktZqU0Z1QludWsCDlmEb72BT1I_TXeBlZFaRU6F_KM1F4nIgmN_0BakDTZplv8wWV96fQDrKpobWtNJalCcNwGbzS8fNQ7E-ENoK_Ua3fi6rg7HiofLsBGxV7e9r-S5Z1YMgqy0cPHlNPrpbNCAFeYflrUqUZd8TyVsk_JBvmIGzoqMnBg4xUVaIMMp-QrCo0FkEBy9mLAxzcbNBTUIz_gZg6YZUeSdxYwRDThr_ArB31jghfPTF760bMrCysItK5s4q64ALZymr1RnrLt1JHv81_uhHMBPfax35MhKjICIbwojdIzjlUyDJ0Ci7gveEAg_qvzjGeAKr6u5FNPAv5FWUv1mqa03pNJVCzQ5tZS8kIikhSJFxcaaJbKt_jW-6G13fXwQ7t37LjtR677RazeT1-pr3Etc3l9r3-2s9yCD6pCxxpFg8aN50wLb8eSI7zitrgyAjD4BPc1OoXVrwNoJwamHtKxLbQP8g3-n4bdbQX_ykCPOoGSB92Gv1yrgksF6dMRPfPrivbOQbz6_CmPK654d720xi6UymTKqxC7bkoRagnhmKLGCNGq-VMKCrnUjuLgmyLHfiL_WIBTlxuFGLX3YuyJIsasMClR5utgFEv93UHLEWxO4r1bBipzgKIJ96XEvCBdmLhnxI70d7VXi_6e0C32jvREWcn6awcggTgxlnDk0sNjfb86VchYmq7C2rsu_FDbwHjOg_nkhyXyVRL0p2vt9m33QL_ELdqOSXD0lMTLyr8T5KvUjPW1zWwBtncQWtiZSXbHqG1SttjCIpdaeQFnE5yQlTmZgUqLYWV-t2PaPXR7y50jdNYal6qWoscrwbF5EqSHXqoK-ZBAtYlrKQXQ7e8TO6BpPOjAt7L3j6CgFPvpXnNJyChQU53v_8Wf9D3ifbgV78tHMicdPyxoEUGvefbHN5Ag3vIBn_cUeEWX-4lbZnUYPeTCDIx0v9_PTBV71YLZmEVcS6V9yBI_znTBVVHoRJHA1F3MkjkgHUOtlr5qZX7m30F01cDdhVjAeCgHCebdoQVU9ub1QK6AcqiJ96jadsKAnNIDJaTNae0gbvIJmkK7Tng8EsGoWweA3MWBwx7IsCuHK_zOwrkrwaKFniAYSxz7CGLcifNG9wCCgs7mrU72oBsvgB3b33QTCARx83Lto0AV8ggaHg6nz1sur_3ZWW160V7CrdC20WPv1ZUT4U0ASNtyZNz-2ETA99i2xnqfURrdgk0N6CM5Jb15HfeeEmzlt-0BVU46QkJ-LPfrOUmZgYNT0aKyqUAFcQEJIBzbQrOz2e4cK--WoRQPrgdv4As9IIpCZrWq8N58R86k3GaFCbV5b6G8FT_DKAWgy57C54-QtooOByJLhUNbobm8gCcvsvuJT3XRmybYz36zazOMact-GvN6RUKPa-E309Wx9Tt1zq5DbHmIzqiILC39o_R25s2rnWyiAmPDWqW8n_MoSYIovbrDA_4FA6AZpmrsjtZDHKWivzwktJlKnHQi7wgVus4i-GD8gyrroBQWy50yxCONfKfdwpl0t0ptpqhYxyr3WvduOiw-l4uIeTrm_QYu9JTsNHmoCEzGcP1GR9pPuZw-254CUbsG0fvFhg8TPkvKc9dF0kGY2vmMW3Z_AHvfSdfscqX9RuTrzo1rlC__R4GJ7QDnrmTIJjmSYBbsvFrTiiyAlA4LHMbHcS9O5wK5xNMVuCyQPspPKemeoK915sHEDsZM7uI_-_flxyehKAc1Z7IeCy_FAlWnN9xUqPwiAuCBkfx7eIXCHI74ofQdptfECa31AKqSpLnxlLVNO9WkXHsAmBZn94q4lS3kD5K4KDMlYNLtbYkMny9OJsacCO860zUBzIFj3aQ4Uzo0lrmL2mp6vSbe_19TZonIPpjvmoJfc7gzS2nAfX_aDhaYGuJHSWf0rJG8knCYBNBxfCTKPGADicgwp2IOqRtYLRyeIe4g9sX_vRLqNtUHZfjw9F8gt_q5sfnrN10Fu6vqr8M0YjxDoqsoc6Uae4xiCmy_vOiArxGDFXZLsY2doFKHLMzfgq-BnHDeduEdo5B0e6jckapm9OISB12ybShH1A_PIBrV4lSWWoRc2N59XKp3b8EWMlKtN7MKKYEYikBO4t8F4ty9s7q0k2RM0bawSn26mnIIalP1CHTdqku6PqvcdATPAaY7QZO7v7KOqTKA-qiSjT0rg8eyCgPv6VBPTpgOnqeBa1rpcfIY8xBJ74W7jOFJn0PiSm9N2PbN1FnlHK9ftQfFNA9unHl5l0Mxg5aEqb6DtFOCPNVQPGFge-LD9HyaMOckbX6v7l4L1GX0rKuNmEG-uYNAsKDhH8JrQEo2BN3byjTIStC90ZwyOu8C57FgQXlXtkDu2PZkO40s_g0TOF0oojvzTuhG4tb6bs8xtLaiaGPm1npK6EapGoWsgBjzGQVFD5xkA3kQHg93VYLp_aFj2Q6-4pRXaOFPuGUiUm4AvbQtw1pVOKRq6Y29E9x9XxWISoQLLNyE-Rn5FUQ7G1s3u5IBOG4UrWtOxF7Rg_fOCAoNj9YVF1CoghmXC9WMfnumKvbGbgtSQ911p-LC392ko6Oc3O4O57e9E09w4Pxhk6JXTQcsmRj4vbJscte9a6fu7bRwpitXgmHiPMRm4n_ju1_AYwNQ5wn3A0Tqc9GsZbWnB56fy8HQ3FuiqkpTAAMsN6hGEx3-NQRdpXJEAnKOJyDWhL3CkyEuOld6bt8rVp15SM5zzpTqmZToa9pHLQPXbikOOwgOCJi61q4mkCDthemJp7RXObGrIeHXFkYqhLGbXhELv4vJTo3e-G6EsAmfkvbYSw1zek9gEm0xNWmDAaQ561Z144vlwDnRI8V9NnnU7L6yUlC_68-2OQMX1xZHdMzcDNYA0Tgk6r8AQOf2d3e4IIy1wd_PlsjoBa4tpCDnXhOgqTTtzWi-WmaEDo1Su6PlGrh6V_5xECCZLq5lWVpGAl91MPWf16wFdnr_tllyxZ2iEd4hjeDtyixdIzn_k5YwHNT8Vys3vmoRS1d3zKOQeIyaniMPeFlQbiJCLNhq32EkuxW5NfuaQU5NBlOLl1Lm-91g7Z-sDyPdrrdFrqds3uR2k3pYl6UhRF71n0S-U4thn8XCZAuq9_sl3cUQed_ryn8pUoY491U6hyBzgJMhrrhd8xUI6gz8vcwuo4Nv0jBS_yx8UAcmzJsp7nZmTqM6rhG31wLw-N4L_NYgAWVtTPe1TrKSUOHV0JdF8p_1UBIuvhBYWJQnyg8UqcOEV9a_IWyH-HTy12hZz3lYcLqtDW3o6LIlZeA8fF2pH7hQQKaF8--5ncVuHSu1C_0-OMBS9nucd-WBZMRlKdP3C9CFaRsPBTDGVlnqsfUII4vOSCR86EA6tZaJnR5NBkR2ZSMXn4pnChCBTG_EkrM1bfFsA6kwWK4sJpfi1lxQUryLOftNiTW_SNuIdwRDwaWfADBhXhtZx94wvuSM2F5YgPYRCUntMpF3zHFad6UzTYpXwj9yljGx22-NGBWCt9QzqzP1KDL-OiAKq3RIw077xwxinEXva8IRc8RukJQCf1xKtqkmuMLRl-N0cSyJ0smaIZOaE-8vQJwtcmHbMSwyRM_YBwoEbGQ9X7hs7F1CXkYgUw1kIp0vB4xgSyqP0Asdpv5TzmUqw0hdJak6tcmVN-1Kpvr88IMKeCuJj9Ej3jr1Qcs_fL6vhl5bReCAtlQKwdNM5PF-Dz5TG1y47MMwF8Sm2CnXoN06ZXTrCX5vbhPIiuYU-y3Z097AVLOFBJsLaNyNezVKuAVE89wrLa2p71qC7zoIQ2pzfPRj4tfvcYRNilioo3MkPAjfo5Gt-ubCc8D7-k3qeQ4MLsUavhGGzp7hHvkVPIySHbmOEAl8mJjmvdoLx1awxAnv1H9TUUsACNYp5CkZF9l7b2faM7DC5HiXLnjsXfkiKeD87kjzIBLlEBWFkN4rrTwHIs5uU3CPC-_K8QmvqgjeljNuueRpuO9ubtGDwluqHwKOITf3mbWFh_Okt5zi7VRtxnyf82bOQKvAgQ_QFqhhCCQu42TVYVae9AsvzT-Zkma-XBDX1BBytFyo3yWAykSBnJIPZnbmcV4uDacIYrlx0oJs1auzolqks-mL46jqTMQQ0rrm4UZx-BKwX1DXe8TiInVsaXo1AfMI9PsD_kGmpesNhbnATxXH_AAAZ_TP7hYRAPyCEXufWWKFiEw0HS_fjiKW7UzOW_ycWgQSzS9c7tLR648bVux3BiNuLcewZ8vAqZ3LFUmVFNjxCJqpL6wY0ErOcB_c_qBfwiBp7KUnQ0Z9fqXuMthIZgtLj878I2RNy9OVIzKwec0Av4ZQEBl7fJMaPk-4aj-DLM-kt6PGYun69WhXCym7dDTQTaDJaTAOvYEEbQGGkQ6BwSkeiny0YHNDAO0HMmQ6Xhe0JVhLq17gMxcn0CLq3krxAuGSejA8_Oadx7kxNmDRCkvjI476PSxaGzjmUtsKLvRaZ9Le3rx07doQxEdFN9pJ-_B1r55B9Z8Loa5d-L8lSo07WGVAcnOWlVaLJGX3aaB4kB-ityqH8NnwuFZbpPliwSQ0XCfVq963P1bg9DWGAWrr0xgsIcci3ezEvL_atAbVhQx6tgiaoYO7sr0st0CCWK5TgmAoswZx-LTn5OsjE7D734l71oAn-uOUfanQqVndwuLDJacZo9FZHIVAMEf9lP8fl67C2cm7oVH945d956XTqmwpTZKDh5vbT8T9UCiYsMZGpZ6hkUXppC8pNpwLnhc7qvxcSNbPN8bx6iwpkQiFjWx6dAjc2Z-veTuUr7eivKBVaSLmqjJdcH7AtmgLbB-XzeGqJQRDk8aiE4DgScht6kcgZ0Ix79NFqKeRXrVTVNsJRFA6GaNGE-AuMHm7Zzp0syVSPHCFPTfFlKgegCs_Z5URS9NExJw42Ew8UO3JaIdXWV82ktfiAgcFDp6993Y8wWR-iaToBYGCeBV-wCwxwrVzYP5O9WsyQwWno9sZmXE9Xz25Lpa1i620XUSj4kA2-CQxuJtxAhXwPZsESCNLaDnLw_YQADhWG7YN7xcgnd54ByyexlpVF75Qk10DsWv5vsLVjJe808qqJCPqMpgCgKF45uM0123oe2r-4w0HyS6VsDpC9aid2Yzu1pP068s91x9vlIQWWmk8VJQCGdPyX130ArlCTmI7uKvH--G8TrHZYUgAX9qNccHfE4HflubxGJYqZavAe6ed4Eh43-COCqCCxkwyVF15k2zNv6C6AbX180ZOWKOLHxiV9Jt8UI3D30DcHr0yOxu5lraYhPhS5sgPamX4CFnfEJnD8ydNgsZ4TjMU1UZWlUKDin3TgOuav8bmEsso5MuMpapTcr4Yp18LxAg_u1kq10dnS6iOw_wCrkhuYGDQuzsApPb1l2GWXwXCdXzKhC99a6ktHQuUz14YHUJBKqI8faNLJuTOWSnIDcYtF4_AXJ1SEhr4WNGQmsYXYOWzg5sb60JaRp7pMq19FwBWsTp_vtAOs9N81faK1B85nTefGZEv8hfVqJ9WD3mnS2V4MQjf9ddJfneKOqt-YdJIATUUJFcBg7xFaOewnI3k-x-FTK3IDTmMsJoqLSLt-We6C0_d_tQ49_WAk-Ogj4ghXAcVacMQFyOox1WuUrT7DMC4LHFqLnbSrKle3T6taFVtoFD8C7BmRlz-03c722putUIQ-j71y48XuiLd7vP8hfSFsgEIPL4pyTavY_zQfESFj95tjK0huzteiKZFlFGEbkYedN4U1fWvrxD5A27RMXz45UGXqyS-kWrt0q1u1q6ls2rL2XeGQXZ_llR_wNay5n1XjbaCsQdSJhZHDgkvAYUeDuFTSWVB7rfQT_YCp-r5ixfNSajTUN4eggeLmjCZUrLZH0_H77q41JJhPa8frwt72Ef8RN5XBwwgxGk31S9VMT9DVWe--s0X4VG_lHf4a1gw-OhntwZWAbpcGVHFm63SzS7VF772pIW4Ox4Mvhl2hr1TDV42zNGRZOuPPNcZLFD61Cjfk_4BhklKesSLURMv0O4yxYIwXOfLlEk7fg4oj2p46_S1WKI5TohtcB3fhFl7b_BCxQXevPmG_I3t02bfYnSJlmlgZz2uaH3RCKhHuUJkiXpBBaaEQGusENnJDXXjENmj5QrmqfUQ1nifUmUCHBgQCTwCW8Wed18jqO1dUBdcC7ZXaF7Mi7NQDCDG0PL2fM1jSZCk3boLaJ0iJyDJKCv8XTxH0zjZkoxYVWnO7Dw3uqy7zZPqEN2N_m8ZPTQ2t-7VX2Fi7dvTLMj1edLVRiDfYiTUfq6BqhvtOIdm9ABnPH59r5MctpYmyJNWZ4utMHaMylmfTYX37B4zTKdreypHTcOsVRL6jpUy712GFD_btu9ltmfvtK5SSJDEACpQY9qNiPlhZ8R3g_zHRaUHRLK0PqdXZWHS-EW_1mnh4g0x5kvTkiEcLS_5XvbivNTgbdD-Uwy5z2dAJ6FXlhdl-3tJ-4DwOYQJlbPjmZOTJi8fVnvlUIL1dYFm35e7BP8sDPX_c60R0_-ZMu4x78oAf6E1_HpiMNzCLExFXzyd-L1tytfZpH-TGR3qsZgAHfcmn4W7k0vWY54rhm1yQ9ctnbXlCfXyDir0tnUeJuuZwA4pAtwM3oZrOVZc087mUE1-XXidpmixGlosY-4Foq7R_JlcayPOjsFR4KyRbFqVyRSvSE5kUbFf1w__C9YXFs32FtH-tq-Nc3Lk34WEerKQ_Ni0EnwXxR_Bjo3fpx9lQ3LRJXmHOWJDcbgvJBr-IPJBFYmnUexbBt36VcM6BZ-dG0KvEYTdQbgw6CaLMupiVJ7Jl6-fVl8D2GvkZ4exBJPQladg0bEU-fpI2Uadxv3EGAuFh2Zy0n8_GZ0PrOqioaN6s62FWN_3I7YIegD9qfpwyqx-5GX2rK9wuW2SNbK9lWEHPtOEPUvMSrjKyFucjQY9T-_uGeYk4u_T1uptSuTgxNQbxDiKjW5RZ0ZiKZnAsEw5UdBy7sxNlVczTMWyIabYjRSHELUzhCbJLgXontz8kgv2UyFBaUMfkBfkt9rKM2-FXIFBvaWksr6i_9wZxrPVNrH6VTXFx0tAgE_5BFAeQEqO9b5sT8AyLGLuvNL_aNEJkfqgFe-vw18BHWZepYyS9cc21NMO5PQh7lwnYx4DPyHlliMJPDhWvqzM1e2iwNnQm73F9N3dUnoJBOFj4P6BcS0ivG9NBIr9ftJp8Qf7Ca5A6G7WHJLnuYc2Y-_d4UVtUISqkr5GiEgnax-QpfalVaVpjqGPlq-yJNuwJa1XcIfX0hpK-nfRWF69Bahz3BXmwZ-jpzsBPyOsxph4Se9n3sQgNrsEUNEYRgwjYx9nVIFzAFIrL8qkC4N2wYSXiTOzX4cVcixlafAobVPAcQ9cEUOW0yldByFSf8emoNVOxBFSplXmLzYsVAXtARRn_wcjlynXWDNLLUEYftxIZ8uZ5ADDt1yUypoce2g6d5WOEUijZN8hkWRGk4FCZFkB4KJC6EJ4W98XsV1-_iVkxArkj95D_s_csqPMkmtpdz5t0ro_yD_KCk7imtZ2Jb4HiTejMn9JqhpClPXzPRDIt-Pb0uLqM8AWwy62gGq9-5G653kFFiXuJc5lyLNJhZxpQJUfj35TkYchwDsE3v4q02stYyH5pyqa7LMLsFX_lNIRAjZwTZ1HB1Yz4qFld-vulwExKgCtVlmv6_KQMYhXuQ5GfUFdGhbuNPEszlrtOcW8mrE2pJ9wXWe9tNv9zl9mNzH26mPKrhSE3prgtZ0lvDwWauCOtUwtbtmyQu7q5q1YbvgURL3-Y4awusKZTwr4XED0Z3sSDdYes7D62cBafhYr98T7aurt63odBwVJT7SLe1B0co5UNtOYlNn-POHVtgtoSDtee7n7PT2qs-B7lRCmlIavMAF5iAZMO3G9KSBrrbKKbXaXeEZgHhn97Tw3LiqYdte1yF0Ktw1xCesYrWY06mwDNIzTD8R74FIDo9phCwxSZcNls0J2VsHqtye9Xc-XKSMXsQowmA_Vmv6I73Fs2Nt9doEUTnn8N2drRhIeKJmvdMPIdm3xnUX-USpvxPPsfJvRYLMQJWnyCMXYpFoHiN2ZTIzTkfR_kU7vfiBUPSpdYm8jutVlXr49HbNEs3h1kCTlxdPj2DF6_rz7a6UmL3QqrCGFM8rrYaroWKw-vMuFmoPwpvEkKGI6cLcmdRQumdsoBd-0mLmQFfAPgVpo05PUk5-2hRA2IeG2pRtFg5QWK_r0rner-n9UCP94G2ysCZntkQ_Hj-29LVPeWg8vt3ltkFutpLSCNgsrYSoVwl1XzZZbzQnnBr-4JfvPubxvWmP-VNTzjSCDpN_q0dcUHYgZBHfKtXVct5XEDy0hz9CgkvjsTIiAIOUTF5ZNLH5RYJiajiCk80Bi00jM_rtMtyrVA56E3ccItqDybEVaopiQjfk_-pP9xR_Q0ukO6WS-3rmt_ATrY3yt30cvxBsd9KaFZhJzpW42zG4kj-t7MwR2hBViLOrp-AnXiMCdOX3fN4Wul1UxSmJIXw7Abhd1FFS5VXjwY6Wg4BYxQrcKkPsQcFZgsXLZw4mRzSQ4PXgH5697f09gioT-17mG3tROYpdU0zH8ZNcLBmYLJWRgAEQqoTJ5OOM03_CPJt0ZGLmK9PgC90HmzQHVr5opz6KyPEdbWYYjPLuRoT-lj4X4bBdQnqGIY9v0rPvseZDEgcLLYpdNlAXblhHsAifaKRA3u0imHZU443YfF5n3u1dWkeTJERk5kmUROsgQwTSb1QaiTJdRKuF9RDNFk2Y9h7WAdPPuNWSnNU3Yb4LXmum9FSE5JuZtoYiv4oRT0EnhBUoHKvAmP81FVgEUHnmkR8nQY_NM-a1D1Mxd11mLbKkAPjRrwlxhCSOf9UpN-ajPvYQwJcsA87mU5fgfdTsgGP6ziqbuqqBOCxAyWBELKv-PkvegiNWtT2YO-e0BxG2n5nHHPYI8MY44OIQz9E7oBZRoIE0WxQRwkzDrbJI6QqlWi28UVjRnQf0d42IAXlU1ZXj1H2XVaGCgTWvp7ojvEoQNGIxMNXTpP_QoT8eu50cO1wYS3_c17CBbLvjLzoRXVjvK4XD9cL2EWA7PPu7mn2T6gDqc5Ed7VsFUeqhaqvuTv67lTCmFvT9liCaKkVGkslY_SkJsvIiTWGscxzDWfA5MgrmVkmeSLLp8coMNJ5V9DK3YTgsA_rX4WyzXNnYc9ZRzWhxEdfR9Po_rTRf9MQh-F_M7Fb8xSs8dPq5ngZlt5BsMJ3onKzlEGJtNCL1Y1RxXkemMn9jPVBPf_cmUNNMg=",
+       "id": "rs_0f99711fd9169ba5016b303ce8161087d1bcc277455fae9374",
+       "format": "openai-responses-v1",
+       "index": 0
+      }
+     ],
+     "phase": "final_answer",
+     "provider_metadata": {
+      "openai": {
+       "responseId": "resp_0f99711fd9169ba5016b303ce127a487d1a259396e54eb47ea",
+       "serviceTier": "default",
+       "reasoningContext": "all_turns"
+      },
+      "gateway": {
+       "routing": {
+        "originalModelId": "openai/gpt-6.2-sol",
+        "resolvedProvider": "openai",
+        "fallbacksAvailable": [
+         "azure",
+         "bedrock"
+        ],
+        "canonicalSlug": "openai/gpt-6.2-sol",
+        "finalProvider": "openai",
+        "modelAttemptCount": 1,
+        "modelAttempts": [
+         {
+          "canonicalSlug": "openai/gpt-6.2-sol",
+          "success": true,
+          "providerAttemptCount": 1,
+          "providerAttempts": [
+           {
+            "provider": "openai",
+            "credentialType": "system",
+            "success": true,
+            "startTime": 1798323425100,
+            "endTime": 1798323440267,
+            "statusCode": 200
+           }
+          ]
+         }
+        ],
+        "totalProviderAttemptCount": 1,
+        "clientSessionId": "8a55b6ea8513a40a950cb101dce66523",
+        "clientSessionIdSource": "fingerprint"
+       },
+       "cost": "0.030881",
+       "marketCost": "0.030881",
+       "surchargeCost": "0",
+       "gatewayCost": "0.030881",
+       "inferenceCost": "0.030881",
+       "inputInferenceCost": "0.017711",
+       "outputInferenceCost": "0.01317",
+       "generationId": "gen_01MAT6VKPV5GNDZTMCAF783733"
+      }
+     }
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+   }
+  ],
+  "usage": {
+   "prompt_tokens": 7085,
+   "completion_tokens": 1317,
+   "total_tokens": 8402,
+   "cost": 0.030881,
+   "is_byok": false,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "audio_tokens": 0,
+    "video_tokens": 0
+   },
+   "cost_details": {
+    "upstream_inference_cost": null,
+    "upstream_inference_prompt_cost": 0,
+    "upstream_inference_completions_cost": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 640,
+    "image_tokens": 0
+   },
+   "cache_creation_input_tokens": 7082,
+   "market_cost": 0.030881,
+   "gateway_cost": 0.030881
+  },
+  "system_fingerprint": "fp_w86yzqlgj8",
+  "service_tier": "default",
+  "generationId": "gen_01MAT6VKPV5GNDZTMCAF783733"
+ }
+}

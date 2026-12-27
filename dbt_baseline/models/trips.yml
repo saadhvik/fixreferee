@@ -1,0 +1,20 @@
+# The four kinds of test dbt ships with, as a team would write them for this table.
+# Accepted values come from TLC's published data dictionary.
+models:
+  - name: trips
+    columns:
+      - name: trip_id
+        data_tests: [unique, not_null]
+      - name: vendorid
+        data_tests:
+          - not_null
+          - accepted_values: {arguments: {values: [1, 2, 6, 7], quote: false}}
+      - name: rate_code_clean
+        data_tests:
+          - accepted_values: {arguments: {values: [1, 2, 3, 4, 5, 6, 99], quote: false}}
+      - name: total_amount
+        data_tests: [not_null]
+      - name: is_valid
+        data_tests:
+          - not_null
+          - accepted_values: {arguments: {values: [true, false], quote: false}}

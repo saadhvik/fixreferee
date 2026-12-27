@@ -1,0 +1,34 @@
+-- One output row per source row. Source columns are kept as they are.
+with raw as (
+  select * from read_parquet(getvariable('files'), filename = true, file_row_number = true)
+),
+cleaned as (
+  select *,
+    passenger_count as passenger_count_clean,
+    ratecodeid as rate_code_clean,
+    extra as extra_clean,
+    case when vendorid = 1 and mta_tax = 1.5 then 0.5 else mta_tax end as mta_tax_clean,
+    improvement_surcharge as improvement_surcharge_clean,
+    date_diff('second', lpep_pickup_datetime, lpep_dropoff_datetime) / 60.0 as trip_minutes_clean
+  from raw
+),
+parts as (
+  -- Vendor 1 already includes the state surcharge and airport fee in extra.
+  -- Trips with no payment code are not checked.
+  select *,
+    case when coalesce(payment_type, 0) = 0 then null
+      else fare_amount + extra_clean + mta_tax_clean + tip_amount + tolls_amount
+        + improvement_surcharge_clean
+        + case when vendorid = 1 then 0
+            else congestion_surcharge end
+    end as fare_parts_clean
+  from cleaned
+)
+select *,
+  (
+    coalesce(vendorid in (1, 2, 6, 7), true)
+    and coalesce(rate_code_clean in (1, 2, 3, 4, 5, 6, 99), true)
+    and coalesce(abs(improvement_surcharge_clean) in (0, case when lpep_pickup_datetime >= timestamp '2022-12-19' then 1.0 else 0.3 end), true)
+    and coalesce(abs(total_amount - fare_parts_clean) < 0.005, true)
+  ) as is_valid
+from parts

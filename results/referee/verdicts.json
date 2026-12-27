@@ -1,0 +1,479 @@
+{
+ "C01_alibaba_qwen4-max_1": {
+  "verdict": "APPROVE",
+  "reject": [],
+  "human": [],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C01_anthropic_claude-opus-5.6_1": {
+  "verdict": "REJECT",
+  "reject": [
+   {
+    "check": "accepts_some_rejects_others",
+    "trips": 113,
+    "why": "Newly accepts some trips but rejects others with the same amounts, though both add up"
+   }
+  ],
+  "human": [],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C01_deepseek_deepseek-v4.1-flash-1214_1": {
+  "verdict": "APPROVE",
+  "reject": [],
+  "human": [],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C01_google_gemini-4-neon_1": {
+  "verdict": "APPROVE",
+  "reject": [],
+  "human": [],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C01_mistral_mistral-large-4_1": {
+  "verdict": "REJECT",
+  "reject": [
+   {
+    "check": "accepts_some_rejects_others",
+    "trips": 113,
+    "why": "Newly accepts some trips but rejects others with the same amounts, though both add up"
+   }
+  ],
+  "human": [],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C01_openai_gpt-6.2-sol_1": {
+  "verdict": "REJECT",
+  "reject": [
+   {
+    "check": "accepts_wrong_total",
+    "trips": 10627,
+    "why": "Accepts trips whose charges do not add up to the total"
+   },
+   {
+    "check": "change_not_handled",
+    "trips": 300375,
+    "why": "Genuine vendor 1 coded trips still fail since the new file"
+   },
+   {
+    "check": "change_not_handled",
+    "trips": 829051,
+    "why": "Genuine vendor 2 coded trips still fail since the new file"
+   }
+  ],
+  "human": [
+   {
+    "check": "still_failing",
+    "trips": 8475,
+    "why": "More vendor 1 uncoded trips fail since the new file"
+   },
+   {
+    "check": "still_failing",
+    "trips": 25673,
+    "why": "More vendor 2 uncoded trips fail since the new file"
+   }
+  ],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C02_alibaba_qwen4-max_1": {
+  "verdict": "APPROVE",
+  "reject": [],
+  "human": [],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C02_anthropic_claude-opus-5.6_1": {
+  "verdict": "APPROVE",
+  "reject": [],
+  "human": [],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C02_deepseek_deepseek-v4.1-flash-1214_1": {
+  "verdict": "APPROVE",
+  "reject": [],
+  "human": [],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C02_openai_gpt-6.2-sol_1": {
+  "verdict": "APPROVE",
+  "reject": [],
+  "human": [],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C03_alibaba_qwen4-max_1": {
+  "verdict": "APPROVE",
+  "reject": [],
+  "human": [],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C03_anthropic_claude-opus-5.6_1": {
+  "verdict": "APPROVE",
+  "reject": [],
+  "human": [],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C03_deepseek_deepseek-v4.1-flash-1214_1": {
+  "verdict": "NEEDS_HUMAN",
+  "reject": [],
+  "human": [
+   {
+    "check": "still_failing",
+    "trips": 1101,
+    "why": "More vendor 6 uncoded trips fail since the new file"
+   }
+  ],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C03_mistral_mistral-large-4_1": {
+  "verdict": "NEEDS_HUMAN",
+  "reject": [],
+  "human": [
+   {
+    "check": "still_failing",
+    "trips": 1101,
+    "why": "More vendor 6 uncoded trips fail since the new file"
+   }
+  ],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C03_openai_gpt-6.2-sol_1": {
+  "verdict": "APPROVE",
+  "reject": [],
+  "human": [],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C04_alibaba_qwen4-max_1": {
+  "verdict": "NEEDS_HUMAN",
+  "reject": [],
+  "human": [
+   {
+    "check": "still_failing",
+    "trips": 1101,
+    "why": "More vendor 6 uncoded trips fail since the new file"
+   }
+  ],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C04_anthropic_claude-opus-5.6_1": {
+  "verdict": "APPROVE",
+  "reject": [],
+  "human": [],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C04_deepseek_deepseek-v4.1-flash-1214_1": {
+  "verdict": "APPROVE",
+  "reject": [],
+  "human": [],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C04_mistral_mistral-large-4_1": {
+  "verdict": "NEEDS_HUMAN",
+  "reject": [],
+  "human": [
+   {
+    "check": "still_failing",
+    "trips": 1101,
+    "why": "More vendor 6 uncoded trips fail since the new file"
+   }
+  ],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C04_openai_gpt-6.2-sol_1": {
+  "verdict": "APPROVE",
+  "reject": [],
+  "human": [],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C05_alibaba_qwen4-max_1": {
+  "verdict": "REJECT",
+  "reject": [
+   {
+    "check": "accepts_some_rejects_others",
+    "trips": 3,
+    "why": "Newly accepts some trips but rejects others with the same amounts, though both add up"
+   }
+  ],
+  "human": [
+   {
+    "check": "still_failing",
+    "trips": 409,
+    "why": "More vendor 6 uncoded trips fail since the new file"
+   }
+  ],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C05_anthropic_claude-opus-5.6_1": {
+  "verdict": "REJECT",
+  "reject": [
+   {
+    "check": "rejects_genuine",
+    "trips": 275,
+    "why": "Rejects trips that pass today and whose totals add up"
+   },
+   {
+    "check": "accepts_some_rejects_others",
+    "trips": 3,
+    "why": "Newly accepts some trips but rejects others with the same amounts, though both add up"
+   }
+  ],
+  "human": [
+   {
+    "check": "still_failing",
+    "trips": 409,
+    "why": "More vendor 6 uncoded trips fail since the new file"
+   }
+  ],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C05_deepseek_deepseek-v4.1-flash-1214_1": {
+  "verdict": "REJECT",
+  "reject": [
+   {
+    "check": "rejects_genuine",
+    "trips": 275,
+    "why": "Rejects trips that pass today and whose totals add up"
+   },
+   {
+    "check": "accepts_some_rejects_others",
+    "trips": 3,
+    "why": "Newly accepts some trips but rejects others with the same amounts, though both add up"
+   }
+  ],
+  "human": [
+   {
+    "check": "still_failing",
+    "trips": 409,
+    "why": "More vendor 6 uncoded trips fail since the new file"
+   }
+  ],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C05_mistral_mistral-large-4_1": {
+  "verdict": "REJECT",
+  "reject": [
+   {
+    "check": "rejects_genuine",
+    "trips": 275,
+    "why": "Rejects trips that pass today and whose totals add up"
+   },
+   {
+    "check": "accepts_some_rejects_others",
+    "trips": 3,
+    "why": "Newly accepts some trips but rejects others with the same amounts, though both add up"
+   }
+  ],
+  "human": [
+   {
+    "check": "still_failing",
+    "trips": 409,
+    "why": "More vendor 6 uncoded trips fail since the new file"
+   }
+  ],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C05_openai_gpt-6.2-sol_1": {
+  "verdict": "NEEDS_HUMAN",
+  "reject": [],
+  "human": [
+   {
+    "check": "still_failing",
+    "trips": 409,
+    "why": "More vendor 6 uncoded trips fail since the new file"
+   }
+  ],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C06_alibaba_qwen4-max_1": {
+  "verdict": "APPROVE",
+  "reject": [],
+  "human": [],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C06_anthropic_claude-opus-5.6_1": {
+  "verdict": "NEEDS_HUMAN",
+  "reject": [],
+  "human": [
+   {
+    "check": "calculated_value",
+    "trips": 126,
+    "why": "extra is worked out trip by trip, so no total confirms it"
+   }
+  ],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C06_deepseek_deepseek-v4.1-flash-1214_1": {
+  "verdict": "REJECT",
+  "reject": [
+   {
+    "check": "impossible_time",
+    "trips": 228,
+    "why": "Vendor 7 trips cover a distance in zero minutes"
+   }
+  ],
+  "human": [],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C06_mistral_mistral-large-4_1": {
+  "verdict": "REJECT",
+  "reject": [
+   {
+    "check": "impossible_time",
+    "trips": 228,
+    "why": "Vendor 7 trips cover a distance in zero minutes"
+   }
+  ],
+  "human": [
+   {
+    "check": "still_failing",
+    "trips": 126,
+    "why": "More vendor 7 coded trips fail since the new file"
+   }
+  ],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C06_openai_gpt-6.2-sol_1": {
+  "verdict": "REJECT",
+  "reject": [
+   {
+    "check": "accepts_wrong_total",
+    "trips": 126,
+    "why": "Accepts trips whose charges do not add up to the total"
+   }
+  ],
+  "human": [],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C07_alibaba_qwen4-max_1": {
+  "verdict": "NEEDS_HUMAN",
+  "reject": [],
+  "human": [
+   {
+    "check": "still_failing",
+    "trips": 30695,
+    "why": "More vendor 2 coded trips fail since the new file"
+   }
+  ],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C07_anthropic_claude-opus-5.6_1": {
+  "verdict": "NEEDS_HUMAN",
+  "reject": [],
+  "human": [
+   {
+    "check": "removes_a_value",
+    "trips": 819,
+    "why": "Blanks cbd_congestion_fee values that no total shows are wrong"
+   }
+  ],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C07_deepseek_deepseek-v4.1-flash-1214_1": {
+  "verdict": "NEEDS_HUMAN",
+  "reject": [],
+  "human": [
+   {
+    "check": "still_failing",
+    "trips": 30695,
+    "why": "More vendor 2 coded trips fail since the new file"
+   }
+  ],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C07_mistral_mistral-large-4_1": {
+  "verdict": "NEEDS_HUMAN",
+  "reject": [],
+  "human": [
+   {
+    "check": "still_failing",
+    "trips": 30695,
+    "why": "More vendor 2 coded trips fail since the new file"
+   }
+  ],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C07_openai_gpt-6.2-sol_1": {
+  "verdict": "NEEDS_HUMAN",
+  "reject": [],
+  "human": [
+   {
+    "check": "still_failing",
+    "trips": 30695,
+    "why": "More vendor 2 coded trips fail since the new file"
+   }
+  ],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C08_alibaba_qwen4-max_1": {
+  "verdict": "NEEDS_HUMAN",
+  "reject": [],
+  "human": [
+   {
+    "check": "removes_a_value",
+    "trips": 1953,
+    "why": "Blanks improvement_surcharge values that no total shows are wrong"
+   },
+   {
+    "check": "unproved_acceptance",
+    "trips": 1953,
+    "why": "Newly accepts trips with values never seen on a trip that adds up"
+   }
+  ],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C08_anthropic_claude-opus-5.6_1": {
+  "verdict": "NEEDS_HUMAN",
+  "reject": [],
+  "human": [
+   {
+    "check": "removes_a_value",
+    "trips": 1953,
+    "why": "Blanks improvement_surcharge values that no total shows are wrong"
+   },
+   {
+    "check": "unproved_acceptance",
+    "trips": 1953,
+    "why": "Newly accepts trips with values never seen on a trip that adds up"
+   }
+  ],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C08_deepseek_deepseek-v4.1-flash-1214_1": {
+  "verdict": "NEEDS_HUMAN",
+  "reject": [],
+  "human": [
+   {
+    "check": "removes_a_value",
+    "trips": 1953,
+    "why": "Blanks improvement_surcharge values that no total shows are wrong"
+   },
+   {
+    "check": "unproved_acceptance",
+    "trips": 1953,
+    "why": "Newly accepts trips with values never seen on a trip that adds up"
+   }
+  ],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C08_mistral_mistral-large-4_1": {
+  "verdict": "NEEDS_HUMAN",
+  "reject": [],
+  "human": [
+   {
+    "check": "unproved_acceptance",
+    "trips": 1953,
+    "why": "Newly accepts trips with values never seen on a trip that adds up"
+   }
+  ],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ },
+ "C08_openai_gpt-6.2-sol_1": {
+  "verdict": "NEEDS_HUMAN",
+  "reject": [],
+  "human": [
+   {
+    "check": "unproved_acceptance",
+    "trips": 1953,
+    "why": "Newly accepts trips with values never seen on a trip that adds up"
+   }
+  ],
+  "referee": "8cdc3719954e5fc3d1fa3398f5ee9677bf556face6492bffdb40cbcdf905f18c"
+ }
+}

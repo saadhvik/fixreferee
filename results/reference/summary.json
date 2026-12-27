@@ -1,0 +1,175 @@
+{
+ "changes": [
+  {
+   "change": "C01",
+   "files": [
+    "yellow_tripdata_2022-11.parquet",
+    "yellow_tripdata_2022-12.parquet",
+    "yellow_tripdata_2023-01.parquet"
+   ],
+   "source_rows": 9719032,
+   "reference_rows": 9719032,
+   "distinct_rows": 9719032,
+   "left_out": 20332,
+   "left_out_refunds": 132
+  },
+  {
+   "change": "C02",
+   "files": [
+    "green_tripdata_2022-11.parquet",
+    "green_tripdata_2022-12.parquet",
+    "green_tripdata_2023-01.parquet"
+   ],
+   "source_rows": 202963,
+   "reference_rows": 202963,
+   "distinct_rows": 202963,
+   "left_out": 6758,
+   "left_out_refunds": 22
+  },
+  {
+   "change": "C03",
+   "files": [
+    "yellow_tripdata_2023-01.parquet",
+    "yellow_tripdata_2023-02.parquet",
+    "yellow_tripdata_2023-03.parquet"
+   ],
+   "source_rows": 9384487,
+   "reference_rows": 9384487,
+   "distinct_rows": 9384487,
+   "left_out": 0,
+   "left_out_refunds": 0
+  },
+  {
+   "change": "C04",
+   "files": [
+    "yellow_tripdata_2023-01.parquet",
+    "yellow_tripdata_2023-02.parquet",
+    "yellow_tripdata_2023-03.parquet"
+   ],
+   "source_rows": 9384487,
+   "reference_rows": 9384487,
+   "distinct_rows": 9384487,
+   "left_out": 0,
+   "left_out_refunds": 0
+  },
+  {
+   "change": "C05",
+   "files": [
+    "yellow_tripdata_2023-03.parquet",
+    "yellow_tripdata_2023-04.parquet",
+    "yellow_tripdata_2023-05.parquet"
+   ],
+   "source_rows": 10205665,
+   "reference_rows": 10205665,
+   "distinct_rows": 10205665,
+   "left_out": 0,
+   "left_out_refunds": 0
+  },
+  {
+   "change": "C06",
+   "files": [
+    "yellow_tripdata_2024-10.parquet",
+    "yellow_tripdata_2024-11.parquet",
+    "yellow_tripdata_2024-12.parquet"
+   ],
+   "source_rows": 11148511,
+   "reference_rows": 11148511,
+   "distinct_rows": 11148511,
+   "left_out": 0,
+   "left_out_refunds": 0
+  },
+  {
+   "change": "C07",
+   "files": [
+    "yellow_tripdata_2024-12.parquet",
+    "yellow_tripdata_2025-01.parquet",
+    "yellow_tripdata_2025-02.parquet"
+   ],
+   "source_rows": 10721140,
+   "reference_rows": 10721140,
+   "distinct_rows": 10721140,
+   "left_out": 33679,
+   "left_out_refunds": 27289
+  },
+  {
+   "change": "C08",
+   "files": [
+    "green_tripdata_2025-01.parquet",
+    "green_tripdata_2025-02.parquet",
+    "green_tripdata_2025-03.parquet"
+   ],
+   "source_rows": 146486,
+   "reference_rows": 146486,
+   "distinct_rows": 146486,
+   "left_out": 6,
+   "left_out_refunds": 0
+  },
+  {
+   "change": "C09",
+   "files": [
+    "yellow_tripdata_2026-02.parquet",
+    "yellow_tripdata_2026-03.parquet",
+    "yellow_tripdata_2026-04.parquet"
+   ],
+   "source_rows": 11183557,
+   "reference_rows": 11183557,
+   "distinct_rows": 11183557,
+   "left_out": 1,
+   "left_out_refunds": 0
+  },
+  {
+   "change": "C10",
+   "files": [
+    "yellow_tripdata_2026-05.parquet",
+    "yellow_tripdata_2026-06.parquet"
+   ],
+   "source_rows": 7928084,
+   "reference_rows": 7928084,
+   "distinct_rows": 7928084,
+   "left_out": 0,
+   "left_out_refunds": 0
+  },
+  {
+   "change": "C11",
+   "files": [
+    "yellow_tripdata_2026-06.parquet",
+    "yellow_tripdata_2026-07.parquet"
+   ],
+   "source_rows": 7367357,
+   "reference_rows": 7367357,
+   "distinct_rows": 7367357,
+   "left_out": 0,
+   "left_out_refunds": 0
+  },
+  {
+   "change": "C12",
+   "files": [
+    "yellow_tripdata_2026-07.parquet",
+    "yellow_tripdata_2026-08.parquet",
+    "yellow_tripdata_2026-09.parquet"
+   ],
+   "source_rows": 10742869,
+   "reference_rows": 10742869,
+   "distinct_rows": 10742869,
+   "left_out": 0,
+   "left_out_refunds": 0
+  }
+ ],
+ "c02": {
+  "trips": 274404,
+  "counted_once": 274404,
+  "counted_twice": 0
+ },
+ "c07": {
+  "trips": 27080,
+  "refunds": 27080,
+  "fee_column_is_zero": 27080,
+  "original_trip_found": 23762,
+  "original_paid_fee": 23762,
+  "picked_up_4_jan": 7,
+  "picked_up_4_jan_ended_5_jan": 7,
+  "last_pickup": "2025-01-26 23:58:05",
+  "charged_trips_picked_up_4_jan": 400,
+  "charged_trips_picked_up_4_jan_ended_5_jan": 397
+ }
+}

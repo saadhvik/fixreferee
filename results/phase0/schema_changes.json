@@ -1,0 +1,412 @@
+[
+ {
+  "taxi": "yellow",
+  "month": "2022-05",
+  "previous_month": "2022-04",
+  "kind": "writer_changed",
+  "column": "*",
+  "from": "parquet-cpp-arrow version 7.0.0",
+  "to": "parquet-cpp-arrow version 8.0.0"
+ },
+ {
+  "taxi": "yellow",
+  "month": "2022-06",
+  "previous_month": "2022-05",
+  "kind": "writer_changed",
+  "column": "*",
+  "from": "parquet-cpp-arrow version 8.0.0",
+  "to": "parquet-cpp-arrow version 7.0.0"
+ },
+ {
+  "taxi": "yellow",
+  "month": "2022-10",
+  "previous_month": "2022-09",
+  "kind": "writer_changed",
+  "column": "*",
+  "from": "parquet-cpp-arrow version 7.0.0",
+  "to": "parquet-cpp-arrow version 8.0.0"
+ },
+ {
+  "taxi": "yellow",
+  "month": "2023-02",
+  "previous_month": "2023-01",
+  "kind": "retyped",
+  "column": "VendorID",
+  "from": "int64",
+  "to": "int32"
+ },
+ {
+  "taxi": "yellow",
+  "month": "2023-02",
+  "previous_month": "2023-01",
+  "kind": "retyped",
+  "column": "passenger_count",
+  "from": "double",
+  "to": "int64"
+ },
+ {
+  "taxi": "yellow",
+  "month": "2023-02",
+  "previous_month": "2023-01",
+  "kind": "retyped",
+  "column": "RatecodeID",
+  "from": "double",
+  "to": "int64"
+ },
+ {
+  "taxi": "yellow",
+  "month": "2023-02",
+  "previous_month": "2023-01",
+  "kind": "retyped",
+  "column": "store_and_fwd_flag",
+  "from": "string",
+  "to": "large_string"
+ },
+ {
+  "taxi": "yellow",
+  "month": "2023-02",
+  "previous_month": "2023-01",
+  "kind": "retyped",
+  "column": "PULocationID",
+  "from": "int64",
+  "to": "int32"
+ },
+ {
+  "taxi": "yellow",
+  "month": "2023-02",
+  "previous_month": "2023-01",
+  "kind": "retyped",
+  "column": "DOLocationID",
+  "from": "int64",
+  "to": "int32"
+ },
+ {
+  "taxi": "yellow",
+  "month": "2023-02",
+  "previous_month": "2023-01",
+  "kind": "recased",
+  "column": "Airport_fee",
+  "from": "airport_fee",
+  "to": "Airport_fee"
+ },
+ {
+  "taxi": "yellow",
+  "month": "2023-03",
+  "previous_month": "2023-02",
+  "kind": "writer_changed",
+  "column": "*",
+  "from": "parquet-cpp-arrow version 8.0.0",
+  "to": "parquet-cpp-arrow version 12.0.0"
+ },
+ {
+  "taxi": "yellow",
+  "month": "2023-07",
+  "previous_month": "2023-06",
+  "kind": "writer_changed",
+  "column": "*",
+  "from": "parquet-cpp-arrow version 12.0.0",
+  "to": "parquet-cpp-arrow version 11.0.0"
+ },
+ {
+  "taxi": "yellow",
+  "month": "2023-08",
+  "previous_month": "2023-07",
+  "kind": "writer_changed",
+  "column": "*",
+  "from": "parquet-cpp-arrow version 11.0.0",
+  "to": "parquet-cpp-arrow version 13.0.0"
+ },
+ {
+  "taxi": "yellow",
+  "month": "2023-12",
+  "previous_month": "2023-11",
+  "kind": "writer_changed",
+  "column": "*",
+  "from": "parquet-cpp-arrow version 13.0.0",
+  "to": "parquet-cpp-arrow version 14.0.2"
+ },
+ {
+  "taxi": "yellow",
+  "month": "2024-08",
+  "previous_month": "2024-07",
+  "kind": "writer_changed",
+  "column": "*",
+  "from": "parquet-cpp-arrow version 14.0.2",
+  "to": "parquet-cpp-arrow version 16.1.0"
+ },
+ {
+  "taxi": "yellow",
+  "month": "2024-11",
+  "previous_month": "2024-10",
+  "kind": "writer_changed",
+  "column": "*",
+  "from": "parquet-cpp-arrow version 16.1.0",
+  "to": "parquet-cpp-arrow version 14.0.2"
+ },
+ {
+  "taxi": "yellow",
+  "month": "2025-01",
+  "previous_month": "2024-12",
+  "kind": "added",
+  "column": "cbd_congestion_fee",
+  "to": "double"
+ },
+ {
+  "taxi": "yellow",
+  "month": "2025-01",
+  "previous_month": "2024-12",
+  "kind": "writer_changed",
+  "column": "*",
+  "from": "parquet-cpp-arrow version 14.0.2",
+  "to": "parquet-cpp-arrow version 16.1.0"
+ },
+ {
+  "taxi": "yellow",
+  "month": "2026-04",
+  "previous_month": "2026-03",
+  "kind": "writer_changed",
+  "column": "*",
+  "from": "parquet-cpp-arrow version 16.1.0",
+  "to": "parquet-cpp-arrow version 24.0.0"
+ },
+ {
+  "taxi": "yellow",
+  "month": "2026-05",
+  "previous_month": "2026-04",
+  "kind": "writer_changed",
+  "column": "*",
+  "from": "parquet-cpp-arrow version 24.0.0",
+  "to": "parquet-cpp-arrow version 16.1.0"
+ },
+ {
+  "taxi": "yellow",
+  "month": "2026-06",
+  "previous_month": "2026-05",
+  "kind": "added",
+  "column": "request_source",
+  "to": "large_string"
+ },
+ {
+  "taxi": "yellow",
+  "month": "2026-06",
+  "previous_month": "2026-05",
+  "kind": "writer_changed",
+  "column": "*",
+  "from": "parquet-cpp-arrow version 16.1.0",
+  "to": "parquet-cpp-arrow version 21.0.0"
+ },
+ {
+  "taxi": "yellow",
+  "month": "2026-10",
+  "previous_month": "2026-09",
+  "kind": "writer_changed",
+  "column": "*",
+  "from": "parquet-cpp-arrow version 21.0.0",
+  "to": "parquet-cpp-arrow version 19.0.1"
+ },
+ {
+  "taxi": "green",
+  "month": "2022-05",
+  "previous_month": "2022-04",
+  "kind": "writer_changed",
+  "column": "*",
+  "from": "parquet-cpp-arrow version 7.0.0",
+  "to": "parquet-cpp-arrow version 8.0.0"
+ },
+ {
+  "taxi": "green",
+  "month": "2022-06",
+  "previous_month": "2022-05",
+  "kind": "writer_changed",
+  "column": "*",
+  "from": "parquet-cpp-arrow version 8.0.0",
+  "to": "parquet-cpp-arrow version 7.0.0"
+ },
+ {
+  "taxi": "green",
+  "month": "2022-10",
+  "previous_month": "2022-09",
+  "kind": "writer_changed",
+  "column": "*",
+  "from": "parquet-cpp-arrow version 7.0.0",
+  "to": "parquet-cpp-arrow version 8.0.0"
+ },
+ {
+  "taxi": "green",
+  "month": "2023-02",
+  "previous_month": "2023-01",
+  "kind": "retyped",
+  "column": "VendorID",
+  "from": "int64",
+  "to": "int32"
+ },
+ {
+  "taxi": "green",
+  "month": "2023-02",
+  "previous_month": "2023-01",
+  "kind": "retyped",
+  "column": "store_and_fwd_flag",
+  "from": "string",
+  "to": "large_string"
+ },
+ {
+  "taxi": "green",
+  "month": "2023-02",
+  "previous_month": "2023-01",
+  "kind": "retyped",
+  "column": "RatecodeID",
+  "from": "double",
+  "to": "int64"
+ },
+ {
+  "taxi": "green",
+  "month": "2023-02",
+  "previous_month": "2023-01",
+  "kind": "retyped",
+  "column": "PULocationID",
+  "from": "int64",
+  "to": "int32"
+ },
+ {
+  "taxi": "green",
+  "month": "2023-02",
+  "previous_month": "2023-01",
+  "kind": "retyped",
+  "column": "DOLocationID",
+  "from": "int64",
+  "to": "int32"
+ },
+ {
+  "taxi": "green",
+  "month": "2023-02",
+  "previous_month": "2023-01",
+  "kind": "retyped",
+  "column": "passenger_count",
+  "from": "double",
+  "to": "int64"
+ },
+ {
+  "taxi": "green",
+  "month": "2023-02",
+  "previous_month": "2023-01",
+  "kind": "retyped",
+  "column": "ehail_fee",
+  "from": "null",
+  "to": "double"
+ },
+ {
+  "taxi": "green",
+  "month": "2023-02",
+  "previous_month": "2023-01",
+  "kind": "retyped",
+  "column": "payment_type",
+  "from": "double",
+  "to": "int64"
+ },
+ {
+  "taxi": "green",
+  "month": "2023-02",
+  "previous_month": "2023-01",
+  "kind": "retyped",
+  "column": "trip_type",
+  "from": "double",
+  "to": "int64"
+ },
+ {
+  "taxi": "green",
+  "month": "2023-03",
+  "previous_month": "2023-02",
+  "kind": "writer_changed",
+  "column": "*",
+  "from": "parquet-cpp-arrow version 8.0.0",
+  "to": "parquet-cpp-arrow version 12.0.0"
+ },
+ {
+  "taxi": "green",
+  "month": "2023-07",
+  "previous_month": "2023-06",
+  "kind": "writer_changed",
+  "column": "*",
+  "from": "parquet-cpp-arrow version 12.0.0",
+  "to": "parquet-cpp-arrow version 11.0.0"
+ },
+ {
+  "taxi": "green",
+  "month": "2023-08",
+  "previous_month": "2023-07",
+  "kind": "writer_changed",
+  "column": "*",
+  "from": "parquet-cpp-arrow version 11.0.0",
+  "to": "parquet-cpp-arrow version 13.0.0"
+ },
+ {
+  "taxi": "green",
+  "month": "2023-12",
+  "previous_month": "2023-11",
+  "kind": "writer_changed",
+  "column": "*",
+  "from": "parquet-cpp-arrow version 13.0.0",
+  "to": "parquet-cpp-arrow version 14.0.2"
+ },
+ {
+  "taxi": "green",
+  "month": "2024-08",
+  "previous_month": "2024-07",
+  "kind": "writer_changed",
+  "column": "*",
+  "from": "parquet-cpp-arrow version 14.0.2",
+  "to": "parquet-cpp-arrow version 16.1.0"
+ },
+ {
+  "taxi": "green",
+  "month": "2024-11",
+  "previous_month": "2024-10",
+  "kind": "writer_changed",
+  "column": "*",
+  "from": "parquet-cpp-arrow version 16.1.0",
+  "to": "parquet-cpp-arrow version 14.0.2"
+ },
+ {
+  "taxi": "green",
+  "month": "2025-01",
+  "previous_month": "2024-12",
+  "kind": "added",
+  "column": "cbd_congestion_fee",
+  "to": "double"
+ },
+ {
+  "taxi": "green",
+  "month": "2025-01",
+  "previous_month": "2024-12",
+  "kind": "writer_changed",
+  "column": "*",
+  "from": "parquet-cpp-arrow version 14.0.2",
+  "to": "parquet-cpp-arrow version 16.1.0"
+ },
+ {
+  "taxi": "green",
+  "month": "2026-06",
+  "previous_month": "2026-05",
+  "kind": "added",
+  "column": "request_source",
+  "to": "large_string"
+ },
+ {
+  "taxi": "green",
+  "month": "2026-06",
+  "previous_month": "2026-05",
+  "kind": "writer_changed",
+  "column": "*",
+  "from": "parquet-cpp-arrow version 16.1.0",
+  "to": "parquet-cpp-arrow version 21.0.0"
+ },
+ {
+  "taxi": "green",
+  "month": "2026-10",
+  "previous_month": "2026-09",
+  "kind": "writer_changed",
+  "column": "*",
+  "from": "parquet-cpp-arrow version 21.0.0",
+  "to": "parquet-cpp-arrow version 19.0.1"
+ }
+]
