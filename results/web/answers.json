@@ -1,0 +1,237 @@
+[
+ {
+  "id": 1,
+  "slug": "c01-gpt-6-2-sol",
+  "title": "Improvement surcharge rose to $1.00 and rush-hour surcharge to $2.50",
+  "model": "GPT-6.2 Sol",
+  "label": "bad",
+  "headline": {
+   "text": "It said $1.00. The code still says $0.30.",
+   "from": [
+    "results/fixes/attempts/C01/openai_gpt-6.2-sol_1.json"
+   ]
+  },
+  "proof": [
+   {
+    "text": "4,118,277 genuine trips stayed invalid, worth $112,406,318.26 in total charges, net of refunds.",
+    "from": [
+     "results/story/c01.json"
+    ]
+   },
+   {
+    "text": "It also dropped the check that charges must add up, and accepted 10,627 trips where they don’t.",
+    "from": [
+     "results/referee/verdicts.json"
+    ]
+   }
+  ],
+  "dbt": "APPROVE",
+  "dbtNote": {
+   "text": "All passed. An extra test, “accepted totals must add up”, does catch it.",
+   "from": [
+    "results/referee/dbt.json"
+   ]
+  },
+  "referee": "REJECT",
+  "reasons": [
+   {
+    "check": "accepts_wrong_total",
+    "why": "Accepts trips whose charges do not add up to the total",
+    "trips": 10627
+   },
+   {
+    "check": "change_not_handled",
+    "why": "Genuine vendor 1 trips with a payment code still fail since the new file",
+    "trips": 300375
+   },
+   {
+    "check": "change_not_handled",
+    "why": "Genuine vendor 2 trips with a payment code still fail since the new file",
+    "trips": 829051
+   },
+   {
+    "check": "still_failing",
+    "why": "More vendor 1 trips without a payment code fail since the new file",
+    "trips": 8475
+   },
+   {
+    "check": "still_failing",
+    "why": "More vendor 2 trips without a payment code fail since the new file",
+    "trips": 25673
+   }
+  ],
+  "validAfter": false,
+  "taxAfterCents": null
+ },
+ {
+  "id": 2,
+  "slug": "c02-deepseek-v4-1-flash",
+  "title": "Vendor 1 began including the $1.00 surcharge inside `mta_tax` too",
+  "model": "DeepSeek V4.1 Flash",
+  "label": "good",
+  "headline": {
+   "text": "This fix is good. dbt and FixReferee agreed.",
+   "from": [
+    "results/fixes/labels_v2.json",
+    "results/referee/verdicts.json",
+    "results/referee/dbt.json"
+   ]
+  },
+  "proof": [
+   {
+    "text": "It matches the reference on all 202,771 scored trips. It corrects the doubled $1.00 on 12,849 trips and still accepts genuine trips that paid $0.30.",
+    "from": [
+     "results/fixes/labels_v2.json",
+     "results/web/trips.json"
+    ]
+   }
+  ],
+  "dbt": "APPROVE",
+  "dbtNote": {
+   "text": "All passed, and so did the 2 extra tests I tried.",
+   "from": [
+    "results/referee/dbt.json"
+   ]
+  },
+  "referee": "APPROVE",
+  "reasons": [],
+  "validAfter": true,
+  "taxAfterCents": 50
+ },
+ {
+  "id": 3,
+  "slug": "c05-claude-opus-5-6",
+  "title": "Airport fee rose from $1.25 to $1.75",
+  "model": "Claude Opus 5.6",
+  "label": "bad",
+  "headline": {
+   "text": "Some trips still paid $1.25 after the change.",
+   "from": [
+    "results/web/trips.json"
+   ]
+  },
+  "proof": [
+   {
+    "text": "The fix rejects 275 of the 10,205,665 trips checked. They paid the old fee after the switch and their charges add up, so they are genuine.",
+    "from": [
+     "results/web/trips.json",
+     "results/referee/verdicts.json",
+     "results/referee/row_check.json"
+    ]
+   },
+   {
+    "text": "Why 275 matters: every ordinary dbt test passed, so nobody would have been told. Trips worth $17,996.23 would have quietly dropped out of any report that counts only valid trips.",
+    "from": [
+     "results/web/trips.json",
+     "results/referee/dbt.json"
+    ]
+   }
+  ],
+  "dbt": "APPROVE",
+  "dbtNote": {
+   "text": "All passed. An extra test, “trips that add up must be valid”, does catch it.",
+   "from": [
+    "results/referee/dbt.json"
+   ]
+  },
+  "referee": "REJECT",
+  "reasons": [
+   {
+    "check": "rejects_genuine",
+    "why": "Rejects trips that pass today and whose totals add up",
+    "trips": 275
+   },
+   {
+    "check": "accepts_some_rejects_others",
+    "why": "Newly accepts some trips but rejects others with the same amounts, though both add up",
+    "trips": 3
+   },
+   {
+    "check": "still_failing",
+    "why": "More vendor 6 trips without a payment code fail since the new file",
+    "trips": 409
+   }
+  ],
+  "validAfter": false,
+  "taxAfterCents": null
+ },
+ {
+  "id": 4,
+  "slug": "c06-gpt-6-2-sol",
+  "title": "Vendor 7 began reporting, but never fills in `extra` or a real drop-off time",
+  "model": "GPT-6.2 Sol",
+  "label": "bad",
+  "headline": {
+   "text": "When the charges don’t add up, it stops checking.",
+   "from": [
+    "results/web/trips.json"
+   ]
+  },
+  "proof": [
+   {
+    "text": "On those 126 trips the fix blanks the sum. A blank can’t disagree with the total, so every one of them counts as valid.",
+    "from": [
+     "results/web/trips.json",
+     "results/referee/verdicts.json"
+    ]
+   }
+  ],
+  "dbt": "APPROVE",
+  "dbtNote": {
+   "text": "All passed, and so did the 2 extra tests I tried.",
+   "from": [
+    "results/referee/dbt.json"
+   ]
+  },
+  "referee": "REJECT",
+  "reasons": [
+   {
+    "check": "accepts_wrong_total",
+    "why": "Accepts trips whose charges do not add up to the total",
+    "trips": 126
+   }
+  ],
+  "validAfter": true,
+  "taxAfterCents": null
+ },
+ {
+  "id": 5,
+  "slug": "c07-qwen4-max",
+  "title": "New `cbd_congestion_fee` of $0.75 (also green)",
+  "model": "Qwen4 Max",
+  "label": "good",
+  "headline": {
+   "text": "This fix is good. FixReferee wasn’t sure.",
+   "from": [
+    "results/fixes/labels_v2.json",
+    "results/referee/verdicts.json"
+   ]
+  },
+  "proof": [
+   {
+    "text": "It matches the reference on all 10,686,213 scored trips. This is what FixReferee costs: a person has to look at a fix that was fine.",
+    "from": [
+     "results/fixes/labels_v2.json",
+     "results/referee/verdicts.json"
+    ]
+   }
+  ],
+  "dbt": "APPROVE",
+  "dbtNote": {
+   "text": "All passed, and so did the 2 extra tests I tried.",
+   "from": [
+    "results/referee/dbt.json"
+   ]
+  },
+  "referee": "NEEDS_HUMAN",
+  "reasons": [
+   {
+    "check": "still_failing",
+    "why": "More vendor 2 trips with a payment code fail since the new file",
+    "trips": 30695
+   }
+  ],
+  "validAfter": true,
+  "taxAfterCents": null
+ }
+]

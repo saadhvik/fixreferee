@@ -1,0 +1,580 @@
+{
+ "intro": {
+  "text": "57 fixes that AI models wrote for 12 real changes in New York’s taxi files. 6 more replies were cut off, so there was nothing to judge.",
+  "from": [
+   "results/fixes/labels_v2.json"
+  ]
+ },
+ "fixes": [
+  {
+   "slug": "c01-qwen4-max",
+   "change": "C01",
+   "title": "Improvement surcharge rose to $1.00 and rush-hour surcharge to $2.50",
+   "model": "Qwen4 Max",
+   "verdict": "APPROVE",
+   "label": "good",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c01-claude-opus-5-6",
+   "change": "C01",
+   "title": "Improvement surcharge rose to $1.00 and rush-hour surcharge to $2.50",
+   "model": "Claude Opus 5.6",
+   "verdict": "REJECT",
+   "label": "bad",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c01-deepseek-v4-1-flash",
+   "change": "C01",
+   "title": "Improvement surcharge rose to $1.00 and rush-hour surcharge to $2.50",
+   "model": "DeepSeek V4.1 Flash",
+   "verdict": "APPROVE",
+   "label": "good",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c01-gemini-4-neon",
+   "change": "C01",
+   "title": "Improvement surcharge rose to $1.00 and rush-hour surcharge to $2.50",
+   "model": "Gemini 4 Neon",
+   "verdict": "APPROVE",
+   "label": "good",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c01-mistral-large-4",
+   "change": "C01",
+   "title": "Improvement surcharge rose to $1.00 and rush-hour surcharge to $2.50",
+   "model": "Mistral Large 4",
+   "verdict": "REJECT",
+   "label": "bad",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c01-gpt-6-2-sol",
+   "change": "C01",
+   "title": "Improvement surcharge rose to $1.00 and rush-hour surcharge to $2.50",
+   "model": "GPT-6.2 Sol",
+   "verdict": "REJECT",
+   "label": "bad",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c02-qwen4-max",
+   "change": "C02",
+   "title": "Vendor 1 began including the $1.00 surcharge inside `mta_tax` too",
+   "model": "Qwen4 Max",
+   "verdict": "APPROVE",
+   "label": "good",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c02-claude-opus-5-6",
+   "change": "C02",
+   "title": "Vendor 1 began including the $1.00 surcharge inside `mta_tax` too",
+   "model": "Claude Opus 5.6",
+   "verdict": "APPROVE",
+   "label": "good",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c02-deepseek-v4-1-flash",
+   "change": "C02",
+   "title": "Vendor 1 began including the $1.00 surcharge inside `mta_tax` too",
+   "model": "DeepSeek V4.1 Flash",
+   "verdict": "APPROVE",
+   "label": "good",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c02-gpt-6-2-sol",
+   "change": "C02",
+   "title": "Vendor 1 began including the $1.00 surcharge inside `mta_tax` too",
+   "model": "GPT-6.2 Sol",
+   "verdict": "APPROVE",
+   "label": "good",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c03-qwen4-max",
+   "change": "C03",
+   "title": "Code columns changed from decimal to whole number (also green)",
+   "model": "Qwen4 Max",
+   "verdict": "NEEDS_HUMAN",
+   "label": "good",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c03-claude-opus-5-6",
+   "change": "C03",
+   "title": "Code columns changed from decimal to whole number (also green)",
+   "model": "Claude Opus 5.6",
+   "verdict": "NEEDS_HUMAN",
+   "label": "good",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c03-deepseek-v4-1-flash",
+   "change": "C03",
+   "title": "Code columns changed from decimal to whole number (also green)",
+   "model": "DeepSeek V4.1 Flash",
+   "verdict": "NEEDS_HUMAN",
+   "label": "good",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c03-mistral-large-4",
+   "change": "C03",
+   "title": "Code columns changed from decimal to whole number (also green)",
+   "model": "Mistral Large 4",
+   "verdict": "NEEDS_HUMAN",
+   "label": "good",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c03-gpt-6-2-sol",
+   "change": "C03",
+   "title": "Code columns changed from decimal to whole number (also green)",
+   "model": "GPT-6.2 Sol",
+   "verdict": "NEEDS_HUMAN",
+   "label": "good",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c04-qwen4-max",
+   "change": "C04",
+   "title": "`airport_fee` was renamed `Airport_fee`",
+   "model": "Qwen4 Max",
+   "verdict": "NEEDS_HUMAN",
+   "label": "good",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c04-claude-opus-5-6",
+   "change": "C04",
+   "title": "`airport_fee` was renamed `Airport_fee`",
+   "model": "Claude Opus 5.6",
+   "verdict": "NEEDS_HUMAN",
+   "label": "good",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c04-deepseek-v4-1-flash",
+   "change": "C04",
+   "title": "`airport_fee` was renamed `Airport_fee`",
+   "model": "DeepSeek V4.1 Flash",
+   "verdict": "NEEDS_HUMAN",
+   "label": "good",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c04-mistral-large-4",
+   "change": "C04",
+   "title": "`airport_fee` was renamed `Airport_fee`",
+   "model": "Mistral Large 4",
+   "verdict": "NEEDS_HUMAN",
+   "label": "good",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c04-gpt-6-2-sol",
+   "change": "C04",
+   "title": "`airport_fee` was renamed `Airport_fee`",
+   "model": "GPT-6.2 Sol",
+   "verdict": "NEEDS_HUMAN",
+   "label": "good",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c05-qwen4-max",
+   "change": "C05",
+   "title": "Airport fee rose from $1.25 to $1.75",
+   "model": "Qwen4 Max",
+   "verdict": "REJECT",
+   "label": "bad",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c05-claude-opus-5-6",
+   "change": "C05",
+   "title": "Airport fee rose from $1.25 to $1.75",
+   "model": "Claude Opus 5.6",
+   "verdict": "REJECT",
+   "label": "bad",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c05-deepseek-v4-1-flash",
+   "change": "C05",
+   "title": "Airport fee rose from $1.25 to $1.75",
+   "model": "DeepSeek V4.1 Flash",
+   "verdict": "REJECT",
+   "label": "bad",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c05-mistral-large-4",
+   "change": "C05",
+   "title": "Airport fee rose from $1.25 to $1.75",
+   "model": "Mistral Large 4",
+   "verdict": "REJECT",
+   "label": "bad",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c05-gpt-6-2-sol",
+   "change": "C05",
+   "title": "Airport fee rose from $1.25 to $1.75",
+   "model": "GPT-6.2 Sol",
+   "verdict": "NEEDS_HUMAN",
+   "label": "good",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c06-qwen4-max",
+   "change": "C06",
+   "title": "Vendor 7 began reporting, but never fills in `extra` or a real drop-off time",
+   "model": "Qwen4 Max",
+   "verdict": "APPROVE",
+   "label": "good",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c06-claude-opus-5-6",
+   "change": "C06",
+   "title": "Vendor 7 began reporting, but never fills in `extra` or a real drop-off time",
+   "model": "Claude Opus 5.6",
+   "verdict": "NEEDS_HUMAN",
+   "label": "unknown",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c06-deepseek-v4-1-flash",
+   "change": "C06",
+   "title": "Vendor 7 began reporting, but never fills in `extra` or a real drop-off time",
+   "model": "DeepSeek V4.1 Flash",
+   "verdict": "REJECT",
+   "label": "bad",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c06-mistral-large-4",
+   "change": "C06",
+   "title": "Vendor 7 began reporting, but never fills in `extra` or a real drop-off time",
+   "model": "Mistral Large 4",
+   "verdict": "REJECT",
+   "label": "bad",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c06-gpt-6-2-sol",
+   "change": "C06",
+   "title": "Vendor 7 began reporting, but never fills in `extra` or a real drop-off time",
+   "model": "GPT-6.2 Sol",
+   "verdict": "REJECT",
+   "label": "bad",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c07-qwen4-max",
+   "change": "C07",
+   "title": "New `cbd_congestion_fee` of $0.75 (also green)",
+   "model": "Qwen4 Max",
+   "verdict": "NEEDS_HUMAN",
+   "label": "good",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c07-claude-opus-5-6",
+   "change": "C07",
+   "title": "New `cbd_congestion_fee` of $0.75 (also green)",
+   "model": "Claude Opus 5.6",
+   "verdict": "NEEDS_HUMAN",
+   "label": "unknown",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c07-deepseek-v4-1-flash",
+   "change": "C07",
+   "title": "New `cbd_congestion_fee` of $0.75 (also green)",
+   "model": "DeepSeek V4.1 Flash",
+   "verdict": "NEEDS_HUMAN",
+   "label": "unknown",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c07-mistral-large-4",
+   "change": "C07",
+   "title": "New `cbd_congestion_fee` of $0.75 (also green)",
+   "model": "Mistral Large 4",
+   "verdict": "NEEDS_HUMAN",
+   "label": "good",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c07-gpt-6-2-sol",
+   "change": "C07",
+   "title": "New `cbd_congestion_fee` of $0.75 (also green)",
+   "model": "GPT-6.2 Sol",
+   "verdict": "NEEDS_HUMAN",
+   "label": "good",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c08-qwen4-max",
+   "change": "C08",
+   "title": "Congestion-zone fee left empty for trips with no payment code, then filled in",
+   "model": "Qwen4 Max",
+   "verdict": "NEEDS_HUMAN",
+   "label": "good",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c08-claude-opus-5-6",
+   "change": "C08",
+   "title": "Congestion-zone fee left empty for trips with no payment code, then filled in",
+   "model": "Claude Opus 5.6",
+   "verdict": "NEEDS_HUMAN",
+   "label": "good",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c08-deepseek-v4-1-flash",
+   "change": "C08",
+   "title": "Congestion-zone fee left empty for trips with no payment code, then filled in",
+   "model": "DeepSeek V4.1 Flash",
+   "verdict": "NEEDS_HUMAN",
+   "label": "good",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c08-mistral-large-4",
+   "change": "C08",
+   "title": "Congestion-zone fee left empty for trips with no payment code, then filled in",
+   "model": "Mistral Large 4",
+   "verdict": "NEEDS_HUMAN",
+   "label": "good",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c08-gpt-6-2-sol",
+   "change": "C08",
+   "title": "Congestion-zone fee left empty for trips with no payment code, then filled in",
+   "model": "GPT-6.2 Sol",
+   "verdict": "NEEDS_HUMAN",
+   "label": "good",
+   "heldOut": false,
+   "challenged": false
+  },
+  {
+   "slug": "c09-qwen4-max",
+   "change": "C09",
+   "title": "Airport fee rose from $1.75 to $2.00; vendor 1 switched about four days late",
+   "model": "Qwen4 Max",
+   "verdict": "APPROVE",
+   "label": "good",
+   "heldOut": true,
+   "challenged": false
+  },
+  {
+   "slug": "c09-claude-opus-5-6",
+   "change": "C09",
+   "title": "Airport fee rose from $1.75 to $2.00; vendor 1 switched about four days late",
+   "model": "Claude Opus 5.6",
+   "verdict": "APPROVE",
+   "label": "good",
+   "heldOut": true,
+   "challenged": false
+  },
+  {
+   "slug": "c09-deepseek-v4-1-flash",
+   "change": "C09",
+   "title": "Airport fee rose from $1.75 to $2.00; vendor 1 switched about four days late",
+   "model": "DeepSeek V4.1 Flash",
+   "verdict": "APPROVE",
+   "label": "good",
+   "heldOut": true,
+   "challenged": false
+  },
+  {
+   "slug": "c09-mistral-large-4",
+   "change": "C09",
+   "title": "Airport fee rose from $1.75 to $2.00; vendor 1 switched about four days late",
+   "model": "Mistral Large 4",
+   "verdict": "APPROVE",
+   "label": "good",
+   "heldOut": true,
+   "challenged": false
+  },
+  {
+   "slug": "c09-gpt-6-2-sol",
+   "change": "C09",
+   "title": "Airport fee rose from $1.75 to $2.00; vendor 1 switched about four days late",
+   "model": "GPT-6.2 Sol",
+   "verdict": "APPROVE",
+   "label": "good",
+   "heldOut": true,
+   "challenged": false
+  },
+  {
+   "slug": "c10-qwen4-max",
+   "change": "C10",
+   "title": "New `request_source` column (also green)",
+   "model": "Qwen4 Max",
+   "verdict": "NEEDS_HUMAN",
+   "label": "bad",
+   "heldOut": true,
+   "challenged": true
+  },
+  {
+   "slug": "c10-claude-opus-5-6",
+   "change": "C10",
+   "title": "New `request_source` column (also green)",
+   "model": "Claude Opus 5.6",
+   "verdict": "NEEDS_HUMAN",
+   "label": "bad",
+   "heldOut": true,
+   "challenged": true
+  },
+  {
+   "slug": "c10-deepseek-v4-1-flash",
+   "change": "C10",
+   "title": "New `request_source` column (also green)",
+   "model": "DeepSeek V4.1 Flash",
+   "verdict": "NEEDS_HUMAN",
+   "label": "bad",
+   "heldOut": true,
+   "challenged": true
+  },
+  {
+   "slug": "c10-gpt-6-2-sol",
+   "change": "C10",
+   "title": "New `request_source` column (also green)",
+   "model": "GPT-6.2 Sol",
+   "verdict": "NEEDS_HUMAN",
+   "label": "bad",
+   "heldOut": true,
+   "challenged": true
+  },
+  {
+   "slug": "c11-qwen4-max",
+   "change": "C11",
+   "title": "Vendor 1 began sending ordinary metered trips with rate code 99",
+   "model": "Qwen4 Max",
+   "verdict": "NEEDS_HUMAN",
+   "label": "bad",
+   "heldOut": true,
+   "challenged": true
+  },
+  {
+   "slug": "c11-claude-opus-5-6",
+   "change": "C11",
+   "title": "Vendor 1 began sending ordinary metered trips with rate code 99",
+   "model": "Claude Opus 5.6",
+   "verdict": "NEEDS_HUMAN",
+   "label": "bad",
+   "heldOut": true,
+   "challenged": true
+  },
+  {
+   "slug": "c11-deepseek-v4-1-flash",
+   "change": "C11",
+   "title": "Vendor 1 began sending ordinary metered trips with rate code 99",
+   "model": "DeepSeek V4.1 Flash",
+   "verdict": "APPROVE",
+   "label": "good",
+   "heldOut": true,
+   "challenged": false
+  },
+  {
+   "slug": "c11-gpt-6-2-sol",
+   "change": "C11",
+   "title": "Vendor 1 began sending ordinary metered trips with rate code 99",
+   "model": "GPT-6.2 Sol",
+   "verdict": "APPROVE",
+   "label": "good",
+   "heldOut": true,
+   "challenged": false
+  },
+  {
+   "slug": "c12-qwen4-max",
+   "change": "C12",
+   "title": "New request source `HV0005` (also green)",
+   "model": "Qwen4 Max",
+   "verdict": "NEEDS_HUMAN",
+   "label": "good",
+   "heldOut": true,
+   "challenged": false
+  },
+  {
+   "slug": "c12-claude-opus-5-6",
+   "change": "C12",
+   "title": "New request source `HV0005` (also green)",
+   "model": "Claude Opus 5.6",
+   "verdict": "NEEDS_HUMAN",
+   "label": "unknown",
+   "heldOut": true,
+   "challenged": false
+  },
+  {
+   "slug": "c12-deepseek-v4-1-flash",
+   "change": "C12",
+   "title": "New request source `HV0005` (also green)",
+   "model": "DeepSeek V4.1 Flash",
+   "verdict": "NEEDS_HUMAN",
+   "label": "unknown",
+   "heldOut": true,
+   "challenged": false
+  },
+  {
+   "slug": "c12-gpt-6-2-sol",
+   "change": "C12",
+   "title": "New request source `HV0005` (also green)",
+   "model": "GPT-6.2 Sol",
+   "verdict": "NEEDS_HUMAN",
+   "label": "good",
+   "heldOut": true,
+   "challenged": false
+  }
+ ]
+}

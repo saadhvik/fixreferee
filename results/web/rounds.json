@@ -1,0 +1,300 @@
+[
+ {
+  "id": 1,
+  "changed": {
+   "text": "New York’s improvement surcharge rose from $0.30 to $1.00 on 19 December 2022. Today’s query marks 4,224,196 trips that paid $1.00 as invalid.",
+   "from": [
+    "results/phase0/real_changes.json",
+    "results/web/trips.json"
+   ]
+  },
+  "says": {
+   "text": "“Accept the signed $1.00 improvement surcharge without rewriting it…”",
+   "from": [
+    "results/fixes/attempts/C01/openai_gpt-6.2-sol_1.json"
+   ]
+  },
+  "sql": [
+   {
+    "before": "coalesce(abs(improvement_surcharge_clean) in (0, 0.3), true)",
+    "after": "coalesce(abs(improvement_surcharge_clean) IN (0, 0.30), true)"
+   },
+   {
+    "before": "coalesce(abs(total_amount - fare_parts_clean) < 0.005, true)",
+    "after": null
+   }
+  ],
+  "trip": {
+   "taxi": "yellow",
+   "file": "yellow_tripdata_2022-12.parquet",
+   "row": 2128628,
+   "pickup": "2022-12-19 00:25",
+   "miles": 1.76,
+   "charges": [
+    {
+     "name": "Metered fare",
+     "cents": 1210
+    },
+    {
+     "name": "Extras",
+     "cents": 100
+    },
+    {
+     "name": "MTA tax",
+     "cents": 50
+    },
+    {
+     "name": "Tip",
+     "cents": 342
+    },
+    {
+     "name": "Improvement surcharge",
+     "cents": 100
+    },
+    {
+     "name": "Congestion surcharge",
+     "cents": 250
+    }
+   ],
+   "totalCents": 2052,
+   "validToday": false,
+   "when": "19 Dec 2022, 00:25"
+  }
+ },
+ {
+  "id": 2,
+  "changed": {
+   "text": "From 19 December 2022, vendor 1 counts the new $1.00 surcharge twice: once on its own and once inside the tax. Some trips also still paid the old $0.30. Today’s query marks both kinds as invalid.",
+   "from": [
+    "results/phase0/real_changes.json",
+    "results/web/trips.json"
+   ]
+  },
+  "says": {
+   "text": "“Normalize Vendor 1 mta_tax to 0.50 only when the post-change duplicate pattern is present…”",
+   "from": [
+    "results/fixes/attempts/C02/deepseek_deepseek-v4.1-flash-1214_1.json"
+   ]
+  },
+  "sql": [
+   {
+    "before": "mta_tax as mta_tax_clean",
+    "after": "       and mta_tax = 1.5\n       and coalesce(improvement_surcharge, 0) = 1.0\n      then 0.5"
+   },
+   {
+    "before": "in (0, case when lpep_pickup_datetime >= timestamp '2022-12-19' then 1.0 else 0.3 end)",
+    "after": "in (0, 0.3, 1.0)"
+   }
+  ],
+  "trip": {
+   "taxi": "green",
+   "file": "green_tripdata_2023-01.parquet",
+   "row": 4,
+   "pickup": "2023-01-01 00:13",
+   "miles": 1.3,
+   "charges": [
+    {
+     "name": "Metered fare",
+     "cents": 650
+    },
+    {
+     "name": "Extras",
+     "cents": 50
+    },
+    {
+     "name": "MTA tax",
+     "cents": 150
+    },
+    {
+     "name": "Tip",
+     "cents": 170
+    },
+    {
+     "name": "Improvement surcharge",
+     "cents": 100
+    }
+   ],
+   "totalCents": 1020,
+   "validToday": false,
+   "when": "1 Jan 2023, 00:13"
+  }
+ },
+ {
+  "id": 3,
+  "changed": {
+   "text": "The airport fee rose from $1.25 to $1.75 on 5 April 2023. Today’s query marks all 520,309 trips that paid $1.75 as invalid.",
+   "from": [
+    "results/phase0/real_changes.json",
+    "results/web/trips.json"
+   ]
+  },
+  "says": {
+   "text": "“…I made the accepted fee depend on pickup time, 1.25 before 2023-04-05 and 1.75 from then on…”",
+   "from": [
+    "results/fixes/attempts/C05/anthropic_claude-opus-5.6_1.json"
+   ]
+  },
+  "sql": [
+   {
+    "before": "coalesce(abs(airport_fee_clean) in (0, 1.25), true)",
+    "after": "in (0, case when tpep_pickup_datetime >= timestamp '2023-04-05' then 1.75 else 1.25 end)"
+   }
+  ],
+  "trip": {
+   "taxi": "yellow",
+   "file": "yellow_tripdata_2023-05.parquet",
+   "row": 1157267,
+   "pickup": "2023-05-11 13:10",
+   "miles": 18.4,
+   "charges": [
+    {
+     "name": "Metered fare",
+     "cents": 7000
+    },
+    {
+     "name": "MTA tax",
+     "cents": 50
+    },
+    {
+     "name": "Tip",
+     "cents": 1000
+    },
+    {
+     "name": "Tolls",
+     "cents": 655
+    },
+    {
+     "name": "Improvement surcharge",
+     "cents": 100
+    },
+    {
+     "name": "Airport fee",
+     "cents": 125
+    }
+   ],
+   "totalCents": 8930,
+   "validToday": true,
+   "when": "11 May 2023, 13:10"
+  }
+ },
+ {
+  "id": 4,
+  "changed": {
+   "text": "A new vendor, number 7, began reporting in December 2024. Today’s query doesn’t know it. On 126 of its 230 trips the charges don’t add up to the total.",
+   "from": [
+    "results/phase0/real_changes.json",
+    "results/web/trips.json"
+   ]
+  },
+  "says": {
+   "text": "“…return null for the unreconstructable fare breakdown and leave that check unevaluated without bypassing the other checks…”",
+   "from": [
+    "results/fixes/attempts/C06/openai_gpt-6.2-sol_1.json"
+   ]
+  },
+  "sql": [
+   {
+    "before": "vendorid in (1, 2, 6)",
+    "after": "vendorid IN (1, 2, 6, 7)"
+   },
+   {
+    "before": null,
+    "after": "AND NOT coalesce(abs(total_amount - reported_fare_parts) < 0.005, false) THEN NULL"
+   }
+  ],
+  "trip": {
+   "taxi": "yellow",
+   "file": "yellow_tripdata_2024-12.parquet",
+   "row": 1914114,
+   "pickup": "2024-12-16 16:43",
+   "miles": 0.41,
+   "charges": [
+    {
+     "name": "Metered fare",
+     "cents": 720
+    },
+    {
+     "name": "MTA tax",
+     "cents": 50
+    },
+    {
+     "name": "Tip",
+     "cents": 342
+    },
+    {
+     "name": "Improvement surcharge",
+     "cents": 100
+    },
+    {
+     "name": "Congestion surcharge",
+     "cents": 250
+    }
+   ],
+   "totalCents": 1712,
+   "validToday": false,
+   "when": "16 Dec 2024, 16:43"
+  }
+ },
+ {
+  "id": 5,
+  "changed": {
+   "text": "A $0.75 congestion-zone fee began on 5 January 2025, in a column of its own. Today’s query leaves it out, and marks 3,006,887 vendor 2 trips that paid it as invalid.",
+   "from": [
+    "results/phase0/real_changes.json",
+    "results/web/trips.json"
+   ]
+  },
+  "says": {
+   "text": "“…the fee is added only in the non-vendor-1 branch, because vendor 1 already carries it inside extra…”",
+   "from": [
+    "results/fixes/attempts/C07/alibaba_qwen4-max_1.json"
+   ]
+  },
+  "sql": [
+   {
+    "before": "else congestion_surcharge + airport_fee_clean end",
+    "after": "else congestion_surcharge + airport_fee_clean + coalesce(cbd_congestion_fee_clean, 0) end"
+   }
+  ],
+  "trip": {
+   "taxi": "yellow",
+   "file": "yellow_tripdata_2025-02.parquet",
+   "row": 1,
+   "pickup": "2025-02-01 00:12",
+   "miles": 3.12,
+   "charges": [
+    {
+     "name": "Metered fare",
+     "cents": 1980
+    },
+    {
+     "name": "Extras",
+     "cents": 100
+    },
+    {
+     "name": "MTA tax",
+     "cents": 50
+    },
+    {
+     "name": "Tip",
+     "cents": 511
+    },
+    {
+     "name": "Improvement surcharge",
+     "cents": 100
+    },
+    {
+     "name": "Congestion surcharge",
+     "cents": 250
+    },
+    {
+     "name": "Congestion zone fee",
+     "cents": 75
+    }
+   ],
+   "totalCents": 3066,
+   "validToday": false,
+   "when": "1 Feb 2025, 00:12"
+  }
+ }
+]

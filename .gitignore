@@ -13,3 +13,8 @@ out/
 *.tfstate*
 *.tfplan
 *.tfvars
+node_modules/
+web/dist/
+web/.ssr/
+web/test-results/
+web/shots/

@@ -1,0 +1,70 @@
+{
+ "browser": "159.0.8154.113",
+ "runs": 15,
+ "processor_slower": 4,
+ "mbps": 1.6,
+ "round_trip_ms": 150,
+ "pages": {
+  "home": {
+   "largest_paint_ms": {
+    "median": 772,
+    "worst": 904
+   },
+   "layout_shift": {
+    "median": 0,
+    "worst": 0
+   },
+   "press_to_paint_ms": {
+    "median": 104,
+    "worst": 128
+   },
+   "total_kb": 70,
+   "script_kb": 63
+  },
+  "round": {
+   "largest_paint_ms": {
+    "median": 652,
+    "worst": 924
+   },
+   "layout_shift": {
+    "median": 0,
+    "worst": 0
+   },
+   "press_to_paint_ms": {
+    "median": 120,
+    "worst": 208
+   },
+   "total_kb": 69,
+   "script_kb": 62
+  },
+  "explore": {
+   "largest_paint_ms": {
+    "median": 756,
+    "worst": 784
+   },
+   "layout_shift": {
+    "median": 0,
+    "worst": 0
+   },
+   "press_to_paint_ms": {
+    "median": 64,
+    "worst": 96
+   },
+   "total_kb": 67,
+   "script_kb": 60
+  },
+  "fix": {
+   "largest_paint_ms": {
+    "median": 688,
+    "worst": 724
+   },
+   "layout_shift": {
+    "median": 0,
+    "worst": 0
+   },
+   "press_to_paint_ms": null,
+   "total_kb": 6,
+   "script_kb": 0
+  }
+ }
+}

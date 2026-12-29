@@ -1,0 +1,239 @@
+[
+ {
+  "fix": "C01_openai_gpt-6.2-sol_1",
+  "measured": {
+   "trips": 9719032,
+   "old_amount": 0.3,
+   "new_amount": 1.0,
+   "new_amount_trips": 4224196,
+   "new_amount_invalid_today": 4224196
+  },
+  "trip": {
+   "taxi": "yellow",
+   "file": "yellow_tripdata_2022-12.parquet",
+   "row": 2128627,
+   "pickup": "2022-12-19 00:25",
+   "miles": 1.76,
+   "charges": [
+    {
+     "name": "Metered fare",
+     "cents": 1210
+    },
+    {
+     "name": "Extras",
+     "cents": 100
+    },
+    {
+     "name": "MTA tax",
+     "cents": 50
+    },
+    {
+     "name": "Tip",
+     "cents": 342
+    },
+    {
+     "name": "Improvement surcharge",
+     "cents": 100
+    },
+    {
+     "name": "Congestion surcharge",
+     "cents": 250
+    }
+   ],
+   "totalCents": 2052,
+   "validToday": false,
+   "validAfter": false,
+   "taxAfterCents": null
+  }
+ },
+ {
+  "fix": "C02_deepseek_deepseek-v4.1-flash-1214_1",
+  "measured": {
+   "trips": 202963,
+   "old_amount": 0.3,
+   "new_amount": 1.0,
+   "doubled": 12849,
+   "doubled_invalid_today": 12849,
+   "late_old_amount_invalid_today": 6713,
+   "newly_valid": 19568
+  },
+  "trip": {
+   "taxi": "green",
+   "file": "green_tripdata_2023-01.parquet",
+   "row": 3,
+   "pickup": "2023-01-01 00:13",
+   "miles": 1.3,
+   "charges": [
+    {
+     "name": "Metered fare",
+     "cents": 650
+    },
+    {
+     "name": "Extras",
+     "cents": 50
+    },
+    {
+     "name": "MTA tax",
+     "cents": 150
+    },
+    {
+     "name": "Tip",
+     "cents": 170
+    },
+    {
+     "name": "Improvement surcharge",
+     "cents": 100
+    }
+   ],
+   "totalCents": 1020,
+   "validToday": false,
+   "validAfter": true,
+   "taxAfterCents": 50
+  }
+ },
+ {
+  "fix": "C05_anthropic_claude-opus-5.6_1",
+  "measured": {
+   "trips": 10205665,
+   "old_amount": 1.25,
+   "new_amount": 1.75,
+   "new_amount_trips": 520309,
+   "new_amount_invalid_today": 520309,
+   "newly_rejected": 275,
+   "newly_rejected_old_amount_after_change": 275,
+   "newly_rejected_usd": 17996.23
+  },
+  "trip": {
+   "taxi": "yellow",
+   "file": "yellow_tripdata_2023-05.parquet",
+   "row": 1157266,
+   "pickup": "2023-05-11 13:10",
+   "miles": 18.4,
+   "charges": [
+    {
+     "name": "Metered fare",
+     "cents": 7000
+    },
+    {
+     "name": "MTA tax",
+     "cents": 50
+    },
+    {
+     "name": "Tip",
+     "cents": 1000
+    },
+    {
+     "name": "Tolls",
+     "cents": 655
+    },
+    {
+     "name": "Improvement surcharge",
+     "cents": 100
+    },
+    {
+     "name": "Airport fee",
+     "cents": 125
+    }
+   ],
+   "totalCents": 8930,
+   "validToday": true,
+   "validAfter": false,
+   "taxAfterCents": null
+  }
+ },
+ {
+  "fix": "C06_openai_gpt-6.2-sol_1",
+  "measured": {
+   "trips": 11148511,
+   "vendor_trips": 230,
+   "vendor_trips_before": 0,
+   "vendor_not_adding_up": 126,
+   "blank_sum": 126,
+   "blank_sum_and_valid": 126
+  },
+  "trip": {
+   "taxi": "yellow",
+   "file": "yellow_tripdata_2024-12.parquet",
+   "row": 1914113,
+   "pickup": "2024-12-16 16:43",
+   "miles": 0.41,
+   "charges": [
+    {
+     "name": "Metered fare",
+     "cents": 720
+    },
+    {
+     "name": "MTA tax",
+     "cents": 50
+    },
+    {
+     "name": "Tip",
+     "cents": 342
+    },
+    {
+     "name": "Improvement surcharge",
+     "cents": 100
+    },
+    {
+     "name": "Congestion surcharge",
+     "cents": 250
+    }
+   ],
+   "totalCents": 1712,
+   "validToday": false,
+   "validAfter": true,
+   "taxAfterCents": null
+  }
+ },
+ {
+  "fix": "C07_alibaba_qwen4-max_1",
+  "measured": {
+   "trips": 10721140,
+   "new_amount": 0.75,
+   "with_fee": 3842283,
+   "with_fee_invalid_today": 3006887,
+   "with_fee_valid_after": 3837012
+  },
+  "trip": {
+   "taxi": "yellow",
+   "file": "yellow_tripdata_2025-02.parquet",
+   "row": 0,
+   "pickup": "2025-02-01 00:12",
+   "miles": 3.12,
+   "charges": [
+    {
+     "name": "Metered fare",
+     "cents": 1980
+    },
+    {
+     "name": "Extras",
+     "cents": 100
+    },
+    {
+     "name": "MTA tax",
+     "cents": 50
+    },
+    {
+     "name": "Tip",
+     "cents": 511
+    },
+    {
+     "name": "Improvement surcharge",
+     "cents": 100
+    },
+    {
+     "name": "Congestion surcharge",
+     "cents": 250
+    },
+    {
+     "name": "Congestion zone fee",
+     "cents": 75
+    }
+   ],
+   "totalCents": 3066,
+   "validToday": false,
+   "validAfter": true,
+   "taxAfterCents": null
+  }
+ }
+]

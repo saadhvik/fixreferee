@@ -1,0 +1,18 @@
+{
+ "ordinaryTests": 9,
+ "site": "https://d87lriqk1c7mf.cloudfront.net",
+ "labels": {
+  "text": "“Good” and “bad” come from comparing each scored trip with a reference fix. Claude drafted the references and I approved them.",
+  "from": [
+   "docs/reference-v2.md",
+   "results/fixes/labels_v2.json"
+  ]
+ },
+ "picked": {
+  "text": "This is a game, not a measurement. I picked these five because their answers are settled and easy to show. The full results are less flattering.",
+  "from": [
+   "results/fixes/labels_v2.json",
+   "docs/held-out.md"
+  ]
+ }
+}

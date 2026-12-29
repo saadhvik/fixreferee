@@ -1,0 +1,67 @@
+"""The web app's words must match the results, and the app must not hold facts of its own."""
+
+import json
+import re
+from pathlib import Path
+
+from fixreferee.web import MODELS, OUT, build, written
+
+SOURCES = sorted(Path("web/src").rglob("*.ts*"))
+MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
+# These describe the app itself, not the results.
+ALLOWED = {"200%"}
+
+
+def test_the_words_are_up_to_date() -> None:
+    for name, value in build().items():
+        assert (OUT / name).read_text("utf-8") == written(value), name
+
+
+def test_every_fact_names_a_file_that_exists() -> None:
+    seen = 0
+
+    def walk(x: object) -> None:
+        nonlocal seen
+        if isinstance(x, dict):
+            if "from" in x and "text" in x:
+                seen += 1
+                assert x["from"] and all(Path(p).exists() for p in x["from"]), x["text"]
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+
+    walk(build())
+    assert seen > 100
+
+
+def without_sources(x: object) -> object:
+    if isinstance(x, dict):
+        return {k: without_sources(v) for k, v in x.items() if k != "from"}
+    return [without_sources(v) for v in x] if isinstance(x, list) else x
+
+
+def test_a_round_does_not_give_its_answer_away() -> None:
+    asked = json.loads((OUT / "rounds.json").read_text("utf-8"))
+    for item in [*asked, *json.loads((OUT / "replies.json").read_text("utf-8"))]:
+        # The page gets the words, not the list of files behind them.
+        text = json.dumps(without_sources(item)).lower()
+        for model in MODELS.values():
+            assert model.split()[0].split("-")[0].lower() not in text, (item["id"], model)
+        assert not {"label", "referee", "validAfter", "model", "reasons"} & set(item)
+
+
+def test_no_number_or_date_is_typed_into_the_app() -> None:
+    assert SOURCES
+    for path in SOURCES:
+        code = re.sub(r"//.*|/\*.*?\*/", "", path.read_text("utf-8"))
+        # The words a visitor reads: text between tags, and quoted text that has a space in it.
+        # Styling, addresses and imports are not words.
+        code = re.sub(r'(className|href|from|import)[=\s]+[{"`][^"`}]*["`}]', "", code)
+        # Nor are the shapes of the icons.
+        code = re.sub(r"const MARKS = \{.*?\};|viewBox=\"[^\"]*\"", "", code, flags=re.S)
+        words = re.findall(r">([^<>{}=;()]+)<", code)
+        words += re.findall(r'"([^"\n]* [^"\n]*)"', code)
+        for text in words:
+            assert not re.search(rf"\d|\b({MONTHS})\b", text) or text in ALLOWED, (path, text)

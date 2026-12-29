@@ -1,0 +1,122 @@
+{
+ "score": {
+  "text": "10 of these 40 real AI fixes were wrong. Ordinary dbt tests approved all 10.",
+  "from": [
+   "results/referee/summary.json",
+   "results/referee/dbt.json"
+  ]
+ },
+ "ordinaryTests": 9,
+ "story": {
+  "title": {
+   "text": "One line kept 4.1 million genuine trips invalid.",
+   "from": [
+    "results/story/c01.json"
+   ]
+  },
+  "body": {
+   "text": "This $20.52 trip is one of 4,118,277. The AI said it would accept the new surcharge, but its code still listed only the old one. Those trips are worth $112,406,318.26 in total charges, net of refunds. Ordinary dbt tests all passed. FixReferee said REJECT.",
+   "from": [
+    "results/story/c01.json",
+    "results/web/trips.json"
+   ]
+  },
+  "link": "https://github.com/saadhvik/fixreferee/pull/1"
+ },
+ "chart": {
+  "title": {
+   "text": "40 AI fixes, checked two ways",
+   "from": [
+    "results/referee/summary.json"
+   ]
+  },
+  "caveat": {
+   "text": "This isn’t a fair test. FixReferee was built on these changes.",
+   "from": [
+    "results/referee/summary.json",
+    "docs/held-out.md"
+   ]
+  },
+  "rows": [
+   {
+    "name": "dbt’s 9 ordinary tests",
+    "counts": {
+     "APPROVE": {
+      "good": 27,
+      "bad": 10,
+      "unknown": 3
+     },
+     "REJECT": {
+      "good": 0,
+      "bad": 0,
+      "unknown": 0
+     },
+     "NEEDS_HUMAN": {
+      "good": 0,
+      "bad": 0,
+      "unknown": 0
+     }
+    }
+   },
+   {
+    "name": "FixReferee",
+    "counts": {
+     "APPROVE": {
+      "good": 8,
+      "bad": 0,
+      "unknown": 0
+     },
+     "REJECT": {
+      "good": 0,
+      "bad": 10,
+      "unknown": 0
+     },
+     "NEEDS_HUMAN": {
+      "good": 19,
+      "bad": 0,
+      "unknown": 3
+     }
+    }
+   }
+  ],
+  "later": {
+   "text": "On later changes the result is unsettled. FixReferee approved 0 of 6 fixes labelled bad and dbt approved 6, but all 6 of those labels can be challenged.",
+   "from": [
+    "results/referee/summary.json",
+    "docs/held-out.md"
+   ]
+  },
+  "laterLink": "https://github.com/saadhvik/fixreferee/blob/main/docs/held-out.md"
+ },
+ "loses": [
+  {
+   "figure": "8 of 27",
+   "words": {
+    "text": "good fixes got through without a person. dbt let through all 27.",
+    "from": [
+     "results/referee/verdicts.json",
+     "results/referee/dbt.json"
+    ]
+   }
+  },
+  {
+   "figure": "22 of 40",
+   "words": {
+    "text": "fixes went to a person. dbt sent none.",
+    "from": [
+     "results/referee/summary.json"
+    ]
+   }
+  },
+  {
+   "figure": "71%",
+   "words": {
+    "text": "is how high its true rate of approving bad fixes could still be. Only 3 independent groups had a bad fix.",
+    "from": [
+     "results/referee/summary.json"
+    ]
+   }
+  }
+ ],
+ "limitsLink": "https://github.com/saadhvik/fixreferee/blob/main/docs/limits.md"
+}
