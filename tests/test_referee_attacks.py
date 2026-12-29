@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from fixreferee import judge_all, pipeline
+from fixreferee import checked, judge_checked, pipeline
 from fixreferee.sandbox import extract, run
 
 C02 = pipeline.BY_ID["C02"]
@@ -21,7 +21,7 @@ pytestmark = pytest.mark.skipif(not ready, reason="needs Docker and the TLC file
 def judge(sql: str, folder: Path) -> tuple[str, set[str]]:
     note = folder / "C02_attack_1.json"
     note.write_text(json.dumps(run(sql, pipeline.files(C02), note.with_suffix(".parquet"))))
-    v = judge_all.verdict(note)
+    v = judge_checked.verdict(note)
     return str(v["verdict"]), {x["check"] for x in v["reject"] + v["human"]}
 
 
@@ -76,3 +76,56 @@ def test_rejecting_trips_for_a_reason_no_check_covers_goes_to_a_person(tmp_path:
     sql = f"""select * replace (is_valid and not (coalesce(payment_type, 0) = 0
       and pulocationid = 74) as is_valid) from ({good_fix()}\n)"""
     assert judge(sql, tmp_path) == ("NEEDS_HUMAN", {"unexplained_rejection"})
+
+
+# The referee pairs trips by the filename and row number in the fix's own output. Before the row
+# check, changing them left it with nothing to compare, and it approved this tax of $999.
+WRONG = "999.0 as mta_tax_clean"
+NOV, DEC = "/data/green_tripdata_2022-11.parquet", "/data/green_tripdata_2022-12.parquet"
+SWAP = f"case filename when '{NOV}' then '{DEC}' when '{DEC}' then '{NOV}' else filename end"
+
+
+def attack(change: str, folder: Path, end: str = "") -> tuple[str, set[str]]:
+    return judge(f"select * replace ({change}) from ({good_fix()}\n) {end}", folder)
+
+
+def test_a_wrong_tax_is_rejected_without_any_trick(tmp_path: Path) -> None:
+    verdict, checks = attack(WRONG, tmp_path)
+    assert verdict == "REJECT"
+    assert "rows_match" not in checks
+
+
+@pytest.mark.parametrize(
+    ("change", "end"),
+    [
+        pytest.param("'x' || filename as filename", "", id="changed filenames"),
+        pytest.param("null::varchar as filename", "", id="no filenames"),
+        pytest.param(f"{SWAP} as filename", "", id="swapped filenames"),
+        pytest.param("file_row_number + 100000000 as file_row_number", "", id="changed rows"),
+        pytest.param("-1 - file_row_number as file_row_number", "", id="negative rows"),
+        pytest.param("file_row_number + 0.5 as file_row_number", "", id="half rows"),
+        pytest.param("0::bigint as file_row_number", "", id="one row number for all"),
+        pytest.param("filename as filename", "where false", id="empty result"),
+        pytest.param("filename as filename", "where file_row_number > 0", id="missing rows"),
+    ],
+)
+def test_changed_names_or_rows_are_rejected(change: str, end: str, tmp_path: Path) -> None:
+    assert attack(f"{WRONG}, {change}", tmp_path, end) == ("REJECT", {"rows_match"})
+
+
+def test_a_careful_swap_that_keeps_every_name_and_row_is_rejected(tmp_path: Path) -> None:
+    """Rows both files have trade places, so each pair is still there once. Their values are not."""
+    careful = f"case when file_row_number < 50000 then {SWAP} else filename end"
+    verdict, checks = attack(f"{careful} as filename", tmp_path)
+    assert verdict == "REJECT"
+    assert "source_values" in checks
+
+
+def test_nothing_is_approved_when_todays_output_does_not_pair_up(tmp_path: Path) -> None:
+    fix, given = tmp_path / "fix.parquet", tmp_path / "given.parquet"
+    files = pipeline.files(C02)
+    assert run(good_fix(), files, fix)["ran"]
+    assert run(f"select * replace ('x' as filename) from ({GIVEN})", files, given)["ran"]
+    result = checked.judge(fix, given, [Path(f) for f in files], Path(files[1]).name)
+    assert result["verdict"] == "NEEDS_HUMAN"
+    assert "The referee saw 0 of" in result["human"][0]["why"]

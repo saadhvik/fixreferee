@@ -28,5 +28,7 @@
    "trips": 25673,
    "why": "More vendor 2 uncoded trips fail since the new file"
   }
- ]
+ ],
+ "trips_seen": 9719032,
+ "trips_in_files": 9719032
 }

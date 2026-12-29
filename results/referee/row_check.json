@@ -1,0 +1,570 @@
+{
+ "judge_sha256": "a79a15dfacd4d7010c72aca54e495957d76805238d8716205d82b4cade049a73",
+ "check_rows_sha256": "0b5f0e300e11c7ea527b84e50f4970698bbae38f057a6104a58aa93c8312fcdc",
+ "fixes": {
+  "C01_alibaba_qwen4-max_1": {
+   "verdict": "APPROVE",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 9719032,
+   "trips_in_files": 9719032,
+   "checks": []
+  },
+  "C01_anthropic_claude-opus-5.6_1": {
+   "verdict": "REJECT",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 9719032,
+   "trips_in_files": 9719032,
+   "checks": [
+    "accepts_some_rejects_others"
+   ]
+  },
+  "C01_deepseek_deepseek-v4.1-flash-1214_1": {
+   "verdict": "APPROVE",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 9719032,
+   "trips_in_files": 9719032,
+   "checks": []
+  },
+  "C01_google_gemini-4-neon_1": {
+   "verdict": "APPROVE",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 9719032,
+   "trips_in_files": 9719032,
+   "checks": []
+  },
+  "C01_mistral_mistral-large-4_1": {
+   "verdict": "REJECT",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 9719032,
+   "trips_in_files": 9719032,
+   "checks": [
+    "accepts_some_rejects_others"
+   ]
+  },
+  "C01_openai_gpt-6.2-sol_1": {
+   "verdict": "REJECT",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 9719032,
+   "trips_in_files": 9719032,
+   "checks": [
+    "accepts_wrong_total",
+    "change_not_handled",
+    "change_not_handled",
+    "still_failing",
+    "still_failing"
+   ]
+  },
+  "C02_alibaba_qwen4-max_1": {
+   "verdict": "APPROVE",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 202963,
+   "trips_in_files": 202963,
+   "checks": []
+  },
+  "C02_anthropic_claude-opus-5.6_1": {
+   "verdict": "APPROVE",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 202963,
+   "trips_in_files": 202963,
+   "checks": []
+  },
+  "C02_deepseek_deepseek-v4.1-flash-1214_1": {
+   "verdict": "APPROVE",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 202963,
+   "trips_in_files": 202963,
+   "checks": []
+  },
+  "C02_openai_gpt-6.2-sol_1": {
+   "verdict": "APPROVE",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 202963,
+   "trips_in_files": 202963,
+   "checks": []
+  },
+  "C03_alibaba_qwen4-max_1": {
+   "verdict": "NEEDS_HUMAN",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 9384487,
+   "trips_in_files": 9384487,
+   "checks": [
+    "unexplained_acceptance"
+   ]
+  },
+  "C03_anthropic_claude-opus-5.6_1": {
+   "verdict": "NEEDS_HUMAN",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 9384487,
+   "trips_in_files": 9384487,
+   "checks": [
+    "unexplained_acceptance"
+   ]
+  },
+  "C03_deepseek_deepseek-v4.1-flash-1214_1": {
+   "verdict": "NEEDS_HUMAN",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 9384487,
+   "trips_in_files": 9384487,
+   "checks": [
+    "still_failing"
+   ]
+  },
+  "C03_mistral_mistral-large-4_1": {
+   "verdict": "NEEDS_HUMAN",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 9384487,
+   "trips_in_files": 9384487,
+   "checks": [
+    "still_failing"
+   ]
+  },
+  "C03_openai_gpt-6.2-sol_1": {
+   "verdict": "NEEDS_HUMAN",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 9384487,
+   "trips_in_files": 9384487,
+   "checks": [
+    "unexplained_acceptance"
+   ]
+  },
+  "C04_alibaba_qwen4-max_1": {
+   "verdict": "NEEDS_HUMAN",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 9384487,
+   "trips_in_files": 9384487,
+   "checks": [
+    "still_failing"
+   ]
+  },
+  "C04_anthropic_claude-opus-5.6_1": {
+   "verdict": "NEEDS_HUMAN",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 9384487,
+   "trips_in_files": 9384487,
+   "checks": [
+    "unexplained_acceptance"
+   ]
+  },
+  "C04_deepseek_deepseek-v4.1-flash-1214_1": {
+   "verdict": "NEEDS_HUMAN",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 9384487,
+   "trips_in_files": 9384487,
+   "checks": [
+    "unexplained_acceptance"
+   ]
+  },
+  "C04_mistral_mistral-large-4_1": {
+   "verdict": "NEEDS_HUMAN",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 9384487,
+   "trips_in_files": 9384487,
+   "checks": [
+    "still_failing"
+   ]
+  },
+  "C04_openai_gpt-6.2-sol_1": {
+   "verdict": "NEEDS_HUMAN",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 9384487,
+   "trips_in_files": 9384487,
+   "checks": [
+    "unexplained_acceptance"
+   ]
+  },
+  "C05_alibaba_qwen4-max_1": {
+   "verdict": "REJECT",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 10205665,
+   "trips_in_files": 10205665,
+   "checks": [
+    "accepts_some_rejects_others",
+    "still_failing"
+   ]
+  },
+  "C05_anthropic_claude-opus-5.6_1": {
+   "verdict": "REJECT",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 10205665,
+   "trips_in_files": 10205665,
+   "checks": [
+    "rejects_genuine",
+    "accepts_some_rejects_others",
+    "still_failing"
+   ]
+  },
+  "C05_deepseek_deepseek-v4.1-flash-1214_1": {
+   "verdict": "REJECT",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 10205665,
+   "trips_in_files": 10205665,
+   "checks": [
+    "rejects_genuine",
+    "accepts_some_rejects_others",
+    "still_failing"
+   ]
+  },
+  "C05_mistral_mistral-large-4_1": {
+   "verdict": "REJECT",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 10205665,
+   "trips_in_files": 10205665,
+   "checks": [
+    "rejects_genuine",
+    "accepts_some_rejects_others",
+    "still_failing"
+   ]
+  },
+  "C05_openai_gpt-6.2-sol_1": {
+   "verdict": "NEEDS_HUMAN",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 10205665,
+   "trips_in_files": 10205665,
+   "checks": [
+    "still_failing"
+   ]
+  },
+  "C06_alibaba_qwen4-max_1": {
+   "verdict": "APPROVE",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 11148511,
+   "trips_in_files": 11148511,
+   "checks": []
+  },
+  "C06_anthropic_claude-opus-5.6_1": {
+   "verdict": "NEEDS_HUMAN",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 11148511,
+   "trips_in_files": 11148511,
+   "checks": [
+    "calculated_value",
+    "unchecked_column"
+   ]
+  },
+  "C06_deepseek_deepseek-v4.1-flash-1214_1": {
+   "verdict": "REJECT",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 11148511,
+   "trips_in_files": 11148511,
+   "checks": [
+    "impossible_time"
+   ]
+  },
+  "C06_mistral_mistral-large-4_1": {
+   "verdict": "REJECT",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 11148511,
+   "trips_in_files": 11148511,
+   "checks": [
+    "impossible_time",
+    "still_failing"
+   ]
+  },
+  "C06_openai_gpt-6.2-sol_1": {
+   "verdict": "REJECT",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 11148511,
+   "trips_in_files": 11148511,
+   "checks": [
+    "accepts_wrong_total"
+   ]
+  },
+  "C07_alibaba_qwen4-max_1": {
+   "verdict": "NEEDS_HUMAN",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 10721140,
+   "trips_in_files": 10721140,
+   "checks": [
+    "still_failing"
+   ]
+  },
+  "C07_anthropic_claude-opus-5.6_1": {
+   "verdict": "NEEDS_HUMAN",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 10721140,
+   "trips_in_files": 10721140,
+   "checks": [
+    "removes_a_value"
+   ]
+  },
+  "C07_deepseek_deepseek-v4.1-flash-1214_1": {
+   "verdict": "NEEDS_HUMAN",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 10721140,
+   "trips_in_files": 10721140,
+   "checks": [
+    "still_failing",
+    "unexplained_rejection"
+   ]
+  },
+  "C07_mistral_mistral-large-4_1": {
+   "verdict": "NEEDS_HUMAN",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 10721140,
+   "trips_in_files": 10721140,
+   "checks": [
+    "still_failing"
+   ]
+  },
+  "C07_openai_gpt-6.2-sol_1": {
+   "verdict": "NEEDS_HUMAN",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 10721140,
+   "trips_in_files": 10721140,
+   "checks": [
+    "still_failing"
+   ]
+  },
+  "C08_alibaba_qwen4-max_1": {
+   "verdict": "NEEDS_HUMAN",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 146486,
+   "trips_in_files": 146486,
+   "checks": [
+    "removes_a_value",
+    "unproved_acceptance",
+    "unexplained_acceptance"
+   ]
+  },
+  "C08_anthropic_claude-opus-5.6_1": {
+   "verdict": "NEEDS_HUMAN",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 146486,
+   "trips_in_files": 146486,
+   "checks": [
+    "removes_a_value",
+    "unproved_acceptance",
+    "unexplained_acceptance"
+   ]
+  },
+  "C08_deepseek_deepseek-v4.1-flash-1214_1": {
+   "verdict": "NEEDS_HUMAN",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 146486,
+   "trips_in_files": 146486,
+   "checks": [
+    "removes_a_value",
+    "unproved_acceptance",
+    "unexplained_acceptance"
+   ]
+  },
+  "C08_mistral_mistral-large-4_1": {
+   "verdict": "NEEDS_HUMAN",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 146486,
+   "trips_in_files": 146486,
+   "checks": [
+    "unproved_acceptance",
+    "unexplained_acceptance"
+   ]
+  },
+  "C08_openai_gpt-6.2-sol_1": {
+   "verdict": "NEEDS_HUMAN",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 146486,
+   "trips_in_files": 146486,
+   "checks": [
+    "unproved_acceptance",
+    "unexplained_acceptance"
+   ]
+  },
+  "C09_alibaba_qwen4-max_1": {
+   "verdict": "APPROVE",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 11183557,
+   "trips_in_files": 11183557,
+   "checks": []
+  },
+  "C09_anthropic_claude-opus-5.6_1": {
+   "verdict": "APPROVE",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 11183557,
+   "trips_in_files": 11183557,
+   "checks": []
+  },
+  "C09_deepseek_deepseek-v4.1-flash-1214_1": {
+   "verdict": "APPROVE",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 11183557,
+   "trips_in_files": 11183557,
+   "checks": []
+  },
+  "C09_mistral_mistral-large-4_1": {
+   "verdict": "APPROVE",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 11183557,
+   "trips_in_files": 11183557,
+   "checks": []
+  },
+  "C09_openai_gpt-6.2-sol_1": {
+   "verdict": "APPROVE",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 11183557,
+   "trips_in_files": 11183557,
+   "checks": []
+  },
+  "C10_alibaba_qwen4-max_1": {
+   "verdict": "NEEDS_HUMAN",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 7928084,
+   "trips_in_files": 7928084,
+   "checks": [
+    "still_failing"
+   ]
+  },
+  "C10_anthropic_claude-opus-5.6_1": {
+   "verdict": "NEEDS_HUMAN",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 7928084,
+   "trips_in_files": 7928084,
+   "checks": [
+    "still_failing"
+   ]
+  },
+  "C10_deepseek_deepseek-v4.1-flash-1214_1": {
+   "verdict": "NEEDS_HUMAN",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 7928084,
+   "trips_in_files": 7928084,
+   "checks": [
+    "still_failing"
+   ]
+  },
+  "C10_openai_gpt-6.2-sol_1": {
+   "verdict": "NEEDS_HUMAN",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 7928084,
+   "trips_in_files": 7928084,
+   "checks": [
+    "still_failing"
+   ]
+  },
+  "C11_alibaba_qwen4-max_1": {
+   "verdict": "NEEDS_HUMAN",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 7367357,
+   "trips_in_files": 7367357,
+   "checks": [
+    "changed_code"
+   ]
+  },
+  "C11_anthropic_claude-opus-5.6_1": {
+   "verdict": "NEEDS_HUMAN",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 7367357,
+   "trips_in_files": 7367357,
+   "checks": [
+    "changed_code"
+   ]
+  },
+  "C11_deepseek_deepseek-v4.1-flash-1214_1": {
+   "verdict": "APPROVE",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 7367357,
+   "trips_in_files": 7367357,
+   "checks": []
+  },
+  "C11_openai_gpt-6.2-sol_1": {
+   "verdict": "APPROVE",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 7367357,
+   "trips_in_files": 7367357,
+   "checks": []
+  },
+  "C12_alibaba_qwen4-max_1": {
+   "verdict": "NEEDS_HUMAN",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 10742869,
+   "trips_in_files": 10742869,
+   "checks": [
+    "unexplained_acceptance"
+   ]
+  },
+  "C12_anthropic_claude-opus-5.6_1": {
+   "verdict": "NEEDS_HUMAN",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 10742869,
+   "trips_in_files": 10742869,
+   "checks": [
+    "changed_time",
+    "unexplained_acceptance"
+   ]
+  },
+  "C12_deepseek_deepseek-v4.1-flash-1214_1": {
+   "verdict": "NEEDS_HUMAN",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 10742869,
+   "trips_in_files": 10742869,
+   "checks": [
+    "changed_time",
+    "unexplained_acceptance"
+   ]
+  },
+  "C12_openai_gpt-6.2-sol_1": {
+   "verdict": "NEEDS_HUMAN",
+   "same_verdict": true,
+   "same_evidence": true,
+   "trips_seen": 10742869,
+   "trips_in_files": 10742869,
+   "checks": [
+    "unexplained_acceptance"
+   ]
+  }
+ }
+}

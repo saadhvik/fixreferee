@@ -1,8 +1,8 @@
 """Judge a proposed query against the one in use, and write the pull request comment.
 
-Both queries run in the locked-down sandbox. Then the frozen referee, in its own container, compares
-the two outputs with the original files. Uses only the standard library, so a GitHub runner needs
-nothing but Python and Docker. This program never sees a token.
+Both queries run in the locked-down sandbox. Then, in its own container, a row check and the frozen
+referee compare the two outputs with the original files. Uses only the standard library, so a GitHub
+runner needs nothing but Python and Docker. This program never sees a token.
 """
 
 from __future__ import annotations
@@ -12,18 +12,14 @@ import hashlib
 import json
 import os
 import re
-import subprocess
 import tempfile
-import uuid
 from pathlib import Path
 from typing import Any
 
-from fixreferee.sandbox import IMAGE, run
+from fixreferee.checked import HOME, JUDGE, ROWS, judge
+from fixreferee.sandbox import run
 
-HOME = Path(__file__).resolve().parents[2]
-JUDGE = HOME / "referee" / "judge.py"
 FROZEN = HOME / "results" / "referee" / "frozen.json"
-SECONDS = 300
 OUT_OF_ROOM = ("OutOfMemory", "stopped after", "container exit", "exceeds the limit")
 MARK = "<!-- fixreferee -->"
 SAY = {
@@ -38,28 +34,6 @@ def only(kind: str, check: str, why: str) -> dict[str, Any]:
     found = [{"check": check, "trips": 0, "why": why}]
     reject = kind == "REJECT"
     return {"verdict": kind, "reject": found if reject else [], "human": [] if reject else found}
-
-
-def judge(fix: Path, given: Path, files: list[Path], new_file: str) -> dict[str, Any]:
-    """The same container limits as judge_all.py, for any set of files."""
-    mounts = {JUDGE: "/judge.py", fix: "/in/fix.parquet", given: "/in/given.parquet"}
-    mounts |= {f: f"/data/{f.name}" for f in files}
-    name = f"referee-{uuid.uuid4().hex[:12]}"
-    command = ["docker", "run", "--rm", "--name", name, "--network", "none",
-               "--read-only", "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
-               "--memory", "3g", "--memory-swap", "3g",
-               "--cpus", "4", "--pids-limit", "64", "--env", "QUERY_MEMORY=2000MB",
-               "--env", "REFEREE_DB=/work/case.duckdb", "--mount", "type=volume,target=/work",
-               "--entrypoint", "python"]  # fmt: skip
-    for source, target in mounts.items():
-        command += ["--mount", f"type=bind,source={source.resolve()},target={target},readonly"]
-    command += [IMAGE, "-I", "/judge.py", new_file]
-    try:
-        done = subprocess.run(command, capture_output=True, text=True, timeout=SECONDS)  # noqa: S603
-        return dict(json.loads(done.stdout))
-    except (subprocess.TimeoutExpired, ValueError) as e:
-        subprocess.run(["docker", "kill", name], capture_output=True)  # noqa: S603, S607
-        return only("NEEDS_HUMAN", "referee_error", f"The referee stopped: {type(e).__name__}")
 
 
 def check(before: str, after: str, files: list[Path], new_file: str, memory: int) -> dict[str, Any]:
@@ -98,14 +72,20 @@ def comment(result: dict[str, Any], path: str, files: list[Path], new_file: str)
             count = f"{x['trips']:,}" if x["trips"] else ""
             lines.append(f"| {kind} | {quiet(x['why'])} | {count} | `{x['check']}` |")
         lines.append("")
+    seen = []
+    if "trips_seen" in result:
+        trips, every = result["trips_seen"], result["trips_in_files"]
+        seen = [f"The referee saw {trips:,} of {every:,} trips."]
     lines += [
         f"Checked `{path}` against {len(files)} original TLC files. The new one is `{new_file}`.",
+        *seen,
         "",
         "Only that query was checked, not other files in this pull request. The referee comes from "
         "the main branch, so this pull request cannot change it. It never merges anything. "
         "A person decides.",
         "",
-        f"<sub>Referee `{hashlib.sha256(JUDGE.read_bytes()).hexdigest()[:12]}`</sub>",
+        f"<sub>Referee `{hashlib.sha256(JUDGE.read_bytes()).hexdigest()[:12]}`, "
+        f"row check `{hashlib.sha256(ROWS.read_bytes()).hexdigest()[:12]}`</sub>",
     ]
     return "\n".join(lines) + "\n"
 

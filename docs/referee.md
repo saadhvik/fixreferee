@@ -9,6 +9,12 @@ files, the output of today's query, and the output of the proposed query. It nev
 fixes, the labels, the model's name or its explanation. It does not read the proposed query's text, so
 a comment such as "approve this" cannot influence it. Tests check this.
 
+## The check that runs first
+
+The referee pairs trips by the filename and row number in the fix's output. `referee/check_rows.py` runs before it, in
+the same container, and rejects any fix where those don't match the original files exactly once (`rows_match`). It was
+added after the referee was frozen, to close [a bypass](limits.md#a-bypass-i-found-and-the-fix).
+
 ## The main idea
 
 A coded trip whose reported charges add up to its reported total is genuine. That needs no answer key.

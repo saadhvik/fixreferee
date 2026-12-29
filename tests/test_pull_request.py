@@ -7,8 +7,10 @@ from pathlib import Path
 
 import pytest
 
-from fixreferee.check_pr import comment, judge, quiet
+from fixreferee.check_pr import comment, quiet
+from fixreferee.checked import judge
 from fixreferee.fetch import fetch
+from fixreferee.freeze import sha256
 
 WORKFLOW = Path(".github/workflows/fixreferee.yml").read_text("utf-8")
 NOTICE = Path(".github/workflows/pull-request.yml").read_text("utf-8")
@@ -29,7 +31,10 @@ def test_the_action_reaches_the_same_verdict_as_the_frozen_run() -> None:
     got = json.loads(Path("results/action/c01/verdict.json").read_text("utf-8"))
     saved = json.loads(Path("results/referee/verdicts.json").read_text("utf-8"))
     kept = saved["C01_openai_gpt-6.2-sol_1"]
-    assert got == {k: kept[k] for k in ("verdict", "reject", "human")}
+    assert {k: got[k] for k in ("verdict", "reject", "human")} == {
+        k: kept[k] for k in ("verdict", "reject", "human")
+    }
+    assert got["trips_seen"] == got["trips_in_files"] > 0
 
 
 def test_a_good_fix_is_approved() -> None:
@@ -39,7 +44,10 @@ def test_a_good_fix_is_approved() -> None:
     work = Path("data/sandbox")
     fix = work / "fixes" / "C02_openai_gpt-6.2-sol_1.parquet"
     result = judge(fix, work / "given" / "C02.parquet", files, "green_tripdata_2022-12.parquet")
-    assert result == {"verdict": "APPROVE", "reject": [], "human": []}
+    assert {k: result[k] for k in ("verdict", "reject", "human")} == {
+        "verdict": "APPROVE", "reject": [], "human": []
+    }  # fmt: skip
+    assert result["trips_seen"] == result["trips_in_files"] > 0
     assert "✅ **APPROVE**" in comment(result, "q.sql", files, files[1].name)
 
 
@@ -86,3 +94,21 @@ def test_only_the_job_that_never_sees_the_query_can_write() -> None:
     judging = ACTION[ACTION.index("- name: Judge") :]
     assert "GH_TOKEN" not in judging
     assert "permissions: {}" in NOTICE
+
+
+def test_nothing_starts_the_referee_without_the_row_check() -> None:
+    assert '"/check_rows.py", new_file]' in Path("src/fixreferee/checked.py").read_text("utf-8")
+    pr = Path("src/fixreferee/check_pr.py").read_text("utf-8")
+    assert "from fixreferee.checked import" in pr
+    assert "docker" not in pr.split("def check(")[1]
+    assert 'with_name("check_rows.py")' in Path("src/fixreferee/monthly.py").read_text("utf-8")
+
+
+def test_the_scored_fixes_keep_their_verdicts_with_the_row_check_in_front() -> None:
+    found = json.loads(Path("results/referee/row_check.json").read_text("utf-8"))
+    scored = json.loads(Path("results/referee/verdicts.json").read_text("utf-8"))
+    assert found["check_rows_sha256"] == sha256(Path("referee/check_rows.py"))
+    assert found["fixes"].keys() == scored.keys()
+    for name, fix in found["fixes"].items():
+        assert fix["verdict"] == scored[name]["verdict"], name
+        assert fix["trips_seen"] == fix["trips_in_files"] > 0, name

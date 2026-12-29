@@ -136,27 +136,15 @@ def run_query(sql: str, folder: Path, work: Path) -> Path:
 def judge(sql: str, folder: Path, new_file: str, work: Path, referee: Path) -> dict[str, Any]:
     """Judge the query in use against itself: does it still handle the newest file?"""
     out = run_query(sql, folder, work).as_posix()
-    spec = importlib.util.spec_from_file_location("referee_judge", referee)
+    os.environ["REFEREE_DB"] = (work / "case.duckdb").as_posix()
+    os.environ.setdefault("QUERY_MEMORY", MEMORY)
+    # The row check sits next to the referee, runs first, and then calls it.
+    path = referee.with_name("check_rows.py")
+    spec = importlib.util.spec_from_file_location("referee_check_rows", path)
     assert spec and spec.loader  # noqa: S101
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    os.environ["REFEREE_DB"] = (work / "case.duckdb").as_posix()
-    os.environ.setdefault("QUERY_MEMORY", MEMORY)
-    try:
-        case = module.Case(folder.as_posix(), out, out, new_file)
-        result = dict(case.decide())
-        # The referee pairs trips by file name. If the names do not match, as on Windows, it looks
-        # at nothing and finds nothing wrong. So a verdict counts only if it saw every trip.
-        if not result["reject"]:
-            saw = case.one("select count(*) from t")[0]
-            trips = case.one(f"select count(*) from read_parquet('{out}')")[0]  # noqa: S608
-            if saw != trips:
-                raise RuntimeError(f"The referee looked at {saw} of {trips} trips")
-        return result
-    except Exception as e:  # A check that could not finish is never an approval.
-        why = f"{type(e).__name__}: {e}"[:600]
-        found = [{"check": "referee_error", "trips": 0, "why": why}]
-        return {"verdict": "NEEDS_HUMAN", "reject": [], "human": found}
+    return dict(module.judge(folder.as_posix(), out, out, new_file, str(referee)))
 
 
 def clean(result: Path, new_file: str, out: Path) -> int:

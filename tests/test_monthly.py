@@ -34,7 +34,7 @@ def test_no_step_can_delete_and_only_fetch_can_add_a_raw_file() -> None:
 
 def test_the_container_holds_the_frozen_referee_and_nothing_secret() -> None:
     docker = Path("infra/image/Dockerfile").read_text("utf-8")
-    assert "COPY referee/judge.py" in docker
+    assert "COPY referee/check_rows.py referee/judge.py" in docker
     assert Path("infra/image/Dockerfile.dockerignore").read_text("utf-8").startswith("*\n")
 
 
@@ -84,20 +84,3 @@ def test_lambda_has_the_memory_limit_that_was_tested() -> None:
     assert f'QUERY_MEMORY = "{MEMORY}"' in MONTHLY_TF
     assert found["new_limit"] == MEMORY
     assert all(m["same_verdict_as_before"] and m["free_share"] >= 0.15 for m in found["months"])
-
-
-def test_a_referee_that_saw_no_trips_is_never_an_approval(tmp_path: Path) -> None:
-    """On Windows the frozen referee matches no file names, so it finds nothing wrong."""
-    referee = tmp_path / "judge.py"
-    referee.write_text(
-        "class Case:\n"
-        "    def __init__(self, *a): pass\n"
-        "    def one(self, sql): return (0,) if sql.endswith(' t') else (5,)\n"
-        "    def decide(self): return {'verdict': 'APPROVE', 'reject': [], 'human': []}\n",
-        "utf-8",
-    )
-    (tmp_path / "out").mkdir()
-    query = "select 1 as x"
-    result = judge(query, tmp_path, "none.parquet", tmp_path / "out", referee)
-    assert result["verdict"] == "NEEDS_HUMAN"
-    assert "0 of 5" in result["human"][0]["why"]

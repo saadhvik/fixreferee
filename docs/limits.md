@@ -12,3 +12,20 @@ The README lists the three that matter most. This is the full list. Measured num
 - **The builder is also a contestant.** Claude Opus 5.6 drafted the reference fixes and the referee, and is one of the six models tested. I approved the references.
 - **It can reject a good fix.** One known case is described under "Known weakness" in [referee.md](referee.md).
 - **It only knows NYC taxi files.** The idea carries over to any table that reports its own total. The rules would need rewriting for it.
+
+## A bypass I found, and the fix
+
+**A bad fix could get itself approved.** The referee pairs each trip with its original by the filename and row number in
+the fix's own output, so it trusted the thing it was judging. If a fix changed the filenames, the referee found no
+trips to compare, so it found nothing wrong and answered APPROVE.
+
+I reproduced it with a real fix for C02, altered to set every tax to $999. The referee rejects it. With the
+filenames changed as well, the referee alone approved it. The pull request check had this hole from the day it went live.
+
+**The fix is a separate check that runs first.** The referee stays frozen. In the same container, `referee/check_rows.py`
+requires every filename and row number to match the original files exactly once. If any doesn't, the verdict is
+REJECT and the referee isn't asked. After the referee finishes, an approval counts only if it saw every trip.
+
+- **Attacks tested:** changed, missing and swapped filenames, changed and missing row numbers, and an empty result. All are rejected. So is a careful swap that keeps every name and row in place once, because the trips' original values no longer match.
+- **The scored results stand.** I judged all 57 scored fixes again with the check in front. In every one the referee saw every trip, and no verdict or evidence changed.
+- **Where it runs:** pull requests and scoring runs use it now. The monthly AWS job runs only my own approved query, so nobody could use this against it. It gets the check with its next container.

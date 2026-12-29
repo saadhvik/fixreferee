@@ -178,6 +178,7 @@ def judge_and_record(event: dict[str, Any], memory: Memory) -> dict[str, Any]:
     versions = {
         "query_sha256": hashlib.sha256(sql.encode()).hexdigest(),
         "referee_sha256": hashlib.sha256((HOME / "judge.py").read_bytes()).hexdigest(),
+        "check_rows_sha256": hashlib.sha256((HOME / "check_rows.py").read_bytes()).hexdigest(),
     }
     body = {**result, "trips": trips, **versions, "memory": memory.found()}
     record(event["month"], "verdict", body)

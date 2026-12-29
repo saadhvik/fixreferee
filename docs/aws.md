@@ -58,8 +58,10 @@ request check and the AWS run all use Linux containers, so they weren't affected
 - **Memory:** on my largest month, 2025-05, with 4,591,845 trips, the peak fell from 2,194 MB to 1,925 MB. Across 12 months the least left free was 35%.
 - **Verdicts:** all 12 stayed the same.
 
-Lambda's own memory figure also counts copies of files that Linux drops when it needs the room, so it can look
-full when it isn't. The judge step now records what it really used.
+**October again, in AWS.** On 2026-12-29 I reran only the judge step, on the saved file. The verdict and evidence were
+the same. The programs used 1,779 MB at most, and at least 1,254 MB was still available. Lambda's own figure
+barely moved, to 2,924 MB of 3,008 MB. I think that is because it also counts copies of files that
+Linux drops when it needs the room, so the judge step now records what the programs really use.
 
 ## 2026 in Athena
 

@@ -1,0 +1,30 @@
+{
+ "record": {
+  "trips": 4366094,
+  "recorded_at": "2026-12-29T17:39:24+00:00",
+  "referee_sha256": "a79a15dfacd4d7010c72aca54e495957d76805238d8716205d82b4cade049a73",
+  "month": "2026-10",
+  "verdict": "NEEDS_HUMAN",
+  "query_sha256": "00e5ef41d60e8a90ce21a2bb958291cc8f25f541b2ed386f020faefc5d65c88c",
+  "human": [
+   {
+    "check": "still_failing",
+    "trips": 4505,
+    "why": "More vendor 6 uncoded trips fail since the new file"
+   }
+  ],
+  "reject": [],
+  "memory": {
+   "least_available_mb": 1254,
+   "machine_mb": 3282,
+   "most_used_mb": 1779
+  },
+  "kind": "verdict"
+ },
+ "same_verdict_as_first_run": true,
+ "lambda_reports": {
+  "billed_seconds": 43.22,
+  "memory_mb": 3008,
+  "most_memory_used_mb": 2924
+ }
+}

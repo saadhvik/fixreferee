@@ -119,6 +119,10 @@ def aws_values() -> dict[str, str]:
         for t in resumed
     ):
         raise SystemExit("The bug fix results no longer match the words in docs/aws.md")
+    again = load("results/monthly/rerun.json")
+    if not again["same_verdict_as_first_run"]:
+        raise SystemExit("The rerun no longer matches the words in docs/aws.md")
+    used = again["record"]["memory"]
     compared = [m["approved_answers"] for m in past["months"] if "approved_answers" in m]
     sent = [m["month"] for m in past["months"] if m["verdict"] == "NEEDS_HUMAN"]
     on = live["schedule"] == "ENABLED"
@@ -171,6 +175,10 @@ def aws_values() -> dict[str, str]:
         "run_total": f"${october['total_usd']:,.2f}",
         "run_memory": f"{judged['most_memory_used_mb']:,}",
         "run_memory_limit": f"{judged['memory_mb']:,}",
+        "again_date": again["record"]["recorded_at"][:10],
+        "again_used": f"{used['most_used_mb']:,}",
+        "again_left": f"{used['least_available_mb']:,}",
+        "again_reported": f"{again['lambda_reports']['most_memory_used_mb']:,}",
         "mem_old": f"{int(mem['old_limit'][:-2]):,} MB",
         "mem_new": f"{int(mem['new_limit'][:-2]):,} MB",
         "mem_month": largest["month"],
@@ -243,9 +251,29 @@ def values() -> dict[str, str]:
     }
 
 
+def bypass_values() -> dict[str, str]:
+    """The filename bypass, and what the row check found on the scored fixes."""
+    trick = load("results/referee/bypass.json")
+    plain, renamed = trick["wrong_tax"], trick["wrong_tax_and_changed_filenames"]
+    fixes = load("results/referee/row_check.json")["fixes"].values()
+    if (
+        [plain["referee_alone"]["verdict"], renamed["referee_alone"]["verdict"]]
+        != ["REJECT", "APPROVE"]
+        or any(x["with_row_check"]["verdict"] != "REJECT" for x in (plain, renamed))
+        or any(not f["same_verdict"] or not f["same_evidence"] for f in fixes)
+        or any(not f["trips_seen"] or f["trips_seen"] != f["trips_in_files"] for f in fixes)
+    ):
+        raise SystemExit("The bypass results no longer match the words in docs/limits.md")
+    return {
+        "bypass_change": trick["change"],
+        "bypass_tax": f"${trick['tax_usd']}",
+        "bypass_scored": str(len(fixes)),
+    }
+
+
 def build() -> dict[Path, str]:
     pages = {out: source.read_text("utf-8") for source, out in PAGES.items()}
-    for name, value in (values() | aws_values()).items():
+    for name, value in (values() | aws_values() | bypass_values()).items():
         if not any("{" + name + "}" in text for text in pages.values()):
             raise SystemExit(f"{{{name}}} is not used")
         pages = {out: text.replace("{" + name + "}", value) for out, text in pages.items()}

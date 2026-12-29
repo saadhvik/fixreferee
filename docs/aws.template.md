@@ -58,8 +58,10 @@ request check and the AWS run all use Linux containers, so they weren't affected
 - **Memory:** on my largest month, {mem_month}, with {mem_trips} trips, the peak fell from {mem_before} MB to {mem_after} MB. Across {mem_months} months the least left free was {mem_free}.
 - **Verdicts:** all {mem_months} stayed the same.
 
-Lambda's own memory figure also counts copies of files that Linux drops when it needs the room, so it can look
-full when it isn't. The judge step now records what it really used.
+**October again, in AWS.** On {again_date} I reran only the judge step, on the saved file. The verdict and evidence were
+the same. The programs used {again_used} MB at most, and at least {again_left} MB was still available. Lambda's own figure
+barely moved, to {again_reported} MB of {run_memory_limit} MB. I think that is because it also counts copies of files that
+Linux drops when it needs the room, so the judge step now records what the programs really use.
 
 ## 2026 in Athena
 

@@ -461,6 +461,30 @@ def live(site: str) -> None:
     })  # fmt: skip
 
 
+def rerun() -> None:
+    """October's judge step, run again in AWS on the saved file: same verdict, how much memory?"""
+    key = {"month": {"S": "2026-10"}, "kind": {"S": "verdict"}}
+    record = plain(aws("dynamodb", "get-item", "--table-name", "fixreferee-records",
+                       "--key", json.dumps(key), "--consistent-read")["Item"])  # fmt: skip
+    first = json.loads((OUT / "first_run.json").read_text("utf-8"))
+    was = first["records"]["verdict"]
+    if record["recorded_at"] == was["recorded_at"]:
+        raise SystemExit("The judge step has not run again")
+    events = aws("logs", "filter-log-events", "--log-group-name", "/aws/lambda/fixreferee-judge",
+                 "--filter-pattern", "REPORT")["events"]  # fmt: skip
+    words = max(events, key=lambda e: e["timestamp"])["message"].split()
+    same = ("verdict", "reject", "human", "trips", "query_sha256", "referee_sha256")
+    save("rerun.json", {
+        "record": record,
+        "same_verdict_as_first_run": all(record[k] == was[k] for k in same),
+        "lambda_reports": {
+            "billed_seconds": int(words[words.index("Billed") + 2]) / 1000,
+            "memory_mb": int(words[words.index("Size:") + 1]),
+            "most_memory_used_mb": int(words[words.index("Used:") + 1]),
+        },
+    })  # fmt: skip
+
+
 def plain(value: Any) -> Any:
     """DynamoDB wraps each value in its type. Take the wrapping off."""
     if isinstance(value, dict) and len(value) == 1:
@@ -484,6 +508,7 @@ if __name__ == "__main__":
         "history": history,
         "resume": resume,
         "first_run": first_run,
+        "rerun": rerun,
         "live": live,
     }
     steps[sys.argv[1]](*sys.argv[2:])

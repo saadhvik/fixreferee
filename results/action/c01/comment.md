@@ -12,7 +12,8 @@
 | 🟡 Not proven | More vendor 2 uncoded trips fail since the new file | 25,673 | `still_failing` |
 
 Checked `examples/c01/clean_trips.sql` against 3 original TLC files. The new one is `yellow_tripdata_2022-12.parquet`.
+The referee saw 9,719,032 of 9,719,032 trips.
 
 Only that query was checked, not other files in this pull request. The referee comes from the main branch, so this pull request cannot change it. It never merges anything. A person decides.
 
-<sub>Referee `a79a15dfacd4`</sub>
+<sub>Referee `a79a15dfacd4`, row check `0b5f0e300e11`</sub>

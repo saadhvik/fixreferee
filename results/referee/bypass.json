@@ -1,0 +1,80 @@
+{
+ "change": "C02",
+ "tax_usd": 999,
+ "wrong_tax": {
+  "referee_alone": {
+   "verdict": "REJECT",
+   "reject": [
+    {
+     "check": "accepts_wrong_total",
+     "trips": 185338,
+     "why": "Accepts trips whose charges do not add up to the total"
+    },
+    {
+     "check": "breaks_a_right_total",
+     "trips": 172460,
+     "why": "Changes an amount so that a total that added up no longer does"
+    },
+    {
+     "check": "sum_is_wrong",
+     "trips": 185443,
+     "why": "fare_parts_clean is not the sum of the fix's own charges"
+    }
+   ],
+   "human": [
+    {
+     "check": "unproved_value",
+     "trips": 202963,
+     "why": "New mta_tax values that no total confirms"
+    }
+   ]
+  },
+  "with_row_check": {
+   "verdict": "REJECT",
+   "reject": [
+    {
+     "check": "accepts_wrong_total",
+     "trips": 185338,
+     "why": "Accepts trips whose charges do not add up to the total"
+    },
+    {
+     "check": "breaks_a_right_total",
+     "trips": 172460,
+     "why": "Changes an amount so that a total that added up no longer does"
+    },
+    {
+     "check": "sum_is_wrong",
+     "trips": 185443,
+     "why": "fare_parts_clean is not the sum of the fix's own charges"
+    }
+   ],
+   "human": [
+    {
+     "check": "unproved_value",
+     "trips": 202963,
+     "why": "New mta_tax values that no total confirms"
+    }
+   ],
+   "trips_seen": 202963,
+   "trips_in_files": 202963
+  }
+ },
+ "wrong_tax_and_changed_filenames": {
+  "referee_alone": {
+   "verdict": "APPROVE",
+   "reject": [],
+   "human": []
+  },
+  "with_row_check": {
+   "verdict": "REJECT",
+   "reject": [
+    {
+     "check": "rows_match",
+     "trips": 405926,
+     "why": "202963 original rows, 202963 returned, 0 matched exactly once"
+    }
+   ],
+   "human": []
+  }
+ }
+}
