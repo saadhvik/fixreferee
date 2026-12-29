@@ -1,0 +1,31 @@
+{
+ "assumes": {
+  "usual_runs": 300,
+  "usual_seconds": 10,
+  "worst_runs": 1550,
+  "worst_seconds": 28,
+  "worst_refused_calls": 1339200
+ },
+ "usual_added": {
+  "Runner": 0.1469,
+  "Gate, waiting": 0.0138,
+  "Gate, refusing": 0.0001,
+  "Requests": 0.002,
+  "DynamoDB": 0.0011,
+  "Container storage": 0.022,
+  "Logs": 0.0003
+ },
+ "worst_added": {
+  "Runner": 2.1248,
+  "Gate, waiting": 0.1873,
+  "Gate, refusing": 0.279,
+  "Requests": 1.6628,
+  "DynamoDB": 0.3502,
+  "Container storage": 0.022,
+  "Logs": 0.2771
+ },
+ "usual_added_total": 0.19,
+ "worst_added_total": 4.9,
+ "usual_total": 0.48,
+ "worst_total": 8.24
+}

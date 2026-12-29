@@ -1,0 +1,27 @@
+[
+ {
+  "key": "C01_openai_gpt-6.2-sol_1",
+  "file": "yellow_tripdata_2022-12.parquet",
+  "row": 2128627
+ },
+ {
+  "key": "C02_deepseek_deepseek-v4.1-flash-1214_1",
+  "file": "green_tripdata_2023-01.parquet",
+  "row": 3
+ },
+ {
+  "key": "C05_anthropic_claude-opus-5.6_1",
+  "file": "yellow_tripdata_2023-05.parquet",
+  "row": 1157266
+ },
+ {
+  "key": "C06_openai_gpt-6.2-sol_1",
+  "file": "yellow_tripdata_2024-12.parquet",
+  "row": 1914113
+ },
+ {
+  "key": "C07_alibaba_qwen4-max_1",
+  "file": "yellow_tripdata_2025-02.parquet",
+  "row": 0
+ }
+]

@@ -1,0 +1,31 @@
+{
+ "where": "this computer, not AWS",
+ "runs": [
+  {
+   "fix": "alibaba_qwen4-max_1",
+   "query": 1.04,
+   "checks": 1.79,
+   "verdict": "APPROVE"
+  },
+  {
+   "fix": "anthropic_claude-opus-5.6_1",
+   "query": 0.97,
+   "checks": 1.68,
+   "verdict": "APPROVE"
+  },
+  {
+   "fix": "deepseek_deepseek-v4.1-flash-1214_1",
+   "query": 0.96,
+   "checks": 1.77,
+   "verdict": "APPROVE"
+  },
+  {
+   "fix": "openai_gpt-6.2-sol_1",
+   "query": 0.97,
+   "checks": 1.79,
+   "verdict": "APPROVE"
+  }
+ ],
+ "query": 1.0,
+ "checks": 1.8
+}

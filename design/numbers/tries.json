@@ -1,0 +1,33 @@
+{
+ "tax_only": {
+  "verdict": "REJECT",
+  "reject": [
+   {
+    "check": "change_not_handled",
+    "trips": 138,
+    "why": "Genuine vendor 1 coded trips still fail since the new file"
+   },
+   {
+    "check": "change_not_handled",
+    "trips": 2540,
+    "why": "Genuine vendor 2 coded trips still fail since the new file"
+   }
+  ],
+  "human": [
+   {
+    "check": "still_failing",
+    "trips": 8,
+    "why": "More vendor 1 uncoded trips fail since the new file"
+   }
+  ],
+  "trips_seen": 202963,
+  "trips_in_files": 202963
+ },
+ "tax_and_old_surcharge": {
+  "verdict": "APPROVE",
+  "reject": [],
+  "human": [],
+  "trips_seen": 202963,
+  "trips_in_files": 202963
+ }
+}
