@@ -135,7 +135,6 @@ def aws_values() -> dict[str, str]:
     dates = load("results/monthly/arrivals.json")
     old, new = dates["monthly_on_the_15th"], dates["every_monday"]
     caught = load("results/monthly/catch_up.json")["tests"]
-    weekly = load("results/cost/aws_weekly.json")
     why = (verdict["reject"] + verdict["human"])[0]
     if any(h["why"] != why["why"] for m in past["months"] for h in m["human"]):
         raise SystemExit("A month needs a person for another reason than docs/aws.md gives")
@@ -185,7 +184,7 @@ def aws_values() -> dict[str, str]:
         "late_new_requests": str(new["requests_for_files"]),
         "late_old_requests": str(old["requests_for_files"]),
         "late_tests": str(len(caught)),
-        "late_extra_cost": usd(weekly["extra_usd_a_month"]),
+        "late_extra_cost": usd(cost["of_which_weekly_and_watching_usd"]),
         "live_trend": "\n".join(
             f"| {m} | {n:,} | {bad:,} | ${usd:,.2f} |"
             for m, (n, bad, usd) in live["athena"]["months"].items()

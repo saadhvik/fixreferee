@@ -41,6 +41,16 @@ run "the_design_keeps_its_promises" {
   }
 
   assert {
+    condition     = aws_scheduler_schedule.watch.schedule_expression == "cron(0 12 * * ? *)" && aws_scheduler_schedule.watch.state == "ENABLED"
+    error_message = "Something separate must look every day, or a dead job would go unnoticed."
+  }
+
+  assert {
+    condition     = aws_lambda_function.watch.image_uri == var.image_uri && aws_lambda_function.watch.image_config[0].command[0] == "watch.watch"
+    error_message = "The watcher must run from the same container as the job."
+  }
+
+  assert {
     condition     = toset(aws_cloudfront_distribution.site.default_cache_behavior[0].allowed_methods) == toset(["GET", "HEAD"])
     error_message = "Visitors may only read."
   }

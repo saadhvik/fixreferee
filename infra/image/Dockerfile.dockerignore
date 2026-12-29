@@ -6,4 +6,5 @@
 !referee/judge.py
 !results/reference/sql/C12.sql
 !infra/image/handler.py
+!infra/image/watch.py
 !results/phase0/source_manifest.json

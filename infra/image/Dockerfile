@@ -7,5 +7,5 @@ COPY referee/check_rows.py referee/judge.py /opt/fixreferee/
 COPY results/reference/sql/C12.sql /opt/fixreferee/query.sql
 # What TLC said about each file already saved, to notice if one is replaced.
 COPY results/phase0/source_manifest.json /opt/fixreferee/
-COPY infra/image/handler.py ${LAMBDA_TASK_ROOT}/
+COPY infra/image/handler.py infra/image/watch.py ${LAMBDA_TASK_ROOT}/
 ENV PYTHONPATH=/opt/fixreferee/package

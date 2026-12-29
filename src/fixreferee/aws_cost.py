@@ -17,7 +17,6 @@ URL = "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/{}/current/us-eas
 PRICES = Path("results/cost/aws_prices.json")
 COST = Path("results/cost/aws_monthly.json")
 SO_FAR = Path("results/cost/aws_so_far.json")
-WEEKLY = Path("results/cost/aws_weekly.json")
 # name: (service, usage type). The first price band is used.
 WANTED = {
     "s3_gb_month": ("AmazonS3", "TimedStorage-ByteHrs"),
@@ -39,6 +38,8 @@ STEPS_PER_RUN = 7  # Fetch, Detect, Judge, the email, two choices and the end.
 RUNS, QUERIES, MONTHS_KEPT = 2, 20, 12  # Two runs allows one repeat a month.
 LOG_GB, RECORD_KB, IMAGES = 0.01, 400, 2
 FETCH_SECONDS, FETCH_GB = 330, 0.5  # Not measured, so the longest it is allowed to run.
+# Runs that only ask TLC and stop, and the watcher that looks once a day. Both at their time limit.
+MONDAYS, DAYS, WATCH_SECONDS, WATCH_GB = 5, 31, 60, 0.25
 # The limits set in infra/2-app, for the worst month.
 MOST = {"detect": 300.0, "judge": 600.0}
 MOST_RUNS, MOST_QUERIES, QUERY_LIMIT_BYTES = 10, 100, 5 * 1024**3
@@ -100,14 +101,20 @@ def cost() -> None:
 
     usual = month(seconds, RUNS, QUERIES * MONTHS_KEPT * clean)
     worst = month(MOST, MOST_RUNS, MOST_QUERIES * QUERY_LIMIT_BYTES)
+    more = weekly(p)
+    for k, v in more.items():
+        usual[k] += v
+        worst[k] += v
     out = {
         "assumes": {
             "runs": RUNS,
+            "short_runs": MONDAYS,
             "athena_queries": QUERIES,
             "months_kept": MONTHS_KEPT,
             "history_gb": round(sum(sizes) / GB, 2),
         },  # fmt: skip
         "usual_usd": {k: round(v, 4) for k, v in usual.items()},
+        "of_which_weekly_and_watching_usd": round(sum(more.values()), 4),
         "usual_total_usd": round(sum(usual.values()), 2),
         "worst_assumes": {"runs": MOST_RUNS, "athena_queries": MOST_QUERIES},
         "worst_usd": {k: round(v, 4) for k, v in worst.items()},
@@ -117,19 +124,14 @@ def cost() -> None:
     print(json.dumps(out, indent=1))
 
 
-def weekly() -> None:
-    """What checking every Monday adds: more short runs that only ask, never more months judged."""
-    p = {k: v["usd"] for k, v in json.loads(PRICES.read_text("utf-8")).items()}
-    # At most 5 Mondays, each ending with one refused request, plus one question about an old file.
-    asks, steps = 6, 5
-    seconds = asks * FETCH_SECONDS * FETCH_GB
-    extra = seconds * p["lambda_gb_second"] + asks * steps * p["step_functions_transition"]
-    WEEKLY.write_text(json.dumps({
-        "assumes": {"extra_requests_a_month": asks, "seconds_each": FETCH_SECONDS,
-                    "steps_each": steps},
-        "extra_usd_a_month": round(extra, 4),
-    }, indent=1) + "\n", "utf-8", newline="\n")  # fmt: skip
-    print(f"at most ${extra:.4f} a month more")
+def weekly(p: dict[str, float]) -> dict[str, float]:
+    """What checking every Monday and watching for silence add to a month, at most."""
+    asks = MONDAYS * (FETCH_SECONDS * FETCH_GB)
+    watching = DAYS * WATCH_SECONDS * WATCH_GB
+    return {
+        "Lambda": (asks + watching) * p["lambda_gb_second"],
+        "Step Functions": MONDAYS * STEPS_PER_RUN * p["step_functions_transition"],
+    }
 
 
 def so_far() -> None:
@@ -168,4 +170,4 @@ def so_far() -> None:
 
 
 if __name__ == "__main__":
-    {"prices": prices, "cost": cost, "so_far": so_far, "weekly": weekly}[sys.argv[1]]()
+    {"prices": prices, "cost": cost, "so_far": so_far}[sys.argv[1]]()

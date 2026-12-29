@@ -90,6 +90,21 @@ Delete nothing. `intake rebuild yellow` rebuilds only what needs it. To prove a 
 uv run --no-sync python -m fixreferee.intake.repeat yellow 2022-06 2025-01
 ```
 
+## An alert says the weekly check has gone quiet
+
+This is about the live job in AWS. No run has succeeded for 8 days, so at least one Monday was missed. The email comes
+every day until a run succeeds.
+
+1. Look for an earlier email called "the check failed". It holds the error.
+2. In the AWS console, open Step Functions, then `fixreferee-monthly`. A red run failed: open it and read the red step. No run at all
+   means the schedule didn't start one: open EventBridge, then Schedules, and check that `fixreferee-monthly` is enabled.
+3. Fix the cause. The next Monday's run picks up whatever is unfinished, oldest first. Nothing is lost by waiting.
+
+On the 1st of each month a short "still running" email comes instead. If it doesn't, the watcher itself is broken: look at
+the log group `/aws/lambda/fixreferee-watch`.
+
+"Could not compare a file" is not urgent. New months still load, and it tries again next month.
+
 ## Switching over from today's monthly job, and back
 
 The platform runs beside the AWS job and doesn't replace it. `uv run --no-sync python -m fixreferee.intake.beside` compares them

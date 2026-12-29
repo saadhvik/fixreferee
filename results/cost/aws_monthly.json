@@ -1,34 +1,36 @@
 {
  "assumes": {
   "runs": 2,
+  "short_runs": 5,
   "athena_queries": 20,
   "months_kept": 12,
   "history_gb": 3.43
  },
  "usual_usd": {
   "S3": 0.129,
-  "Lambda": 0.0082,
+  "Lambda": 0.0297,
   "ECR": 0.0436,
   "Athena": 0.1012,
-  "Step Functions": 0.0003,
+  "Step Functions": 0.0012,
   "DynamoDB": 0.0015,
   "CloudWatch Logs": 0.005,
   "Glue": 0.0001
  },
- "usual_total_usd": 0.29,
+ "of_which_weekly_and_watching_usd": 0.0224,
+ "usual_total_usd": 0.31,
  "worst_assumes": {
   "runs": 10,
   "athena_queries": 100
  },
  "worst_usd": {
   "S3": 0.129,
-  "Lambda": 0.4688,
+  "Lambda": 0.4903,
   "ECR": 0.0436,
   "Athena": 2.6844,
-  "Step Functions": 0.0018,
+  "Step Functions": 0.0026,
   "DynamoDB": 0.0075,
   "CloudWatch Logs": 0.005,
   "Glue": 0.0001
  },
- "worst_total_usd": 3.34
+ "worst_total_usd": 3.36
 }

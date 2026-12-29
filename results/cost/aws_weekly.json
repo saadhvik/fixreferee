@@ -1,8 +1,0 @@
-{
- "assumes": {
-  "extra_requests_a_month": 6,
-  "seconds_each": 330,
-  "steps_each": 5
- },
- "extra_usd_a_month": 0.0173
-}

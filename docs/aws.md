@@ -84,7 +84,7 @@ really be earlier.
 - Once a month, ask about one recent file: has it changed? This doesn't download it. If it has, email me and change nothing.
 - Email me about a missing month only when it is still missing 60 days after it ended.
 
-I ran the real container and the real steps on my computer in 4 situations, with a stand-in for TLC. It adds at most
+I ran the real container and the real steps on my computer in 5 situations, with a stand-in for TLC. It adds at most
 $0.02 a month. **AWS still runs the old rules until I approve the change.**
 
 ## 2026 in Athena
@@ -122,14 +122,14 @@ AWS's own measurements and prices, because its bill runs about a day behind. The
 | S3 | Keeps TLC's original files, the cleaned trips, the changes found and the site | $0.13 | $0.13 |
 | Athena | Runs SQL over the cleaned trips | $0.10 | $2.68 |
 | ECR | Stores the container the Lambdas run | $0.04 | $0.04 |
-| Lambda | Fetches the file, finds changes, runs the referee | $0.01 | $0.47 |
+| Lambda | Fetches the file, finds changes, runs the referee | $0.03 | $0.49 |
 | CloudWatch Logs | Keeps each run's log for a month | $0.01 | $0.01 |
 | DynamoDB | Records each month's fetch, changes and verdict | under $0.01 | $0.01 |
 | Step Functions | Runs the steps in order and stops on a refusal | under $0.01 | under $0.01 |
 | Glue | Tells Athena what columns the files have. No crawler | under $0.01 | under $0.01 |
 | CloudFront | Serves the site over HTTPS | free | free |
 | EventBridge, SNS, Budgets | Start the run, email the result, warn about spending | free | free |
-| **Total** | | **$0.29** | **$3.34** |
+| **Total** | | **$0.31** | **$3.36** |
 
 - **Usual month:** 2 runs, 20 Athena queries over every cleaned month, and 12 months kept on top of 3.43 GB of history.
 - **Bad month:** 10 runs that all hit their time limit, and 100 queries that all hit the size limit.
