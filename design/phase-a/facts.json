@@ -1,0 +1,38 @@
+{
+ "repair": {
+  "not approved": {
+   "first_tries": 42,
+   "retries": 252,
+   "usd_at_first_try_price": 13.09
+  },
+  "not approved, bad": {
+   "first_tries": 16,
+   "retries": 96,
+   "usd_at_first_try_price": 4.71
+  },
+  "REJECT": {
+   "first_tries": 10,
+   "retries": 60,
+   "usd_at_first_try_price": 2.83
+  },
+  "not approved, good": {
+   "first_tries": 21,
+   "retries": 126,
+   "usd_at_first_try_price": 5.97
+  },
+  "NEEDS_HUMAN": {
+   "first_tries": 32,
+   "retries": 192,
+   "usd_at_first_try_price": 10.27
+  },
+  "not approved, unknown": {
+   "first_tries": 5,
+   "retries": 30,
+   "usd_at_first_try_price": 2.42
+  }
+ },
+ "arrival": {
+  "yellow_files_since_2024": 34,
+  "dated_after_the_check": 20
+ }
+}

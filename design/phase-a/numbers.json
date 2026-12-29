@@ -1,0 +1,268 @@
+{
+ "changes": {
+  "C01": [
+   {
+    "file": "yellow_tripdata_2022-11.parquet",
+    "missing_trips": 13,
+    "missing_cents": 61812,
+    "correct_cents": 7139379716
+   },
+   {
+    "file": "yellow_tripdata_2022-12.parquet",
+    "missing_trips": 1163572,
+    "missing_cents": 3300062727,
+    "correct_cents": 8325256714
+   },
+   {
+    "file": "yellow_tripdata_2023-01.parquet",
+    "missing_trips": 3060296,
+    "missing_cents": 8270009777,
+    "correct_cents": 8282749752
+   }
+  ],
+  "C02": [
+   {
+    "file": "green_tripdata_2022-11.parquet",
+    "missing_trips": 0,
+    "missing_cents": 0,
+    "correct_cents": 117997033
+   },
+   {
+    "file": "green_tripdata_2022-12.parquet",
+    "missing_trips": 6462,
+    "missing_cents": 12687338,
+    "correct_cents": 151918264
+   },
+   {
+    "file": "green_tripdata_2023-01.parquet",
+    "missing_trips": 12953,
+    "missing_cents": 26429997,
+    "correct_cents": 148302570
+   }
+  ],
+  "C03": [
+   {
+    "file": "yellow_tripdata_2023-01.parquet",
+    "missing_trips": 4245,
+    "missing_cents": 10215202,
+    "correct_cents": 8282749752
+   },
+   {
+    "file": "yellow_tripdata_2023-02.parquet",
+    "missing_trips": 2363,
+    "missing_cents": 7009450,
+    "correct_cents": 7830140374
+   },
+   {
+    "file": "yellow_tripdata_2023-03.parquet",
+    "missing_trips": 1723,
+    "missing_cents": 5713095,
+    "correct_cents": 9454001960
+   }
+  ],
+  "C04": [
+   {
+    "file": "yellow_tripdata_2023-01.parquet",
+    "missing_trips": 4245,
+    "missing_cents": 10215202,
+    "correct_cents": 8282749752
+   },
+   {
+    "file": "yellow_tripdata_2023-02.parquet",
+    "missing_trips": 2363,
+    "missing_cents": 7009450,
+    "correct_cents": 7830140374
+   },
+   {
+    "file": "yellow_tripdata_2023-03.parquet",
+    "missing_trips": 1723,
+    "missing_cents": 5713095,
+    "correct_cents": 9454001960
+   }
+  ],
+  "C05": [
+   {
+    "file": "yellow_tripdata_2023-03.parquet",
+    "missing_trips": 1723,
+    "missing_cents": 5713095,
+    "correct_cents": 9454001960
+   },
+   {
+    "file": "yellow_tripdata_2023-04.parquet",
+    "missing_trips": 239209,
+    "missing_cents": 1756733455,
+    "correct_cents": 9291260706
+   },
+   {
+    "file": "yellow_tripdata_2023-05.parquet",
+    "missing_trips": 283016,
+    "missing_cents": 2082695816,
+    "correct_cents": 10162071126
+   }
+  ],
+  "C06": [
+   {
+    "file": "yellow_tripdata_2024-10.parquet",
+    "missing_trips": 228,
+    "missing_cents": 537549,
+    "correct_cents": 10875696709
+   },
+   {
+    "file": "yellow_tripdata_2024-11.parquet",
+    "missing_trips": 3,
+    "missing_cents": 15490,
+    "correct_cents": 10061193321
+   },
+   {
+    "file": "yellow_tripdata_2024-12.parquet",
+    "missing_trips": 233,
+    "missing_cents": 515879,
+    "correct_cents": 10361624199
+   }
+  ],
+  "C07": [
+   {
+    "file": "yellow_tripdata_2024-12.parquet",
+    "missing_trips": 3,
+    "missing_cents": 18987,
+    "correct_cents": 10361624199
+   },
+   {
+    "file": "yellow_tripdata_2025-01.parquet",
+    "missing_trips": 1454384,
+    "missing_cents": 3965408685,
+    "correct_cents": 8953368570
+   },
+   {
+    "file": "yellow_tripdata_2025-02.parquet",
+    "missing_trips": 1590931,
+    "missing_cents": 4185060853,
+    "correct_cents": 8941988353
+   }
+  ],
+  "C08": [
+   {
+    "file": "green_tripdata_2025-01.parquet",
+    "missing_trips": 186,
+    "missing_cents": 325006,
+    "correct_cents": 109163709
+   },
+   {
+    "file": "green_tripdata_2025-02.parquet",
+    "missing_trips": 122,
+    "missing_cents": 255975,
+    "correct_cents": 104598330
+   },
+   {
+    "file": "green_tripdata_2025-03.parquet",
+    "missing_trips": 76,
+    "missing_cents": 170475,
+    "correct_cents": 120259001
+   }
+  ],
+  "C09": [
+   {
+    "file": "yellow_tripdata_2026-02.parquet",
+    "missing_trips": 1,
+    "missing_cents": 6486,
+    "correct_cents": 10210726932
+   },
+   {
+    "file": "yellow_tripdata_2026-03.parquet",
+    "missing_trips": 132924,
+    "missing_cents": 990444352,
+    "correct_cents": 11855112602
+   },
+   {
+    "file": "yellow_tripdata_2026-04.parquet",
+    "missing_trips": 246261,
+    "missing_cents": 1836157197,
+    "correct_cents": 11450434350
+   }
+  ],
+  "C10": [
+   {
+    "file": "yellow_tripdata_2026-05.parquet",
+    "missing_trips": 2,
+    "missing_cents": 13791,
+    "correct_cents": 12433838814
+   },
+   {
+    "file": "yellow_tripdata_2026-06.parquet",
+    "missing_trips": 1,
+    "missing_cents": 3135,
+    "correct_cents": 11669007775
+   }
+  ],
+  "C11": [
+   {
+    "file": "yellow_tripdata_2026-06.parquet",
+    "missing_trips": 1,
+    "missing_cents": 3135,
+    "correct_cents": 11669007775
+   },
+   {
+    "file": "yellow_tripdata_2026-07.parquet",
+    "missing_trips": 1,
+    "missing_cents": 1790,
+    "correct_cents": 10569401518
+   }
+  ],
+  "C12": [
+   {
+    "file": "yellow_tripdata_2026-07.parquet",
+    "missing_trips": 1,
+    "missing_cents": 1790,
+    "correct_cents": 10569401518
+   },
+   {
+    "file": "yellow_tripdata_2026-08.parquet",
+    "missing_trips": 181234,
+    "missing_cents": 595345837,
+    "correct_cents": 10004609584
+   },
+   {
+    "file": "yellow_tripdata_2026-09.parquet",
+    "missing_trips": 408035,
+    "missing_cents": 1715798939,
+    "correct_cents": 12426298316
+   }
+  ]
+ },
+ "receipt": {
+  "vendorid": 1,
+  "ratecodeid": 1.0,
+  "h": 0,
+  "d": 7,
+  "extra": 0.5,
+  "mta_tax": 1.5,
+  "improvement_surcharge": 1.0,
+  "congestion_surcharge": 0.0,
+  "total_amount": 10.2,
+  "fare_amount": 6.5,
+  "tip_amount": 1.7,
+  "tolls_amount": 0.0
+ },
+ "lookup": {
+  "extra": [
+   0.5,
+   96,
+   134
+  ],
+  "mta_tax": [
+   0.5,
+   134,
+   134
+  ],
+  "improvement_surcharge": [
+   0.3,
+   134,
+   134
+  ],
+  "congestion_surcharge": [
+   0.0,
+   114,
+   134
+  ]
+ }
+}
