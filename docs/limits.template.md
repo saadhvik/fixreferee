@@ -56,6 +56,8 @@ Both blank the trip minutes where the drop-off time equals the pickup time. The 
 REJECT. A fair reader could disagree, because zero minutes is impossible for a trip that covered a distance. Their version 2 labels are
 "unknown", so no count of good or bad fixes changes. I didn't adjust the rule after seeing this. The other {unchanged} are the same.
 
+Security tests use real trips with deliberately damaged fix outputs. They are not in any score.
+
 ## Gaps I know are still open
 
 - **The right total, but the wrong charge.** If a fix corrects the wrong charge by the right amount, the total adds up again and it is approved. I tested this on {bypass_change}, by taking the extra dollar off `extra` when it belonged to `mta_tax`. A total shows that the charges fit together, not which one was wrong.
