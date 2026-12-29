@@ -47,26 +47,16 @@ def catch_up(
     states = {m: s for m in store.months() if (s := store.state(m))["files"]}
     if not states:
         raise SystemExit("Add the files you already have first. This never downloads history.")
-    asked = {m: s["compared"]["on"] for m, s in states.items() if "compared" in s}
     requests = 0
-    # Only a file with the publisher's own details can be compared.
-    can = [m for m, s in states.items() if chosen_file(s).get("last_modified")]
-    if can and (month := arrivals.file_to_compare(can, asked, day)):
-        requests, state = 1, states[month]
-        try:
-            _, there = get(settings.url(month), "HEAD")
-        except urllib.error.HTTPError as e:
-            store.save(state | {"compared": {"on": day.isoformat(), "result": "refused"}})
-            say(f"{month}: REFUSED (HTTP {e.code}). We hold this file. Stopping.")
-            return False
-        same = arrivals.same_file(chosen_file(state), there)
-        result = "same" if same else "replaced"
-        store.save(state | {"compared": {"on": day.isoformat(), "result": result, "now": there}})
-        say(f"{month}: {'unchanged' if same else 'REPLACED by the publisher. See the runbook'}")
-    for month in arrivals.missing(states, day):
+
+    def pause() -> None:
+        nonlocal requests
         if requests:
             wait(arrivals.PAUSE_SECONDS)
         requests += 1
+
+    for month in arrivals.missing(states, day):
+        pause()
         try:
             body, about = get(settings.url(month), "GET")
         except urllib.error.HTTPError as e:
@@ -80,4 +70,42 @@ def catch_up(
             return False
         say(f"{month}: {store.add(month, Path(path), about)}")
         path.unlink()
+        states[month] = store.state(month)
+    old = to_compare(states, day)
+    return old is None or compare(settings, store, old, day, get, pause, say)
+
+
+def to_compare(states: dict[str, dict[str, Any]], day: date) -> str | None:
+    """Only a file with the publisher's own details can be compared."""
+    asked = {m: s["compared"]["on"] for m, s in states.items() if "compared" in s}
+    can = [m for m, s in states.items() if chosen_file(s).get("last_modified")]
+    return arrivals.file_to_compare(can, asked, day)
+
+
+def compare(
+    settings: Settings,
+    store: Store,
+    month: str,
+    day: date,
+    get: Ask,
+    pause: Callable[[], None],
+    say: Callable[[str], None],
+) -> bool:
+    """False only if the publisher refused, which ends the run. Any other trouble doesn't."""
+    state, on = store.state(month), {"on": day.isoformat()}
+    pause()
+    try:
+        _, there = get(settings.url(month), "HEAD")
+    except urllib.error.HTTPError as e:
+        store.save(state | {"compared": {**on, "result": "refused"}})
+        say(f"{month}: REFUSED (HTTP {e.code}). We hold this file. Stopping.")
+        return False
+    except OSError as e:
+        store.save(state | {"compared": {**on, "result": "failed"}})
+        say(f"{month}: could not be compared ({e}). Going on.")
+        return True
+    same = arrivals.same_file(chosen_file(state), there)
+    result = "same" if same else "replaced"
+    store.save(state | {"compared": {**on, "result": result, "now": there}})
+    say(f"{month}: {'unchanged' if same else 'REPLACED by the publisher. See the runbook'}")
     return True

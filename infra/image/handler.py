@@ -25,6 +25,7 @@ from fixreferee import arrivals, monthly
 
 HOST = "https://d37ci6vzurychx.cloudfront.net/trip-data/"
 HOME = Path("/opt/fixreferee")
+COMPARISONS = ("compared", "replaced", "not_compared")
 TMP = Path("/tmp/fixreferee")  # noqa: S108
 BUCKET, TABLE = os.environ["BUCKET"], os.environ["TABLE"]
 FIRST_MONTH = os.environ[
@@ -91,38 +92,59 @@ def ask(name: str, method: str) -> tuple[bytes, dict[str, Any]]:
                   "bytes": size}  # fmt: skip
 
 
-def saved_as(month: str) -> dict[str, Any]:
-    """What TLC said about our copy when we saved it."""
+def saved_as(month: str) -> dict[str, Any] | None:
+    """What TLC said about our copy when we saved it, or None if that was never written down."""
     known = json.loads((HOME / "source_manifest.json").read_text("utf-8"))["files"]
     for f in known:
         if f["file"] == name_of(month):
             return dict(f)
     found = table.get_item(Key={"month": month, "kind": "fetch"}, ConsistentRead=True)
-    return dict(found["Item"])
+    said = dict(found.get("Item", {}))
+    # An old "not available" record says nothing about the file we hold now.
+    return said if said.get("etag") or (said.get("last_modified") and said.get("bytes")) else None
+
+
+def note(month: str, body: dict[str, Any]) -> None:
+    """Record a comparison if possible. It is never a reason to stop a run."""
+    try:
+        record(month, "compared", body)
+    except Exception as e:
+        print(f"Could not record the comparison of {month}: {e}")
 
 
 def compare(held: list[str], day: date) -> dict[str, Any] | None:
     """Once a calendar month: has TLC changed one file we hold? Nothing is downloaded."""
-    asked = {}
-    for month in held[-arrivals.RECHECK_NEWEST :]:
-        found = table.get_item(Key={"month": month, "kind": "compared"}, ConsistentRead=True)
-        if "Item" in found:
-            asked[month] = found["Item"]["asked_on"]
-    chosen = arrivals.file_to_compare(held, asked, day)
-    if chosen is None:
-        return None
-    saved, asked_on = saved_as(chosen), {"asked_on": day.isoformat()}
+    chosen, asked_on = held[-1], {"asked_on": day.isoformat()}
     try:
-        _, now_there = ask(name_of(chosen), "HEAD")
-    except urllib.error.HTTPError as e:
-        # We already hold this file, so it was published. This is a refusal, or TLC removed it.
-        record(chosen, "compared", {**asked_on, "result": "refused", "status": e.code})
-        return {"did": "refused", "month": chosen, "status": e.code}
-    same = arrivals.same_file(saved, now_there)
-    was = {k: saved.get(k) for k in now_there}
-    record(chosen, "compared", {**asked_on, "result": "same" if same else "replaced",
-                                "saved": was, "now": now_there})  # fmt: skip
-    return {"did": "compared" if same else "replaced", "month": chosen}
+        asked, saved = {}, {}
+        for month in held[-arrivals.RECHECK_NEWEST :]:
+            found = table.get_item(Key={"month": month, "kind": "compared"}, ConsistentRead=True)
+            if "Item" in found:
+                asked[month] = found["Item"]["asked_on"]
+            if about := saved_as(month):
+                saved[month] = about
+            else:
+                print(f"{month} can't be compared: TLC's details of our copy were not recorded")
+        next_one = arrivals.file_to_compare(saved, asked, day)
+        if next_one is None:
+            return None
+        chosen = next_one
+        try:
+            _, now_there = ask(name_of(chosen), "HEAD")
+        except urllib.error.HTTPError as e:
+            # We hold this file, so it was published. This is a refusal, or TLC removed it.
+            note(chosen, {**asked_on, "result": "refused", "status": e.code})
+            return {"did": "refused", "month": chosen, "status": e.code}
+        same = arrivals.same_file(saved[chosen], now_there)
+        was = {k: saved[chosen].get(k) for k in now_there}
+        note(chosen, {**asked_on, "result": "same" if same else "replaced",
+                      "saved": was, "now": now_there})  # fmt: skip
+        return {"did": "compared" if same else "replaced", "month": chosen}
+    except Exception as e:
+        # Whatever went wrong, new months still have to load. I am told, and the run goes on.
+        why = f"{type(e).__name__}: {e}"[:200]
+        note(chosen, {**asked_on, "result": "failed", "why": why})
+        return {"did": "not_compared", "month": chosen, "why": why}
 
 
 def fetch(event: dict[str, Any], context: object) -> dict[str, Any]:
@@ -136,11 +158,11 @@ def fetch(event: dict[str, Any], context: object) -> dict[str, Any]:
     if waiting := without_verdict(files):
         return {"did": "found", "month": month_of(waiting), "file": waiting}
     held, day = sorted(month_of(f) for f in files), today()
-    if compared := compare(held, day):
-        return compared
     wanted = arrivals.missing([m for m in held if m >= FIRST_MONTH] or held[-1:], day)
     if not wanted:
-        return {"did": "nothing"}
+        # One comparison a run, even if the last one couldn't be recorded.
+        already = event.get("did") in COMPARISONS
+        return (None if already else compare(held, day)) or {"did": "nothing"}
     month, name = wanted[0], name_of(wanted[0])
     try:
         body, about = ask(name, "GET")
@@ -152,15 +174,17 @@ def fetch(event: dict[str, Any], context: object) -> dict[str, Any]:
         return {"did": "late" if late else "nothing", "month": month, "status": e.code}
     if body[:4] != b"PAR1" or body[-4:] != b"PAR1" or len(body) != about["bytes"]:
         raise RuntimeError(f"{name} is not a complete Parquet file")
-    digest = hashlib.sha256(body).hexdigest()
+    details = {"url": HOST + name, "sha256": hashlib.sha256(body).hexdigest(), **about}
+    # Written before the file is saved, so a crash can't leave a file without TLC's details.
+    record(month, "fetch", {"result": "saving", **details})
     try:
         s3.put_object(Bucket=BUCKET, Key=f"raw/{name}", Body=body, IfNoneMatch="*",
-                      Metadata={"sha256": digest,
+                      Metadata={"sha256": details["sha256"],
                                 "last-modified": about["last_modified"]})  # fmt: skip
     except ClientError as e:
         if e.response["Error"]["Code"] != "PreconditionFailed":
             raise
-    record(month, "fetch", {"result": "fetched", "url": HOST + name, "sha256": digest, **about})
+    record(month, "fetch", {"result": "fetched", **details})
     return {"did": "found", "month": month, "file": name}
 
 

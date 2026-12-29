@@ -349,7 +349,14 @@ def steps_of(path: Path) -> dict[str, Any]:
 
 # What the stand-in for TLC does in each run. "have" is what the job holds at the start.
 BEHIND = {"have": ["2026-06", "2026-07"], "first_month": "2026-08"}
+NEW = {"have": ["2026-09"], "not_listed": ["2026-10"]}
 SCENES: dict[str, list[dict[str, Any]]] = {
+    "Killed after saving the file, before its record, with an old refusal on record": [
+        {**NEW, "today": "2026-11-16", "refuse": ["2026-10"]},
+        {**NEW, "today": "2026-11-23", "die_before": "fetched"},
+        {**NEW, "today": "2026-11-30"},
+        {**NEW, "today": "2026-12-07"},
+    ],
     "Three months missing, and TLC refuses the second": [
         {**BEHIND, "today": "2026-12-28", "refuse": ["2026-09"]},
         {**BEHIND, "today": "2027-01-04"},
@@ -359,7 +366,7 @@ SCENES: dict[str, list[dict[str, Any]]] = {
         {"have": ["2026-09"], "today": "2026-10-12", "replaced": ["2026-09"]},
     ],
     "TLC refuses the question about an old file": [
-        {"have": ["2026-09"], "today": "2026-12-28", "refuse": ["2026-09"]},
+        {"have": ["2026-09"], "today": "2026-12-07", "refuse": ["2026-09"]},
     ],
     "The next file is more than 60 days late": [
         {"have": ["2026-09"], "today": "2027-01-04", "refuse": ["2026-10"]},

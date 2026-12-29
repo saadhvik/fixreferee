@@ -107,11 +107,26 @@ def test_an_old_file_is_asked_about_once_a_month() -> None:
 
 def test_the_late_file_rules_worked_on_real_files() -> None:
     tests = json.loads(Path("results/monthly/catch_up.json").read_text("utf-8"))["tests"]
-    first, second = (run["asked_tlc"] for run in tests[0]["runs"][:2])
-    assert first[-1] == "GET yellow_tripdata_2026-09.parquet"  # Refused, so 2026-10 is not tried.
-    assert second[-3:] == [f"GET yellow_tripdata_2026-{m}.parquet" for m in ("09", "10", "11")]
-    assert tests[0]["runs"][1]["verdicts"]["2026-10"] == "NEEDS_HUMAN"
-    replaced, refused, late = (t["runs"][0] for t in tests[1:])
-    assert "TellReplaced" in replaced["steps"]
-    assert refused["steps"][-1] == "TellRefused" and len(refused["asked_tlc"]) == 1
-    assert late["steps"][-1] == "TellLate"
+    killed, behind, replaced, refused, late = (t["runs"] for t in tests)
+
+    def file(month: str) -> str:
+        return f"yellow_tripdata_{month}.parquet"
+
+    # The file was saved, its record was not. It is judged, then compared, and never fetched again.
+    assert killed[0]["asked_tlc"] == [f"GET {file('2026-10')}"]
+    assert killed[1]["steps"][-1] == "Failed"
+    after = [x for run in killed[2:] for x in run["asked_tlc"]]
+    assert f"GET {file('2026-10')}" not in after and f"HEAD {file('2026-10')}" in after
+    assert not [s for run in killed[2:] for s in run["steps"] if "Tell" in s and s != "TellResult"]
+    assert killed[2]["verdicts"] == {"2026-10": "NEEDS_HUMAN"}
+
+    first, second = (run["asked_tlc"] for run in behind[:2])
+    assert first == [f"GET {file('2026-08')}", f"GET {file('2026-09')}"]  # 2026-10 is not tried.
+    assert [x for x in second if "GET" in x] == [
+        f"GET {file(m)}" for m in ("2026-09", "2026-10", "2026-11")
+    ]
+    assert behind[1]["verdicts"]["2026-10"] == "NEEDS_HUMAN"
+    assert "TellReplaced" in replaced[0]["steps"]
+    assert refused[0]["steps"][-1] == "TellRefused"
+    assert refused[0]["asked_tlc"] == [f"GET {file('2026-10')}", f"HEAD {file('2026-09')}"]
+    assert late[0]["steps"][-1] == "TellLate"

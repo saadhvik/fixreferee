@@ -44,6 +44,8 @@ class Store:
         self.path(Key).write_bytes(Body)
 
     def put_item(self, Item: dict) -> None:  # noqa: N803
+        if "die_before" in SCENE and SCENE["die_before"] == Item.get("result"):
+            sys.exit("RuntimeError: killed on purpose")
         self.record(Item).write_text(json.dumps(Item, default=str))
 
     def get_item(self, Key: dict, ConsistentRead: bool) -> dict:  # noqa: N803
@@ -75,6 +77,12 @@ if not (SAVED / "bucket").exists():
     for held in (f"yellow_tripdata_{month}.parquet" for month in HAVE):
         (SAVED / "bucket/raw").mkdir(parents=True, exist_ok=True)
         shutil.copyfile(HELD / held, SAVED / "bucket/raw" / held)
+# As if the file came after the container was built, like every file from now on.
+listed = Path("/opt/fixreferee/source_manifest.json")
+handler.HOME = Path("/tmp")  # noqa: S108
+shutil.copytree("/opt/fixreferee", handler.HOME, dirs_exist_ok=True)
+shown = [f for n, f in KNOWN.items() if n[-15:-8] not in SCENE.get("not_listed", [])]
+(handler.HOME / listed.name).write_text(json.dumps({"files": shown}))
 handler.s3 = handler.table = Store()
 handler.raw_files = lambda: sorted(f"raw/{p.name}" for p in (SAVED / "bucket/raw").iterdir())
 handler.urllib.request.urlopen = instead_of_tlc

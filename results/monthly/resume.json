@@ -5,7 +5,7 @@
    "failure": "DuckDB runs out of memory",
    "first_run": [
     "Fetch",
-    "IsThereANewFile",
+    "WhatHappened",
     "Detect",
     "Judge failed (exit 1: RuntimeError: The referee could not finish 2026-10: OutOfMemoryException: Out of Memory Error: failed to allocate data of size 128.0 MiB (1.0 GiB/1.1 GiB used))",
     "TellFailed",
@@ -13,21 +13,21 @@
    ],
    "verdict_saved_after_first_run": false,
    "asked_tlc_for_in_first_run": [
-    "yellow_tripdata_2026-10.parquet"
+    "GET yellow_tripdata_2026-10.parquet"
    ],
    "second_run": [
     "Fetch",
-    "IsThereANewFile",
+    "WhatHappened",
     "Detect",
     "Judge",
     "TellResult",
-    "WasItLeftOver",
+    "Pause",
     "Fetch",
-    "IsThereANewFile",
-    "TellNothingNew"
+    "WhatHappened",
+    "Done"
    ],
    "asked_tlc_for_in_second_run": [
-    "yellow_tripdata_2026-11.parquet"
+    "GET yellow_tripdata_2026-11.parquet"
    ],
    "verdict": {
     "verdict": "NEEDS_HUMAN",
@@ -43,15 +43,15 @@
    },
    "third_run": [
     "Fetch",
-    "IsThereANewFile",
-    "TellNothingNew"
+    "WhatHappened",
+    "Done"
    ]
   },
   {
    "failure": "The step is killed for using too much memory",
    "first_run": [
     "Fetch",
-    "IsThereANewFile",
+    "WhatHappened",
     "Detect",
     "Judge failed (exit 137: killed, with no message)",
     "TellFailed",
@@ -59,21 +59,21 @@
    ],
    "verdict_saved_after_first_run": false,
    "asked_tlc_for_in_first_run": [
-    "yellow_tripdata_2026-10.parquet"
+    "GET yellow_tripdata_2026-10.parquet"
    ],
    "second_run": [
     "Fetch",
-    "IsThereANewFile",
+    "WhatHappened",
     "Detect",
     "Judge",
     "TellResult",
-    "WasItLeftOver",
+    "Pause",
     "Fetch",
-    "IsThereANewFile",
-    "TellNothingNew"
+    "WhatHappened",
+    "Done"
    ],
    "asked_tlc_for_in_second_run": [
-    "yellow_tripdata_2026-11.parquet"
+    "GET yellow_tripdata_2026-11.parquet"
    ],
    "verdict": {
     "verdict": "NEEDS_HUMAN",
@@ -89,8 +89,8 @@
    },
    "third_run": [
     "Fetch",
-    "IsThereANewFile",
-    "TellNothingNew"
+    "WhatHappened",
+    "Done"
    ]
   }
  ]

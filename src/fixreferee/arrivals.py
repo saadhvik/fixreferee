@@ -2,10 +2,10 @@
 
 The rules, in order:
 1. A saved month with no verdict is finished first. TLC isn't asked.
-2. Once a calendar month, ask whether one saved file has changed. No download.
-3. Ask for the oldest missing month. If it comes, do the next one, until nothing is missing.
-4. The first refusal ends the run. TLC gives the same answer for "not published yet", so rule 2 has
-   to come before rule 3: after a refusal nothing else may be asked.
+2. Ask for the oldest missing month. If it comes, do the next one, until nothing is missing.
+3. Only when no month is missing, and at most once a calendar month, ask whether one saved file has
+   changed. No download. So this can never hold up a new month, even if it breaks or is refused.
+4. The first refusal ends the run.
 
 Only the standard library is used, because this file also goes into the Lambda container.
 """
@@ -51,7 +51,7 @@ def file_to_compare(held: Iterable[str], asked: Mapping[str, str], today: date) 
     if any(day[:7] == today.isoformat()[:7] for day in asked.values()):
         return None
     newest = sorted(held)[-RECHECK_NEWEST:]
-    return min(newest, key=lambda m: (asked.get(m, ""), m))
+    return min(newest, key=lambda m: (asked.get(m, ""), m), default=None)
 
 
 def same_file(saved: Mapping[str, object], now: Mapping[str, object]) -> bool:

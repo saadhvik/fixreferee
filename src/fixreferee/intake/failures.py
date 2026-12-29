@@ -246,14 +246,14 @@ def quiet_wait(_: float) -> None: ...
 def catches_up() -> Any:
     _, asked, store = fetching(set(), False, date(2026, 12, 28))
     return [asked, store.months()], [
-        ["HEAD 2026-07", "GET 2026-08", "GET 2026-09", "GET 2026-10", "GET 2026-11"],
+        ["GET 2026-08", "GET 2026-09", "GET 2026-10", "GET 2026-11"],
         ["2026-07", "2026-08", "2026-09", "2026-10"]]  # fmt: skip
 
 
 def refused_halfway() -> Any:
     fine, asked, store = fetching({"2026-09"}, False, date(2026, 12, 28))
     return [fine, asked, store.months()], [
-        False, ["HEAD 2026-07", "GET 2026-08", "GET 2026-09"], ["2026-07", "2026-08"]]  # fmt: skip
+        False, ["GET 2026-08", "GET 2026-09"], ["2026-07", "2026-08"]]  # fmt: skip
 
 
 def replaced_at_publisher() -> Any:

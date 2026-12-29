@@ -194,6 +194,7 @@ resource "aws_sfn_state_machine" "monthly" {
           { Variable = "$.did", StringEquals = "found", Next = "Detect" },
           { Variable = "$.did", StringEquals = "compared", Next = "Pause" },
           { Variable = "$.did", StringEquals = "replaced", Next = "TellReplaced" },
+          { Variable = "$.did", StringEquals = "not_compared", Next = "TellNotCompared" },
           { Variable = "$.did", StringEquals = "late", Next = "TellLate" },
           { Variable = "$.did", StringEquals = "refused", Next = "TellRefused" },
         ]
@@ -237,6 +238,18 @@ resource "aws_sfn_state_machine" "monthly" {
           TopicArn    = aws_sns_topic.result.arn
           Subject     = "FixReferee: TLC replaced a file"
           "Message.$" = "States.Format('TLC has changed its file for {}. Nothing was downloaded or replaced. See the runbook.', $.month)"
+        }
+        ResultPath = "$.told"
+        Next       = "Pause"
+      }
+      # Loading new months goes on.
+      TellNotCompared = {
+        Type     = "Task"
+        Resource = "arn:aws:states:::sns:publish"
+        Parameters = {
+          TopicArn    = aws_sns_topic.result.arn
+          Subject     = "FixReferee: could not compare a file"
+          "Message.$" = "States.Format('I could not check whether TLC changed {}: {}. New months still load.', $.month, $.why)"
         }
         ResultPath = "$.told"
         Next       = "Pause"
