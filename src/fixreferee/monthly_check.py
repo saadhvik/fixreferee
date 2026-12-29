@@ -13,18 +13,21 @@ import hashlib
 import json
 import os
 import shutil
+import statistics
 import subprocess
 import sys
 import tempfile
 import time
 from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime, timedelta
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
 
 import duckdb
 
+from fixreferee.arrivals import LATE_AFTER_DAYS, missing, month_ended
 from fixreferee.monthly import MEMORY, clean, detect, run_query
 
 RAW = Path("data/raw")
@@ -244,7 +247,9 @@ FAILURES = {
 }
 
 
-def one_step(volume: str, step: str, event: dict[str, Any], limits: dict[str, Any]) -> Any:
+def one_step(
+    volume: str, step: str, event: dict[str, Any], limits: dict[str, Any], scene: dict[str, Any]
+) -> Any:
     here, memory = Path.cwd().as_posix(), f"{limits['memory_mb']}m"
     done = subprocess.run(  # noqa: S603
         ["docker", "run", "--rm", "--network", "none",  # noqa: S607
@@ -254,7 +259,9 @@ def one_step(volume: str, step: str, event: dict[str, Any], limits: dict[str, An
          "--mount", f"type=bind,source={here}/infra/image/one_step.py,"
                     "target=/var/task/one_step.py,readonly",
          "--env", "BUCKET=x", "--env", "TABLE=x", "--env", "AWS_DEFAULT_REGION=us-east-1",
-         "--env", f"QUERY_MEMORY={limits['query_memory']}", "--env", "FIRST_MONTH=2026-10",
+         "--env", f"QUERY_MEMORY={limits['query_memory']}",
+         "--env", f"FIRST_MONTH={scene.get('first_month', '2026-10')}",
+         "--env", f"SCENE={json.dumps(scene)}",
          "--entrypoint", "python", IMAGE, "/var/task/one_step.py", step, json.dumps(event)],
         capture_output=True, text=True, timeout=600,
     )  # fmt: skip
@@ -265,7 +272,12 @@ def one_step(volume: str, step: str, event: dict[str, Any], limits: dict[str, An
     return json.loads(done.stdout)
 
 
-def walk(states: dict[str, Any], volume: str, judge_limits: dict[str, Any]) -> list[str]:
+def walk(
+    states: dict[str, Any],
+    volume: str,
+    judge_limits: dict[str, Any],
+    scene: dict[str, Any] | None = None,
+) -> list[str]:
     """Follow the real Step Functions definition. Only the kinds of state it uses are handled."""
     name, path = states["StartAt"], list[str]()
     data: dict[str, Any] = {}
@@ -277,13 +289,17 @@ def walk(states: dict[str, Any], volume: str, judge_limits: dict[str, Any]) -> l
             return path
         if state["Type"] == "Choice":
             hit = [c["Next"] for c in state["Choices"]
-                   if data.get(c["Variable"].removeprefix("$.")) is c["BooleanEquals"]]  # fmt: skip
+                   if data.get(c["Variable"].removeprefix("$.")) == c["StringEquals"]]  # fmt: skip
             name = hit[0] if hit else state["Default"]
+            continue
+        if state["Type"] == "Wait":  # No need to wait: nothing real is asked.
+            name = state["Next"]
             continue
         if "lambda" in state["Resource"]:
             step = state["Resource"].split("fixreferee-")[-1]
             try:
-                answer = one_step(volume, step, data, judge_limits if step == "judge" else normal)
+                limits = judge_limits if step == "judge" else normal
+                answer = one_step(volume, step, data, limits, scene or {})
             except RuntimeError as e:
                 path[-1] += f" failed ({e})"
                 data, name = {**data, "error": str(e)}, state["Catch"][0]["Next"]
@@ -299,7 +315,7 @@ def walk(states: dict[str, Any], volume: str, judge_limits: dict[str, Any]) -> l
 
 def resume(definition: str) -> None:
     """Make the judge step fail, then run the job again: it must finish that month first."""
-    states = json.loads(Path(definition).read_text("utf-8"))
+    states = steps_of(Path(definition))
     normal = {"query_memory": MEMORY, "memory_mb": MEMORY_MB}
     out = []
     for why, limits in FAILURES.items():
@@ -324,11 +340,110 @@ def resume(definition: str) -> None:
     save("resume.json", {"month": "2026-10", "tests": out})
 
 
+def steps_of(path: Path) -> dict[str, Any]:
+    """The Step Functions definition out of a Terraform plan saved as JSON."""
+    planned = json.loads(path.read_text("utf-8"))["planned_values"]["root_module"]["resources"]
+    text = next(r["values"]["definition"] for r in planned if "sfn_state_machine" in r["type"])
+    return dict(json.loads(text))
+
+
+# What the stand-in for TLC does in each run. "have" is what the job holds at the start.
+BEHIND = {"have": ["2026-06", "2026-07"], "first_month": "2026-08"}
+SCENES: dict[str, list[dict[str, Any]]] = {
+    "Three months missing, and TLC refuses the second": [
+        {**BEHIND, "today": "2026-12-28", "refuse": ["2026-09"]},
+        {**BEHIND, "today": "2027-01-04"},
+        {**BEHIND, "today": "2027-01-11"},
+    ],
+    "TLC has replaced a file the job holds": [
+        {"have": ["2026-09"], "today": "2026-10-12", "replaced": ["2026-09"]},
+    ],
+    "TLC refuses the question about an old file": [
+        {"have": ["2026-09"], "today": "2026-12-28", "refuse": ["2026-09"]},
+    ],
+    "The next file is more than 60 days late": [
+        {"have": ["2026-09"], "today": "2027-01-04", "refuse": ["2026-10"]},
+    ],
+}
+
+
+def catch_up(plan: str) -> None:
+    """Is a late month loaded in order, one file at a time, and does the first refusal stop it?"""
+    states, normal = steps_of(Path(plan)), {"query_memory": MEMORY, "memory_mb": MEMORY_MB}
+    out = []
+    for name, scenes in SCENES.items():
+        volume = "fixreferee-catch-up"
+        subprocess.run(["docker", "volume", "rm", "-f", volume], capture_output=True)  # noqa: S603, S607
+        asked, runs = 0, []
+        for scene in scenes:
+            path = walk(states, volume, normal, scene)
+            now = saved_files(volume)
+            runs.append({"today": scene["today"], "refused": scene.get("refuse", []),
+                         "asked_tlc": now["asked"][asked:], "steps": path,
+                         "verdicts": now["verdicts"]})  # fmt: skip
+            asked = len(now["asked"])
+        out.append({"test": name, "runs": runs})
+        subprocess.run(["docker", "volume", "rm", "-f", volume], capture_output=True)  # noqa: S603, S607
+    note = "Failure tests on real files. A stand-in answers for TLC, which is never contacted."
+    save("catch_up.json", {"note": note, "tests": out})
+
+
+def replay() -> None:
+    """The old and new schedules, run over the dates TLC put on its real files since 2024."""
+    files = json.loads(Path("results/phase0/source_manifest.json").read_text("utf-8"))["files"]
+    dated = {
+        f["file"][-15:-8]: parsedate_to_datetime(f["last_modified"]).date()
+        for f in files
+        if f["file"].startswith("yellow_tripdata")
+    }
+    first, last = "2024-01", max(dated)
+    end = max(datetime.fromisoformat(f["fetched_at"]).date() for f in files)
+
+    def run(monthly: bool) -> dict[str, Any]:
+        held, loaded, asked = {"2023-12"}, dict[str, date](), 0
+        day = month_ended(first)
+        while day <= end:
+            if day.day == 15 if monthly else day.weekday() == 0:
+                for month in missing(held, day):
+                    asked += 1
+                    if month not in dated or dated[month] >= day:
+                        break  # The first refusal ends the run.
+                    held.add(month)
+                    loaded[month] = day
+                    if monthly:
+                        break
+            day += timedelta(1)
+        wait = sorted((loaded[m] - dated[m]).days for m in loaded)
+        return {
+            "months_loaded": len(loaded),
+            "never_loaded": sorted(m for m in dated if m >= first and m not in loaded),
+            "median_days_waiting": statistics.median(wait),
+            "most_days_waiting": wait[-1],
+            "loaded_over_30_days_after_tlc": sum(w > 30 for w in wait),
+            "requests_for_files": asked,
+        }
+
+    save("arrivals.json", {
+        "note": "TLC's own dates on its files. A file replaced later shows the later date, so the "
+        "real first dates may be earlier.",
+        "files": [first, last],
+        "until": end.isoformat(),
+        "monthly_on_the_15th": run(True),
+        "every_monday": run(False),
+        "days_from_month_end_to_tlc_date": sorted(
+            (d - month_ended(m)).days for m, d in dated.items() if m >= first
+        ),
+        "called_late_after_days": LATE_AFTER_DAYS,
+    })  # fmt: skip
+
+
 def saved_files(volume: str) -> dict[str, Any]:
     code = (
         "import json,os;v='/s/records/2026-10-verdict';"
         "print(json.dumps({'records':sorted(os.listdir('/s/records')),"
-        "'asked':open('/s/asked_tlc_for').read().split(),"
+        "'asked':open('/s/asked_tlc_for').read().splitlines(),"
+        "'verdicts':{f[:7]:json.load(open('/s/records/'+f))['verdict']"
+        " for f in sorted(os.listdir('/s/records')) if f.endswith('verdict')},"
         "'verdict':json.load(open(v)) if os.path.exists(v) else None}))"
     )
     done = subprocess.run(  # noqa: S603
@@ -461,6 +576,17 @@ def live(site: str) -> None:
     })  # fmt: skip
 
 
+def schedule() -> None:
+    """The schedule AWS is running now, which can differ from the one waiting in Terraform."""
+    now = aws("scheduler", "get-schedule", "--name", "fixreferee-monthly")
+    save("schedule.json", {
+        "checked": datetime.now(UTC).isoformat(timespec="seconds"),
+        "state": now["State"],
+        "expression": now["ScheduleExpression"],
+        "timezone": now["ScheduleExpressionTimezone"],
+    })  # fmt: skip
+
+
 def rerun() -> None:
     """October's judge step, run again in AWS on the saved file: same verdict, how much memory?"""
     key = {"month": {"S": "2026-10"}, "kind": {"S": "verdict"}}
@@ -507,8 +633,11 @@ if __name__ == "__main__":
         "memory": memory,
         "history": history,
         "resume": resume,
+        "catch_up": catch_up,
+        "replay": replay,
         "first_run": first_run,
         "rerun": rerun,
         "live": live,
+        "schedule": schedule,
     }
     steps[sys.argv[1]](*sys.argv[2:])

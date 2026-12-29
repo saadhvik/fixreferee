@@ -17,6 +17,7 @@ URL = "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/{}/current/us-eas
 PRICES = Path("results/cost/aws_prices.json")
 COST = Path("results/cost/aws_monthly.json")
 SO_FAR = Path("results/cost/aws_so_far.json")
+WEEKLY = Path("results/cost/aws_weekly.json")
 # name: (service, usage type). The first price band is used.
 WANTED = {
     "s3_gb_month": ("AmazonS3", "TimedStorage-ByteHrs"),
@@ -116,6 +117,21 @@ def cost() -> None:
     print(json.dumps(out, indent=1))
 
 
+def weekly() -> None:
+    """What checking every Monday adds: more short runs that only ask, never more months judged."""
+    p = {k: v["usd"] for k, v in json.loads(PRICES.read_text("utf-8")).items()}
+    # At most 5 Mondays, each ending with one refused request, plus one question about an old file.
+    asks, steps = 6, 5
+    seconds = asks * FETCH_SECONDS * FETCH_GB
+    extra = seconds * p["lambda_gb_second"] + asks * steps * p["step_functions_transition"]
+    WEEKLY.write_text(json.dumps({
+        "assumes": {"extra_requests_a_month": asks, "seconds_each": FETCH_SECONDS,
+                    "steps_each": steps},
+        "extra_usd_a_month": round(extra, 4),
+    }, indent=1) + "\n", "utf-8", newline="\n")  # fmt: skip
+    print(f"at most ${extra:.4f} a month more")
+
+
 def so_far() -> None:
     """The launch, priced from what AWS measured, because its own bill runs about a day behind."""
     p = {k: v["usd"] for k, v in json.loads(PRICES.read_text("utf-8")).items()}
@@ -152,4 +168,4 @@ def so_far() -> None:
 
 
 if __name__ == "__main__":
-    {"prices": prices, "cost": cost, "so_far": so_far}[sys.argv[1]]()
+    {"prices": prices, "cost": cost, "so_far": so_far, "weekly": weekly}[sys.argv[1]]()

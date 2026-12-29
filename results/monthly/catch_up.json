@@ -1,0 +1,156 @@
+{
+ "note": "Failure tests on real files. A stand-in answers for TLC, which is never contacted.",
+ "tests": [
+  {
+   "test": "Three months missing, and TLC refuses the second",
+   "runs": [
+    {
+     "today": "2026-12-28",
+     "refused": [
+      "2026-09"
+     ],
+     "asked_tlc": [
+      "HEAD yellow_tripdata_2026-06.parquet",
+      "GET yellow_tripdata_2026-08.parquet",
+      "GET yellow_tripdata_2026-09.parquet"
+     ],
+     "steps": [
+      "Fetch",
+      "WhatHappened",
+      "Pause",
+      "Fetch",
+      "WhatHappened",
+      "Detect",
+      "Judge",
+      "TellResult",
+      "Pause",
+      "Fetch",
+      "WhatHappened",
+      "TellLate"
+     ],
+     "verdicts": {
+      "2026-08": "APPROVE"
+     }
+    },
+    {
+     "today": "2027-01-04",
+     "refused": [],
+     "asked_tlc": [
+      "HEAD yellow_tripdata_2026-07.parquet",
+      "GET yellow_tripdata_2026-09.parquet",
+      "GET yellow_tripdata_2026-10.parquet",
+      "GET yellow_tripdata_2026-11.parquet"
+     ],
+     "steps": [
+      "Fetch",
+      "WhatHappened",
+      "Pause",
+      "Fetch",
+      "WhatHappened",
+      "Detect",
+      "Judge",
+      "TellResult",
+      "Pause",
+      "Fetch",
+      "WhatHappened",
+      "Detect",
+      "Judge",
+      "TellResult",
+      "Pause",
+      "Fetch",
+      "WhatHappened",
+      "Done"
+     ],
+     "verdicts": {
+      "2026-08": "APPROVE",
+      "2026-09": "APPROVE",
+      "2026-10": "NEEDS_HUMAN"
+     }
+    },
+    {
+     "today": "2027-01-11",
+     "refused": [],
+     "asked_tlc": [
+      "GET yellow_tripdata_2026-11.parquet"
+     ],
+     "steps": [
+      "Fetch",
+      "WhatHappened",
+      "Done"
+     ],
+     "verdicts": {
+      "2026-08": "APPROVE",
+      "2026-09": "APPROVE",
+      "2026-10": "NEEDS_HUMAN"
+     }
+    }
+   ]
+  },
+  {
+   "test": "TLC has replaced a file the job holds",
+   "runs": [
+    {
+     "today": "2026-10-12",
+     "refused": [],
+     "asked_tlc": [
+      "HEAD yellow_tripdata_2026-09.parquet"
+     ],
+     "steps": [
+      "Fetch",
+      "WhatHappened",
+      "TellReplaced",
+      "Pause",
+      "Fetch",
+      "WhatHappened",
+      "Done"
+     ],
+     "verdicts": {}
+    }
+   ]
+  },
+  {
+   "test": "TLC refuses the question about an old file",
+   "runs": [
+    {
+     "today": "2026-12-28",
+     "refused": [
+      "2026-09"
+     ],
+     "asked_tlc": [
+      "HEAD yellow_tripdata_2026-09.parquet"
+     ],
+     "steps": [
+      "Fetch",
+      "WhatHappened",
+      "TellRefused"
+     ],
+     "verdicts": {}
+    }
+   ]
+  },
+  {
+   "test": "The next file is more than 60 days late",
+   "runs": [
+    {
+     "today": "2027-01-04",
+     "refused": [
+      "2026-10"
+     ],
+     "asked_tlc": [
+      "HEAD yellow_tripdata_2026-09.parquet",
+      "GET yellow_tripdata_2026-10.parquet"
+     ],
+     "steps": [
+      "Fetch",
+      "WhatHappened",
+      "Pause",
+      "Fetch",
+      "WhatHappened",
+      "TellLate"
+     ],
+     "verdicts": {}
+    }
+   ]
+  }
+ ]
+}

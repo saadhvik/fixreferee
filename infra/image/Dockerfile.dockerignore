@@ -1,7 +1,9 @@
 *
 !src/fixreferee/__init__.py
+!src/fixreferee/arrivals.py
 !src/fixreferee/monthly.py
 !referee/check_rows.py
 !referee/judge.py
 !results/reference/sql/C12.sql
 !infra/image/handler.py
+!results/phase0/source_manifest.json

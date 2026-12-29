@@ -19,7 +19,8 @@ in DynamoDB, SQL through Athena. Two Terraform folders, so the budget alerts exi
 **What it does not do**
 
 - It runs on yellow taxi files only. The query in use covers yellow.
-- It asks for one month at a time. If TLC is late, I start an extra run by hand to catch up.
+- It asks for one month at a time, so it falls behind when TLC is late. The fix is written and tested, but not in
+  AWS yet: check every Monday and load missing months in order. See [the late-file fix](../aws.md).
 - If a run fails after saving a file, the next run judges that month first. A month that keeps failing holds up
   the ones after it on purpose, so it can't be missed.
 - The site isn't updated by itself. A person reads the result first.

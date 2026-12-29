@@ -13,7 +13,7 @@ import threading
 import time
 import urllib.error
 import urllib.request
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
@@ -21,7 +21,7 @@ from typing import Any
 import boto3
 from botocore.exceptions import ClientError
 
-from fixreferee import monthly
+from fixreferee import arrivals, monthly
 
 HOST = "https://d37ci6vzurychx.cloudfront.net/trip-data/"
 HOME = Path("/opt/fixreferee")
@@ -38,16 +38,18 @@ def now() -> str:
     return datetime.now(UTC).isoformat(timespec="seconds")
 
 
+def today() -> date:
+    return datetime.now(UTC).date()
+
+
 def raw_files() -> list[str]:
     pages = s3.get_paginator("list_objects_v2").paginate(Bucket=BUCKET, Prefix="raw/")
     keys = [o["Key"] for p in pages for o in p.get("Contents", [])]
     return sorted(k for k in keys if k.endswith(".parquet"))
 
 
-def name_after(name: str) -> str:
-    year, month = (int(x) for x in name.removesuffix(".parquet")[-7:].split("-"))
-    year, month = (year + 1, 1) if month == 12 else (year, month + 1)
-    return f"yellow_tripdata_{year}-{month:02d}.parquet"
+def name_of(month: str) -> str:
+    return f"yellow_tripdata_{month}.parquet"
 
 
 def month_of(name: str) -> str:
@@ -77,37 +79,89 @@ def fresh_folder() -> Path:
     return TMP
 
 
-def fetch(event: dict[str, Any], context: object) -> dict[str, Any]:
-    """A saved month with no verdict comes first, and TLC is not asked. Otherwise ask TLC for one
-    file: the month after the newest one held. Never ask twice in a run."""
-    held = raw_files()
-    if not held:
-        raise RuntimeError("Copy the earlier files into raw/ first. This never downloads history.")
-    if waiting := without_verdict(held):
-        return {"new": True, "from_tlc": False, "month": month_of(waiting), "file": waiting}
-    name = name_after(held[-1])
-    month = month_of(name)
-    request = urllib.request.Request(HOST + name, headers={"User-Agent": "fixreferee"})  # noqa: S310
+def ask(name: str, method: str) -> tuple[bytes, dict[str, Any]]:
+    """The only place that contacts TLC. One request, one try."""
+    request = urllib.request.Request(  # noqa: S310
+        HOST + name, headers={"User-Agent": "fixreferee"}, method=method
+    )
+    with urllib.request.urlopen(request, timeout=300) as r:  # noqa: S310
+        body, h = r.read(), r.headers
+    size = int(h.get("Content-Length") or len(body))
+    return body, {"last_modified": h.get("Last-Modified", ""), "etag": h.get("ETag", ""),
+                  "bytes": size}  # fmt: skip
+
+
+def saved_as(month: str) -> dict[str, Any]:
+    """What TLC said about our copy when we saved it."""
+    known = json.loads((HOME / "source_manifest.json").read_text("utf-8"))["files"]
+    for f in known:
+        if f["file"] == name_of(month):
+            return dict(f)
+    found = table.get_item(Key={"month": month, "kind": "fetch"}, ConsistentRead=True)
+    return dict(found["Item"])
+
+
+def compare(held: list[str], day: date) -> dict[str, Any] | None:
+    """Once a calendar month: has TLC changed one file we hold? Nothing is downloaded."""
+    asked = {}
+    for month in held[-arrivals.RECHECK_NEWEST :]:
+        found = table.get_item(Key={"month": month, "kind": "compared"}, ConsistentRead=True)
+        if "Item" in found:
+            asked[month] = found["Item"]["asked_on"]
+    chosen = arrivals.file_to_compare(held, asked, day)
+    if chosen is None:
+        return None
+    saved, asked_on = saved_as(chosen), {"asked_on": day.isoformat()}
     try:
-        with urllib.request.urlopen(request, timeout=300) as r:  # noqa: S310
-            body, modified = r.read(), r.headers.get("Last-Modified", "")
+        _, now_there = ask(name_of(chosen), "HEAD")
+    except urllib.error.HTTPError as e:
+        # We already hold this file, so it was published. This is a refusal, or TLC removed it.
+        record(chosen, "compared", {**asked_on, "result": "refused", "status": e.code})
+        return {"did": "refused", "month": chosen, "status": e.code}
+    same = arrivals.same_file(saved, now_there)
+    was = {k: saved.get(k) for k in now_there}
+    record(chosen, "compared", {**asked_on, "result": "same" if same else "replaced",
+                                "saved": was, "now": now_there})  # fmt: skip
+    return {"did": "compared" if same else "replaced", "month": chosen}
+
+
+def fetch(event: dict[str, Any], context: object) -> dict[str, Any]:
+    """Do the next thing, with at most one request to TLC. `did` tells Step Functions what happened.
+
+    It is called again after a pause, until nothing is missing or TLC refuses. The order of the
+    rules is explained in arrivals.py."""
+    files = raw_files()
+    if not files:
+        raise RuntimeError("Copy the earlier files into raw/ first. This never downloads history.")
+    if waiting := without_verdict(files):
+        return {"did": "found", "month": month_of(waiting), "file": waiting}
+    held, day = sorted(month_of(f) for f in files), today()
+    if compared := compare(held, day):
+        return compared
+    wanted = arrivals.missing([m for m in held if m >= FIRST_MONTH] or held[-1:], day)
+    if not wanted:
+        return {"did": "nothing"}
+    month, name = wanted[0], name_of(wanted[0])
+    try:
+        body, about = ask(name, "GET")
     except urllib.error.HTTPError as e:
         # TLC's server answers 403 both for a month not published yet and for a refusal, so the two
-        # look the same here. Either way: stop, and try again next month.
+        # look the same here. Either way: stop, and try again next week.
         record(month, "fetch", {"result": "not available", "status": e.code})
-        return {"new": False, "from_tlc": True, "month": month, "status": e.code}
-    if body[:4] != b"PAR1" or body[-4:] != b"PAR1":
+        late = arrivals.is_late(month, day)
+        return {"did": "late" if late else "nothing", "month": month, "status": e.code}
+    if body[:4] != b"PAR1" or body[-4:] != b"PAR1" or len(body) != about["bytes"]:
         raise RuntimeError(f"{name} is not a complete Parquet file")
     digest = hashlib.sha256(body).hexdigest()
     try:
         s3.put_object(Bucket=BUCKET, Key=f"raw/{name}", Body=body, IfNoneMatch="*",
-                      Metadata={"sha256": digest, "last-modified": modified})  # fmt: skip
+                      Metadata={"sha256": digest,
+                                "last-modified": about["last_modified"]})  # fmt: skip
     except ClientError as e:
         if e.response["Error"]["Code"] != "PreconditionFailed":
             raise
-    record(month, "fetch", {"result": "fetched", "url": HOST + name, "sha256": digest,
-                            "bytes": len(body), "last_modified": modified})  # fmt: skip
-    return {"new": True, "from_tlc": True, "month": month, "file": name}
+    record(month, "fetch", {"result": "fetched", "url": HOST + name, "sha256": digest, **about})
+    return {"did": "found", "month": month, "file": name}
 
 
 def bring(folder: Path, new_file: str, count: int) -> list[Path]:

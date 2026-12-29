@@ -2,8 +2,10 @@
 
 import json
 import re
+from datetime import date
 from pathlib import Path
 
+from fixreferee import arrivals
 from fixreferee.monthly import CLEAN, MEMORY, judge
 
 HANDLER = Path("infra/image/handler.py").read_text("utf-8")
@@ -15,9 +17,9 @@ def test_athena_has_the_columns_the_job_writes() -> None:
     assert dict(re.findall(r'\["(\w+)", "(\w+)"\]', text)) == CLEAN
 
 
-def test_tlc_is_asked_once_and_never_again_in_a_run() -> None:
+def test_a_refused_request_is_never_tried_again() -> None:
     assert HANDLER.count("urlopen(") == 1
-    fetch = MONTHLY_TF.split("Fetch = {")[1].split("IsThereANewFile = {")[0]
+    fetch = MONTHLY_TF.split("Fetch = {")[1].split("WhatHappened = {")[0]
     assert "Retry" not in fetch
     assert "maximum_retry_attempts = 0" in MONTHLY_TF
 
@@ -62,7 +64,7 @@ def test_one_command_can_remove_everything() -> None:
 
 def test_a_saved_month_without_a_verdict_comes_before_tlc() -> None:
     fetch = HANDLER.split("def fetch(")[1].split("\ndef ")[0]
-    assert fetch.index("without_verdict(held)") < fetch.index("urlopen(")
+    assert fetch.index("without_verdict(files)") < fetch.index("compare(") < fetch.index("ask(")
     assert '"dynamodb:GetItem"' in MONTHLY_TF
 
 
@@ -84,3 +86,32 @@ def test_lambda_has_the_memory_limit_that_was_tested() -> None:
     assert f'QUERY_MEMORY = "{MEMORY}"' in MONTHLY_TF
     assert found["new_limit"] == MEMORY
     assert all(m["same_verdict_as_before"] and m["free_share"] >= 0.15 for m in found["months"])
+
+
+def test_missing_months_are_asked_for_in_order_and_not_too_soon() -> None:
+    held = ["2026-06", "2026-07"]
+    assert arrivals.missing(held, date(2026, 12, 14)) == ["2026-08", "2026-09", "2026-10"]
+    assert arrivals.missing(held, date(2026, 12, 15))[-1] == "2026-11"
+    assert not arrivals.is_late("2026-11", date(2027, 1, 4))
+    assert arrivals.is_late("2026-10", date(2027, 1, 4))
+
+
+def test_an_old_file_is_asked_about_once_a_month() -> None:
+    held = ["2026-06", "2026-07"]
+    first = arrivals.file_to_compare(held, {}, date(2026, 12, 7))
+    assert first is not None
+    assert arrivals.file_to_compare(held, {first: "2026-12-07"}, date(2026, 12, 28)) is None
+    later = arrivals.file_to_compare(held, {first: "2026-12-07"}, date(2027, 1, 4))
+    assert later is not None and later != first
+
+
+def test_the_late_file_rules_worked_on_real_files() -> None:
+    tests = json.loads(Path("results/monthly/catch_up.json").read_text("utf-8"))["tests"]
+    first, second = (run["asked_tlc"] for run in tests[0]["runs"][:2])
+    assert first[-1] == "GET yellow_tripdata_2026-09.parquet"  # Refused, so 2026-10 is not tried.
+    assert second[-3:] == [f"GET yellow_tripdata_2026-{m}.parquet" for m in ("09", "10", "11")]
+    assert tests[0]["runs"][1]["verdicts"]["2026-10"] == "NEEDS_HUMAN"
+    replaced, refused, late = (t["runs"][0] for t in tests[1:])
+    assert "TellReplaced" in replaced["steps"]
+    assert refused["steps"][-1] == "TellRefused" and len(refused["asked_tlc"]) == 1
+    assert late["steps"][-1] == "TellLate"

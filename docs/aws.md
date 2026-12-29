@@ -63,6 +63,30 @@ the same. The programs used 1,779 MB at most, and at least 1,254 MB was still av
 barely moved, to 2,924 MB of 3,008 MB. I think that is because it also counts copies of files that
 Linux drops when it needs the room, so the judge step now records what the programs really use.
 
+## A second bug: late files, fixed here but not in AWS yet
+
+**The job falls behind.** It asks for one month, once a month. TLC often publishes later than the 15th, and a missed month
+is never caught up. I replayed the old and new rules over TLC's own dates for 34 files, up to 2026-12-26.
+
+| | On the 15th, one month | Every Monday, all missing months |
+|---|---:|---:|
+| Months never loaded | 2 | 0 |
+| Typical wait after TLC published, in days | 51 | 5 |
+| Requests for files | 35 | 148 |
+
+The longest wait under the new rules is 7 days. TLC puts a new date on a file it replaces, so some first dates may
+really be earlier.
+
+**The new rules**
+
+- Every Monday, load missing months in order, one file at a time, with a minute between them. Stop at the first refusal.
+- Don't ask for a month until 14 days after it ends.
+- Once a month, ask about one recent file: has it changed? This doesn't download it. If it has, email me and change nothing.
+- Email me about a missing month only when it is still missing 60 days after it ended.
+
+I ran the real container and the real steps on my computer in 4 situations, with a stand-in for TLC. It adds at most
+$0.02 a month. **AWS still runs the old rules until I approve the change.**
+
 ## 2026 in Athena
 
 I prepared the 9 earlier months on my own computer, with the same approved query, and uploaded them. The AWS

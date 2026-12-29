@@ -1,20 +1,27 @@
 """Run one Lambda step in the real container, with folders in place of S3, DynamoDB and TLC.
 
 Each step is its own container, as in AWS, so a step that is killed leaves only what it saved.
-TLC is never contacted: its real October file is read from this computer.
+TLC is never contacted: its real files are read from this computer. A test may make the stand-in
+refuse a file, or answer as if one had been replaced. No file is changed.
 """
 
 import io
 import json
+import os
 import shutil
 import sys
 import urllib.error
+from datetime import date
 from email.message import Message
 from pathlib import Path
 
 import handler
 
 HELD, SAVED = Path("/raw"), Path("/saved")
+SCENE = json.loads(os.environ.get("SCENE", "{}"))
+HAVE = SCENE.get("have", ["2026-08", "2026-09"])
+KNOWN = {f["file"]: f for f in json.loads(
+    Path("/opt/fixreferee/source_manifest.json").read_text())["files"]}  # fmt: skip
 
 
 class Store:
@@ -45,23 +52,31 @@ class Store:
 
 
 class Answer(io.BytesIO):
-    headers = Message()
+    headers: Message
 
 
 def instead_of_tlc(request: object, timeout: int) -> Answer:
     name = request.full_url.split("/")[-1]
     with (SAVED / "asked_tlc_for").open("a") as f:
-        f.write(name + "\n")
-    if not (HELD / name).exists():
+        f.write(f"{request.get_method()} {name}\n")
+    if name[-15:-8] in SCENE.get("refuse", []) or not (HELD / name).exists():
         raise urllib.error.HTTPError(name, 403, "Forbidden", Message(), None)
-    return Answer((HELD / name).read_bytes())
+    head = request.get_method() == "HEAD"
+    answer = Answer(b"" if head else (HELD / name).read_bytes())
+    answer.headers = Message()
+    changed = name[-15:-8] in SCENE.get("replaced", [])
+    answer.headers["ETag"] = "a different tag" if changed else KNOWN[name]["etag"]
+    answer.headers["Last-Modified"] = KNOWN[name]["last_modified"]
+    answer.headers["Content-Length"] = str(KNOWN[name]["bytes"])
+    return answer
 
 
 if not (SAVED / "bucket").exists():
-    for held in ("yellow_tripdata_2026-08.parquet", "yellow_tripdata_2026-09.parquet"):
+    for held in (f"yellow_tripdata_{month}.parquet" for month in HAVE):
         (SAVED / "bucket/raw").mkdir(parents=True, exist_ok=True)
         shutil.copyfile(HELD / held, SAVED / "bucket/raw" / held)
 handler.s3 = handler.table = Store()
 handler.raw_files = lambda: sorted(f"raw/{p.name}" for p in (SAVED / "bucket/raw").iterdir())
 handler.urllib.request.urlopen = instead_of_tlc
+handler.today = lambda: date.fromisoformat(SCENE.get("today", "2026-12-29"))
 print(json.dumps(getattr(handler, sys.argv[1])(json.loads(sys.argv[2]), None)))

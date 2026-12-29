@@ -172,25 +172,37 @@ resource "aws_iam_role_policy" "states" {
   policy = data.aws_iam_policy_document.states.json
 }
 
-# fetch has no retry on purpose: if TLC refuses, the run stops and asks for nothing else.
+# fetch has no retry on purpose: if TLC refuses, the run stops and asks for nothing else. Each call
+# makes at most one request. It is called again after a pause, until no month is missing.
 resource "aws_sfn_state_machine" "monthly" {
   name     = "fixreferee-monthly"
   role_arn = aws_iam_role.states.arn
 
   definition = jsonencode({
     StartAt        = "Fetch"
-    TimeoutSeconds = 1800
+    TimeoutSeconds = 7200 # About a year of missing months. The next run carries on.
     States = {
       Fetch = {
         Type     = "Task"
         Resource = aws_lambda_function.step["fetch"].arn
         Catch    = [{ ErrorEquals = ["States.ALL"], ResultPath = "$.error", Next = "TellFailed" }]
-        Next     = "IsThereANewFile"
+        Next     = "WhatHappened"
       }
-      IsThereANewFile = {
-        Type    = "Choice"
-        Choices = [{ Variable = "$.new", BooleanEquals = true, Next = "Detect" }]
-        Default = "TellNothingNew"
+      WhatHappened = {
+        Type = "Choice"
+        Choices = [
+          { Variable = "$.did", StringEquals = "found", Next = "Detect" },
+          { Variable = "$.did", StringEquals = "compared", Next = "Pause" },
+          { Variable = "$.did", StringEquals = "replaced", Next = "TellReplaced" },
+          { Variable = "$.did", StringEquals = "late", Next = "TellLate" },
+          { Variable = "$.did", StringEquals = "refused", Next = "TellRefused" },
+        ]
+        Default = "Done" # Nothing is missing, or the next month isn't due yet.
+      }
+      Pause = {
+        Type    = "Wait"
+        Seconds = 60
+        Next    = "Fetch"
       }
       Detect = {
         Type       = "Task"
@@ -215,32 +227,47 @@ resource "aws_sfn_state_machine" "monthly" {
           "Message.$" = "States.Format('{}: {} changes found. Verdict on the query in use: {}.', $.month, $.detect.count, $.judge.verdict)"
         }
         ResultPath = "$.told"
-        Next       = "WasItLeftOver"
+        Next       = "Pause"
       }
-      # A month left over from a failed run is judged first. Then fetch looks again, and only asks TLC
-      # once nothing is left over. After an answer from TLC the run always ends.
-      WasItLeftOver = {
-        Type    = "Choice"
-        Choices = [{ Variable = "$.from_tlc", BooleanEquals = false, Next = "Fetch" }]
-        Default = "Done"
-      }
-      Done = { Type = "Succeed" }
-      TellNothingNew = {
+      # A person decides what to do. The saved file stays as it is.
+      TellReplaced = {
         Type     = "Task"
         Resource = "arn:aws:states:::sns:publish"
         Parameters = {
           TopicArn    = aws_sns_topic.result.arn
-          Subject     = "FixReferee: no new TLC file"
-          "Message.$" = "States.Format('{} is not available (HTTP {}). It may not be published yet, or TLC refused. Nothing else was requested.', $.month, $.status)"
+          Subject     = "FixReferee: TLC replaced a file"
+          "Message.$" = "States.Format('TLC has changed its file for {}. Nothing was downloaded or replaced. See the runbook.', $.month)"
+        }
+        ResultPath = "$.told"
+        Next       = "Pause"
+      }
+      TellLate = {
+        Type     = "Task"
+        Resource = "arn:aws:states:::sns:publish"
+        Parameters = {
+          TopicArn    = aws_sns_topic.result.arn
+          Subject     = "FixReferee: a TLC file is late"
+          "Message.$" = "States.Format('{} is not available (HTTP {}), and it is later than usual. TLC may not have published it, or may have refused. Nothing else was requested.', $.month, $.status)"
         }
         End = true
       }
+      TellRefused = {
+        Type     = "Task"
+        Resource = "arn:aws:states:::sns:publish"
+        Parameters = {
+          TopicArn    = aws_sns_topic.result.arn
+          Subject     = "FixReferee: TLC refused a request"
+          "Message.$" = "States.Format('TLC refused to say whether {} has changed (HTTP {}). We hold that file, so it was published. Nothing else was requested.', $.month, $.status)"
+        }
+        End = true
+      }
+      Done = { Type = "Succeed" }
       TellFailed = {
         Type     = "Task"
         Resource = "arn:aws:states:::sns:publish"
         Parameters = {
           TopicArn    = aws_sns_topic.result.arn
-          Subject     = "FixReferee: the monthly check failed"
+          Subject     = "FixReferee: the check failed"
           "Message.$" = "States.JsonToString($.error)"
         }
         Next = "Failed"
@@ -281,8 +308,8 @@ resource "aws_iam_role_policy" "scheduler" {
 
 resource "aws_scheduler_schedule" "monthly" {
   name                         = "fixreferee-monthly"
-  description                  = "Once a month, on the 15th"
-  schedule_expression          = "cron(0 10 15 * ? *)"
+  description                  = "Every Monday"
+  schedule_expression          = "cron(0 10 ? * MON *)"
   schedule_expression_timezone = "America/New_York"
   state                        = var.schedule_enabled ? "ENABLED" : "DISABLED"
 

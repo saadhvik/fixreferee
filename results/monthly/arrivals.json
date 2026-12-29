@@ -1,0 +1,64 @@
+{
+ "note": "TLC's own dates on its files. A file replaced later shows the later date, so the real first dates may be earlier.",
+ "files": [
+  "2024-01",
+  "2026-10"
+ ],
+ "until": "2026-12-26",
+ "monthly_on_the_15th": {
+  "months_loaded": 32,
+  "never_loaded": [
+   "2026-09",
+   "2026-10"
+  ],
+  "median_days_waiting": 51.0,
+  "most_days_waiting": 86,
+  "loaded_over_30_days_after_tlc": 17,
+  "requests_for_files": 35
+ },
+ "every_monday": {
+  "months_loaded": 34,
+  "never_loaded": [],
+  "median_days_waiting": 5.0,
+  "most_days_waiting": 7,
+  "loaded_over_30_days_after_tlc": 0,
+  "requests_for_files": 148
+ },
+ "days_from_month_end_to_tlc_date": [
+  18,
+  20,
+  22,
+  23,
+  24,
+  24,
+  24,
+  24,
+  25,
+  27,
+  28,
+  30,
+  35,
+  36,
+  47,
+  47,
+  47,
+  47,
+  48,
+  49,
+  49,
+  50,
+  50,
+  50,
+  50,
+  51,
+  51,
+  52,
+  52,
+  53,
+  55,
+  78,
+  81,
+  83
+ ],
+ "called_late_after_days": 60
+}

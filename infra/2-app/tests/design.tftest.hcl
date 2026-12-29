@@ -36,6 +36,11 @@ run "the_design_keeps_its_promises" {
   }
 
   assert {
+    condition     = aws_scheduler_schedule.monthly.schedule_expression == "cron(0 10 ? * MON *)"
+    error_message = "TLC publishes on no fixed day, so the check must run every week."
+  }
+
+  assert {
     condition     = toset(aws_cloudfront_distribution.site.default_cache_behavior[0].allowed_methods) == toset(["GET", "HEAD"])
     error_message = "Visitors may only read."
   }
