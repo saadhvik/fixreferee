@@ -16,6 +16,7 @@ from typing import Any
 URL = "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/{}/current/us-east-1/index.json"
 PRICES = Path("results/cost/aws_prices.json")
 COST = Path("results/cost/aws_monthly.json")
+SO_FAR = Path("results/cost/aws_so_far.json")
 # name: (service, usage type). The first price band is used.
 WANTED = {
     "s3_gb_month": ("AmazonS3", "TimedStorage-ByteHrs"),
@@ -115,5 +116,40 @@ def cost() -> None:
     print(json.dumps(out, indent=1))
 
 
+def so_far() -> None:
+    """The launch, priced from what AWS measured, because its own bill runs about a day behind."""
+    p = {k: v["usd"] for k, v in json.loads(PRICES.read_text("utf-8")).items()}
+    first = json.loads(Path("results/monthly/first_run.json").read_text("utf-8"))
+    trend = json.loads(Path("results/monthly/live.json").read_text("utf-8"))["athena"]
+    files = json.loads(Path("results/phase0/source_manifest.json").read_text("utf-8"))["files"]
+    sizes = [f["bytes"] for f in files if f["file"].startswith("yellow_")]
+    sizes += [f.stat().st_size for f in Path("data/clean").glob("2026-*.parquet")]
+    steps = first["steps"]
+    work = sum(s["billed_seconds"] * s["memory_mb"] / 1024 for s in steps.values())
+    disk = steps["detect"]["billed_seconds"] * 0.5 + steps["judge"]["billed_seconds"] * 3.5
+    # Athena charges for at least 10 MB a query. Large uploads are sent in 8 MB parts.
+    read = sum(max(b, 10**7) for b in (first["athena"]["bytes_read"], trend["bytes_read"]))
+    requests = sum(b // (8 * 1024**2) + 3 for b in sizes)
+    image = json.loads(Path("results/monthly/rehearsal.json").read_text("utf-8"))
+    once = {
+        "Lambda": work * p["lambda_gb_second"] + disk * p["lambda_disk_gb_second"],
+        "Step Functions": STEPS_PER_RUN * p["step_functions_transition"],
+        "Athena": read / 1e12 * p["athena_tb"],
+        "S3 uploads": requests * p["s3_write"],
+    }
+    monthly = {
+        "S3": sum(sizes) / GB * p["s3_gb_month"],
+        "ECR": image["limits"]["image_bytes"] / GB * p["ecr_gb_month"],
+    }
+    out = {
+        "launch_usd": {k: round(v, 5) for k, v in once.items()},
+        "launch_total_usd": round(sum(once.values()), 4),
+        "storage_usd_a_month": {k: round(v, 4) for k, v in monthly.items()},
+        "stored_gb": round(sum(sizes) / GB, 2),
+    }
+    SO_FAR.write_text(json.dumps(out, indent=1) + "\n", "utf-8", newline="\n")
+    print(json.dumps(out, indent=1))
+
+
 if __name__ == "__main__":
-    {"prices": prices, "cost": cost}[sys.argv[1]]()
+    {"prices": prices, "cost": cost, "so_far": so_far}[sys.argv[1]]()

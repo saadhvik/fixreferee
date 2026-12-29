@@ -1,0 +1,71 @@
+{
+ "checked": "2026-12-29T15:40:23+00:00",
+ "site": "https://d87lriqk1c7mf.cloudfront.net",
+ "schedule": "DISABLED",
+ "athena": {
+  "query": "select month, count(*) as trips, count(*) filter (where not is_valid) as marked_invalid, round(sum(total_amount) filter (where not is_valid), 2) as marked_invalid_usd from clean_trips where month between '2026-01' and '2026-10' group by month order by month",
+  "bytes_read": 68790146,
+  "columns": [
+   "trips",
+   "marked_invalid",
+   "net_total_marked_invalid"
+  ],
+  "months": {
+   "2026-01": [
+    3724889,
+    6941,
+    246874.15
+   ],
+   "2026-02": [
+    3399866,
+    8263,
+    273817.28
+   ],
+   "2026-03": [
+    3952451,
+    11599,
+    407466.85
+   ],
+   "2026-04": [
+    3831240,
+    12638,
+    434363.44
+   ],
+   "2026-05": [
+    4090836,
+    10547,
+    371471.2
+   ],
+   "2026-06": [
+    3837248,
+    11458,
+    403855.73
+   ],
+   "2026-07": [
+    3530109,
+    10285,
+    362212.27
+   ],
+   "2026-08": [
+    3336716,
+    8640,
+    300415.28
+   ],
+   "2026-09": [
+    3876044,
+    8110,
+    293957.35
+   ],
+   "2026-10": [
+    4366094,
+    8151,
+    306471.18
+   ]
+  },
+  "matches_this_computer": true
+ },
+ "aws_reports": {
+  "spent_usd": 0.0,
+  "updated": "2026-12-29T10:08:43.833000-05:00"
+ }
+}

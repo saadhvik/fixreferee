@@ -1,0 +1,80 @@
+{
+ "month": "2026-10",
+ "status": "SUCCEEDED",
+ "started": "2026-12-29T10:32:18.472000-05:00",
+ "finished": "2026-12-29T10:33:17.286000-05:00",
+ "records": {
+  "fetch": {
+   "sha256": "c6f2b92a084aaea876f54fe191c0b0059fac657ffa9fc7435289ae96e1318368",
+   "recorded_at": "2026-12-29T15:32:22+00:00",
+   "month": "2026-10",
+   "bytes": 75037842,
+   "result": "fetched",
+   "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2026-10.parquet",
+   "last_modified": "Mon, 07 Dec 2026 16:22:08 GMT",
+   "kind": "fetch"
+  },
+  "changes": {
+   "count": 0,
+   "recorded_at": "2026-12-29T15:32:33+00:00",
+   "changes": [],
+   "month": "2026-10",
+   "kind": "changes"
+  },
+  "verdict": {
+   "trips": 4366094,
+   "recorded_at": "2026-12-29T15:33:17+00:00",
+   "referee_sha256": "a79a15dfacd4d7010c72aca54e495957d76805238d8716205d82b4cade049a73",
+   "month": "2026-10",
+   "verdict": "NEEDS_HUMAN",
+   "query_sha256": "00e5ef41d60e8a90ce21a2bb958291cc8f25f541b2ed386f020faefc5d65c88c",
+   "human": [
+    {
+     "check": "still_failing",
+     "trips": 4505,
+     "why": "More vendor 6 uncoded trips fail since the new file"
+    }
+   ],
+   "reject": [],
+   "kind": "verdict"
+  }
+ },
+ "steps": {
+  "fetch": {
+   "billed_seconds": 3.916,
+   "memory_mb": 512,
+   "most_memory_used_mb": 210
+  },
+  "detect": {
+   "billed_seconds": 10.318,
+   "memory_mb": 3008,
+   "most_memory_used_mb": 1224
+  },
+  "judge": {
+   "billed_seconds": 43.144,
+   "memory_mb": 3008,
+   "most_memory_used_mb": 2999
+  }
+ },
+ "file_matches_mine": true,
+ "verdict_matches_rehearsal": true,
+ "athena": {
+  "query": "select count(*) as trips, count(*) filter (where not is_valid) as marked_invalid, round(sum(total_amount), 2) as total_usd, round(sum(total_amount) filter (where not is_valid), 2) as marked_invalid_usd, count(*) filter (where vendorid = 6 and not is_valid) as vendor_6_marked_invalid from clean_trips where month = '2026-10'",
+  "bytes_read": 8368482,
+  "answer": {
+   "trips": 4366094.0,
+   "marked_invalid": 8151.0,
+   "total_usd": 139525934.07,
+   "marked_invalid_usd": 306471.18,
+   "vendor_6_marked_invalid": 4505.0
+  },
+  "this_computer": {
+   "trips": 4366094.0,
+   "marked_invalid": 8151.0,
+   "total_usd": 139525934.07,
+   "marked_invalid_usd": 306471.18,
+   "vendor_6_marked_invalid": 4505.0
+  },
+  "matches": true
+ }
+}

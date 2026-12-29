@@ -100,6 +100,19 @@ def aws_values() -> dict[str, str]:
     back = load("results/monthly/backtest.json")
     run = load("results/monthly/rehearsal.json")
     verdict = next(r for r in run["records"] if r["kind"] == "verdict")
+    first, live = load("results/monthly/first_run.json"), load("results/monthly/live.json")
+    past, spent = load("results/monthly/history.json"), load("results/cost/aws_so_far.json")
+    october, judged = first["athena"]["answer"], first["steps"]["judge"]
+    if not (
+        first["file_matches_mine"]
+        and first["verdict_matches_rehearsal"]
+        and first["athena"]["matches"]
+        and live["athena"]["matches_this_computer"]
+        and all(m["used"] for m in past["months"])
+    ):
+        raise SystemExit("The AWS results no longer match the words in docs/aws.md")
+    compared = [m["approved_answers"] for m in past["months"] if "approved_answers" in m]
+    on = live["schedule"] == "ENABLED"
     why = (verdict["reject"] + verdict["human"])[0]
     names = {
         "s3": "S3",
@@ -133,6 +146,24 @@ def aws_values() -> dict[str, str]:
         "bt_known": str(back["known_changes"]),
         "bt_quiet": str(back["months_with_nothing_listed"]),
         "bt_missed": " and ".join(f"\u201c{m}\u201d" for m in missed),
+        "live_site": live["site"],
+        "live_schedule": "It runs by itself on the 15th of each month"
+        if on
+        else "Its monthly schedule is still switched off, so for now I start it by hand",
+        "live_trend": "\n".join(
+            f"| {m} | {n:,} | {bad:,} | ${usd:,.2f} |"
+            for m, (n, bad, usd) in live["athena"]["months"].items()
+        ),
+        "run_date": first["started"][:10],
+        "run_seconds": str(round(sum(s["billed_seconds"] for s in first["steps"].values()))),
+        "run_trips": f"{first['records']['verdict']['trips']:,}",
+        "run_total": f"${october['total_usd']:,.2f}",
+        "run_memory": f"{judged['most_memory_used_mb']:,}",
+        "run_memory_limit": f"{judged['memory_mb']:,}",
+        "past_months": str(len(past["months"])),
+        "past_compared": f"{sum(c['trips_compared'] for c in compared):,}",
+        "past_different": str(sum(c["different"] for c in compared)),
+        "launch_cost": f"${spent['launch_total_usd']:.2f}",
         "rh_file": run["file"],
         "rh_seconds": str(round(sum(s["seconds"] for s in run["steps"].values()))),
         "rh_memory": f"{run['peak_memory_mb']:,}",

@@ -1,0 +1,14 @@
+{
+ "launch_usd": {
+  "Lambda": 0.00265,
+  "Step Functions": 0.00013,
+  "Athena": 0.00039,
+  "S3 uploads": 0.00332
+ },
+ "launch_total_usd": 0.0065,
+ "storage_usd_a_month": {
+  "S3": 0.0957,
+  "ECR": 0.0218
+ },
+ "stored_gb": 4.16
+}

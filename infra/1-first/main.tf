@@ -6,6 +6,12 @@ resource "aws_budgets_budget" "monthly" {
   limit_unit   = "USD"
   time_unit    = "MONTHLY"
 
+  # Count what is really used. Otherwise credits would hide the spending until they run out.
+  cost_types {
+    include_credit = false
+    include_refund = false
+  }
+
   dynamic "notification" {
     for_each = {
       early    = { threshold = 20, type = "ACTUAL" }
@@ -28,6 +34,7 @@ resource "aws_budgets_budget" "monthly" {
 resource "aws_ecr_repository" "monthly" {
   name                 = "fixreferee-monthly"
   image_tag_mutability = "IMMUTABLE"
+  force_delete         = true # The image can be rebuilt, so infra/remove.ps1 may delete it.
 
   image_scanning_configuration {
     scan_on_push = true
@@ -48,9 +55,10 @@ resource "aws_ecr_lifecycle_policy" "monthly" {
   })
 }
 
-# Terraform's own record of what 2-app created.
+# Terraform's own record of what 2-app created. Useless once 2-app is gone, so it may be emptied.
 resource "aws_s3_bucket" "state" {
   bucket_prefix = "fixreferee-state-"
+  force_destroy = true
   depends_on    = [aws_budgets_budget.monthly]
 }
 

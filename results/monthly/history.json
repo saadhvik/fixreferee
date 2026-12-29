@@ -1,0 +1,173 @@
+{
+ "query": "results/reference/sql/C12.sql",
+ "query_sha256": "00e5ef41d60e8a90ce21a2bb958291cc8f25f541b2ed386f020faefc5d65c88c",
+ "referee_sha256": "a79a15dfacd4d7010c72aca54e495957d76805238d8716205d82b4cade049a73",
+ "months": [
+  {
+   "month": "2026-01",
+   "used": true,
+   "why_left_out": [],
+   "trips": 3724889,
+   "trips_in_tlc_file": 3724889,
+   "marked_invalid": 6941,
+   "net_total_marked_invalid": 246874.15,
+   "marked_invalid_but_total_adds_up": 0,
+   "verdict": "APPROVE",
+   "reject": [],
+   "human": [],
+   "sha256": "e2bf35b6e5bce30fefcc2ca3efeb5490c0dab0b208cd7fbb8da5271761d926be"
+  },
+  {
+   "month": "2026-02",
+   "used": true,
+   "why_left_out": [],
+   "trips": 3399866,
+   "trips_in_tlc_file": 3399866,
+   "marked_invalid": 8263,
+   "net_total_marked_invalid": 273817.28,
+   "marked_invalid_but_total_adds_up": 1,
+   "verdict": "APPROVE",
+   "reject": [],
+   "human": [],
+   "sha256": "084e415e74da1cc6c544339bc32682da93511cb5914455a273fb588798ba4b13",
+   "approved_answers": {
+    "case": "C09",
+    "trips_compared": 3399866,
+    "different": 0
+   }
+  },
+  {
+   "month": "2026-03",
+   "used": true,
+   "why_left_out": [],
+   "trips": 3952451,
+   "trips_in_tlc_file": 3952451,
+   "marked_invalid": 11599,
+   "net_total_marked_invalid": 407466.85,
+   "marked_invalid_but_total_adds_up": 2,
+   "verdict": "APPROVE",
+   "reject": [],
+   "human": [],
+   "sha256": "dc15f93889df137d843b578b398d7e69aa44d73730a7225fa9baef54aafe90f9",
+   "approved_answers": {
+    "case": "C09",
+    "trips_compared": 3952451,
+    "different": 0
+   }
+  },
+  {
+   "month": "2026-04",
+   "used": true,
+   "why_left_out": [],
+   "trips": 3831240,
+   "trips_in_tlc_file": 3831240,
+   "marked_invalid": 12638,
+   "net_total_marked_invalid": 434363.44,
+   "marked_invalid_but_total_adds_up": 4,
+   "verdict": "APPROVE",
+   "reject": [],
+   "human": [],
+   "sha256": "03fc2b07db66369126821b58409ce7552a42b62a8a000be4c937e2fc9ddb09f9",
+   "approved_answers": {
+    "case": "C09",
+    "trips_compared": 3831240,
+    "different": 0
+   }
+  },
+  {
+   "month": "2026-05",
+   "used": true,
+   "why_left_out": [],
+   "trips": 4090836,
+   "trips_in_tlc_file": 4090836,
+   "marked_invalid": 10547,
+   "net_total_marked_invalid": 371471.2,
+   "marked_invalid_but_total_adds_up": 2,
+   "verdict": "APPROVE",
+   "reject": [],
+   "human": [],
+   "sha256": "951d1960d916cc1df07a111b7ef57c156467336b9ca9d98e3a42e1776c9f5039",
+   "approved_answers": {
+    "case": "C10",
+    "trips_compared": 4090836,
+    "different": 0
+   }
+  },
+  {
+   "month": "2026-06",
+   "used": true,
+   "why_left_out": [],
+   "trips": 3837248,
+   "trips_in_tlc_file": 3837248,
+   "marked_invalid": 11458,
+   "net_total_marked_invalid": 403855.73,
+   "marked_invalid_but_total_adds_up": 1,
+   "verdict": "APPROVE",
+   "reject": [],
+   "human": [],
+   "sha256": "54e68caec748f0c34f39d6490642b415fa15168af062aba96773a78695f946c2",
+   "approved_answers": {
+    "case": "C10",
+    "trips_compared": 3837248,
+    "different": 0
+   }
+  },
+  {
+   "month": "2026-07",
+   "used": true,
+   "why_left_out": [],
+   "trips": 3530109,
+   "trips_in_tlc_file": 3530109,
+   "marked_invalid": 10285,
+   "net_total_marked_invalid": 362212.27,
+   "marked_invalid_but_total_adds_up": 1,
+   "verdict": "APPROVE",
+   "reject": [],
+   "human": [],
+   "sha256": "c0caa586dddc342aff37a1ec95cc36728d6b14d2f3a08f25c883e6fc02c28bb2",
+   "approved_answers": {
+    "case": "C12",
+    "trips_compared": 3530109,
+    "different": 0
+   }
+  },
+  {
+   "month": "2026-08",
+   "used": true,
+   "why_left_out": [],
+   "trips": 3336716,
+   "trips_in_tlc_file": 3336716,
+   "marked_invalid": 8640,
+   "net_total_marked_invalid": 300415.28,
+   "marked_invalid_but_total_adds_up": 1,
+   "verdict": "APPROVE",
+   "reject": [],
+   "human": [],
+   "sha256": "2a96c034213b205d8c05b9d8b9bb3c86d2efc3d985e3bf16d5072d179e765aba",
+   "approved_answers": {
+    "case": "C12",
+    "trips_compared": 3336716,
+    "different": 0
+   }
+  },
+  {
+   "month": "2026-09",
+   "used": true,
+   "why_left_out": [],
+   "trips": 3876044,
+   "trips_in_tlc_file": 3876044,
+   "marked_invalid": 8110,
+   "net_total_marked_invalid": 293957.35,
+   "marked_invalid_but_total_adds_up": 1,
+   "verdict": "APPROVE",
+   "reject": [],
+   "human": [],
+   "sha256": "2f87caca0d530d4c5345d01b53fcca051188b904a0e117ee37705f05b6778068",
+   "approved_answers": {
+    "case": "C12",
+    "trips_compared": 3876044,
+    "different": 0
+   }
+  }
+ ]
+}

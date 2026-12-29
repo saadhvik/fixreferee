@@ -1,6 +1,6 @@
 # FixReferee
 
-By **Saadhvik Muddana** · [github.com/saadhvik](https://github.com/saadhvik)
+By **Saadhvik Muddana** · [github.com/saadhvik](https://github.com/saadhvik) · **[Live site]({live_site})**
 
 **An AI said it fixed the pipeline. dbt's ordinary tests passed. The fix still marked {millions_of_trips} real trips, worth {money}, as invalid.**
 
@@ -55,6 +55,10 @@ The [GitHub Action](action.yml) runs the proposed query in the sandbox and comme
 
 The Action and the referee come from the main branch, so a pull request can't change its own judge. [Why it is built this way](docs/adr/0001-pull-request-check.md).
 
+## Running on AWS
+
+The [site]({live_site}) and a monthly check are live, built with Terraform for about {aws_total} a month. The check asks TLC for one new file, lists what changed, and has the same frozen referee judge the query in use. {live_schedule}. Its first run, on October 2026, gave **{rh_verdict}**: {rh_why} ({rh_trips} trips). [What is running, what it costs and how to remove it](docs/aws.md).
+
 ## The three limits that matter most
 
 1. **It has not passed a fair test yet.** The chart shows the fixes it was built on. On {held_fixes} later fixes it approved {held_false_approvals} "bad" ones, but all {challenged} of those labels can be challenged. A second count, **decided after scoring**, marks them unknown and leaves {after_bad} bad fixes. That says nothing about false approvals.
@@ -85,8 +89,6 @@ PYTHONPATH=src python -m fixreferee.check_pr --before examples/c01/clean_trips.s
 ## Licence
 
 The code is under the [MIT licence](LICENSE). The trip data is not mine. It is published by the [NYC Taxi and Limousine Commission](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page), and the licence does not cover it or the AI models' replies.
-
-**On AWS:** a Terraform design checks for a new TLC file each month, for about {aws_total} a month. It is not running. [Design and cost](docs/aws.md)
 
 [The real changes](docs/real-changes.md) · [The data](docs/data-card.md) · [The project's rules](docs/rules.md)
 

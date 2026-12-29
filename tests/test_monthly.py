@@ -47,3 +47,13 @@ def test_the_budget_comes_before_everything_else() -> None:
     first = Path("infra/1-first/main.tf").read_text("utf-8")
     assert first.count("depends_on") == 2
     assert first.index("aws_budgets_budget") < first.index("aws_ecr_repository")
+
+
+def test_one_command_can_remove_everything() -> None:
+    storage = Path("infra/2-app/storage.tf").read_text("utf-8")
+    first = Path("infra/1-first/main.tf").read_text("utf-8")
+    assert storage.count('resource "aws_s3_bucket" ') == storage.count("force_destroy = true") == 3
+    assert "force_destroy = true" in first
+    assert re.search(r"force_delete\s+= true", first)
+    script = Path("infra/remove.ps1").read_text("utf-8")
+    assert script.index('"2-app" $how') < script.index('"1-first" $how')

@@ -1,6 +1,6 @@
 # FixReferee
 
-By **Saadhvik Muddana** · [github.com/saadhvik](https://github.com/saadhvik)
+By **Saadhvik Muddana** · [github.com/saadhvik](https://github.com/saadhvik) · **[Live site](https://d87lriqk1c7mf.cloudfront.net)**
 
 **An AI said it fixed the pipeline. dbt's ordinary tests passed. The fix still marked 4.1 million real trips, worth $112.4 million, as invalid.**
 
@@ -72,6 +72,10 @@ Only that query was checked, not other files in this pull request. The referee c
 
 The Action and the referee come from the main branch, so a pull request can't change its own judge. [Why it is built this way](docs/adr/0001-pull-request-check.md).
 
+## Running on AWS
+
+The [site](https://d87lriqk1c7mf.cloudfront.net) and a monthly check are live, built with Terraform for about $0.29 a month. The check asks TLC for one new file, lists what changed, and has the same frozen referee judge the query in use. Its monthly schedule is still switched off, so for now I start it by hand. Its first run, on October 2026, gave **NEEDS HUMAN**: more vendor 6 uncoded trips fail since the new file (4,505 trips). [What is running, what it costs and how to remove it](docs/aws.md).
+
 ## The three limits that matter most
 
 1. **It has not passed a fair test yet.** The chart shows the fixes it was built on. On 17 later fixes it approved 0 of 6 "bad" ones, but all 6 of those labels can be challenged. A second count, **decided after scoring**, marks them unknown and leaves 0 bad fixes. That says nothing about false approvals.
@@ -102,8 +106,6 @@ PYTHONPATH=src python -m fixreferee.check_pr --before examples/c01/clean_trips.s
 ## Licence
 
 The code is under the [MIT licence](LICENSE). The trip data is not mine. It is published by the [NYC Taxi and Limousine Commission](https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page), and the licence does not cover it or the AI models' replies.
-
-**On AWS:** a Terraform design checks for a new TLC file each month, for about $0.29 a month. It is not running. [Design and cost](docs/aws.md)
 
 [The real changes](docs/real-changes.md) · [The data](docs/data-card.md) · [The project's rules](docs/rules.md)
 

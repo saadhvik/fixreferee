@@ -7,8 +7,10 @@ locals {
 }
 
 # raw/ holds TLC's files as published, clean/ the query's output, changes/ what moved each month.
+# Every raw file is a copy of a public one, so removing the project may empty these buckets.
 resource "aws_s3_bucket" "data" {
   bucket_prefix = "fixreferee-data-"
+  force_destroy = true
 }
 
 # Athena writes its answers here. They are deleted after a week.
@@ -19,6 +21,7 @@ resource "aws_s3_bucket" "results" {
 
 resource "aws_s3_bucket" "site" {
   bucket_prefix = "fixreferee-site-"
+  force_destroy = true
 }
 
 # No bucket is public. Visitors reach the site only through CloudFront.

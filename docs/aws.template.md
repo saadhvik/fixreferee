@@ -1,10 +1,9 @@
-# The AWS design and what it costs
+# What runs on AWS and what it costs
 
-**Nothing here has been created.** The Terraform is in [`infra/`](../infra). It has been checked offline, and
-the container has run on my computer with Lambda's limits. It has not run in AWS, and its
-download step has not been tried.
+**This is running.** The site is at **[{live_site}]({live_site})**. {live_schedule}. Everything is made by the
+Terraform in [`infra/`](../infra), in us-east-1.
 
-Once a month it asks TLC for one new file, records what changed, and has the frozen referee judge the query
+Once a month the check asks TLC for one new file, records what changed, and has the frozen referee judge the query
 in use against it.
 
 ```mermaid
@@ -22,7 +21,34 @@ flowchart LR
   W[Visitors] --> CF[CloudFront] --> P[(S3 site)]
 ```
 
+## The first run in AWS
+
+I started it by hand on {run_date}, for October 2026. It took {run_seconds} seconds of Lambda time.
+
+- **The download:** TLC allowed it. The file is identical to the copy I already had.
+- **The verdict:** **{rh_verdict}**, because {rh_why} ({rh_trips} trips). My computer gave the same answer beforehand.
+- **Athena:** its totals match my computer's exactly: {run_trips} trips and {run_total} in total charges.
+- **Memory is tight:** the judge step used {run_memory} MB of the {run_memory_limit} MB it may have. A much bigger month could run out. If it did, the run would stop and email me, and it could not approve anything.
+
+## 2026 in Athena
+
+I prepared the {past_months} earlier months on my own computer, with the same approved query, and uploaded them. The AWS
+job did not make them. Each was checked before it was used:
+
+- Every trip in TLC's file is there, and the frozen referee did not reject the query on any month.
+- For February to September, {past_compared} trips were compared with the answers I had approved, leaving aside the ones those answers leave out. {past_different} differ.
+- January was in none of the approved cases, so it has only the referee's check.
+
+| Month | Trips | Marked invalid | Net total marked invalid |
+|---|---:|---:|---:|
+{live_trend}
+
+"Marked invalid" means the query found a problem with the trip's codes, fees or total. It doesn't mean fraud.
+
 ## Monthly cost
+
+Launching it, with the uploads, the first run and two Athena queries, cost about {launch_cost}. I worked that out from
+AWS's own measurements and prices, because its bill runs about a day behind. The table is an estimate for a full month.
 
 | Part | What it does | Usual month | Bad month |
 |---|---|---:|---:|
@@ -53,7 +79,7 @@ limits are the time limits on each step, the Athena size limit, and having nothi
 
 ## How it stays safe
 
-- **TLC's server:** one file per run, one try, no retry. TLC gives the same answer for "not published yet" and "refused", so both stop the run. It never downloads history. I would copy up the files I already have.
+- **TLC's server:** one file per run, one try, no retry. TLC gives the same answer for "not published yet" and "refused", so both stop the run. It never downloads history. I uploaded the files I already had.
 - **Permissions:** each step has its own role. Only `fetch` can add a raw file. No step can delete.
 - **No outside code:** only the approved query in this repository runs here. Pull request queries run on GitHub, never in AWS.
 - **Visitors** get two static files. There is no API, form or script.
@@ -66,11 +92,24 @@ Budget alerts come first. `1-first` makes them before anything else, then a plac
 ```bash
 terraform -chdir=infra/1-first init
 terraform -chdir=infra/1-first apply              # asks for my email, then shows the plan
-docker build -t REPOSITORY:v1 -f infra/image/Dockerfile .
+docker build --provenance=false -t REPOSITORY:v1 -f infra/image/Dockerfile .
 docker push REPOSITORY:v1                         # REPOSITORY is printed by the step above
 terraform -chdir=infra/2-app init -backend-config="bucket=STATE_BUCKET"
 terraform -chdir=infra/2-app apply -var image_uri=REPOSITORY@sha256:DIGEST
 aws s3 cp data/raw s3://DATA_BUCKET/raw --recursive --exclude "*" --include "yellow_tripdata_*"
+```
+
+**On Windows,** `docker login` to AWS can fail with "The stub received bad data", because the temporary password is too long for Windows' password store. Write the sign-in to a `config.json` in a temporary folder instead, push with `docker --config FOLDER push`, then delete the folder.
+
+Add `-var schedule_enabled=false` to the `2-app` line to create it with the monthly schedule off.
+
+## Removing it
+
+One command, from the project folder on the computer that created it. It asks first, then deletes everything above,
+including the uploaded files. The budget alerts go last. Add `-PlanOnly` to see the list without deleting anything.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File infra\remove.ps1
 ```
 
 [Why it is built this way](adr/0002-aws-design.md)
