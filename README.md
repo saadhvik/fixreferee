@@ -75,7 +75,7 @@ The Action and the referee come from the main branch, so a pull request can't ch
 
 ## Running on AWS
 
-The [site](https://d87lriqk1c7mf.cloudfront.net) and a monthly check are live, built with Terraform for about $0.29 a month. The check asks TLC for one new file, lists what changed, and has the same frozen referee judge the query in use. Its monthly schedule is still switched off, so for now I start it by hand. Its first run, on October 2026, gave **NEEDS HUMAN**: more vendor 6 uncoded trips fail since the new file (4,505 trips). [What is running, what it costs and how to remove it](docs/aws.md).
+The [site](https://d87lriqk1c7mf.cloudfront.net) and a monthly check are live, built with Terraform for about $0.29 a month. The check asks TLC for one new file, lists what changed, and has the same frozen referee judge the query in use. It runs by itself on the 15th of each month. Its first run, on October 2026, gave **NEEDS HUMAN**: more vendor 6 uncoded trips fail since the new file (4,505 trips). [What is running, what it costs and how to remove it](docs/aws.md).
 
 ## The three limits that matter most
 

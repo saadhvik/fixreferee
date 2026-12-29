@@ -1,10 +1,10 @@
 {
- "checked": "2026-12-29T15:40:23+00:00",
+ "checked": "2026-12-29T20:18:18+00:00",
  "site": "https://d87lriqk1c7mf.cloudfront.net",
- "schedule": "DISABLED",
+ "schedule": "ENABLED",
  "athena": {
   "query": "select month, count(*) as trips, count(*) filter (where not is_valid) as marked_invalid, round(sum(total_amount) filter (where not is_valid), 2) as marked_invalid_usd from clean_trips where month between '2026-01' and '2026-10' group by month order by month",
-  "bytes_read": 68790146,
+  "bytes_read": 68941137,
   "columns": [
    "trips",
    "marked_invalid",

@@ -1,6 +1,6 @@
 # What runs on AWS and what it costs
 
-**This is running.** The site is at **[https://d87lriqk1c7mf.cloudfront.net](https://d87lriqk1c7mf.cloudfront.net)**. Its monthly schedule is still switched off, so for now I start it by hand. Everything is made by the
+**This is running.** The site is at **[https://d87lriqk1c7mf.cloudfront.net](https://d87lriqk1c7mf.cloudfront.net)**. It runs by itself on the 15th of each month. Everything is made by the
 Terraform in [`infra/`](../infra), in us-east-1.
 
 Once a month the check asks TLC for one new file, records what changed, and has the frozen referee judge the query
