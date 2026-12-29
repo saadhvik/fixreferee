@@ -1,19 +1,22 @@
 # What runs on AWS and what it costs
 
-**This is running.** The site is at **[https://d87lriqk1c7mf.cloudfront.net](https://d87lriqk1c7mf.cloudfront.net)**. It runs by itself on the 15th of each month. Everything is made by the
+**This is running.** The site is at **[https://d87lriqk1c7mf.cloudfront.net](https://d87lriqk1c7mf.cloudfront.net)**. It runs by itself every Monday. Everything is made by the
 Terraform in [`infra/`](../infra), in us-east-1.
 
-Once a month the check asks TLC for one new file, records what changed, and has the frozen referee judge the query
-in use against it.
+Every Monday the check asks TLC for each month it doesn’t have yet, one file at a time. It records what changed in each
+and has the frozen referee judge the query in use against it.
 
 ```mermaid
 flowchart LR
-  E[EventBridge<br>once a month] --> S[Step Functions]
+  E[EventBridge<br>every Monday] --> S[Step Functions]
   S --> F[Lambda: fetch<br>one file, one try]
-  F -->|not available| T[Email me, stop]
+  F -->|not available| T[Stop. Email me if it is late]
   F -->|new file| D[Lambda: detect<br>what changed]
   D --> J[Lambda: judge<br>query in use]
   J --> T2[Email me]
+  T2 -->|next month| F
+  E2[EventBridge<br>every day] --> X[Lambda: watch<br>any success in 8 days?]
+  X -->|no| T3[Email me]
   F --> R[(S3 raw)]
   D --> DB[(DynamoDB)]
   J --> DB
@@ -63,10 +66,10 @@ the same. The programs used 1,779 MB at most, and at least 1,254 MB was still av
 barely moved, to 2,924 MB of 3,008 MB. I think that is because it also counts copies of files that
 Linux drops when it needs the room, so the judge step now records what the programs really use.
 
-## A second bug: late files, fixed here but not in AWS yet
+## A second bug: late files
 
-**The job falls behind.** It asks for one month, once a month. TLC often publishes later than the 15th, and a missed month
-is never caught up. I replayed the old and new rules over TLC's own dates for 34 files, up to 2026-12-26.
+**The job fell behind.** It asked for one month, once a month. TLC often publishes later than the 15th, and a missed month
+was never caught up. I replayed the old and new rules over TLC's own dates for 34 files, up to 2026-12-26.
 
 | | On the 15th, one month | Every Monday, all missing months |
 |---|---:|---:|
@@ -81,11 +84,22 @@ really be earlier.
 
 - Every Monday, load missing months in order, one file at a time, with a minute between them. Stop at the first refusal.
 - Don't ask for a month until 14 days after it ends.
-- Once a month, ask about one recent file: has it changed? This doesn't download it. If it has, email me and change nothing.
+- When no month is due, and at most once a calendar month, ask about one recent file: has it changed? This doesn't
+  download it. If it has, email me and change nothing. If the question itself breaks, email me and keep loading.
 - Email me about a missing month only when it is still missing 60 days after it ended.
 
 I ran the real container and the real steps on my computer in 5 situations, with a stand-in for TLC. It adds at most
-$0.02 a month. **AWS still runs the old rules until I approve the change.**
+$0.02 a month, with the watcher below. AWS runs these rules now.
+
+## If the job goes silent
+
+No email could mean "nothing new" or "the job is dead". A separate step now looks once a day, on its own schedule:
+
+- **No successful run for 8 days:** it emails me every day until one succeeds. One missed Monday is enough.
+- **All well:** once a month it sends one short "still running" email. If that doesn't come, the watcher is broken.
+
+Apart from its own log, it can only read the list of runs and send me an email. A run that ends because TLC has nothing yet
+counts as successful: the job worked.
 
 ## 2026 in Athena
 
@@ -122,7 +136,7 @@ AWS's own measurements and prices, because its bill runs about a day behind. The
 | S3 | Keeps TLC's original files, the cleaned trips, the changes found and the site | $0.13 | $0.13 |
 | Athena | Runs SQL over the cleaned trips | $0.10 | $2.68 |
 | ECR | Stores the container the Lambdas run | $0.04 | $0.04 |
-| Lambda | Fetches the file, finds changes, runs the referee | $0.03 | $0.49 |
+| Lambda | Fetches the file, finds changes, runs the referee, watches for silence | $0.03 | $0.49 |
 | CloudWatch Logs | Keeps each run's log for a month | $0.01 | $0.01 |
 | DynamoDB | Records each month's fetch, changes and verdict | under $0.01 | $0.01 |
 | Step Functions | Runs the steps in order and stops on a refusal | under $0.01 | under $0.01 |
@@ -131,7 +145,7 @@ AWS's own measurements and prices, because its bill runs about a day behind. The
 | EventBridge, SNS, Budgets | Start the run, email the result, warn about spending | free | free |
 | **Total** | | **$0.31** | **$3.36** |
 
-- **Usual month:** 2 runs, 20 Athena queries over every cleaned month, and 12 months kept on top of 3.43 GB of history.
+- **Usual month:** 2 runs that judge a file, 5 that only ask TLC, 20 Athena queries over every cleaned month, and 12 months kept on top of 3.43 GB of history.
 - **Bad month:** 10 runs that all hit their time limit, and 100 queries that all hit the size limit.
 - **CloudFront** is free up to 1 TB and 10,000,000 requests a month. Traffic above that is charged and isn't in this table.
 - Prices are AWS's own for us-east-1, saved in [`aws_prices.json`](../results/cost/aws_prices.json). Tax is not included.
@@ -146,7 +160,7 @@ limits are the time limits on each step, the Athena size limit, and having nothi
 
 ## How it stays safe
 
-- **TLC's server:** one file per run, one try, no retry. TLC gives the same answer for "not published yet" and "refused", so both stop the run. It never downloads history. I uploaded the files I already had.
+- **TLC's server:** one file at a time with a minute between, one try, no retry. The first refusal ends the run. TLC gives the same answer for "not published yet" and "refused", so the job treats them the same. It never downloads history. I uploaded the files I already had.
 - **Permissions:** each step has its own role. Only `fetch` can add a raw file. No step can delete.
 - **No outside code:** only the approved query in this repository runs here. Pull request queries run on GitHub, never in AWS.
 - **Visitors** get two static files. There is no API, form or script.
@@ -168,7 +182,7 @@ aws s3 cp data/raw s3://DATA_BUCKET/raw --recursive --exclude "*" --include "yel
 
 **On Windows,** `docker login` to AWS can fail with "The stub received bad data", because the temporary password is too long for Windows' password store. Write the sign-in to a `config.json` in a temporary folder instead, push with `docker --config FOLDER push`, then delete the folder.
 
-Add `-var schedule_enabled=false` to the `2-app` line to create it with the monthly schedule off.
+Add `-var schedule_enabled=false` to the `2-app` line to create it with both schedules off.
 
 ## Removing it
 

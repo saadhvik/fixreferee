@@ -1,6 +1,6 @@
 {
- "checked": "2026-12-29T22:49:04+00:00",
+ "checked": "2026-12-29T23:51:59+00:00",
  "state": "ENABLED",
- "expression": "cron(0 10 15 * ? *)",
+ "expression": "cron(0 10 ? * MON *)",
  "timezone": "America/New_York"
 }

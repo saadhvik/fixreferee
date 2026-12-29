@@ -4,6 +4,8 @@ import json
 import re
 from pathlib import Path
 
+import pytest
+
 from fixreferee.web import MODELS, OUT, build, month_after, month_state, next_check, written
 
 SOURCES = sorted(Path("web/src").rglob("*.ts*"))
@@ -101,16 +103,14 @@ def test_rows_are_numbered_the_same_way_everywhere() -> None:
 
 
 def test_the_next_check_follows_the_schedule_aws_is_running() -> None:
-    weekly = {"state": "ENABLED", "expression": "cron(0 10 ? * MON *)",
-              "timezone": "America/New_York"}  # fmt: skip
-    assert next_check("2026-12-29", weekly)["at"] == "2027-01-04T10:00:00-05:00"
-    assert next_check("2027-01-04", weekly)["day"] == "2027-01-11"
-    assert next_check("2026-12-29")["at"] == "2027-01-15T10:00:00-05:00"
-    assert next_check("2027-01-14")["day"] == "2027-01-15"
+    assert next_check("2026-12-29")["at"] == "2027-01-04T10:00:00-05:00"
     # On the day itself the run may have started, so the page looks to the next one.
-    assert next_check("2027-01-15")["day"] == "2027-02-15"
-    assert next_check("2027-03-01")["at"] == "2027-03-15T10:00:00-04:00"
-    assert next_check("2027-11-01")["at"] == "2027-11-15T10:00:00-05:00"
+    assert next_check("2027-01-04")["day"] == "2027-01-11"
+    assert next_check("2027-03-09")["at"] == "2027-03-15T10:00:00-04:00"
+    assert next_check("2027-11-02")["at"] == "2027-11-08T10:00:00-05:00"
+    with pytest.raises(SystemExit):
+        next_check("2027-01-04", {"state": "ENABLED", "expression": "cron(0 10 15 * ? *)",
+                                  "timezone": "America/New_York"})  # fmt: skip
     assert (month_after("2026-12"), month_after("2026-01")) == ("2027-01", "2026-02")
 
 

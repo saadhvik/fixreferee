@@ -29,7 +29,7 @@ jobs:
       - run: uv run --no-sync mypy
       - run: >
           uv run --no-sync pytest -q -m "not slow" tests/test_audit.py tests/test_collect.py
-          tests/test_evaluate.py tests/test_intake.py tests/test_monthly.py tests/test_readme.py
+          tests/test_evaluate.py tests/test_fetch.py tests/test_intake.py tests/test_monthly.py tests/test_readme.py
           tests/test_site.py tests/test_web.py
 
   infrastructure:

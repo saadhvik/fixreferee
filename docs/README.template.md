@@ -57,7 +57,7 @@ The Action and the referee come from the main branch, so a pull request can't ch
 
 ## Running on AWS
 
-The [site]({live_site}) and a monthly check are live, built with Terraform for about {aws_total} a month. The check asks TLC for one new file, lists what changed, and has the same frozen referee judge the query in use. {live_schedule}. Its first run, on October 2026, gave **{rh_verdict}**: {rh_why} ({rh_trips} trips). [What is running, what it costs and how to remove it](docs/aws.md).
+The [site]({live_site}) and a weekly check are live, built with Terraform for about {aws_total} a month. The check asks TLC for each month it doesn’t have yet, one file at a time, lists what changed, and has the same frozen referee judge the query in use. {live_schedule}. Its first run, on October 2026, gave **{rh_verdict}**: {rh_why} ({rh_trips} trips). [What is running, what it costs and how to remove it](docs/aws.md).
 
 ## The three limits that matter most
 

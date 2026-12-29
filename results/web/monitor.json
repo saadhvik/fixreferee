@@ -53,9 +53,9 @@
   ]
  },
  "next": {
-  "at": "2027-01-15T10:00:00-05:00",
+  "at": "2027-01-04T10:00:00-05:00",
   "title": {
-   "text": "Next check: 15 January 2027, 10:00 am in New York",
+   "text": "Next check: 4 January 2027, 10:00 am in New York",
    "from": [
     "results/monthly/schedule.json",
     "results/monthly/live.json"
@@ -69,7 +69,7 @@
    ]
   },
   "passed": {
-   "text": "A check was due on 15 January 2027.",
+   "text": "A check was due on 4 January 2027.",
    "from": [
     "results/monthly/schedule.json"
    ]
@@ -217,7 +217,7 @@
     ]
    },
    "body": {
-    "text": "TLC gives the same answer for a file it hasn’t published and for a refusal, so this could be either. The job stopped, emailed me and asked for nothing else. It will ask again on 15 February 2027.",
+    "text": "TLC gives the same answer for a file it hasn’t published and for a refusal, so this could be either. The job stopped, emailed me and asked for nothing else. It will ask again on 11 January 2027.",
     "from": [
      "infra/image/handler.py",
      "results/monthly/schedule.json"
@@ -235,7 +235,7 @@
     ]
    },
    "body": {
-    "text": "The file was saved, but its check didn’t finish. The job emailed me. The next run, on 15 February 2027, will finish this month first.",
+    "text": "The file was saved, but its check didn’t finish. The job emailed me. The next run, on 11 January 2027, will finish this month first.",
     "from": [
      "infra/image/handler.py",
      "results/monthly/schedule.json"

@@ -856,18 +856,13 @@ def month_after(month: str) -> str:
 def next_check(after: str, live: dict[str, Any] | None = None) -> dict[str, Any]:
     """The first scheduled run after a date, from the schedule AWS says it is running."""
     now = live or load(SCHEDULE)
-    monthly = re.fullmatch(r"cron\((\d+) (\d+) (\d+) \* \? \*\)", now["expression"])
     weekly = re.fullmatch(r"cron\((\d+) (\d+) \? \* MON \*\)", now["expression"])
     if now["state"] != "ENABLED" or now["timezone"] != "America/New_York":
         raise SystemExit("The schedule is off or has changed. Reword the Monitor page.")
-    start = date.fromisoformat(after)
-    if monthly:
-        month = after[:7] if start.day < int(monthly[3]) else month_after(after[:7])
-        due = f"{month}-{int(monthly[3]):02d}"
-    elif weekly:
-        due = (start + timedelta(days=7 - start.weekday())).isoformat()
-    else:
+    if not weekly:
         raise SystemExit("The schedule has changed. Reword the Monitor page.")
+    start = date.fromisoformat(after)
+    due = (start + timedelta(days=7 - start.weekday())).isoformat()
     minute, hour = (int(x) for x in now["expression"].removeprefix("cron(").split()[:2])
     at = datetime.fromisoformat(f"{due}T{hour:02d}:{minute:02d}:00{new_york(due)}")
     return {
@@ -1139,7 +1134,7 @@ def data_view() -> dict[str, Any]:
                 "value": fact(
                     f"{len(twice)} months have a second file."
                     if twice
-                    else "None received. The live job doesn’t ask about old files yet.",
+                    else "None received. The live job asks about one now and then.",
                     PLATFORM,
                 ),
             },

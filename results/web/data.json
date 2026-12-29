@@ -152,7 +152,7 @@
   {
    "name": "Replaced files",
    "value": {
-    "text": "None received. The live job doesn’t ask about old files yet.",
+    "text": "None received. The live job asks about one now and then.",
     "from": [
      "results/platform/yellow.json"
     ]

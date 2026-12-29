@@ -28,7 +28,7 @@ REJECT and the referee isn't asked. After the referee finishes, an approval coun
 
 - **Attacks tested:** changed, missing and swapped filenames, changed and missing row numbers, and an empty result. All are rejected. So is a careful swap that keeps every name and row in place once, because the trips' original values no longer match.
 - **The scored results stand.** I judged all {bypass_scored} scored fixes again with this check in front. In every one the referee saw every trip, and this check changed no verdict.
-- **Where it runs:** pull requests, scoring runs and the monthly AWS job. That job runs only my own approved query, so nobody could have used this against it.
+- **Where it runs:** pull requests, scoring runs and the weekly AWS job. That job runs only my own approved query, so nobody could have used this against it.
 
 ## Two more gaps, and one rule for every column
 

@@ -1,6 +1,6 @@
-# 2. The monthly check on AWS
+# 2. The scheduled check on AWS
 
-**Decision.** Three small Lambda containers, run in order by Step Functions once a month. Files in S3, records
+**Decision.** Three small Lambda containers, run in order by Step Functions every Monday. Files in S3, records
 in DynamoDB, SQL through Athena. Two Terraform folders, so the budget alerts exist before anything else.
 
 **Why these parts**
@@ -19,8 +19,6 @@ in DynamoDB, SQL through Athena. Two Terraform folders, so the budget alerts exi
 **What it does not do**
 
 - It runs on yellow taxi files only. The query in use covers yellow.
-- It asks for one month at a time, so it falls behind when TLC is late. The fix is written and tested, but not in
-  AWS yet: check every Monday and load missing months in order. See [the late-file fix](../aws.md).
 - If a run fails after saving a file, the next run judges that month first. A month that keeps failing holds up
   the ones after it on purpose, so it can't be missed.
 - The site isn't updated by itself. A person reads the result first.

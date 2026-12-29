@@ -7,6 +7,7 @@ here.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -130,8 +131,11 @@ def aws_values() -> dict[str, str]:
     compared = [m["approved_answers"] for m in past["months"] if "approved_answers" in m]
     sent = [m["month"] for m in past["months"] if m["verdict"] == "NEEDS_HUMAN"]
     now = load("results/monthly/schedule.json")
-    if now["state"] != "ENABLED" or now["expression"] != "cron(0 10 15 * ? *)":
+    if now["state"] != "ENABLED" or now["expression"] != "cron(0 10 ? * MON *)":
         raise SystemExit("The schedule in AWS has changed. Reword docs/aws.md")
+    quiet = re.search(r"QUIET = timedelta\(days=(\d+)\)", Path("infra/image/watch.py").read_text())
+    if quiet is None:
+        raise SystemExit("docs/aws.md needs the number of quiet days from infra/image/watch.py")
     dates = load("results/monthly/arrivals.json")
     old, new = dates["monthly_on_the_15th"], dates["every_monday"]
     caught = load("results/monthly/catch_up.json")["tests"]
@@ -160,6 +164,7 @@ def aws_values() -> dict[str, str]:
         "aws_total": usd(cost["usual_total_usd"]),
         "aws_total_worst": usd(cost["worst_total_usd"]),
         "aws_runs": str(cost["assumes"]["runs"]),
+        "aws_short_runs": str(cost["assumes"]["short_runs"]),
         "aws_queries": str(cost["assumes"]["athena_queries"]),
         "aws_months": str(cost["assumes"]["months_kept"]),
         "aws_history": str(cost["assumes"]["history_gb"]),
@@ -171,7 +176,7 @@ def aws_values() -> dict[str, str]:
         "bt_quiet": str(back["months_with_nothing_listed"]),
         "bt_missed": " and ".join(f"\u201c{m}\u201d" for m in missed),
         "live_site": live["site"],
-        "live_schedule": "It runs by itself on the 15th of each month",
+        "live_schedule": "It runs by itself every Monday",
         "late_files": str(len(dates["days_from_month_end_to_tlc_date"])),
         "late_until": dates["until"],
         "late_new_never": str(len(new["never_loaded"])),
@@ -184,6 +189,7 @@ def aws_values() -> dict[str, str]:
         "late_new_requests": str(new["requests_for_files"]),
         "late_old_requests": str(old["requests_for_files"]),
         "late_tests": str(len(caught)),
+        "quiet_days": quiet[1],
         "late_extra_cost": usd(cost["of_which_weekly_and_watching_usd"]),
         "live_trend": "\n".join(
             f"| {m} | {n:,} | {bad:,} | ${usd:,.2f} |"
