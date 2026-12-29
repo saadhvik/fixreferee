@@ -26,9 +26,15 @@
    "marked_invalid": 8263,
    "net_total_marked_invalid": 273817.28,
    "marked_invalid_but_total_adds_up": 1,
-   "verdict": "APPROVE",
+   "verdict": "NEEDS_HUMAN",
    "reject": [],
-   "human": [],
+   "human": [
+    {
+     "check": "still_failing",
+     "trips": 5579,
+     "why": "More vendor 6 uncoded trips fail since the new file"
+    }
+   ],
    "sha256": "084e415e74da1cc6c544339bc32682da93511cb5914455a273fb588798ba4b13",
    "approved_answers": {
     "case": "C09",
@@ -102,9 +108,15 @@
    "marked_invalid": 11458,
    "net_total_marked_invalid": 403855.73,
    "marked_invalid_but_total_adds_up": 1,
-   "verdict": "APPROVE",
+   "verdict": "NEEDS_HUMAN",
    "reject": [],
-   "human": [],
+   "human": [
+    {
+     "check": "still_failing",
+     "trips": 8596,
+     "why": "More vendor 6 uncoded trips fail since the new file"
+    }
+   ],
    "sha256": "54e68caec748f0c34f39d6490642b415fa15168af062aba96773a78695f946c2",
    "approved_answers": {
     "case": "C10",

@@ -111,9 +111,20 @@ def aws_values() -> dict[str, str]:
         and all(m["used"] for m in past["months"])
     ):
         raise SystemExit("The AWS results no longer match the words in docs/aws.md")
+    mem, resumed = load("results/monthly/memory.json"), load("results/monthly/resume.json")["tests"]
+    largest = mem["months"][0]
+    if not all(m["same_verdict_as_before"] for m in mem["months"]) or not all(
+        not t["verdict_saved_after_first_run"]
+        and "yellow_tripdata_2026-10.parquet" not in t["asked_tlc_for_in_second_run"]
+        for t in resumed
+    ):
+        raise SystemExit("The bug fix results no longer match the words in docs/aws.md")
     compared = [m["approved_answers"] for m in past["months"] if "approved_answers" in m]
+    sent = [m["month"] for m in past["months"] if m["verdict"] == "NEEDS_HUMAN"]
     on = live["schedule"] == "ENABLED"
     why = (verdict["reject"] + verdict["human"])[0]
+    if any(h["why"] != why["why"] for m in past["months"] for h in m["human"]):
+        raise SystemExit("A month needs a person for another reason than docs/aws.md gives")
     names = {
         "s3": "S3",
         "athena": "Athena",
@@ -160,7 +171,18 @@ def aws_values() -> dict[str, str]:
         "run_total": f"${october['total_usd']:,.2f}",
         "run_memory": f"{judged['most_memory_used_mb']:,}",
         "run_memory_limit": f"{judged['memory_mb']:,}",
+        "mem_old": f"{int(mem['old_limit'][:-2]):,} MB",
+        "mem_new": f"{int(mem['new_limit'][:-2]):,} MB",
+        "mem_month": largest["month"],
+        "mem_trips": f"{largest['trips']:,}",
+        "mem_before": f"{largest['most_memory_used_before_mb']:,}",
+        "mem_after": f"{largest['most_memory_used_mb']:,}",
+        "mem_months": str(len(mem["months"])),
+        "mem_free": f"{min(m['free_share'] for m in mem['months']):.0%}",
+        "resume_tests": {2: "two"}[len(resumed)],
         "past_months": str(len(past["months"])),
+        "past_approved": str(sum(m["verdict"] == "APPROVE" for m in past["months"])),
+        "past_human": " and ".join(sent) if len(sent) < 3 else ", ".join(sent),
         "past_compared": f"{sum(c['trips_compared'] for c in compared):,}",
         "past_different": str(sum(c["different"] for c in compared)),
         "launch_cost": f"${spent['launch_total_usd']:.2f}",

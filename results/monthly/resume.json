@@ -1,0 +1,97 @@
+{
+ "month": "2026-10",
+ "tests": [
+  {
+   "failure": "DuckDB runs out of memory",
+   "first_run": [
+    "Fetch",
+    "IsThereANewFile",
+    "Detect",
+    "Judge failed (exit 1: RuntimeError: The referee could not finish 2026-10: OutOfMemoryException: Out of Memory Error: failed to allocate data of size 128.0 MiB (1.0 GiB/1.1 GiB used))",
+    "TellFailed",
+    "Failed"
+   ],
+   "verdict_saved_after_first_run": false,
+   "asked_tlc_for_in_first_run": [
+    "yellow_tripdata_2026-10.parquet"
+   ],
+   "second_run": [
+    "Fetch",
+    "IsThereANewFile",
+    "Detect",
+    "Judge",
+    "TellResult",
+    "WasItLeftOver",
+    "Fetch",
+    "IsThereANewFile",
+    "TellNothingNew"
+   ],
+   "asked_tlc_for_in_second_run": [
+    "yellow_tripdata_2026-11.parquet"
+   ],
+   "verdict": {
+    "verdict": "NEEDS_HUMAN",
+    "reject": [],
+    "human": [
+     {
+      "check": "still_failing",
+      "trips": 4505,
+      "why": "More vendor 6 uncoded trips fail since the new file"
+     }
+    ],
+    "trips": 4366094
+   },
+   "third_run": [
+    "Fetch",
+    "IsThereANewFile",
+    "TellNothingNew"
+   ]
+  },
+  {
+   "failure": "The step is killed for using too much memory",
+   "first_run": [
+    "Fetch",
+    "IsThereANewFile",
+    "Detect",
+    "Judge failed (exit 137: killed, with no message)",
+    "TellFailed",
+    "Failed"
+   ],
+   "verdict_saved_after_first_run": false,
+   "asked_tlc_for_in_first_run": [
+    "yellow_tripdata_2026-10.parquet"
+   ],
+   "second_run": [
+    "Fetch",
+    "IsThereANewFile",
+    "Detect",
+    "Judge",
+    "TellResult",
+    "WasItLeftOver",
+    "Fetch",
+    "IsThereANewFile",
+    "TellNothingNew"
+   ],
+   "asked_tlc_for_in_second_run": [
+    "yellow_tripdata_2026-11.parquet"
+   ],
+   "verdict": {
+    "verdict": "NEEDS_HUMAN",
+    "reject": [],
+    "human": [
+     {
+      "check": "still_failing",
+      "trips": 4505,
+      "why": "More vendor 6 uncoded trips fail since the new file"
+     }
+    ],
+    "trips": 4366094
+   },
+   "third_run": [
+    "Fetch",
+    "IsThereANewFile",
+    "TellNothingNew"
+   ]
+  }
+ ]
+}

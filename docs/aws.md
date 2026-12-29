@@ -28,14 +28,46 @@ I started it by hand on 2026-12-29, for October 2026. It took 57 seconds of Lamb
 - **The download:** TLC allowed it. The file is identical to the copy I already had.
 - **The verdict:** **NEEDS HUMAN**, because more vendor 6 uncoded trips fail since the new file (4,505 trips). My computer gave the same answer beforehand.
 - **Athena:** its totals match my computer's exactly: 4,366,094 trips and $139,525,934.07 in total charges.
-- **Memory is tight:** the judge step used 2,999 MB of the 3,008 MB it may have. A much bigger month could run out. If it did, the run would stop and email me, and it could not approve anything.
+- **Memory looked full:** Lambda reported 2,999 MB of 3,008 MB for the judge step. That led to the two fixes below.
+
+## A bug I found after launch, and the fix
+
+**A month could be skipped for good.** Each run asked TLC for the month after the newest saved file. If a file was
+saved but the judge step then failed, the next run moved on, and that month never got a verdict. The failed run would
+have sent an email, but nothing would have gone back to finish it.
+
+**A second way to the same bug turned up while testing the fix.** When DuckDB ran out of memory inside the referee, the
+referee answered NEEDS HUMAN, as it should when it can't finish. The job then saved that as the month's verdict, so
+a crash would have looked like a finished check.
+
+**A third fault was in my own check.** I first ran the referee on the earlier 2026 months directly on Windows, where file
+names use a different slash. It matched no trips, found nothing wrong and said APPROVE for all of them, and I published
+that. Run properly in the container, it sends some of them to a person, as shown below. The scored results, the pull
+request check and the AWS run all use Linux containers, so they weren't affected.
+
+**The fix**
+
+- A verdict counts only if the referee looked at every trip.
+- A saved month with no verdict is judged first, and TLC isn't asked for it again. After that, the run looks for a new month as usual.
+- A referee that could not finish counts as a failed step. No verdict is saved.
+- DuckDB's memory limit went from 2,000 MB to 1,700 MB, and it uses the disk for the rest. The referee itself didn't change.
+
+**How I tested it, on real files and under Lambda's limits**
+
+- **Skipping:** I made October's judge step fail in two ways: DuckDB running out of memory, and the step being killed. Both times the next run finished October without asking TLC for it, and gave the same answer as before: NEEDS HUMAN, with 4,505 trips still failing. A stand-in answered for TLC, so its server wasn't contacted.
+- **Memory:** on my largest month, 2025-05, with 4,591,845 trips, the peak fell from 2,194 MB to 1,925 MB. Across 12 months the least left free was 35%.
+- **Verdicts:** all 12 stayed the same.
+
+Lambda's own memory figure also counts copies of files that Linux drops when it needs the room, so it can look
+full when it isn't. The judge step now records what it really used.
 
 ## 2026 in Athena
 
 I prepared the 9 earlier months on my own computer, with the same approved query, and uploaded them. The AWS
 job did not make them. Each was checked before it was used:
 
-- Every trip in TLC's file is there, and the frozen referee did not reject the query on any month.
+- Every trip in TLC's file is there.
+- The frozen referee approved the query on 7 of the 9 months and rejected it on none. It sent 2026-02 and 2026-06 to a person, each time for the same reason as October: more vendor 6 trips without a payment code fail than before.
 - For February to September, 29,854,510 trips were compared with the answers I had approved, leaving aside the ones those answers leave out. 0 differ.
 - January was in none of the approved cases, so it has only the referee's check.
 
@@ -84,7 +116,7 @@ limits are the time limits on each step, the Athena size limit, and having nothi
 ## What I checked on real data
 
 - **Finding changes:** across 57 real month-to-month comparisons it listed 8 of 10 known changes in the month they began, and 36 months had nothing listed. It missed “Vendor 7 began reporting, but never fills in `extra` or a real drop-off time” and “Vendor 1 began sending ordinary metered trips with rate code 99”, because each began too small to pass its threshold. I already knew these changes when it was written, so this is a check, not a fair test.
-- **A full run:** on `yellow_tripdata_2026-10.parquet` it took 80 seconds and 2,151 MB of the 3,008 MB allowed. It listed 0 changes. The verdict was **NEEDS HUMAN**: more vendor 6 uncoded trips fail since the new file (4,505 trips).
+- **A full run:** on `yellow_tripdata_2026-10.parquet` it took 28 seconds and 1,827 MB of the 3,008 MB allowed. It listed 0 changes. The verdict was **NEEDS HUMAN**: more vendor 6 uncoded trips fail since the new file (4,505 trips).
 
 ## How it stays safe
 

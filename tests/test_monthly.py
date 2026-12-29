@@ -1,9 +1,10 @@
 """The monthly job: polite to TLC, unable to approve on an error, and in step with its Terraform."""
 
+import json
 import re
 from pathlib import Path
 
-from fixreferee.monthly import CLEAN, judge
+from fixreferee.monthly import CLEAN, MEMORY, judge
 
 HANDLER = Path("infra/image/handler.py").read_text("utf-8")
 MONTHLY_TF = Path("infra/2-app/monthly.tf").read_text("utf-8")
@@ -57,3 +58,46 @@ def test_one_command_can_remove_everything() -> None:
     assert re.search(r"force_delete\s+= true", first)
     script = Path("infra/remove.ps1").read_text("utf-8")
     assert script.index('"2-app" $how') < script.index('"1-first" $how')
+
+
+def test_a_saved_month_without_a_verdict_comes_before_tlc() -> None:
+    fetch = HANDLER.split("def fetch(")[1].split("\ndef ")[0]
+    assert fetch.index("without_verdict(held)") < fetch.index("urlopen(")
+    assert '"dynamodb:GetItem"' in MONTHLY_TF
+
+
+def test_a_referee_that_could_not_finish_saves_no_verdict() -> None:
+    judge_step = HANDLER.split("def judge_and_record(")[1]
+    assert judge_step.index('"referee_error"') < judge_step.index("record(event")
+
+
+def test_the_job_recovered_from_both_failures() -> None:
+    for test in json.loads(Path("results/monthly/resume.json").read_text("utf-8"))["tests"]:
+        assert test["first_run"][-1] == "Failed"
+        assert not test["verdict_saved_after_first_run"]
+        assert "yellow_tripdata_2026-10.parquet" not in test["asked_tlc_for_in_second_run"]
+        assert test["verdict"]["verdict"] == "NEEDS_HUMAN"
+
+
+def test_lambda_has_the_memory_limit_that_was_tested() -> None:
+    found = json.loads(Path("results/monthly/memory.json").read_text("utf-8"))
+    assert f'QUERY_MEMORY = "{MEMORY}"' in MONTHLY_TF
+    assert found["new_limit"] == MEMORY
+    assert all(m["same_verdict_as_before"] and m["free_share"] >= 0.15 for m in found["months"])
+
+
+def test_a_referee_that_saw_no_trips_is_never_an_approval(tmp_path: Path) -> None:
+    """On Windows the frozen referee matches no file names, so it finds nothing wrong."""
+    referee = tmp_path / "judge.py"
+    referee.write_text(
+        "class Case:\n"
+        "    def __init__(self, *a): pass\n"
+        "    def one(self, sql): return (0,) if sql.endswith(' t') else (5,)\n"
+        "    def decide(self): return {'verdict': 'APPROVE', 'reject': [], 'human': []}\n",
+        "utf-8",
+    )
+    (tmp_path / "out").mkdir()
+    query = "select 1 as x"
+    result = judge(query, tmp_path, "none.parquet", tmp_path / "out", referee)
+    assert result["verdict"] == "NEEDS_HUMAN"
+    assert "0 of 5" in result["human"][0]["why"]

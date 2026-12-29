@@ -72,8 +72,9 @@ data "aws_iam_policy_document" "step" {
     resources = each.value.write
   }
 
+  # Only fetch reads the records, to find a month that was saved but never judged.
   statement {
-    actions   = ["dynamodb:PutItem"]
+    actions   = each.key == "fetch" ? ["dynamodb:PutItem", "dynamodb:GetItem"] : ["dynamodb:PutItem"]
     resources = [aws_dynamodb_table.records.arn]
   }
 
@@ -119,7 +120,8 @@ resource "aws_lambda_function" "step" {
     variables = {
       BUCKET       = aws_s3_bucket.data.bucket
       TABLE        = aws_dynamodb_table.records.name
-      QUERY_MEMORY = "2000MB"
+      QUERY_MEMORY = "1700MB"  # DuckDB uses the disk for the rest.
+      FIRST_MONTH  = "2026-10" # The first month this job judges. Earlier files were uploaded by hand.
     }
   }
 
@@ -212,8 +214,17 @@ resource "aws_sfn_state_machine" "monthly" {
           Subject     = "FixReferee: new TLC file checked"
           "Message.$" = "States.Format('{}: {} changes found. Verdict on the query in use: {}.', $.month, $.detect.count, $.judge.verdict)"
         }
-        End = true
+        ResultPath = "$.told"
+        Next       = "WasItLeftOver"
       }
+      # A month left over from a failed run is judged first. Then fetch looks again, and only asks TLC
+      # once nothing is left over. After an answer from TLC the run always ends.
+      WasItLeftOver = {
+        Type    = "Choice"
+        Choices = [{ Variable = "$.from_tlc", BooleanEquals = false, Next = "Fetch" }]
+        Default = "Done"
+      }
+      Done = { Type = "Succeed" }
       TellNothingNew = {
         Type     = "Task"
         Resource = "arn:aws:states:::sns:publish"

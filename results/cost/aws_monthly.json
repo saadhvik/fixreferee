@@ -7,9 +7,9 @@
  },
  "usual_usd": {
   "S3": 0.129,
-  "Lambda": 0.0133,
+  "Lambda": 0.0082,
   "ECR": 0.0436,
-  "Athena": 0.1013,
+  "Athena": 0.1012,
   "Step Functions": 0.0003,
   "DynamoDB": 0.0015,
   "CloudWatch Logs": 0.005,
@@ -25,7 +25,7 @@
   "Lambda": 0.4688,
   "ECR": 0.0436,
   "Athena": 2.6844,
-  "Step Functions": 0.0013,
+  "Step Functions": 0.0018,
   "DynamoDB": 0.0075,
   "CloudWatch Logs": 0.005,
   "Glue": 0.0001

@@ -1,0 +1,205 @@
+{
+ "memory_mb": 3008,
+ "old_limit": "2000MB",
+ "new_limit": "1700MB",
+ "months": [
+  {
+   "month": "2025-05",
+   "why": "most trips",
+   "query": "C09",
+   "verdict": "APPROVE",
+   "reject": [],
+   "human": [],
+   "trips": 4591845,
+   "same_verdict_as_before": true,
+   "most_memory_used_mb": 1925,
+   "free_share": 0.36,
+   "most_memory_used_before_mb": 2194,
+   "most_disk_used_mb": 1215,
+   "seconds": 26.7
+  },
+  {
+   "month": "2025-12",
+   "why": "most trips in the three files read together",
+   "query": "C09",
+   "verdict": "APPROVE",
+   "reject": [],
+   "human": [],
+   "trips": 4305006,
+   "same_verdict_as_before": true,
+   "most_memory_used_mb": 1892,
+   "free_share": 0.371,
+   "most_memory_used_before_mb": 2217,
+   "most_disk_used_mb": 1231,
+   "seconds": 26.7
+  },
+  {
+   "month": "2026-01",
+   "why": "2026",
+   "query": "C09",
+   "verdict": "APPROVE",
+   "reject": [],
+   "human": [],
+   "trips": 3724889,
+   "same_verdict_as_before": true,
+   "most_memory_used_mb": 1858,
+   "free_share": 0.382,
+   "most_memory_used_before_mb": 2155,
+   "most_disk_used_mb": 1149,
+   "seconds": 26.8
+  },
+  {
+   "month": "2026-02",
+   "why": "2026",
+   "query": "C09",
+   "verdict": "NEEDS_HUMAN",
+   "reject": [],
+   "human": [
+    {
+     "check": "still_failing",
+     "trips": 5579,
+     "why": "More vendor 6 uncoded trips fail since the new file"
+    }
+   ],
+   "trips": 3399866,
+   "same_verdict_as_before": true,
+   "most_memory_used_mb": 1914,
+   "free_share": 0.364,
+   "most_memory_used_before_mb": 1912,
+   "most_disk_used_mb": 1070,
+   "seconds": 21.9
+  },
+  {
+   "month": "2026-03",
+   "why": "2026",
+   "query": "C09",
+   "verdict": "APPROVE",
+   "reject": [],
+   "human": [],
+   "trips": 3952451,
+   "same_verdict_as_before": true,
+   "most_memory_used_mb": 1954,
+   "free_share": 0.35,
+   "most_memory_used_before_mb": 2102,
+   "most_disk_used_mb": 1050,
+   "seconds": 22.5
+  },
+  {
+   "month": "2026-04",
+   "why": "2026",
+   "query": "C09",
+   "verdict": "APPROVE",
+   "reject": [],
+   "human": [],
+   "trips": 3831240,
+   "same_verdict_as_before": true,
+   "most_memory_used_mb": 1754,
+   "free_share": 0.417,
+   "most_memory_used_before_mb": 2227,
+   "most_disk_used_mb": 1059,
+   "seconds": 22.0
+  },
+  {
+   "month": "2026-05",
+   "why": "2026",
+   "query": "C09",
+   "verdict": "APPROVE",
+   "reject": [],
+   "human": [],
+   "trips": 4090836,
+   "same_verdict_as_before": true,
+   "most_memory_used_mb": 1884,
+   "free_share": 0.374,
+   "most_memory_used_before_mb": 2135,
+   "most_disk_used_mb": 1127,
+   "seconds": 23.3
+  },
+  {
+   "month": "2026-06",
+   "why": "2026",
+   "query": "C12",
+   "verdict": "NEEDS_HUMAN",
+   "reject": [],
+   "human": [
+    {
+     "check": "still_failing",
+     "trips": 8596,
+     "why": "More vendor 6 uncoded trips fail since the new file"
+    }
+   ],
+   "trips": 3837248,
+   "same_verdict_as_before": true,
+   "most_memory_used_mb": 1853,
+   "free_share": 0.384,
+   "most_memory_used_before_mb": 2117,
+   "most_disk_used_mb": 1104,
+   "seconds": 23.8
+  },
+  {
+   "month": "2026-07",
+   "why": "2026",
+   "query": "C12",
+   "verdict": "APPROVE",
+   "reject": [],
+   "human": [],
+   "trips": 3530109,
+   "same_verdict_as_before": true,
+   "most_memory_used_mb": 1923,
+   "free_share": 0.361,
+   "most_memory_used_before_mb": 2183,
+   "most_disk_used_mb": 1071,
+   "seconds": 28.2
+  },
+  {
+   "month": "2026-08",
+   "why": "2026",
+   "query": "C12",
+   "verdict": "APPROVE",
+   "reject": [],
+   "human": [],
+   "trips": 3336716,
+   "same_verdict_as_before": true,
+   "most_memory_used_mb": 1759,
+   "free_share": 0.415,
+   "most_memory_used_before_mb": 2029,
+   "most_disk_used_mb": 1003,
+   "seconds": 21.8
+  },
+  {
+   "month": "2026-09",
+   "why": "2026",
+   "query": "C12",
+   "verdict": "APPROVE",
+   "reject": [],
+   "human": [],
+   "trips": 3876044,
+   "same_verdict_as_before": true,
+   "most_memory_used_mb": 1761,
+   "free_share": 0.415,
+   "most_memory_used_before_mb": 2023,
+   "most_disk_used_mb": 1019,
+   "seconds": 21.3
+  },
+  {
+   "month": "2026-10",
+   "why": "2026",
+   "query": "C12",
+   "verdict": "NEEDS_HUMAN",
+   "reject": [],
+   "human": [
+    {
+     "check": "still_failing",
+     "trips": 4505,
+     "why": "More vendor 6 uncoded trips fail since the new file"
+    }
+   ],
+   "trips": 4366094,
+   "same_verdict_as_before": true,
+   "most_memory_used_mb": 1916,
+   "free_share": 0.363,
+   "most_memory_used_before_mb": 2143,
+   "most_disk_used_mb": 1100,
+   "seconds": 23.7
+  }
+ ]
+}

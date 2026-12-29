@@ -25,7 +25,7 @@ from typing import Any
 
 import duckdb
 
-from fixreferee.monthly import clean, detect, judge
+from fixreferee.monthly import MEMORY, clean, detect, run_query
 
 RAW = Path("data/raw")
 OUT = Path("results/monthly")
@@ -83,8 +83,8 @@ def backtest() -> None:
     })  # fmt: skip
 
 
-def rehearse() -> None:
-    newest = max(RAW.glob("yellow_tripdata_*.parquet")).name
+def in_container(file: str, memory: str, query: str = "C12") -> dict[str, Any]:
+    """Run detect and judge on one real file in the real container, with Lambda's limits."""
     here = Path.cwd().as_posix()
     volume = "fixreferee-rehearsal"
     command = ["docker", "run", "--rm", "--network", "none", "--read-only",
@@ -93,19 +93,70 @@ def rehearse() -> None:
                "--mount", f"type=bind,source={here}/data/raw,target=/bucket/raw,readonly",
                "--mount", f"type=bind,source={here}/infra/image/rehearse.py,"
                           "target=/var/task/rehearse.py,readonly",
+               "--mount", f"type=bind,source={here}/results/reference/sql/{query}.sql,"
+                          "target=/opt/fixreferee/query.sql,readonly",
                "--env", "BUCKET=x", "--env", "TABLE=x", "--env", "AWS_DEFAULT_REGION=us-east-1",
-               "--env", "QUERY_MEMORY=2000MB", "--entrypoint", "python", IMAGE,
-               "/var/task/rehearse.py", newest]  # fmt: skip
+               "--env", f"QUERY_MEMORY={memory}", "--env", "FIRST_MONTH=2026-10",
+               "--entrypoint", "python", IMAGE, "/var/task/rehearse.py", file]  # fmt: skip
     try:
         done = subprocess.run(command, capture_output=True, text=True, check=True, timeout=600)  # noqa: S603
     finally:
         subprocess.run(["docker", "volume", "rm", "-f", volume], capture_output=True)  # noqa: S603, S607
+    return dict(json.loads(done.stdout))
+
+
+def verdict_of(ran: dict[str, Any]) -> dict[str, Any]:
+    found = next(r for r in ran["records"] if r["kind"] == "verdict")
+    return {k: found[k] for k in ("verdict", "reject", "human", "trips")}
+
+
+def rehearse() -> None:
+    newest = max(RAW.glob("yellow_tripdata_*.parquet")).name
+    ran = in_container(newest, MEMORY)
     size = subprocess.run(  # noqa: S603
         ["docker", "image", "inspect", IMAGE, "--format", "{{.Size}}"],  # noqa: S607
         capture_output=True, text=True, check=True,
     )  # fmt: skip
     limits = {"memory_mb": MEMORY_MB, "cpus": CPUS, "image_bytes": int(size.stdout)}
-    save("rehearsal.json", {"limits": limits, **json.loads(done.stdout)})
+    save("rehearsal.json", {"limits": limits, **ran})
+
+
+OLD_MEMORY = "2000MB"
+# The month with the most trips, and the month whose three files together have the most.
+HEAVIEST = {"2025-05": "most trips", "2025-12": "most trips in the three files read together"}
+
+
+def memory() -> None:
+    """Does a lower memory limit leave room to spare, and does every verdict stay the same?
+
+    Files from before June 2026 have no request_source column, so those months use the query
+    approved for them, C09. It differs only in not naming that column.
+    """
+
+    months = [*HEAVIEST, *(f"2026-{m:02d}" for m in range(1, 11))]
+    out = []
+    for month in months:
+        file = f"yellow_tripdata_{month}.parquet"
+        query = "C09" if month < FIRST_WITH_SOURCE else "C12"
+        old = in_container(file, OLD_MEMORY, query)
+        now = in_container(file, MEMORY, query)
+        used = now["peak_memory_mb"]
+        out.append({
+            "month": month,
+            "why": HEAVIEST.get(month, "2026"),
+            "query": query,
+            **verdict_of(now),
+            "same_verdict_as_before": verdict_of(now) == verdict_of(old),
+            "most_memory_used_mb": used,
+            "free_share": round(1 - used / MEMORY_MB, 3),
+            "most_memory_used_before_mb": old["peak_memory_mb"],
+            "most_disk_used_mb": now["peak_disk_mb"],
+            "seconds": now["steps"]["judge"]["seconds"],
+        })  # fmt: skip
+        print(out[-1], flush=True)
+    save("memory.json", {
+        "memory_mb": MEMORY_MB, "old_limit": OLD_MEMORY, "new_limit": MEMORY, "months": out,
+    })  # fmt: skip
 
 
 def one_month(month: str) -> dict[str, Any]:
@@ -116,16 +167,21 @@ def one_month(month: str) -> dict[str, Any]:
     window = set(names[at - 2 : at + 1])
     if month < FIRST_WITH_SOURCE:
         window.add(f"yellow_tripdata_{FIRST_WITH_SOURCE}.parquet")
-    work = Path(tempfile.mkdtemp(dir=CLEAN_DIR))
-    try:
-        (work / "data").mkdir()
-        for n in window:
-            os.link(RAW / n, work / "data" / n)
-        result = judge(QUERY.read_text("utf-8"), work / "data", new, work, REFEREE)
-        out = CLEAN_DIR / f"{month}.parquet"
-        trips = clean(work / "fix.parquet", new, out)
-    finally:
-        shutil.rmtree(work, ignore_errors=True)
+    out = CLEAN_DIR / f"{month}.parquet"
+    if not out.exists():  # Kept once made, so its checksum stays that of the uploaded file.
+        work = Path(tempfile.mkdtemp(dir=CLEAN_DIR))
+        try:
+            (work / "data").mkdir()
+            for n in window:
+                os.link(RAW / n, work / "data" / n)
+            run_query(QUERY.read_text("utf-8"), work / "data", work)
+            clean(work / "fix.parquet", new, out)
+        finally:
+            shutil.rmtree(work, ignore_errors=True)
+    # The referee runs in the container: its file names do not match on Windows.
+    # `memory` has already done that for every month here.
+    checked = json.loads((OUT / "memory.json").read_text("utf-8"))["months"]
+    result = next(m for m in checked if m["month"] == month and m["why"] == "2026")
     con = duckdb.connect()
 
     def one(sql: str) -> list[Any]:
@@ -139,10 +195,12 @@ def one_month(month: str) -> dict[str, Any]:
         "round(coalesce(sum(total_amount) filter (not is_valid), 0), 2), count(*) filter (not "
         f"is_valid and abs(total_amount - fare_parts_clean) < 0.005) from {mine}"
     )
+    trips = one(f"select count(*) from {mine}")[0]  # noqa: S608
     source = one(f"select count(*) from read_parquet('{(RAW / new).as_posix()}')")[0]  # noqa: S608
     body = {"trips": trips, "trips_in_tlc_file": source, "marked_invalid": invalid,
             "net_total_marked_invalid": money, "marked_invalid_but_total_adds_up": genuine,
-            **result, "sha256": hashlib.sha256(out.read_bytes()).hexdigest()}  # fmt: skip
+            **{k: result[k] for k in ("verdict", "reject", "human")},
+            "sha256": hashlib.sha256(out.read_bytes()).hexdigest()}  # fmt: skip
     if case := APPROVED.get(month):
         theirs = f"read_parquet('data/reference/{case}.parquet')"
         paired, differ = one(
@@ -177,6 +235,111 @@ def history() -> None:
         "referee_sha256": hashlib.sha256(REFEREE.read_bytes()).hexdigest(),
         "months": found,
     })  # fmt: skip
+
+
+# Two real ways for the judge step to fail. Neither touches the data.
+FAILURES = {
+    "DuckDB runs out of memory": {"query_memory": "1200MB", "memory_mb": MEMORY_MB},
+    "The step is killed for using too much memory": {"query_memory": MEMORY, "memory_mb": 900},
+}
+
+
+def one_step(volume: str, step: str, event: dict[str, Any], limits: dict[str, Any]) -> Any:
+    here, memory = Path.cwd().as_posix(), f"{limits['memory_mb']}m"
+    done = subprocess.run(  # noqa: S603
+        ["docker", "run", "--rm", "--network", "none",  # noqa: S607
+         "--memory", memory, "--memory-swap", memory, "--cpus", str(CPUS),
+         "--volume", f"{volume}:/saved",
+         "--mount", f"type=bind,source={here}/data/raw,target=/raw,readonly",
+         "--mount", f"type=bind,source={here}/infra/image/one_step.py,"
+                    "target=/var/task/one_step.py,readonly",
+         "--env", "BUCKET=x", "--env", "TABLE=x", "--env", "AWS_DEFAULT_REGION=us-east-1",
+         "--env", f"QUERY_MEMORY={limits['query_memory']}", "--env", "FIRST_MONTH=2026-10",
+         "--entrypoint", "python", IMAGE, "/var/task/one_step.py", step, json.dumps(event)],
+        capture_output=True, text=True, timeout=600,
+    )  # fmt: skip
+    if done.returncode:
+        last = done.stderr.strip().splitlines() or ["killed, with no message"]
+        said = next((x for x in last if x.startswith("RuntimeError")), last[-1])
+        raise RuntimeError(f"exit {done.returncode}: {said[:200]}")
+    return json.loads(done.stdout)
+
+
+def walk(states: dict[str, Any], volume: str, judge_limits: dict[str, Any]) -> list[str]:
+    """Follow the real Step Functions definition. Only the kinds of state it uses are handled."""
+    name, path = states["StartAt"], list[str]()
+    data: dict[str, Any] = {}
+    normal = {"query_memory": MEMORY, "memory_mb": MEMORY_MB}
+    while True:
+        state = states["States"][name]
+        path.append(name)
+        if state["Type"] in ("Succeed", "Fail"):
+            return path
+        if state["Type"] == "Choice":
+            hit = [c["Next"] for c in state["Choices"]
+                   if data.get(c["Variable"].removeprefix("$.")) is c["BooleanEquals"]]  # fmt: skip
+            name = hit[0] if hit else state["Default"]
+            continue
+        if "lambda" in state["Resource"]:
+            step = state["Resource"].split("fixreferee-")[-1]
+            try:
+                answer = one_step(volume, step, data, judge_limits if step == "judge" else normal)
+            except RuntimeError as e:
+                path[-1] += f" failed ({e})"
+                data, name = {**data, "error": str(e)}, state["Catch"][0]["Next"]
+                continue
+        else:
+            answer = {"sent": True}  # The email.
+        where = state.get("ResultPath", "$").removeprefix("$").removeprefix(".")
+        data = {**data, where: answer} if where else answer
+        if state.get("End"):
+            return path
+        name = state["Next"]
+
+
+def resume(definition: str) -> None:
+    """Make the judge step fail, then run the job again: it must finish that month first."""
+    states = json.loads(Path(definition).read_text("utf-8"))
+    normal = {"query_memory": MEMORY, "memory_mb": MEMORY_MB}
+    out = []
+    for why, limits in FAILURES.items():
+        volume = "fixreferee-resume"
+        subprocess.run(["docker", "volume", "rm", "-f", volume], capture_output=True)  # noqa: S603, S607
+        first = walk(states, volume, limits)
+        shown = saved_files(volume)
+        second = walk(states, volume, normal)
+        after = saved_files(volume)
+        third = walk(states, volume, normal)
+        out.append({
+            "failure": why,
+            "first_run": first,
+            "verdict_saved_after_first_run": "2026-10-verdict" in shown["records"],
+            "asked_tlc_for_in_first_run": shown["asked"],
+            "second_run": second,
+            "asked_tlc_for_in_second_run": after["asked"][len(shown["asked"]) :],
+            "verdict": after["verdict"],
+            "third_run": third,
+        })  # fmt: skip
+        subprocess.run(["docker", "volume", "rm", "-f", volume], capture_output=True)  # noqa: S603, S607
+    save("resume.json", {"month": "2026-10", "tests": out})
+
+
+def saved_files(volume: str) -> dict[str, Any]:
+    code = (
+        "import json,os;v='/s/records/2026-10-verdict';"
+        "print(json.dumps({'records':sorted(os.listdir('/s/records')),"
+        "'asked':open('/s/asked_tlc_for').read().split(),"
+        "'verdict':json.load(open(v)) if os.path.exists(v) else None}))"
+    )
+    done = subprocess.run(  # noqa: S603
+        ["docker", "run", "--rm", "--network", "none", "--volume", f"{volume}:/s:ro",  # noqa: S607
+         "--entrypoint", "python", IMAGE, "-c", code],
+        capture_output=True, text=True, check=True,
+    )  # fmt: skip
+    found = json.loads(done.stdout)
+    if found["verdict"]:
+        found["verdict"] = {k: found["verdict"][k] for k in ("verdict", "reject", "human", "trips")}
+    return dict(found)
 
 
 TOTALS = (
@@ -317,7 +480,9 @@ if __name__ == "__main__":
     steps: dict[str, Callable[..., None]] = {
         "backtest": backtest,
         "rehearse": rehearse,
+        "memory": memory,
         "history": history,
+        "resume": resume,
         "first_run": first_run,
         "live": live,
     }

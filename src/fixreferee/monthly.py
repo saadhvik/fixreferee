@@ -17,6 +17,7 @@ from typing import Any
 import duckdb
 
 JUMP = 0.15  # A share must move by 15 percentage points to be listed.
+MEMORY = "1700MB"  # DuckDB uses the disk for the rest.
 MIN_TRIPS = 500  # Smaller groups swing too much from month to month to mean anything.
 CODES = ["ratecodeid", "payment_type", "request_source"]
 FEES = ["extra", "mta_tax", "improvement_surcharge", "congestion_surcharge", "airport_fee",
@@ -38,7 +39,7 @@ CLEAN = {
 
 
 def connect(work: Path | None = None) -> duckdb.DuckDBPyConnection:
-    memory = os.environ.get("QUERY_MEMORY", "2000MB")
+    memory = os.environ.get("QUERY_MEMORY", MEMORY)
     con = duckdb.connect(config={"threads": 3, "memory_limit": memory})
     con.execute("set preserve_insertion_order = false")
     if work:
@@ -124,11 +125,11 @@ def detect(before: Path, after: Path) -> list[dict[str, Any]]:
 
 
 def run_query(sql: str, folder: Path, work: Path) -> Path:
-    con = connect(work)
     files = [f.as_posix() for f in sorted(folder.glob("*.parquet"))]
-    con.execute("set variable files = $1::varchar[]", [files])
     out = work / "fix.parquet"
-    con.execute(f"copy ({sql.strip().rstrip(';')}) to '{out.as_posix()}' (format parquet)")
+    with connect(work) as con:  # Closed before the referee starts, so its memory is given back.
+        con.execute("set variable files = $1::varchar[]", [files])
+        con.execute(f"copy ({sql.strip().rstrip(';')}) to '{out.as_posix()}' (format parquet)")
     return out
 
 
@@ -140,9 +141,18 @@ def judge(sql: str, folder: Path, new_file: str, work: Path, referee: Path) -> d
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     os.environ["REFEREE_DB"] = (work / "case.duckdb").as_posix()
-    os.environ.setdefault("QUERY_MEMORY", "2000MB")
+    os.environ.setdefault("QUERY_MEMORY", MEMORY)
     try:
-        return dict(module.Case(folder.as_posix(), out, out, new_file).decide())
+        case = module.Case(folder.as_posix(), out, out, new_file)
+        result = dict(case.decide())
+        # The referee pairs trips by file name. If the names do not match, as on Windows, it looks
+        # at nothing and finds nothing wrong. So a verdict counts only if it saw every trip.
+        if not result["reject"]:
+            saw = case.one("select count(*) from t")[0]
+            trips = case.one(f"select count(*) from read_parquet('{out}')")[0]  # noqa: S608
+            if saw != trips:
+                raise RuntimeError(f"The referee looked at {saw} of {trips} trips")
+        return result
     except Exception as e:  # A check that could not finish is never an approval.
         why = f"{type(e).__name__}: {e}"[:600]
         found = [{"check": "referee_error", "trips": 0, "why": why}]

@@ -34,7 +34,7 @@ WANTED = {
     "email_after_1000_free": ("AmazonSNS", "DeliveryAttempts-SMTP"),
 }
 GB = 10**9
-STEPS_PER_RUN = 5  # Fetch, the choice, Detect, Judge and the email.
+STEPS_PER_RUN = 7  # Fetch, Detect, Judge, the email, two choices and the end.
 RUNS, QUERIES, MONTHS_KEPT = 2, 20, 12  # Two runs allows one repeat a month.
 LOG_GB, RECORD_KB, IMAGES = 0.01, 400, 2
 FETCH_SECONDS, FETCH_GB = 330, 0.5  # Not measured, so the longest it is allowed to run.
@@ -133,7 +133,7 @@ def so_far() -> None:
     image = json.loads(Path("results/monthly/rehearsal.json").read_text("utf-8"))
     once = {
         "Lambda": work * p["lambda_gb_second"] + disk * p["lambda_disk_gb_second"],
-        "Step Functions": STEPS_PER_RUN * p["step_functions_transition"],
+        "Step Functions": 5 * p["step_functions_transition"],  # The first run took 5 steps.
         "Athena": read / 1e12 * p["athena_tb"],
         "S3 uploads": requests * p["s3_write"],
     }

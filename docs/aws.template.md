@@ -28,14 +28,46 @@ I started it by hand on {run_date}, for October 2026. It took {run_seconds} seco
 - **The download:** TLC allowed it. The file is identical to the copy I already had.
 - **The verdict:** **{rh_verdict}**, because {rh_why} ({rh_trips} trips). My computer gave the same answer beforehand.
 - **Athena:** its totals match my computer's exactly: {run_trips} trips and {run_total} in total charges.
-- **Memory is tight:** the judge step used {run_memory} MB of the {run_memory_limit} MB it may have. A much bigger month could run out. If it did, the run would stop and email me, and it could not approve anything.
+- **Memory looked full:** Lambda reported {run_memory} MB of {run_memory_limit} MB for the judge step. That led to the two fixes below.
+
+## A bug I found after launch, and the fix
+
+**A month could be skipped for good.** Each run asked TLC for the month after the newest saved file. If a file was
+saved but the judge step then failed, the next run moved on, and that month never got a verdict. The failed run would
+have sent an email, but nothing would have gone back to finish it.
+
+**A second way to the same bug turned up while testing the fix.** When DuckDB ran out of memory inside the referee, the
+referee answered NEEDS HUMAN, as it should when it can't finish. The job then saved that as the month's verdict, so
+a crash would have looked like a finished check.
+
+**A third fault was in my own check.** I first ran the referee on the earlier 2026 months directly on Windows, where file
+names use a different slash. It matched no trips, found nothing wrong and said APPROVE for all of them, and I published
+that. Run properly in the container, it sends some of them to a person, as shown below. The scored results, the pull
+request check and the AWS run all use Linux containers, so they weren't affected.
+
+**The fix**
+
+- A verdict counts only if the referee looked at every trip.
+- A saved month with no verdict is judged first, and TLC isn't asked for it again. After that, the run looks for a new month as usual.
+- A referee that could not finish counts as a failed step. No verdict is saved.
+- DuckDB's memory limit went from {mem_old} to {mem_new}, and it uses the disk for the rest. The referee itself didn't change.
+
+**How I tested it, on real files and under Lambda's limits**
+
+- **Skipping:** I made October's judge step fail in {resume_tests} ways: DuckDB running out of memory, and the step being killed. Both times the next run finished October without asking TLC for it, and gave the same answer as before: {rh_verdict}, with {rh_trips} trips still failing. A stand-in answered for TLC, so its server wasn't contacted.
+- **Memory:** on my largest month, {mem_month}, with {mem_trips} trips, the peak fell from {mem_before} MB to {mem_after} MB. Across {mem_months} months the least left free was {mem_free}.
+- **Verdicts:** all {mem_months} stayed the same.
+
+Lambda's own memory figure also counts copies of files that Linux drops when it needs the room, so it can look
+full when it isn't. The judge step now records what it really used.
 
 ## 2026 in Athena
 
 I prepared the {past_months} earlier months on my own computer, with the same approved query, and uploaded them. The AWS
 job did not make them. Each was checked before it was used:
 
-- Every trip in TLC's file is there, and the frozen referee did not reject the query on any month.
+- Every trip in TLC's file is there.
+- The frozen referee approved the query on {past_approved} of the {past_months} months and rejected it on none. It sent {past_human} to a person, each time for the same reason as October: more vendor 6 trips without a payment code fail than before.
 - For February to September, {past_compared} trips were compared with the answers I had approved, leaving aside the ones those answers leave out. {past_different} differ.
 - January was in none of the approved cases, so it has only the referee's check.
 
