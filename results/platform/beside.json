@@ -1,0 +1,85 @@
+{
+ "note": "Today's job keeps every row. The platform sets some aside.",
+ "months": [
+  {
+   "month": "2026-01",
+   "trips": 3724889,
+   "missing_here": 0,
+   "set_aside_here": 0,
+   "different_answer": 0,
+   "only_here": 0
+  },
+  {
+   "month": "2026-02",
+   "trips": 3399866,
+   "missing_here": 0,
+   "set_aside_here": 0,
+   "different_answer": 0,
+   "only_here": 0
+  },
+  {
+   "month": "2026-03",
+   "trips": 3952451,
+   "missing_here": 2,
+   "set_aside_here": 2,
+   "different_answer": 0,
+   "only_here": 0
+  },
+  {
+   "month": "2026-04",
+   "trips": 3831240,
+   "missing_here": 4,
+   "set_aside_here": 4,
+   "different_answer": 0,
+   "only_here": 0
+  },
+  {
+   "month": "2026-05",
+   "trips": 4090836,
+   "missing_here": 2,
+   "set_aside_here": 2,
+   "different_answer": 0,
+   "only_here": 0
+  },
+  {
+   "month": "2026-06",
+   "trips": 3837248,
+   "missing_here": 16,
+   "set_aside_here": 16,
+   "different_answer": 0,
+   "only_here": 0
+  },
+  {
+   "month": "2026-07",
+   "trips": 3530109,
+   "missing_here": 31,
+   "set_aside_here": 31,
+   "different_answer": 0,
+   "only_here": 0
+  },
+  {
+   "month": "2026-08",
+   "trips": 3336716,
+   "missing_here": 1,
+   "set_aside_here": 1,
+   "different_answer": 0,
+   "only_here": 0
+  },
+  {
+   "month": "2026-09",
+   "trips": 3876044,
+   "missing_here": 15,
+   "set_aside_here": 15,
+   "different_answer": 0,
+   "only_here": 0
+  },
+  {
+   "month": "2026-10",
+   "trips": 4366094,
+   "missing_here": 15,
+   "set_aside_here": 15,
+   "different_answer": 0,
+   "only_here": 0
+  }
+ ]
+}

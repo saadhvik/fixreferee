@@ -9,8 +9,9 @@ from __future__ import annotations
 
 import json
 import re
-from datetime import date
+from datetime import date, datetime, timedelta
 from difflib import SequenceMatcher
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any
 
@@ -33,8 +34,12 @@ FIRST_RUN = "results/monthly/first_run.json"
 HISTORY = "results/monthly/history.json"
 RESUME = "results/monthly/resume.json"
 BY_MONTH = "results/web/months.json"
-SCHEDULE = "infra/2-app/monthly.tf"
+SCHEDULE = "results/monthly/schedule.json"
 JOB = "infra/image/handler.py"
+PLATFORM = "results/platform/yellow.json"
+BROKEN = "results/platform/failures.json"
+BESIDE = "results/platform/beside.json"
+MANIFEST = "results/phase0/source_manifest.json"
 REPO = "https://github.com/saadhvik/fixreferee"
 MODELS = {
     "openai/gpt-6.2-sol": "GPT-6.2 Sol",
@@ -848,21 +853,37 @@ def month_after(month: str) -> str:
     return f"{year + number // 12}-{number % 12 + 1:02d}"
 
 
-def next_check(after: str) -> dict[str, Any]:
-    """The first scheduled run after a date, from the schedule that AWS was given."""
-    terraform = Path(SCHEDULE).read_text("utf-8")
-    cron = re.search(r'"cron\((\d+) (\d+) (\d+) \* \? \*\)"', terraform)
-    if not cron or '"America/New_York"' not in terraform or load(LIVE)["schedule"] != "ENABLED":
+def next_check(after: str, live: dict[str, Any] | None = None) -> dict[str, Any]:
+    """The first scheduled run after a date, from the schedule AWS says it is running."""
+    now = live or load(SCHEDULE)
+    monthly = re.fullmatch(r"cron\((\d+) (\d+) (\d+) \* \? \*\)", now["expression"])
+    weekly = re.fullmatch(r"cron\((\d+) (\d+) \? \* MON \*\)", now["expression"])
+    if now["state"] != "ENABLED" or now["timezone"] != "America/New_York":
         raise SystemExit("The schedule is off or has changed. Reword the Monitor page.")
-    minute, hour, of_month = (int(x) for x in cron.groups())
-    month = after[:7] if date.fromisoformat(after).day < of_month else month_after(after[:7])
-    # New York is on summer time on the 15th of each month from March to October.
-    offset = "-04:00" if 3 <= int(month[5:]) <= 10 else "-05:00"
+    start = date.fromisoformat(after)
+    if monthly:
+        month = after[:7] if start.day < int(monthly[3]) else month_after(after[:7])
+        due = f"{month}-{int(monthly[3]):02d}"
+    elif weekly:
+        due = (start + timedelta(days=7 - start.weekday())).isoformat()
+    else:
+        raise SystemExit("The schedule has changed. Reword the Monitor page.")
+    minute, hour = (int(x) for x in now["expression"].removeprefix("cron(").split()[:2])
+    at = datetime.fromisoformat(f"{due}T{hour:02d}:{minute:02d}:00{new_york(due)}")
     return {
-        "day": f"{month}-{of_month:02d}",
-        "at": f"{month}-{of_month:02d}T{hour:02d}:{minute:02d}:00{offset}",
+        "day": due,
+        "at": at.isoformat(),
         "clock": f"{hour % 12 or 12}:{minute:02d} {'am' if hour < 12 else 'pm'} in New York",
     }
+
+
+def new_york(day: str) -> str:
+    """Summer time runs from the second Sunday in March to the first Sunday in November."""
+    year = int(day[:4])
+    march, november = date(year, 3, 8), date(year, 11, 1)
+    starts = march + timedelta(days=(6 - march.weekday()) % 7)
+    ends = november + timedelta(days=(6 - november.weekday()) % 7)
+    return "-04:00" if starts <= date.fromisoformat(day) < ends else "-05:00"
 
 
 def month_state(records: dict[str, Any]) -> str:
@@ -1042,6 +1063,134 @@ def monitor() -> dict[str, Any]:
     }
 
 
+def data_view() -> dict[str, Any]:
+    """What the data platform on this computer did with every published file."""
+    found, tests, beside = load(PLATFORM), load(BROKEN)["tests"], load(BESIDE)["months"]
+    months, newest = found["months"], found["months"][-1]
+    file = next(f for f in load(MANIFEST)["files"] if f["file"] == newest["file"])
+    dated = parsedate_to_datetime(file["last_modified"]).date()
+    year, month = int(newest["month"][:4]), int(newest["month"][5:])
+    ended = date(year + month // 12, month % 12 + 1, 1)
+    name = MONTHS[month - 1]
+    for m in months:
+        same(m["in"], m["kept"] + m["set_aside"], m["month"])
+        same(m["in_cents"], m["kept_cents"] + m["set_aside_cents"], m["month"])
+    same([t["passed"] for t in tests], [True] * len(tests), "failure tests")
+    same([m["different_answer"] for m in beside], [0] * len(beside), "today's job")
+    same(all(t["met"] for t in found["status"]["targets"].values()), True, "targets")
+    same(list(newest["reasons"]), ["outside the month"], newest["month"])
+    total, aside = sum(m["in"] for m in months), sum(m["set_aside"] for m in months)
+    most = max(months, key=lambda m: m["set_aside"])
+    twice = [m for m in months if m["files_kept"] > 1]
+
+    def step(title: str, rows: int, out: int, cents: int) -> dict[str, Any]:
+        return {"name": title, "in": rows, "out": out, "aside": rows - out,
+                "charges": usd(cents / 100)}  # fmt: skip
+
+    return {
+        "title": fact(f"Every trip in {name}’s file is accounted for.", PLATFORM),
+        "intro": fact(
+            f"{newest['kept']:,} of {newest['in']:,} trips reached the clean table. The other "
+            f"{newest['set_aside']} are set aside with a reason. None were deleted.",
+            PLATFORM,
+        ),
+        "steps": [
+            step("Raw, as published", newest["in"], newest["in"], newest["in_cents"]),
+            step("Clean", newest["in"], newest["kept"], newest["kept_cents"]),
+            step(
+                "Report", newest["kept"], newest["report"]["rows"], newest["report"]["total_cents"]
+            ),
+        ],  # fmt: skip
+        "money": fact(
+            f"The clean table and the {newest['set_aside']} trips set aside, worth "
+            f"{usd(newest['set_aside_cents'] / 100)}, add up to TLC’s file to the cent.",
+            PLATFORM,
+        ),
+        "asideWhy": fact(
+            f"Each of these starts more than a day before or after {day(newest['month'])}.",
+            PLATFORM,
+            "datasets/yellow.toml",
+        ),
+        "aside": [
+            {
+                "row": f"{r['row']:,}",
+                "when": f"{day(r['when'][:10])}, {r['when'][11:16]}",
+                "total": usd(r["total"]),
+            }
+            for r in found["set_aside_in_newest"]
+        ],  # fmt: skip
+        "all": fact(
+            f"From {day(months[0]['month'])} to {day(newest['month'])}, {total:,} trips came in "
+            f"{len(months)} files. {aside:,} are set aside. {day(most['month'])} "
+            f"has the most, {most['set_aside']}. Every month matches TLC’s file.",
+            PLATFORM,
+        ),
+        "fresh": [
+            {
+                "name": "File dated by TLC",
+                "value": fact(
+                    f"{day(dated.isoformat())}, {(dated - ended).days} days after the month ended",
+                    MANIFEST,
+                ),
+            },
+            {"name": "Built here", "value": fact(day(found["made"]), PLATFORM)},
+            {
+                "name": "Replaced files",
+                "value": fact(
+                    f"{len(twice)} months have a second file."
+                    if twice
+                    else "None received. The live job doesn’t ask about old files yet.",
+                    PLATFORM,
+                ),
+            },
+        ],  # fmt: skip
+        "number": fact(
+            f"{name}’s total charges in the report: {usd(newest['report']['total_cents'] / 100)}",
+            PLATFORM,
+        ),
+        "path": [
+            {
+                "name": "TLC’s file",
+                "value": fact(f"{newest['file']} · checksum {newest['sha256'][:12]}…", PLATFORM),
+            },
+            {"name": "Raw", "value": fact("The same bytes, never changed", PLATFORM)},
+            {
+                "name": "Clean",
+                "value": fact(f"{newest['kept']:,} trips, each marked valid or invalid", PLATFORM),
+            },
+            {
+                "name": "Report",
+                "value": fact(
+                    "The sum of total_amount over every clean trip, in whole cents",
+                    "warehouse/models/month_report.sql",
+                ),
+            },
+        ],  # fmt: skip
+        "real": fact(
+            "No monthly run has failed in AWS. It has run once, started by hand.", FIRST_RUN, LIVE
+        ),  # fmt: skip
+        "testsIntro": fact(
+            f"I put it through {len(tests)} problems, using copies of real files. In "
+            f"{sum(t['damaged_copy'] for t in tests)} of them I damaged a copy on purpose. These "
+            "are tests, not records, and count in no result.",
+            BROKEN,
+        ),
+        "tests": [{"broken": t["broken"], "safe": t["safe_result"]} for t in tests],
+        "tested": fact(
+            f"On {len(beside)} months every clean trip gets the same answer as from the query the "
+            "live job uses.",
+            BESIDE,
+        ),
+        "fails": fact(
+            "It runs on my computer, not in AWS. It can’t tell when a charge in TLC’s file is "
+            "wrong but still adds up. TLC gives trips no number, so a trip listed twice can’t be "
+            "proved.",
+            "docs/runbook.md",
+        ),
+        "code": f"{REPO}/tree/main/src/fixreferee/intake",
+    }
+
+
 def common() -> dict[str, Any]:
     return {
         "ordinaryTests": ordinary_tests(),
@@ -1070,6 +1219,7 @@ def build() -> dict[str, Any]:
         "answers.json": answers,
         "explore.json": explore(every),
         "monitor.json": monitor(),
+        "data.json": data_view(),
         "fixes.json": every,
         "replies.json": [
             {"id": i, "text": reply(r["fix"])["text"]} for i, r in enumerate(ROUNDS, 1)

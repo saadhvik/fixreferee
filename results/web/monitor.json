@@ -57,7 +57,7 @@
   "title": {
    "text": "Next check: 15 January 2027, 10:00 am in New York",
    "from": [
-    "infra/2-app/monthly.tf",
+    "results/monthly/schedule.json",
     "results/monthly/live.json"
    ]
   },
@@ -71,7 +71,7 @@
   "passed": {
    "text": "A check was due on 15 January 2027.",
    "from": [
-    "infra/2-app/monthly.tf"
+    "results/monthly/schedule.json"
    ]
   },
   "passedBody": {
@@ -220,7 +220,7 @@
     "text": "TLC gives the same answer for a file it hasn’t published and for a refusal, so this could be either. The job stopped, emailed me and asked for nothing else. It will ask again on 15 February 2027.",
     "from": [
      "infra/image/handler.py",
-     "infra/2-app/monthly.tf"
+     "results/monthly/schedule.json"
     ]
    }
   },
@@ -238,7 +238,7 @@
     "text": "The file was saved, but its check didn’t finish. The job emailed me. The next run, on 15 February 2027, will finish this month first.",
     "from": [
      "infra/image/handler.py",
-     "infra/2-app/monthly.tf"
+     "results/monthly/schedule.json"
     ]
    }
   }

@@ -1,0 +1,11 @@
+warehouse:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('WAREHOUSE_DB') }}"
+      threads: 1
+      settings:
+        memory_limit: "{{ env_var('WAREHOUSE_MEMORY', '900MB') }}"
+        threads: 3
+        temp_directory: "{{ env_var('WAREHOUSE_DB') }}.spill"

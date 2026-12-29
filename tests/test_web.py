@@ -100,7 +100,11 @@ def test_rows_are_numbered_the_same_way_everywhere() -> None:
     assert "{trip.file}, counting from zero" in Path("web/src/parts.tsx").read_text("utf-8")
 
 
-def test_the_next_check_follows_the_schedule_aws_was_given() -> None:
+def test_the_next_check_follows_the_schedule_aws_is_running() -> None:
+    weekly = {"state": "ENABLED", "expression": "cron(0 10 ? * MON *)",
+              "timezone": "America/New_York"}  # fmt: skip
+    assert next_check("2026-12-29", weekly)["at"] == "2027-01-04T10:00:00-05:00"
+    assert next_check("2027-01-04", weekly)["day"] == "2027-01-11"
     assert next_check("2026-12-29")["at"] == "2027-01-15T10:00:00-05:00"
     assert next_check("2027-01-14")["day"] == "2027-01-15"
     # On the day itself the run may have started, so the page looks to the next one.

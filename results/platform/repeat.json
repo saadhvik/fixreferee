@@ -1,0 +1,25 @@
+{
+ "months": [
+  {
+   "month": "2022-06",
+   "rows": 3558124,
+   "seconds": 25.6,
+   "same_rows": true,
+   "same_counts_and_money": true
+  },
+  {
+   "month": "2025-01",
+   "rows": 3475226,
+   "seconds": 17.4,
+   "same_rows": true,
+   "same_counts_and_money": true
+  },
+  {
+   "month": "2026-06",
+   "rows": 3837248,
+   "seconds": 16.7,
+   "same_rows": true,
+   "same_counts_and_money": true
+  }
+ ]
+}

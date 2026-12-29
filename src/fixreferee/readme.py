@@ -10,13 +10,17 @@ import json
 from pathlib import Path
 from typing import Any
 
+from fixreferee import arrivals
+
 TEMPLATE = Path("docs/README.template.md")
 LIMITS = Path("docs/limits.template.md")
 AWS = Path("docs/aws.template.md")
+PLATFORM = Path("docs/platform.template.md")
 PAGES = {
     TEMPLATE: Path("README.md"),
     LIMITS: Path("docs/limits.md"),
     AWS: Path("docs/aws.md"),
+    PLATFORM: Path("docs/adr/0003-data-platform.md"),
 }
 CHART = "docs/img/results-{}.svg"
 NAMES = {
@@ -125,7 +129,13 @@ def aws_values() -> dict[str, str]:
     used = again["record"]["memory"]
     compared = [m["approved_answers"] for m in past["months"] if "approved_answers" in m]
     sent = [m["month"] for m in past["months"] if m["verdict"] == "NEEDS_HUMAN"]
-    on = live["schedule"] == "ENABLED"
+    now = load("results/monthly/schedule.json")
+    if now["state"] != "ENABLED" or now["expression"] != "cron(0 10 15 * ? *)":
+        raise SystemExit("The schedule in AWS has changed. Reword docs/aws.md")
+    dates = load("results/monthly/arrivals.json")
+    old, new = dates["monthly_on_the_15th"], dates["every_monday"]
+    caught = load("results/monthly/catch_up.json")["tests"]
+    weekly = load("results/cost/aws_weekly.json")
     why = (verdict["reject"] + verdict["human"])[0]
     if any(h["why"] != why["why"] for m in past["months"] for h in m["human"]):
         raise SystemExit("A month needs a person for another reason than docs/aws.md gives")
@@ -162,9 +172,20 @@ def aws_values() -> dict[str, str]:
         "bt_quiet": str(back["months_with_nothing_listed"]),
         "bt_missed": " and ".join(f"\u201c{m}\u201d" for m in missed),
         "live_site": live["site"],
-        "live_schedule": "It runs by itself on the 15th of each month"
-        if on
-        else "Its monthly schedule is still switched off, so for now I start it by hand",
+        "live_schedule": "It runs by itself on the 15th of each month",
+        "late_files": str(len(dates["days_from_month_end_to_tlc_date"])),
+        "late_until": dates["until"],
+        "late_new_never": str(len(new["never_loaded"])),
+        "late_too_soon": str(arrivals.TOO_SOON_DAYS),
+        "late_after": str(arrivals.LATE_AFTER_DAYS),
+        "late_never": str(len(old["never_loaded"])),
+        "late_old_median": f"{old['median_days_waiting']:.0f}",
+        "late_new_median": f"{new['median_days_waiting']:.0f}",
+        "late_new_most": str(new["most_days_waiting"]),
+        "late_new_requests": str(new["requests_for_files"]),
+        "late_old_requests": str(old["requests_for_files"]),
+        "late_tests": str(len(caught)),
+        "late_extra_cost": usd(weekly["extra_usd_a_month"]),
         "live_trend": "\n".join(
             f"| {m} | {n:,} | {bad:,} | ${usd:,.2f} |"
             for m, (n, bad, usd) in live["athena"]["months"].items()
@@ -292,9 +313,49 @@ def bypass_values() -> dict[str, str]:
     }
 
 
+def platform_values() -> dict[str, str]:
+    months = load("results/platform/yellow.json")["months"]
+    beside = load("results/platform/beside.json")["months"]
+    repeat = load("results/platform/repeat.json")["months"]
+    form = load("results/platform/formats.json")
+    ways, ice = form["layouts"], form["iceberg"]
+    plain = ways["one file a month"]
+    one_day = "one day's invalid trips"
+    if any(m["different_answer"] for m in beside) or not all(m["same_rows"] for m in repeat):
+        raise SystemExit("The platform's results no longer match docs/platform.template.md")
+    day_gap = plain["milliseconds"][one_day] - ways["one file a day"]["milliseconds"][one_day]
+    if day_gap <= 0:
+        raise SystemExit("A file a day is no longer faster for one day")
+    return {
+        "pl_months": str(len(months)),
+        "pl_trips": f"{sum(m['in'] for m in months):,}",
+        "pl_aside": f"{sum(m['set_aside'] for m in months):,}",
+        "pl_beside": str(len(beside)),
+        "pl_repeat": str(len(repeat)),
+        "pl_slowest": f"{max(m['seconds'] for m in months):.0f}",
+        "fm_months": str(len(form["months"])),
+        "fm_formats": "\n".join(
+            f"| {q[0].upper()}{q[1:]} | {ms} | {ice['milliseconds'][q]} |"
+            for q, ms in plain["milliseconds"].items()
+        ),
+        "fm_pq_mb": f"{plain['mb']:.0f}",
+        "fm_ice_mb": f"{ice['mb']:.0f}",
+        "fm_ice_after": f"{ice['after_replacing']['mb']:.0f}",
+        "fm_ice_other": str(ice["bookkeeping_files"]),
+        "fm_questions": " | ".join(q[0].upper() + q[1:] for q in plain["milliseconds"]),
+        "fm_layouts": "\n".join(
+            f"| {name[0].upper()}{name[1:]} | {w['files']} | {w['mb']:.0f} | "
+            + " | ".join(str(ms) for ms in w["milliseconds"].values()) + " |"
+            for name, w in ways.items()
+        ),
+        "fm_day_change": f"{day_gap} milliseconds faster",
+        "pl_same": f"{sum(m['look_the_same'] for m in months):,}",
+    }  # fmt: skip
+
+
 def build() -> dict[Path, str]:
     pages = {out: source.read_text("utf-8") for source, out in PAGES.items()}
-    for name, value in (values() | aws_values() | bypass_values()).items():
+    for name, value in (values() | aws_values() | bypass_values() | platform_values()).items():
         if not any("{" + name + "}" in text for text in pages.values()):
             raise SystemExit(f"{{{name}}} is not used")
         pages = {out: text.replace("{" + name + "}", value) for out, text in pages.items()}

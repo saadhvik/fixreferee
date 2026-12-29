@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { Monitor as Data } from "./data";
-import { count, Frame, Stamp } from "./parts";
+import { count, Frame, Stamp, Views } from "./parts";
 
 const where = (aws: boolean) => (aws ? "AWS" : "My computer");
 
@@ -9,6 +9,7 @@ export function Monitor({ monitor }: { monitor: Data }) {
     <Frame here="Monitor">
       <div className="round">
         <div>
+          <Views here="Verdicts" />
           <p className="lead">Monthly checks · newest month</p>
           <h1>{monitor.title}</h1>
           <Stamp of={monitor.newest.verdict} big />

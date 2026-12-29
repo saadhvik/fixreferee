@@ -1,0 +1,197 @@
+# Everything the data platform knows about green taxi files. The code never names a column.
+# SQL here is ours, reviewed like code. Never paste SQL from a pull request or a data file.
+
+[dataset]
+name = "green"
+title = "New York green taxi trips"
+owner = "Saadhvik Muddana"
+publisher = "NYC Taxi and Limousine Commission (TLC)"
+url = "https://d37ci6vzurychx.cloudfront.net/trip-data/green_tripdata_{month}.parquet"
+file = "green_tripdata_{month}.parquet"
+first_month = "2022-01"
+one_row_is = "one trip"
+# TLC gives trips no number, so a row is known by its file and its place in it, counting from 0.
+row_key = ["month", "source_row"]
+
+[arrival]
+usual_days = 47 # Median days from the month's end to TLC's date on the file, since January 2024.
+late_after_days = 60
+
+# name: ours. type: what it must be. also: other names TLC has used. since: first month it exists.
+[[columns]]
+name = "vendorid"
+type = "bigint"
+means = "The company that supplied the record"
+unit = "code"
+
+[[columns]]
+name = "lpep_pickup_datetime"
+type = "timestamp"
+means = "When the meter was switched on"
+unit = "New York local time"
+
+[[columns]]
+name = "lpep_dropoff_datetime"
+type = "timestamp"
+means = "When the meter was switched off"
+unit = "New York local time"
+
+[[columns]]
+name = "passenger_count"
+type = "bigint"
+means = "Passengers, as entered by the driver"
+unit = "people"
+
+[[columns]]
+name = "trip_distance"
+type = "double"
+means = "Distance reported by the meter"
+unit = "miles"
+
+[[columns]]
+name = "ratecodeid"
+type = "bigint"
+means = "The rate at the end of the trip. 99 means unknown"
+unit = "code"
+
+[[columns]]
+name = "store_and_fwd_flag"
+type = "varchar"
+means = "Whether the record was held in the car before being sent"
+unit = "Y or N"
+
+[[columns]]
+name = "pulocationid"
+type = "bigint"
+means = "Taxi zone where the trip began"
+unit = "zone number"
+
+[[columns]]
+name = "dolocationid"
+type = "bigint"
+means = "Taxi zone where the trip ended"
+unit = "zone number"
+
+[[columns]]
+name = "payment_type"
+type = "bigint"
+means = "How the rider paid. 0 means no payment code"
+unit = "code"
+
+[[columns]]
+name = "fare_amount"
+type = "double"
+means = "The metered fare"
+unit = "US dollars"
+
+[[columns]]
+name = "extra"
+type = "double"
+means = "Rush-hour and overnight extras. Vendor 1 also puts other fees in here"
+unit = "US dollars"
+
+[[columns]]
+name = "mta_tax"
+type = "double"
+means = "MTA tax"
+unit = "US dollars"
+
+[[columns]]
+name = "tip_amount"
+type = "double"
+means = "Card tips. Cash tips are not recorded"
+unit = "US dollars"
+
+[[columns]]
+name = "tolls_amount"
+type = "double"
+means = "Tolls paid on the trip"
+unit = "US dollars"
+
+[[columns]]
+name = "ehail_fee"
+type = "double"
+means = "Fee for trips booked by app. TLC never fills it in"
+unit = "US dollars"
+may_be_empty = true # Before February 2023 the files gave it no type at all.
+
+[[columns]]
+name = "trip_type"
+type = "bigint"
+means = "Hailed on the street (1) or sent by a dispatcher (2)"
+unit = "code"
+
+[[columns]]
+name = "improvement_surcharge"
+type = "double"
+means = "Surcharge added at the start of the trip"
+unit = "US dollars"
+
+[[columns]]
+name = "congestion_surcharge"
+type = "double"
+means = "New York State congestion surcharge"
+unit = "US dollars"
+
+[[columns]]
+name = "cbd_congestion_fee"
+type = "double"
+means = "Congestion-zone fee"
+unit = "US dollars"
+since = "2025-01"
+
+[[columns]]
+name = "request_source"
+type = "varchar"
+means = "Where the trip was requested"
+unit = "code"
+since = "2026-06"
+
+[[columns]]
+name = "total_amount"
+type = "double"
+means = "What the rider was charged. Leaves out cash tips"
+unit = "US dollars"
+
+# A row is set aside only when it can't belong in the table. It is kept, with its reason.
+[[quarantine]]
+name = "outside the month"
+when = "lpep_pickup_datetime < month_start - interval 1 day or lpep_pickup_datetime >= month_end + interval 1 day"
+why = "The trip starts more than a day before or after the month its file covers"
+
+[total]
+column = "total_amount"
+tolerance = 0.005 # Half a cent. The files store money as decimals that can be off by a tiny amount.
+not_checked_when = "coalesce(payment_type, 0) = 0"
+# What each charge adds to the total. Vendor 1 already includes the last two in extra.
+[total.adds]
+fare_amount = "fare_amount"
+extra = "case when vendorid <> 7 then extra end" # Vendor 7 never fills it in, so its sum is unknown.
+mta_tax = "case when vendorid = 1 and mta_tax = 1.5 then 0.5 else mta_tax end" # Vendor 1 put the $1.00 surcharge in here too.
+tip_amount = "tip_amount"
+tolls_amount = "tolls_amount"
+improvement_surcharge = "improvement_surcharge"
+congestion_surcharge = "case when vendorid = 1 then 0 else congestion_surcharge end"
+cbd_congestion_fee = "case when vendorid = 1 then 0 else coalesce(cbd_congestion_fee, 0) end"
+
+# A row that fails stays in the table, marked invalid. An empty value passes.
+[[checks]]
+name = "known vendor"
+pass = "vendorid in (1, 2, 6, 7)"
+
+[[checks]]
+name = "known rate code"
+pass = "ratecodeid in (1, 2, 3, 4, 5, 6, 99)"
+
+[[checks]]
+name = "accepted improvement surcharge"
+pass = "abs(improvement_surcharge) in (0, case when lpep_pickup_datetime >= timestamp '2022-12-19' then 1.0 else 0.3 end)"
+
+[[checks]]
+name = "charges add up"
+pass = "charges_match"
+
+# The reporting table has one row for each month and each of these.
+[report.by]
+vendor = "vendorid"
+has_payment_code = "coalesce(payment_type, 0) <> 0"

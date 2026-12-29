@@ -209,6 +209,25 @@ test("monitor shows every month as the results have it", async ({ page }) => {
   for (const x of monitor.examples) await expect(page.getByText(x.body.text)).toBeVisible();
 });
 
+test("the data page shows every trip as the results have it", async ({ page }) => {
+  const view = results("data.json");
+  await page.goto("/monitor/");
+  await page.getByRole("link", { name: "Data", exact: true }).click();
+  await expect(page).toHaveURL(/\/monitor\/data\/$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(view.title.text);
+  for (const w of [view.intro, view.money, view.all, view.number, view.real, view.tested, view.fails])
+    await expect(page.getByText(w.text)).toBeVisible();
+  for (const s of view.steps) {
+    const cells = [s.in, s.out, s.aside].map((n: number) => n.toLocaleString("en-US"));
+    await expect(page.locator(".steps tbody tr").filter({ hasText: s.name }).locator("td")).toHaveText([
+      ...cells,
+      s.charges,
+    ]);
+  }
+  await expect(page.locator(".aside tbody tr")).toHaveCount(view.aside.length);
+  await expect(page.locator(".broke tbody tr")).toHaveCount(view.tests.length);
+});
+
 test("monitor doesn't promise a check that is already due", async ({ page }) => {
   await page.clock.setFixedTime(new Date(Date.parse(monitor.next.at) + 60_000));
   await page.goto("/monitor/");
@@ -240,6 +259,7 @@ const PAGES = [
   "/play/score/",
   "/explore/",
   "/monitor/",
+  "/monitor/data/",
   "/explore/c01-gpt-6-2-sol/",
   "/explore/c12-claude-opus-5-6/",
   "/nothing",

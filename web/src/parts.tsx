@@ -260,3 +260,19 @@ export function Frame({ here, children }: { here: string; children: ReactNode })
     </>
   );
 }
+
+// Monitor's two pages.
+export function Views({ here }: { here: "Verdicts" | "Data" }) {
+  const views = { Verdicts: "/monitor/", Data: "/monitor/data/" };
+  return (
+    <ul className="views" aria-label="Monitor pages">
+      {Object.entries(views).map(([name, path]) => (
+        <li key={name}>
+          <a href={path} aria-current={name === here ? "page" : undefined}>
+            {name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}

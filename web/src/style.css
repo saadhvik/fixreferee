@@ -870,3 +870,135 @@ table + h2 {
     font-size: 14px;
   }
 }
+
+/* Monitor's data page */
+.top {
+  padding-top: 20px;
+}
+.views {
+  display: flex;
+  gap: 0 20px;
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+}
+.views a {
+  display: inline-block;
+  padding: 6px 0;
+}
+.views [aria-current] {
+  font-weight: 700;
+  text-decoration: none;
+}
+:is(.steps, .aside, .broke) {
+  border-collapse: collapse;
+  margin: 12px 0 16px;
+}
+.steps,
+.broke {
+  width: 100%;
+}
+:is(.steps, .aside, .broke) :is(th, td) {
+  border-top: 1px solid var(--line);
+  padding: 9px 0 9px 24px;
+  text-align: right;
+  font-weight: 400;
+}
+:is(.steps, .aside, .broke) thead th {
+  border: 0;
+  color: var(--muted);
+}
+:is(.steps, .aside, .broke) :is(th, td):first-child {
+  padding-left: 0;
+}
+.steps :is(th, td):first-child,
+.broke :is(th, td) {
+  text-align: left;
+}
+.steps tbody th {
+  font-weight: 600;
+}
+.broke :is(th, td) {
+  vertical-align: top;
+  width: 50%;
+}
+.facts {
+  margin: 0;
+}
+.facts div {
+  display: grid;
+  grid-template-columns: 216px 1fr;
+  gap: 0 16px;
+  padding: 4px 0;
+}
+.facts dt {
+  color: var(--muted);
+}
+.facts dd {
+  margin: 0;
+}
+.path {
+  list-style: none;
+  margin: 16px 0;
+  padding: 0 0 0 16px;
+  border-left: 4px solid var(--ink);
+}
+.path li + li {
+  margin-top: 14px;
+}
+.path span {
+  display: block;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 820px) {
+  .facts div {
+    grid-template-columns: 1fr;
+    padding: 6px 0;
+  }
+  .steps thead,
+  .broke thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .steps tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 16px;
+    border-top: 1px solid var(--line);
+    padding: 14px 0;
+  }
+  .steps :is(th, td),
+  .broke :is(th, td) {
+    border: 0;
+    padding: 0;
+    text-align: left;
+    width: auto;
+  }
+  .steps tbody th {
+    grid-column: 1 / -1;
+  }
+  .steps td::before {
+    content: attr(data-t);
+    display: block;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .broke tr {
+    display: block;
+    border-top: 1px solid var(--line);
+    padding: 12px 0;
+  }
+  .broke :is(th, td) {
+    display: block;
+  }
+  .broke tbody th {
+    font-weight: 600;
+  }
+  .aside {
+    width: 100%;
+  }
+  .aside :is(th, td) {
+    padding-left: 10px;
+  }
+}

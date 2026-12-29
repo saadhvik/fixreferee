@@ -1,0 +1,89 @@
+{
+ "note": "Made on purpose, on copies of real green taxi files. Not data, and not in any table, score or report. A stand-in answered for TLC, which was not contacted.",
+ "tests": [
+  {
+   "broken": "The same file arrives twice",
+   "safe_result": "Nothing changes",
+   "passed": true,
+   "damaged_copy": false
+  },
+  {
+   "broken": "Half a file arrives",
+   "safe_result": "It is refused and nothing is saved",
+   "passed": true,
+   "damaged_copy": true
+  },
+  {
+   "broken": "A month is replaced by a different file",
+   "safe_result": "Both files are kept. The old one stays in use until a person chooses, and can be restored",
+   "passed": true,
+   "damaged_copy": true
+  },
+  {
+   "broken": "A new column nobody has explained (real file, older settings)",
+   "safe_result": "That month waits for a person. Others go on",
+   "passed": true,
+   "damaged_copy": false
+  },
+  {
+   "broken": "A column we need is gone",
+   "safe_result": "That month stops. Others go on",
+   "passed": true,
+   "damaged_copy": true
+  },
+  {
+   "broken": "Money arrives as text",
+   "safe_result": "That month stops",
+   "passed": true,
+   "damaged_copy": true
+  },
+  {
+   "broken": "Codes change from decimals to whole numbers (real, February 2023)",
+   "safe_result": "It goes on, because nothing is lost",
+   "passed": true,
+   "damaged_copy": false
+  },
+  {
+   "broken": "Three codes can't be read as whole numbers",
+   "safe_result": "Those three rows are set aside with the reason, and every cent still matches",
+   "passed": true,
+   "damaged_copy": true
+  },
+  {
+   "broken": "The run is stopped while tables are being put in place",
+   "safe_result": "The next run notices, rebuilds the month and gets the same rows",
+   "passed": true,
+   "damaged_copy": false
+  },
+  {
+   "broken": "A finished table is changed by something else",
+   "safe_result": "The next run notices and rebuilds the same rows",
+   "passed": true,
+   "damaged_copy": true
+  },
+  {
+   "broken": "A saved raw file is changed by something else",
+   "safe_result": "That month stops until the original is added again",
+   "passed": true,
+   "damaged_copy": true
+  },
+  {
+   "broken": "Three months are missing",
+   "safe_result": "They load in order, one at a time",
+   "passed": true,
+   "damaged_copy": false
+  },
+  {
+   "broken": "The publisher refuses one of them",
+   "safe_result": "Nothing more is asked for",
+   "passed": true,
+   "damaged_copy": false
+  },
+  {
+   "broken": "The publisher says a file has changed",
+   "safe_result": "It is reported. Nothing is downloaded",
+   "passed": true,
+   "damaged_copy": false
+  }
+ ]
+}

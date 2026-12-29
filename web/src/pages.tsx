@@ -2,6 +2,7 @@
 import { StrictMode, type ComponentType } from "react";
 import { renderToString } from "react-dom/server";
 import * as data from "./data";
+import { DataPage } from "./DataPage";
 import { Explore } from "./ExplorePage";
 import { FixPage } from "./FixPage";
 import { Home } from "./HomePage";
@@ -21,6 +22,7 @@ export function build(read: Read): { pages: Page[]; answers: data.Answer[]; desc
   const answers = list(data.answer)(read("answers.json"), "answers");
   const explore = data.explore(read("explore.json"), "explore");
   const monitor = data.monitor(read("monitor.json"), "monitor");
+  const view = data.dataView(read("data.json"), "data");
   const fixes = list(data.fix)(read("fixes.json"), "fixes");
   const replies = list(data.reply)(read("replies.json"), "replies");
   const first = rounds[0];
@@ -37,6 +39,7 @@ export function build(read: Read): { pages: Page[]; answers: data.Answer[]; desc
     live("/play/score/", "Your score", "score", Score, { common }),
     live("/explore/", "Every fix", "explore", Explore, { explore }),
     live("/monitor/", "Monthly checks", "monitor", Monitor, { monitor }),
+    still("/monitor/data/", "Data", <DataPage view={view} />),
     ...fixes.map((fix) =>
       still(`/explore/${fix.slug}/`, `${fix.change} by ${fix.model}`, <FixPage fix={fix} common={common} />),
     ),

@@ -122,6 +122,25 @@ export const monitor = object({
   examples: list(object({ state: oneOf("late", "failed"), month: text, name: text, title: fact, body: fact })),
   tested: fact,
 });
+const named = object({ name: text, value: fact });
+export const dataView = object({
+  title: fact,
+  intro: fact,
+  steps: list(object({ name: text, in: whole, out: whole, aside: whole, charges: text })),
+  money: fact,
+  asideWhy: fact,
+  aside: list(object({ row: text, when: text, total: text })),
+  all: fact,
+  fresh: list(named),
+  number: fact,
+  path: list(named),
+  real: fact,
+  testsIntro: fact,
+  tests: list(object({ broken: text, safe: text })),
+  tested: fact,
+  fails: fact,
+  code: text,
+});
 export const reply = object({ id: whole, text });
 
 function optional<T>(shape: Shape<T>): Shape<T | null> {
@@ -137,6 +156,7 @@ export type Home = Of<typeof home>;
 export type Explore = Of<typeof explore>;
 export type Fix = Of<typeof fix>;
 export type Monitor = Of<typeof monitor>;
+export type DataView = Of<typeof dataView>;
 export type Kpi = Of<typeof kpi>;
 export type Reason = Of<typeof reason>;
 export type Reply = Of<typeof reply>;

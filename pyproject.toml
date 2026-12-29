@@ -31,6 +31,11 @@ select = ["E", "F", "I", "B", "UP", "S"]
 # These build SQL from constants in this repository, never from outside text.
 "src/fixreferee/{baseline,kpi,late_surcharge,pipeline,prompts,reference,review,score,score2,story,receipt,version2,web_months,web_trips}.py" = ["S101", "S608"]
 
+# The data platform builds SQL from our own settings files, which are reviewed like code.
+"src/fixreferee/intake/*" = ["S101", "S608"]
+"warehouse/*" = ["S608"]
+"design/formats.py" = ["S608"]
+
 [tool.mypy]
 strict = true
 packages = ["fixreferee"]

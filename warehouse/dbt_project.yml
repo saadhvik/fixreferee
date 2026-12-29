@@ -1,0 +1,6 @@
+name: warehouse
+version: "1.0"
+profile: warehouse
+flags:
+  send_anonymous_usage_stats: false
+  partial_parse: false

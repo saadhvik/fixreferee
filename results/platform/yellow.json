@@ -1,0 +1,1802 @@
+{
+ "note": "Every row and cent in each published file, and where it went.",
+ "made": "2026-12-29",
+ "status": {
+  "dataset": "yellow",
+  "newest_month": "2026-10",
+  "days_since_it_ended": 58,
+  "late_after_days": 91,
+  "months": 58,
+  "targets": {
+   "newest month arrived on time": {
+    "met": true,
+    "months": []
+   },
+   "every month is built": {
+    "met": true,
+    "months": []
+   },
+   "every row and cent is accounted for": {
+    "met": true,
+    "months": []
+   },
+   "no replaced file is waiting for a person": {
+    "met": true,
+    "months": []
+   }
+  }
+ },
+ "months": [
+  {
+   "month": "2022-01",
+   "file": "yellow_tripdata_2022-01.parquet",
+   "sha256": "797d6f008e67c3e3371b7f957ab97dbc2b38a9fb0ac083cb5eae4b0297b32372",
+   "files_kept": 1,
+   "in": 2463931,
+   "kept": 2463909,
+   "set_aside": 22,
+   "reasons": {
+    "outside the month": 22
+   },
+   "in_cents": 4723200523,
+   "kept_cents": 4723155436,
+   "set_aside_cents": 45087,
+   "report": {
+    "rows": 2463909,
+    "valid": 2463583,
+    "total_cents": 4723155436,
+    "valid_total_cents": 4721764925
+   },
+   "content": "2463909-22727121477769530587141478",
+   "seconds": 18.2,
+   "notes": [
+    "passenger_count arrives as DOUBLE, read as bigint",
+    "RatecodeID arrives as DOUBLE, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2022-02",
+   "file": "yellow_tripdata_2022-02.parquet",
+   "sha256": "9905ead83ac16ae4a2915cb44ab1edb9c53eb3ac5a77a71f2a2e3ba18d59efb4",
+   "files_kept": 1,
+   "in": 2979431,
+   "kept": 2979400,
+   "set_aside": 31,
+   "reasons": {
+    "outside the month": 31
+   },
+   "in_cents": 5809221364,
+   "kept_cents": 5809181706,
+   "set_aside_cents": 39658,
+   "report": {
+    "rows": 2979400,
+    "valid": 2979038,
+    "total_cents": 5809181706,
+    "valid_total_cents": 5807840883
+   },
+   "content": "2979400-27474333986908330229905260",
+   "seconds": 9.5,
+   "notes": [
+    "passenger_count arrives as DOUBLE, read as bigint",
+    "RatecodeID arrives as DOUBLE, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2022-03",
+   "file": "yellow_tripdata_2022-03.parquet",
+   "sha256": "b8b63566178c65da758cc292338ebc308534eb57607085fc67b2c939ae6035e3",
+   "files_kept": 1,
+   "in": 3627882,
+   "kept": 3627851,
+   "set_aside": 31,
+   "reasons": {
+    "outside the month": 31
+   },
+   "in_cents": 7471129600,
+   "kept_cents": 7471068694,
+   "set_aside_cents": 60906,
+   "report": {
+    "rows": 3627851,
+    "valid": 3627252,
+    "total_cents": 7471068694,
+    "valid_total_cents": 7468724442
+   },
+   "content": "3627851-33469969668545850960286137",
+   "seconds": 11.5,
+   "notes": [
+    "passenger_count arrives as DOUBLE, read as bigint",
+    "RatecodeID arrives as DOUBLE, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2022-04",
+   "file": "yellow_tripdata_2022-04.parquet",
+   "sha256": "8c4162f28244098bd40f150f5f639cc1f41673e0f0df47e6399d7d374c224049",
+   "files_kept": 1,
+   "in": 3599920,
+   "kept": 3599884,
+   "set_aside": 36,
+   "reasons": {
+    "outside the month": 36
+   },
+   "in_cents": 7628289960,
+   "kept_cents": 7628210718,
+   "set_aside_cents": 79242,
+   "report": {
+    "rows": 3599884,
+    "valid": 3589969,
+    "total_cents": 7628210718,
+    "valid_total_cents": 7593623483
+   },
+   "content": "3599884-33197680060792456214162385",
+   "seconds": 16.9,
+   "notes": [
+    "passenger_count arrives as DOUBLE, read as bigint",
+    "RatecodeID arrives as DOUBLE, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2022-05",
+   "file": "yellow_tripdata_2022-05.parquet",
+   "sha256": "6946b56ee057b72dced2204e0c10f2be2e1b7358c5b2c2943f88d2310089c43c",
+   "files_kept": 1,
+   "in": 3588295,
+   "kept": 3588280,
+   "set_aside": 15,
+   "reasons": {
+    "outside the month": 15
+   },
+   "in_cents": 7922381569,
+   "kept_cents": 7922347209,
+   "set_aside_cents": 34360,
+   "report": {
+    "rows": 3588280,
+    "valid": 3571108,
+    "total_cents": 7922347209,
+    "valid_total_cents": 7860227536
+   },
+   "content": "3588280-33091304459997512607613039",
+   "seconds": 14.7,
+   "notes": [
+    "passenger_count arrives as DOUBLE, read as bigint",
+    "RatecodeID arrives as DOUBLE, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2022-06",
+   "file": "yellow_tripdata_2022-06.parquet",
+   "sha256": "a08f27ea544a500a6e10637605e5906e246e2836435ba1c05a3a3521faf42389",
+   "files_kept": 1,
+   "in": 3558124,
+   "kept": 3557677,
+   "set_aside": 447,
+   "reasons": {
+    "outside the month": 447
+   },
+   "in_cents": 7870006409,
+   "kept_cents": 7868840082,
+   "set_aside_cents": 1166327,
+   "report": {
+    "rows": 3557677,
+    "valid": 3542566,
+    "total_cents": 7868840082,
+    "valid_total_cents": 7813310389
+   },
+   "content": "3557677-32793383172894977193118413",
+   "seconds": 12.5,
+   "notes": [
+    "passenger_count arrives as DOUBLE, read as bigint",
+    "RatecodeID arrives as DOUBLE, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2022-07",
+   "file": "yellow_tripdata_2022-07.parquet",
+   "sha256": "5aa3c2a9deb55f09527e76e6f94a8185a4a04cd6361c8082ff6d6e64ab817d5b",
+   "files_kept": 1,
+   "in": 3174394,
+   "kept": 3174385,
+   "set_aside": 9,
+   "reasons": {
+    "outside the month": 9
+   },
+   "in_cents": 6804421913,
+   "kept_cents": 6804384166,
+   "set_aside_cents": 37747,
+   "report": {
+    "rows": 3174385,
+    "valid": 3158952,
+    "total_cents": 6804384166,
+    "valid_total_cents": 6750954494
+   },
+   "content": "3174385-29286053857820902522285898",
+   "seconds": 11.5,
+   "notes": [
+    "passenger_count arrives as DOUBLE, read as bigint",
+    "RatecodeID arrives as DOUBLE, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2022-08",
+   "file": "yellow_tripdata_2022-08.parquet",
+   "sha256": "7c2d8f6ad71d3b0e432a77553224ea69f473d0b8bdff24a5b11d289ac5388536",
+   "files_kept": 1,
+   "in": 3152677,
+   "kept": 3152669,
+   "set_aside": 8,
+   "reasons": {
+    "outside the month": 8
+   },
+   "in_cents": 6795254391,
+   "kept_cents": 6795220310,
+   "set_aside_cents": 34081,
+   "report": {
+    "rows": 3152669,
+    "valid": 3137507,
+    "total_cents": 6795220310,
+    "valid_total_cents": 6740933087
+   },
+   "content": "3152669-29082781912743557255025958",
+   "seconds": 9.8,
+   "notes": [
+    "passenger_count arrives as DOUBLE, read as bigint",
+    "RatecodeID arrives as DOUBLE, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2022-09",
+   "file": "yellow_tripdata_2022-09.parquet",
+   "sha256": "1ce6af91b4eb1583d3e710fec414c0aedddec96517b309506e7d12c3de72bb02",
+   "files_kept": 1,
+   "in": 3183767,
+   "kept": 3183764,
+   "set_aside": 3,
+   "reasons": {
+    "outside the month": 3
+   },
+   "in_cents": 7213701878,
+   "kept_cents": 7213684343,
+   "set_aside_cents": 17535,
+   "report": {
+    "rows": 3183764,
+    "valid": 3166260,
+    "total_cents": 7213684343,
+    "valid_total_cents": 7149529946
+   },
+   "content": "3183764-29388979786021153800699168",
+   "seconds": 10.1,
+   "notes": [
+    "passenger_count arrives as DOUBLE, read as bigint",
+    "RatecodeID arrives as DOUBLE, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2022-10",
+   "file": "yellow_tripdata_2022-10.parquet",
+   "sha256": "3f3cab00e7d236735d3ab227e54ffe48fd28b0afbb30ae90d843d7a065a3ae69",
+   "files_kept": 1,
+   "in": 3675411,
+   "kept": 3675407,
+   "set_aside": 4,
+   "reasons": {
+    "outside the month": 4
+   },
+   "in_cents": 8176885653,
+   "kept_cents": 8176863150,
+   "set_aside_cents": 22503,
+   "report": {
+    "rows": 3675407,
+    "valid": 3654530,
+    "total_cents": 8176863150,
+    "valid_total_cents": 8099126450
+   },
+   "content": "3675407-33892274568764595126439128",
+   "seconds": 12.9,
+   "notes": [
+    "passenger_count arrives as DOUBLE, read as bigint",
+    "RatecodeID arrives as DOUBLE, read as bigint"
+   ],
+   "look_the_same": 1
+  },
+  {
+   "month": "2022-11",
+   "file": "yellow_tripdata_2022-11.parquet",
+   "sha256": "bf9fc6cd403320f2d00c2672fe1d4d58594c56ed7f64ab9bc7021d4c12bb543c",
+   "files_kept": 1,
+   "in": 3252717,
+   "kept": 3252711,
+   "set_aside": 6,
+   "reasons": {
+    "outside the month": 6
+   },
+   "in_cents": 7178726639,
+   "kept_cents": 7178712291,
+   "set_aside_cents": 14348,
+   "report": {
+    "rows": 3252711,
+    "valid": 3242395,
+    "total_cents": 7178712291,
+    "valid_total_cents": 7139303556
+   },
+   "content": "3252711-29986243664445990784540792",
+   "seconds": 11.2,
+   "notes": [
+    "passenger_count arrives as DOUBLE, read as bigint",
+    "RatecodeID arrives as DOUBLE, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2022-12",
+   "file": "yellow_tripdata_2022-12.parquet",
+   "sha256": "4a9a69306bd36547b2eed3ecfa7365b53c2872f45b9647834dbd5166dee93708",
+   "files_kept": 1,
+   "in": 3399549,
+   "kept": 3399549,
+   "set_aside": 0,
+   "reasons": {},
+   "in_cents": 8346574620,
+   "kept_cents": 8346574620,
+   "set_aside_cents": 0,
+   "report": {
+    "rows": 3399549,
+    "valid": 3384126,
+    "total_cents": 8346574620,
+    "valid_total_cents": 8311500530
+   },
+   "content": "3399549-31338068869265911960201600",
+   "seconds": 16.6,
+   "notes": [
+    "passenger_count arrives as DOUBLE, read as bigint",
+    "RatecodeID arrives as DOUBLE, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2023-01",
+   "file": "yellow_tripdata_2023-01.parquet",
+   "sha256": "32df6f67578fa86c484a6b5ef23a5281992ff085521082340b0f9e5889e9a572",
+   "files_kept": 1,
+   "in": 3066766,
+   "kept": 3066753,
+   "set_aside": 13,
+   "reasons": {
+    "outside the month": 13
+   },
+   "in_cents": 8286519222,
+   "kept_cents": 8286435118,
+   "set_aside_cents": 84104,
+   "report": {
+    "rows": 3066753,
+    "valid": 3061266,
+    "total_cents": 8286435118,
+    "valid_total_cents": 8272458501
+   },
+   "content": "3066753-28274934044415517400941703",
+   "seconds": 19.4,
+   "notes": [
+    "passenger_count arrives as DOUBLE, read as bigint",
+    "RatecodeID arrives as DOUBLE, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2023-02",
+   "file": "yellow_tripdata_2023-02.parquet",
+   "sha256": "4809e6aaac64f05a62d16a25d55713be1537ad64fc261e895eaf2d2120fe750a",
+   "files_kept": 1,
+   "in": 2913955,
+   "kept": 2913933,
+   "set_aside": 22,
+   "reasons": {
+    "outside the month": 22
+   },
+   "in_cents": 7838097340,
+   "kept_cents": 7838035415,
+   "set_aside_cents": 61925,
+   "report": {
+    "rows": 2913933,
+    "valid": 2909552,
+    "total_cents": 7838035415,
+    "valid_total_cents": 7823082484
+   },
+   "content": "2913933-26887604979847160212020785",
+   "seconds": 13.7,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2023-03",
+   "file": "yellow_tripdata_2023-03.parquet",
+   "sha256": "e7d44943111b007bf0e7084863511886e0db29f862f9a96239383a1f86c6c26e",
+   "files_kept": 1,
+   "in": 3403766,
+   "kept": 3403608,
+   "set_aside": 158,
+   "reasons": {
+    "outside the month": 158
+   },
+   "in_cents": 9463635706,
+   "kept_cents": 9463274788,
+   "set_aside_cents": 360918,
+   "report": {
+    "rows": 3403608,
+    "valid": 3399727,
+    "total_cents": 9463274788,
+    "valid_total_cents": 9448009628
+   },
+   "content": "3403608-31397963479883469003422733",
+   "seconds": 15.7,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2023-04",
+   "file": "yellow_tripdata_2023-04.parquet",
+   "sha256": "95c01c53c865e06489179bdecce3a59603697a1557c4d5d183c20ae13a144dc6",
+   "files_kept": 1,
+   "in": 3288250,
+   "kept": 3288197,
+   "set_aside": 53,
+   "reasons": {
+    "outside the month": 53
+   },
+   "in_cents": 9295723838,
+   "kept_cents": 9295547804,
+   "set_aside_cents": 176034,
+   "report": {
+    "rows": 3288197,
+    "valid": 3285925,
+    "total_cents": 9295547804,
+    "valid_total_cents": 9287330854
+   },
+   "content": "3288197-30339969888890041407972751",
+   "seconds": 17.1,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2023-05",
+   "file": "yellow_tripdata_2023-05.parquet",
+   "sha256": "9bd7d1c557bb9d0413619ba296b4828b884852a70bd07f2230b83f080d9a8591",
+   "files_kept": 1,
+   "in": 3513649,
+   "kept": 3513623,
+   "set_aside": 26,
+   "reasons": {
+    "outside the month": 26
+   },
+   "in_cents": 10176575196,
+   "kept_cents": 10176478540,
+   "set_aside_cents": 96656,
+   "report": {
+    "rows": 3513623,
+    "valid": 3509662,
+    "total_cents": 10176478540,
+    "valid_total_cents": 10158833413
+   },
+   "content": "3513623-32403022262780523979625729",
+   "seconds": 21.8,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2023-06",
+   "file": "yellow_tripdata_2023-06.parquet",
+   "sha256": "3e60e29b5df45683948b68acbfb503aa459d14162c610622585c6580fdbfc73a",
+   "files_kept": 1,
+   "in": 3307234,
+   "kept": 3307228,
+   "set_aside": 6,
+   "reasons": {
+    "outside the month": 6
+   },
+   "in_cents": 9613707672,
+   "kept_cents": 9613678218,
+   "set_aside_cents": 29454,
+   "report": {
+    "rows": 3307228,
+    "valid": 3302217,
+    "total_cents": 9613678218,
+    "valid_total_cents": 9591211913
+   },
+   "content": "3307228-30511511091717945892776684",
+   "seconds": 20.4,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2023-07",
+   "file": "yellow_tripdata_2023-07.parquet",
+   "sha256": "98504ae351d920e9e0b61241f5707f90ee1588cfb199c378459234b5035805ab",
+   "files_kept": 1,
+   "in": 2907108,
+   "kept": 2907093,
+   "set_aside": 15,
+   "reasons": {
+    "outside the month": 15
+   },
+   "in_cents": 8304981759,
+   "kept_cents": 8304949491,
+   "set_aside_cents": 32268,
+   "report": {
+    "rows": 2907093,
+    "valid": 2902445,
+    "total_cents": 8304949491,
+    "valid_total_cents": 8284125703
+   },
+   "content": "2907093-26813551111992883738089965",
+   "seconds": 21.2,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2023-08",
+   "file": "yellow_tripdata_2023-08.parquet",
+   "sha256": "84ce36a2f84fa14c12fd976c79a7d4f30c871f1782b08ca7c27bb76ab946e66b",
+   "files_kept": 1,
+   "in": 2824209,
+   "kept": 2824202,
+   "set_aside": 7,
+   "reasons": {
+    "outside the month": 7
+   },
+   "in_cents": 8085198099,
+   "kept_cents": 8085166497,
+   "set_aside_cents": 31602,
+   "report": {
+    "rows": 2824202,
+    "valid": 2819537,
+    "total_cents": 8085166497,
+    "valid_total_cents": 8064784514
+   },
+   "content": "2824202-26063126995645694985906278",
+   "seconds": 13.8,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2023-09",
+   "file": "yellow_tripdata_2023-09.parquet",
+   "sha256": "091bf156bea5bb10bd217f5f12375f966f8789349af45d5ee4153e3e1e077a87",
+   "files_kept": 1,
+   "in": 2846722,
+   "kept": 2846716,
+   "set_aside": 6,
+   "reasons": {
+    "outside the month": 6
+   },
+   "in_cents": 8478089625,
+   "kept_cents": 8478069473,
+   "set_aside_cents": 20152,
+   "report": {
+    "rows": 2846716,
+    "valid": 2839450,
+    "total_cents": 8478069473,
+    "valid_total_cents": 8445716530
+   },
+   "content": "2846716-26245368573483911206742941",
+   "seconds": 13.4,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2023-10",
+   "file": "yellow_tripdata_2023-10.parquet",
+   "sha256": "dc5f069476d350df802ed8120f3b39ec321c34cfa905381e87f608c78ca0c645",
+   "files_kept": 1,
+   "in": 3522285,
+   "kept": 3522276,
+   "set_aside": 9,
+   "reasons": {
+    "outside the month": 9
+   },
+   "in_cents": 10274988166,
+   "kept_cents": 10274944333,
+   "set_aside_cents": 43833,
+   "report": {
+    "rows": 3522276,
+    "valid": 3514849,
+    "total_cents": 10274944333,
+    "valid_total_cents": 10241179785
+   },
+   "content": "3522276-32473587808888579886578432",
+   "seconds": 16.0,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2023-11",
+   "file": "yellow_tripdata_2023-11.parquet",
+   "sha256": "af203de0e73a92d640121f02a34326f25037d62380fc406237c87c2a4231ae58",
+   "files_kept": 1,
+   "in": 3339715,
+   "kept": 3339714,
+   "set_aside": 1,
+   "reasons": {
+    "outside the month": 1
+   },
+   "in_cents": 9583568181,
+   "kept_cents": 9583566781,
+   "set_aside_cents": 1400,
+   "report": {
+    "rows": 3339714,
+    "valid": 3333568,
+    "total_cents": 9583566781,
+    "valid_total_cents": 9556865569
+   },
+   "content": "3339714-30814022600125598865939322",
+   "seconds": 15.2,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 2
+  },
+  {
+   "month": "2023-12",
+   "file": "yellow_tripdata_2023-12.parquet",
+   "sha256": "ab4f4db11cb31484747f62eb507c13fcfaff290aaf59c13e6465dea0b1166b9c",
+   "files_kept": 1,
+   "in": 3376567,
+   "kept": 3376560,
+   "set_aside": 7,
+   "reasons": {
+    "outside the month": 7
+   },
+   "in_cents": 9637256385,
+   "kept_cents": 9637201614,
+   "set_aside_cents": 54771,
+   "report": {
+    "rows": 3376560,
+    "valid": 3368771,
+    "total_cents": 9637201614,
+    "valid_total_cents": 9602235974
+   },
+   "content": "3376560-31144370579257684576274751",
+   "seconds": 14.0,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2024-01",
+   "file": "yellow_tripdata_2024-01.parquet",
+   "sha256": "c4d59da7bbc8abaeeeb1727947ee93d9891a71acb42854bd80db1571b2030510",
+   "files_kept": 1,
+   "in": 2964624,
+   "kept": 2964619,
+   "set_aside": 5,
+   "reasons": {
+    "outside the month": 5
+   },
+   "in_cents": 7945638428,
+   "kept_cents": 7945625659,
+   "set_aside_cents": 12769,
+   "report": {
+    "rows": 2964619,
+    "valid": 2959608,
+    "total_cents": 7945625659,
+    "valid_total_cents": 7924208290
+   },
+   "content": "2964619-27342266490795395612563975",
+   "seconds": 11.8,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2024-02",
+   "file": "yellow_tripdata_2024-02.parquet",
+   "sha256": "c76c43c18c6c6664080dd920baab4928988d5786a6b65980792ca7cd796f9f20",
+   "files_kept": 1,
+   "in": 3007526,
+   "kept": 3007524,
+   "set_aside": 2,
+   "reasons": {
+    "outside the month": 2
+   },
+   "in_cents": 8007361528,
+   "kept_cents": 8007357822,
+   "set_aside_cents": 3706,
+   "report": {
+    "rows": 3007524,
+    "valid": 3003199,
+    "total_cents": 8007357822,
+    "valid_total_cents": 7989482386
+   },
+   "content": "3007524-27749946553481798770700838",
+   "seconds": 6.3,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 1
+  },
+  {
+   "month": "2024-03",
+   "file": "yellow_tripdata_2024-03.parquet",
+   "sha256": "2d4cdc8fb96726cdd3803b13b02d2e61e71d45720aff0ebc693a8bdd1f249823",
+   "files_kept": 1,
+   "in": 3582628,
+   "kept": 3582626,
+   "set_aside": 2,
+   "reasons": {
+    "outside the month": 2
+   },
+   "in_cents": 9716291397,
+   "kept_cents": 9716287082,
+   "set_aside_cents": 4315,
+   "report": {
+    "rows": 3582626,
+    "valid": 3575942,
+    "total_cents": 9716287082,
+    "valid_total_cents": 9688303599
+   },
+   "content": "3582626-33060074365871164572167190",
+   "seconds": 5.9,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2024-04",
+   "file": "yellow_tripdata_2024-04.parquet",
+   "sha256": "ce37f736c7cf9e92164c850ef2b502a8f7bb590fc1804b6edbcb80293da01b89",
+   "files_kept": 1,
+   "in": 3514289,
+   "kept": 3514285,
+   "set_aside": 4,
+   "reasons": {
+    "outside the month": 4
+   },
+   "in_cents": 9661989235,
+   "kept_cents": 9661971704,
+   "set_aside_cents": 17531,
+   "report": {
+    "rows": 3514285,
+    "valid": 3507573,
+    "total_cents": 9661971704,
+    "valid_total_cents": 9633350826
+   },
+   "content": "3514285-32406134249019616963965995",
+   "seconds": 5.5,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2024-05",
+   "file": "yellow_tripdata_2024-05.parquet",
+   "sha256": "1974230be2b5a3ea92e47b5eb77f32dbf1de896d81ad8df4ab6faba52749ad23",
+   "files_kept": 1,
+   "in": 3723833,
+   "kept": 3723826,
+   "set_aside": 7,
+   "reasons": {
+    "outside the month": 7
+   },
+   "in_cents": 10566280320,
+   "kept_cents": 10566236203,
+   "set_aside_cents": 44117,
+   "report": {
+    "rows": 3723826,
+    "valid": 3716959,
+    "total_cents": 10566236203,
+    "valid_total_cents": 10536210676
+   },
+   "content": "3723826-34364617310360184675631246",
+   "seconds": 6.7,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2024-06",
+   "file": "yellow_tripdata_2024-06.parquet",
+   "sha256": "677cf14c8347f745b583f012fbdba072334c6c4efa17bfd6a64369f2ba30329c",
+   "files_kept": 1,
+   "in": 3539193,
+   "kept": 3539187,
+   "set_aside": 6,
+   "reasons": {
+    "outside the month": 6
+   },
+   "in_cents": 9885463837,
+   "kept_cents": 9885430503,
+   "set_aside_cents": 33334,
+   "report": {
+    "rows": 3539187,
+    "valid": 3533173,
+    "total_cents": 9885430503,
+    "valid_total_cents": 9860141797
+   },
+   "content": "3539187-32668941621121485518700377",
+   "seconds": 6.2,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2024-07",
+   "file": "yellow_tripdata_2024-07.parquet",
+   "sha256": "af12d6b04daeb78550799ae99933d495b27d715b6dbb0fad9bb750a4537d3070",
+   "files_kept": 1,
+   "in": 3076903,
+   "kept": 3076900,
+   "set_aside": 3,
+   "reasons": {
+    "outside the month": 3
+   },
+   "in_cents": 8641849654,
+   "kept_cents": 8641839295,
+   "set_aside_cents": 10359,
+   "report": {
+    "rows": 3076900,
+    "valid": 3071562,
+    "total_cents": 8641839295,
+    "valid_total_cents": 8619259303
+   },
+   "content": "3076900-28371325193948458029640052",
+   "seconds": 4.9,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 1
+  },
+  {
+   "month": "2024-08",
+   "file": "yellow_tripdata_2024-08.parquet",
+   "sha256": "7315643dd16bafc03e27d9903edbfd35404c2550a695d0da0a3e73852d940cfb",
+   "files_kept": 1,
+   "in": 2979183,
+   "kept": 2979179,
+   "set_aside": 4,
+   "reasons": {
+    "outside the month": 4
+   },
+   "in_cents": 8422504500,
+   "kept_cents": 8422496736,
+   "set_aside_cents": 7764,
+   "report": {
+    "rows": 2979179,
+    "valid": 2974088,
+    "total_cents": 8422496736,
+    "valid_total_cents": 8401795957
+   },
+   "content": "2979179-27481329927673540545671862",
+   "seconds": 5.0,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2024-09",
+   "file": "yellow_tripdata_2024-09.parquet",
+   "sha256": "2f42e4a383a6635de803001462848d0aee2b47f6ce899126805d2d05361fb843",
+   "files_kept": 1,
+   "in": 3633030,
+   "kept": 3633027,
+   "set_aside": 3,
+   "reasons": {
+    "outside the month": 3
+   },
+   "in_cents": 10368339886,
+   "kept_cents": 10368324818,
+   "set_aside_cents": 15068,
+   "report": {
+    "rows": 3633027,
+    "valid": 3627477,
+    "total_cents": 10368324818,
+    "valid_total_cents": 10344741143
+   },
+   "content": "3633027-33517024861391835993130834",
+   "seconds": 5.8,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2024-10",
+   "file": "yellow_tripdata_2024-10.parquet",
+   "sha256": "d19fe05aa0b259af24eb47051735293287f1e6dc263ba04030ec1ab4c6ec2650",
+   "files_kept": 1,
+   "in": 3833771,
+   "kept": 3833769,
+   "set_aside": 2,
+   "reasons": {
+    "outside the month": 2
+   },
+   "in_cents": 10899268643,
+   "kept_cents": 10899258238,
+   "set_aside_cents": 10405,
+   "report": {
+    "rows": 3833769,
+    "valid": 3828085,
+    "total_cents": 10899258238,
+    "valid_total_cents": 10875157024
+   },
+   "content": "3833769-35359648360287789209704411",
+   "seconds": 6.4,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 2
+  },
+  {
+   "month": "2024-11",
+   "file": "yellow_tripdata_2024-11.parquet",
+   "sha256": "5ef321876de5007a7c147a347389133fc94fd7ac28f82eb1d57d8f2cf05cfd3b",
+   "files_kept": 1,
+   "in": 3646369,
+   "kept": 3646366,
+   "set_aside": 3,
+   "reasons": {
+    "outside the month": 3
+   },
+   "in_cents": 10082946498,
+   "kept_cents": 10082931008,
+   "set_aside_cents": 15490,
+   "report": {
+    "rows": 3646366,
+    "valid": 3641215,
+    "total_cents": 10082931008,
+    "valid_total_cents": 10061177831
+   },
+   "content": "3646366-33646119829914518630540194",
+   "seconds": 6.2,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2024-12",
+   "file": "yellow_tripdata_2024-12.parquet",
+   "sha256": "41ebf7db80bebde60c58e5143c14cdf38ad04a0f3e3ff44215b3e240d55f6c78",
+   "files_kept": 1,
+   "in": 3668371,
+   "kept": 3668363,
+   "set_aside": 8,
+   "reasons": {
+    "outside the month": 8
+   },
+   "in_cents": 10388978646,
+   "kept_cents": 10388943214,
+   "set_aside_cents": 35432,
+   "report": {
+    "rows": 3668363,
+    "valid": 3661554,
+    "total_cents": 10388943214,
+    "valid_total_cents": 10361588767
+   },
+   "content": "3668363-33831469092168011587569727",
+   "seconds": 6.5,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2025-01",
+   "file": "yellow_tripdata_2025-01.parquet",
+   "sha256": "9af277e4c0d3f9deb30644da822981e1e7df6af58313170fd3aa8a474485488a",
+   "files_kept": 1,
+   "in": 3475226,
+   "kept": 3475226,
+   "set_aside": 0,
+   "reasons": {},
+   "in_cents": 8900502680,
+   "kept_cents": 8900502680,
+   "set_aside_cents": 0,
+   "report": {
+    "rows": 3475226,
+    "valid": 3444037,
+    "total_cents": 8900502680,
+    "valid_total_cents": 8953357795
+   },
+   "content": "3475226-32070611337911070773387135",
+   "seconds": 6.2,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2025-02",
+   "file": "yellow_tripdata_2025-02.parquet",
+   "sha256": "037cba555a73663f3a51a2c27816e40e3feb364769942bdf122b9da31e377bd3",
+   "files_kept": 1,
+   "in": 3577543,
+   "kept": 3577543,
+   "set_aside": 0,
+   "reasons": {},
+   "in_cents": 8954786914,
+   "kept_cents": 8954786914,
+   "set_aside_cents": 0,
+   "report": {
+    "rows": 3577543,
+    "valid": 3574220,
+    "total_cents": 8954786914,
+    "valid_total_cents": 8941988353
+   },
+   "content": "3577543-33005051624869198482936980",
+   "seconds": 6.3,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2025-03",
+   "file": "yellow_tripdata_2025-03.parquet",
+   "sha256": "20c4b77cce457b7cfdae77c5069ca7dc91c167f876a41467f4502ab69487a186",
+   "files_kept": 1,
+   "in": 4145257,
+   "kept": 4145255,
+   "set_aside": 2,
+   "reasons": {
+    "outside the month": 2
+   },
+   "in_cents": 10887889774,
+   "kept_cents": 10887880460,
+   "set_aside_cents": 9314,
+   "report": {
+    "rows": 4145255,
+    "valid": 4140917,
+    "total_cents": 10887880460,
+    "valid_total_cents": 10869842459
+   },
+   "content": "4145255-38242139812826243077203637",
+   "seconds": 7.6,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2025-04",
+   "file": "yellow_tripdata_2025-04.parquet",
+   "sha256": "6f98938de9380a3f85600533816f0dc0e6d9b5b210e485d623952bac599bbe28",
+   "files_kept": 1,
+   "in": 3970553,
+   "kept": 3970553,
+   "set_aside": 0,
+   "reasons": {},
+   "in_cents": 10559657092,
+   "kept_cents": 10559657092,
+   "set_aside_cents": 0,
+   "report": {
+    "rows": 3970553,
+    "valid": 3966062,
+    "total_cents": 10559657092,
+    "valid_total_cents": 10541371560
+   },
+   "content": "3970553-36617920750324694502559627",
+   "seconds": 7.1,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2025-05",
+   "file": "yellow_tripdata_2025-05.parquet",
+   "sha256": "7ef46bcd0fceee7f8c0bb38a532be05bceefabb512d4bb0b32a7727dd862b15c",
+   "files_kept": 1,
+   "in": 4591845,
+   "kept": 4591844,
+   "set_aside": 1,
+   "reasons": {
+    "outside the month": 1
+   },
+   "in_cents": 12343030062,
+   "kept_cents": 12343026789,
+   "set_aside_cents": 3273,
+   "report": {
+    "rows": 4591844,
+    "valid": 4587140,
+    "total_cents": 12343026789,
+    "valid_total_cents": 12323458286
+   },
+   "content": "4591844-42368996269785311970855098",
+   "seconds": 8.0,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2025-06",
+   "file": "yellow_tripdata_2025-06.parquet",
+   "sha256": "1bea7f5b09c744414451fa7fef09fbc5a393ffb1621c859be6ba0df23a14e1b6",
+   "files_kept": 1,
+   "in": 4322960,
+   "kept": 4322960,
+   "set_aside": 0,
+   "reasons": {},
+   "in_cents": 11839387418,
+   "kept_cents": 11839387418,
+   "set_aside_cents": 0,
+   "report": {
+    "rows": 4322960,
+    "valid": 4317515,
+    "total_cents": 11839387418,
+    "valid_total_cents": 11817911028
+   },
+   "content": "4322960-39862236938405690453215605",
+   "seconds": 7.7,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2025-07",
+   "file": "yellow_tripdata_2025-07.parquet",
+   "sha256": "1efa6a0458dc60341f7f81dcbb5015af731f42d1a109f4e0d594dd46970fd4ef",
+   "files_kept": 1,
+   "in": 3898963,
+   "kept": 3898962,
+   "set_aside": 1,
+   "reasons": {
+    "outside the month": 1
+   },
+   "in_cents": 10459919654,
+   "kept_cents": 10459909666,
+   "set_aside_cents": 9988,
+   "report": {
+    "rows": 3898962,
+    "valid": 3893175,
+    "total_cents": 10459909666,
+    "valid_total_cents": 10439233158
+   },
+   "content": "3898962-35941722908954463145633615",
+   "seconds": 7.0,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 1
+  },
+  {
+   "month": "2025-08",
+   "file": "yellow_tripdata_2025-08.parquet",
+   "sha256": "b982ace703e3564d92e94edae5ec93515f4f1fb07a5b95e7404c32464c1a6a89",
+   "files_kept": 1,
+   "in": 3574091,
+   "kept": 3574090,
+   "set_aside": 1,
+   "reasons": {
+    "outside the month": 1
+   },
+   "in_cents": 9431580738,
+   "kept_cents": 9431577960,
+   "set_aside_cents": 2778,
+   "report": {
+    "rows": 3574090,
+    "valid": 3568237,
+    "total_cents": 9431577960,
+    "valid_total_cents": 9410623034
+   },
+   "content": "3574090-32978386729307555531953395",
+   "seconds": 6.2,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2025-09",
+   "file": "yellow_tripdata_2025-09.parquet",
+   "sha256": "cd39b9901f01d1fd752d45cbaec91ee5f68c4dddf9e261e938c1dbab404644c7",
+   "files_kept": 1,
+   "in": 4251015,
+   "kept": 4251015,
+   "set_aside": 0,
+   "reasons": {},
+   "in_cents": 11780954347,
+   "kept_cents": 11780954347,
+   "set_aside_cents": 0,
+   "report": {
+    "rows": 4251015,
+    "valid": 4244325,
+    "total_cents": 11780954347,
+    "valid_total_cents": 11755727795
+   },
+   "content": "4251015-39209777563212105696284703",
+   "seconds": 7.5,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2025-10",
+   "file": "yellow_tripdata_2025-10.parquet",
+   "sha256": "e1f63caf331bc6230d9c6f757cb88e55fdc2bddde185fb414d2c947abdc773c3",
+   "files_kept": 1,
+   "in": 4428699,
+   "kept": 4428699,
+   "set_aside": 0,
+   "reasons": {},
+   "in_cents": 11945784923,
+   "kept_cents": 11945784923,
+   "set_aside_cents": 0,
+   "report": {
+    "rows": 4428699,
+    "valid": 4420585,
+    "total_cents": 11945784923,
+    "valid_total_cents": 11915177472
+   },
+   "content": "4428699-40839639303945861440865848",
+   "seconds": 7.7,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2025-11",
+   "file": "yellow_tripdata_2025-11.parquet",
+   "sha256": "2cf2f3127f96d4d5dea30f8afe05119cf8e4ba57bd9e60b789d3f296fc8459ab",
+   "files_kept": 1,
+   "in": 4181444,
+   "kept": 4181441,
+   "set_aside": 3,
+   "reasons": {
+    "outside the month": 3
+   },
+   "in_cents": 10710749738,
+   "kept_cents": 10710733361,
+   "set_aside_cents": 16377,
+   "report": {
+    "rows": 4181441,
+    "valid": 4173668,
+    "total_cents": 10710733361,
+    "valid_total_cents": 10681762984
+   },
+   "content": "4181441-38590553239001939777787909",
+   "seconds": 7.5,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2025-12",
+   "file": "yellow_tripdata_2025-12.parquet",
+   "sha256": "eaba7ff61ebb6453fc6f673fda43d621380307f869b768b124992e8486c785e1",
+   "files_kept": 1,
+   "in": 4305006,
+   "kept": 4305006,
+   "set_aside": 0,
+   "reasons": {},
+   "in_cents": 13292433521,
+   "kept_cents": 13292433521,
+   "set_aside_cents": 0,
+   "report": {
+    "rows": 4305006,
+    "valid": 4295709,
+    "total_cents": 13292433521,
+    "valid_total_cents": 13258205857
+   },
+   "content": "4305006-39705135329541663096816512",
+   "seconds": 7.8,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2026-01",
+   "file": "yellow_tripdata_2026-01.parquet",
+   "sha256": "8b3933fe6f0d7b6d8826613c0dd724edc680ff7c49e2bd4c7635c05102728637",
+   "files_kept": 1,
+   "in": 3724889,
+   "kept": 3724889,
+   "set_aside": 0,
+   "reasons": {},
+   "in_cents": 10868676873,
+   "kept_cents": 10868676873,
+   "set_aside_cents": 0,
+   "report": {
+    "rows": 3724889,
+    "valid": 3717948,
+    "total_cents": 10868676873,
+    "valid_total_cents": 10843989458
+   },
+   "content": "3724889-34358894125470341655601356",
+   "seconds": 6.6,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2026-02",
+   "file": "yellow_tripdata_2026-02.parquet",
+   "sha256": "5352ca800f29c40a221ed5b0c6392c451fde7fcd236a73651bd5aea74713a26c",
+   "files_kept": 1,
+   "in": 3399866,
+   "kept": 3399866,
+   "set_aside": 0,
+   "reasons": {},
+   "in_cents": 10238102174,
+   "kept_cents": 10238102174,
+   "set_aside_cents": 0,
+   "report": {
+    "rows": 3399866,
+    "valid": 3391603,
+    "total_cents": 10238102174,
+    "valid_total_cents": 10210720446
+   },
+   "content": "3399866-31350380469156487899290005",
+   "seconds": 6.0,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2026-03",
+   "file": "yellow_tripdata_2026-03.parquet",
+   "sha256": "d7af794a7ac06cbbb5afb4d1df9e86d84f2e878584de708ff2ffca4bd7d234d9",
+   "files_kept": 1,
+   "in": 3952451,
+   "kept": 3952449,
+   "set_aside": 2,
+   "reasons": {
+    "outside the month": 2
+   },
+   "in_cents": 11895845718,
+   "kept_cents": 11895832149,
+   "set_aside_cents": 13569,
+   "report": {
+    "rows": 3952449,
+    "valid": 3940852,
+    "total_cents": 11895832149,
+    "valid_total_cents": 11855099033
+   },
+   "content": "3952449-36454517406970517474590088",
+   "seconds": 7.2,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2026-04",
+   "file": "yellow_tripdata_2026-04.parquet",
+   "sha256": "e03b82d5722a6b21d4fbce011afd8837495202c0b5db77ff0d8d15dd80834ba8",
+   "files_kept": 1,
+   "in": 3831240,
+   "kept": 3831236,
+   "set_aside": 4,
+   "reasons": {
+    "outside the month": 4
+   },
+   "in_cents": 11493858708,
+   "kept_cents": 11493846722,
+   "set_aside_cents": 11986,
+   "report": {
+    "rows": 3831236,
+    "valid": 3818602,
+    "total_cents": 11493846722,
+    "valid_total_cents": 11450422364
+   },
+   "content": "3831236-35321366380327528272609653",
+   "seconds": 6.8,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2026-05",
+   "file": "yellow_tripdata_2026-05.parquet",
+   "sha256": "9aa5a1609e2bf07d9051b7d530de05b1019e12a560ecb2c59c137c8b3a8b6750",
+   "files_kept": 1,
+   "in": 4090836,
+   "kept": 4090834,
+   "set_aside": 2,
+   "reasons": {
+    "outside the month": 2
+   },
+   "in_cents": 12470972143,
+   "kept_cents": 12470958352,
+   "set_aside_cents": 13791,
+   "report": {
+    "rows": 4090834,
+    "valid": 4080289,
+    "total_cents": 12470958352,
+    "valid_total_cents": 12433825023
+   },
+   "content": "4090834-37719697367856151312713591",
+   "seconds": 7.4,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2026-06",
+   "file": "yellow_tripdata_2026-06.parquet",
+   "sha256": "f340c62a18885c56176433c9db28e97d0a8a14e6e49869276ad8afb20ebf088b",
+   "files_kept": 1,
+   "in": 3837248,
+   "kept": 3837232,
+   "set_aside": 16,
+   "reasons": {
+    "outside the month": 16
+   },
+   "in_cents": 11709390213,
+   "kept_cents": 11709342866,
+   "set_aside_cents": 47347,
+   "report": {
+    "rows": 3837232,
+    "valid": 3825775,
+    "total_cents": 11709342866,
+    "valid_total_cents": 11668960428
+   },
+   "content": "3837232-35405671465261773037921181",
+   "seconds": 7.0,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2026-07",
+   "file": "yellow_tripdata_2026-07.parquet",
+   "sha256": "3260bb629c2f334055f8a566cbb02c15476b15120c45d7ad0aae46fc4bb06612",
+   "files_kept": 1,
+   "in": 3530109,
+   "kept": 3530078,
+   "set_aside": 31,
+   "reasons": {
+    "outside the month": 31
+   },
+   "in_cents": 10605620955,
+   "kept_cents": 10605524731,
+   "set_aside_cents": 96224,
+   "report": {
+    "rows": 3530078,
+    "valid": 3519794,
+    "total_cents": 10605524731,
+    "valid_total_cents": 10569305294
+   },
+   "content": "3530078-32561841759099705394884321",
+   "seconds": 6.4,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2026-08",
+   "file": "yellow_tripdata_2026-08.parquet",
+   "sha256": "6683a025443afcbb28ac4f238fcbb6334767dc69fab4a16b1eb16a78dcd013cd",
+   "files_kept": 1,
+   "in": 3336716,
+   "kept": 3336715,
+   "set_aside": 1,
+   "reasons": {
+    "outside the month": 1
+   },
+   "in_cents": 10034647746,
+   "kept_cents": 10034644380,
+   "set_aside_cents": 3366,
+   "report": {
+    "rows": 3336715,
+    "valid": 3328076,
+    "total_cents": 10034644380,
+    "valid_total_cents": 10004606218
+   },
+   "content": "3336715-30788126221241564415208665",
+   "seconds": 5.8,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 7
+  },
+  {
+   "month": "2026-09",
+   "file": "yellow_tripdata_2026-09.parquet",
+   "sha256": "32d8d883e3fb9c0d681f4d47b205afe0fcb2a4830739673b4dd3bafbac9b0086",
+   "files_kept": 1,
+   "in": 3876044,
+   "kept": 3876029,
+   "set_aside": 15,
+   "reasons": {
+    "outside the month": 15
+   },
+   "in_cents": 12455684078,
+   "kept_cents": 12455642642,
+   "set_aside_cents": 41436,
+   "report": {
+    "rows": 3876029,
+    "valid": 3867920,
+    "total_cents": 12455642642,
+    "valid_total_cents": 12426256880
+   },
+   "content": "3876029-35760953641689709375120654",
+   "seconds": 7.3,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  },
+  {
+   "month": "2026-10",
+   "file": "yellow_tripdata_2026-10.parquet",
+   "sha256": "c6f2b92a084aaea876f54fe191c0b0059fac657ffa9fc7435289ae96e1318368",
+   "files_kept": 1,
+   "in": 4366094,
+   "kept": 4366079,
+   "set_aside": 15,
+   "reasons": {
+    "outside the month": 15
+   },
+   "in_cents": 13952593407,
+   "kept_cents": 13952548499,
+   "set_aside_cents": 44908,
+   "report": {
+    "rows": 4366079,
+    "valid": 4357929,
+    "total_cents": 13952548499,
+    "valid_total_cents": 13921907712
+   },
+   "content": "4366079-40284723250415834640245119",
+   "seconds": 22.2,
+   "notes": [
+    "VendorID arrives as INTEGER, read as bigint",
+    "PULocationID arrives as INTEGER, read as bigint",
+    "DOLocationID arrives as INTEGER, read as bigint"
+   ],
+   "look_the_same": 0
+  }
+ ],
+ "set_aside_in_newest": [
+  {
+   "row": 900506,
+   "when": "2026-11-02 13:35:22",
+   "total": 60.78,
+   "reasons": [
+    "outside the month"
+   ]
+  },
+  {
+   "row": 904099,
+   "when": "2026-11-03 21:55:06",
+   "total": 15.75,
+   "reasons": [
+    "outside the month"
+   ]
+  },
+  {
+   "row": 907842,
+   "when": "2026-11-06 13:19:41",
+   "total": 22.26,
+   "reasons": [
+    "outside the month"
+   ]
+  },
+  {
+   "row": 1092993,
+   "when": "2026-11-02 03:05:27",
+   "total": 21.42,
+   "reasons": [
+    "outside the month"
+   ]
+  },
+  {
+   "row": 1189049,
+   "when": "2026-11-05 14:19:39",
+   "total": 23.1,
+   "reasons": [
+    "outside the month"
+   ]
+  },
+  {
+   "row": 1193496,
+   "when": "2026-11-06 22:34:43",
+   "total": 37.38,
+   "reasons": [
+    "outside the month"
+   ]
+  },
+  {
+   "row": 1275591,
+   "when": "2026-11-02 14:27:39",
+   "total": 24.9,
+   "reasons": [
+    "outside the month"
+   ]
+  },
+  {
+   "row": 1275592,
+   "when": "2026-11-02 14:49:10",
+   "total": 30.78,
+   "reasons": [
+    "outside the month"
+   ]
+  },
+  {
+   "row": 1385297,
+   "when": "2026-11-02 08:04:00",
+   "total": 25.94,
+   "reasons": [
+    "outside the month"
+   ]
+  },
+  {
+   "row": 1392014,
+   "when": "2026-11-03 15:38:17",
+   "total": 26.15,
+   "reasons": [
+    "outside the month"
+   ]
+  },
+  {
+   "row": 1398470,
+   "when": "2026-11-04 23:15:17",
+   "total": 13.86,
+   "reasons": [
+    "outside the month"
+   ]
+  },
+  {
+   "row": 1484523,
+   "when": "2026-11-03 06:23:04",
+   "total": 25.26,
+   "reasons": [
+    "outside the month"
+   ]
+  },
+  {
+   "row": 1490868,
+   "when": "2026-11-05 22:04:30",
+   "total": 31.14,
+   "reasons": [
+    "outside the month"
+   ]
+  },
+  {
+   "row": 1502879,
+   "when": "2026-11-02 02:56:26",
+   "total": 27.05,
+   "reasons": [
+    "outside the month"
+   ]
+  },
+  {
+   "row": 2551464,
+   "when": "2009-01-01 14:42:52",
+   "total": 63.31,
+   "reasons": [
+    "outside the month"
+   ]
+  }
+ ]
+}

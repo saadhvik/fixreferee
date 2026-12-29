@@ -1,0 +1,32 @@
+models:
+  - name: staged
+    description: The published file with our column names and types. Nothing is removed. `reasons` says why a row can't be used.
+  - name: clean
+    description: One row for each usable row in the published file. Rows that fail a check stay here, marked invalid.
+    columns:
+      - name: source_row
+        description: The row's place in the published file, counting from 0. With `month` it is the row key.
+        data_tests: [unique, not_null]
+      - name: charges_added
+        description: The charges added up, using the settings file. Empty when they can't be checked.
+      - name: failed_checks
+        description: The names of the checks this row failed.
+      - name: is_valid
+        description: True when the row failed no check.
+        data_tests: [not_null]
+  - name: quarantined
+    description: Rows that can't be used, with every reason. Nothing is deleted.
+    columns:
+      - name: source_row
+        description: The row's place in the published file, counting from 0.
+        data_tests: [not_null]
+  - name: month_report
+    description: Trips, valid trips and every charge in cents, for one month and each group in the settings file.
+    columns:
+      - name: trips
+        description: Rows in the clean table.
+        data_tests: [not_null]
+      - name: total_cents
+        description: What riders were charged, valid or not, with refunds taken off. Not a company's revenue.
+      - name: valid_total_cents
+        description: The same, for valid trips only.

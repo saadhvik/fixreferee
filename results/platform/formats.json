@@ -1,0 +1,55 @@
+{
+ "months": [
+  "2026-08",
+  "2026-09",
+  "2026-10"
+ ],
+ "layouts": {
+  "one file a month": {
+   "files": 3,
+   "mb": 212.1,
+   "write_seconds": 12.4,
+   "milliseconds": {
+    "one month by vendor": 29,
+    "one fee across months": 22,
+    "one day's invalid trips": 43
+   }
+  },
+  "one file a day": {
+   "files": 93,
+   "mb": 216.9,
+   "write_seconds": 19.4,
+   "milliseconds": {
+    "one month by vendor": 49,
+    "one fee across months": 47,
+    "one day's invalid trips": 35
+   }
+  },
+  "one file for everything": {
+   "files": 1,
+   "mb": 212.0,
+   "write_seconds": 9.4,
+   "milliseconds": {
+    "one month by vendor": 41,
+    "one fee across months": 50,
+    "one day's invalid trips": 50
+   }
+  }
+ },
+ "iceberg": {
+  "files": 6,
+  "mb": 240.6,
+  "write_seconds": 10.8,
+  "milliseconds": {
+   "one month by vendor": 43,
+   "one fee across months": 60,
+   "one day's invalid trips": 104
+  },
+  "replace_a_month_seconds": 3.0,
+  "after_replacing": {
+   "files": 8,
+   "mb": 311.5
+  },
+  "bookkeeping_files": 17
+ }
+}
