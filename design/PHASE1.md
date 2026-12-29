@@ -119,7 +119,7 @@ browser → CloudFront → HTTP API → gate → runner
 | Text in errors runs as code | Plain text only, paths removed, strict content policy | Phases 2 and 4 |
 | Someone skips CloudFront | The gate wants a header that only CloudFront adds. The call limit applies either way | Phase 5 |
 
-**What remains.** Both processes run as the same user on one machine. A flaw inside DuckDB itself could let a query tamper with a later visitor's result on that machine. It would find only public data and couldn't reach the real records. Two separate functions would close this, for more moving parts. DuckDB also fixed a path flaw in November 2026, and I haven't confirmed that 2.0.1 has the fix. Phase 4 tests it.
+**What remains.** Both processes run as the same user on one machine. A flaw inside DuckDB itself could let a query tamper with a later visitor's result on that machine. It would find only public data and couldn't reach the real records. Two separate functions would close this, for more moving parts. DuckDB also fixed a path flaw in November 2026. Version 2.0.1, which this project uses, [has the fix](https://github.com/duckdb/duckdb/pull/28746). Phase 4 still tests it.
 
 **We record** the time, verdict and duration. Never SQL or IP addresses.
 

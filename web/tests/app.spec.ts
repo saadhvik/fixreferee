@@ -1,0 +1,237 @@
+import { readFileSync } from "node:fs";
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test as base, type Page } from "@playwright/test";
+
+const results = (name: string) => JSON.parse(readFileSync(`../results/web/${name}`, "utf8"));
+const rounds = results("rounds.json");
+const answers = results("answers.json");
+const explore = results("explore.json");
+const home = results("home.json");
+
+// Any script error or blocked asset fails the test, unless a test expects it.
+const test = base.extend<{ problems: string[] }>({
+  problems: [
+    async ({ page }, use) => {
+      const problems: string[] = [];
+      page.on("console", (m) => m.type() === "error" && problems.push(m.text()));
+      page.on("pageerror", (e) => problems.push(e.message));
+      await use(problems);
+      expect(problems).toEqual([]);
+    },
+    { auto: true },
+  ],
+});
+
+const address = (id: number) => (id === 1 ? "/play/" : `/play/${id}/`);
+const noSideways = (page: Page) =>
+  page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+
+test("a visitor can play a round from the home page without scrolling", async ({ page, isMobile }) => {
+  await page.goto("/");
+  await expect(page.getByText(home.score.text)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Saadhvik Muddana" })).toHaveAttribute(
+    "href",
+    "https://github.com/saadhvik",
+  );
+  if (!isMobile) await expect(page.getByRole("button", { name: "Reject" })).toBeInViewport({ ratio: 1 });
+  await page.getByRole("button", { name: "Reject" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(answers[0].headline.text);
+  await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
+  // Focus lands on the headline, so a screen reader must hear the outcome there too.
+  await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleDescription(/You were right\. BAD FIX/);
+  await expect(page.getByText("You were right.")).toBeVisible();
+  await expect(page.getByText("Show the answer without playing")).toHaveCount(0);
+  await expect(
+    page.getByText(`Row ${rounds[0].trip.row.toLocaleString("en-US")} of ${rounds[0].trip.file}`),
+  ).toBeVisible();
+});
+
+test("all five rounds show what the results say, and add up to a score", async ({ page }) => {
+  for (const [i, round] of rounds.entries()) {
+    const answer = answers[i];
+    await page.goto(address(round.id));
+    await expect(page.getByText(round.changed.text)).toBeVisible();
+    await expect(page.getByText(round.says.text)).toBeVisible();
+    // The page itself must not hold the answer.
+    const source = await (await page.request.get(address(round.id))).text();
+    expect(source).not.toContain(answer.model);
+    expect(source).not.toContain(answer.headline.text);
+    await page.getByRole("button", { name: "Approve" }).click();
+    for (const p of answer.proof) await expect(page.getByText(p.text)).toBeVisible();
+    await expect(page.getByText(`Written by ${answer.model}.`)).toBeVisible();
+    for (const r of answer.reasons) {
+      const line = page.getByRole("listitem").filter({ hasText: r.why });
+      await expect(line).toContainText(r.trips.toLocaleString("en-US"));
+    }
+  }
+  await page.getByRole("link", { name: "See your score" }).click();
+  const good = answers.filter((a: { label: string }) => a.label === "good").length;
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(`You got ${good} of ${answers.length}`);
+  await page.getByRole("link", { name: "Play again" }).click();
+  await page.goto("/play/score/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("0 of 5 rounds played");
+});
+
+test("a round works with the keyboard alone", async ({ page, isMobile }) => {
+  test.skip(isMobile);
+  await page.goto("/play/2/");
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Skip to the page" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Full reply" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "Approve" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Round 3" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/play\/3\/$/);
+});
+
+test("a slow or failed answer says so and can be tried again", async ({ page, problems }) => {
+  let broken = true;
+  await page.route("**/answers/1.json", async (route) => {
+    if (!broken) return route.continue();
+    await new Promise((r) => setTimeout(r, 1500));
+    await route.fulfill({ status: 500, body: "" });
+  });
+  await page.goto("/play/");
+  await page.getByRole("button", { name: "Approve" }).click();
+  await expect(page.getByText("Loading the answer…")).toBeVisible();
+  await expect(page.getByText("The answer didn’t load.")).toBeVisible();
+  broken = false;
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect(page.getByText("That’s not right.")).toBeVisible();
+  expect(problems.splice(0).every((p) => p.includes("500"))).toBe(true);
+});
+
+test("offline is named, and an opened round still works", async ({ page, context, problems }) => {
+  await page.goto("/play/", { waitUntil: "networkidle" });
+  await context.setOffline(true);
+  await page.getByRole("button", { name: "Reject" }).click();
+  await expect(page.getByText("You were right.")).toBeVisible();
+  await context.setOffline(false);
+  await page.route("**/answers/2.json", (route) => route.abort());
+  await page.goto("/play/2/", { waitUntil: "networkidle" });
+  await context.setOffline(true);
+  await page.getByRole("button", { name: "Reject" }).click();
+  await expect(page.getByText("You’re offline.")).toBeVisible();
+  problems.length = 0;
+});
+
+test("the game still works when the browser blocks storage", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "sessionStorage", {
+      get: () => {
+        throw new Error("blocked");
+      },
+    });
+  });
+  await page.goto("/play/");
+  await page.getByRole("button", { name: "Reject" }).click();
+  await expect(page.getByText("You were right.")).toBeVisible();
+});
+
+test("explore filters, keeps them in the address, and can be cleared", async ({ page }) => {
+  await page.goto("/explore/");
+  const all = explore.fixes.length;
+  await expect(page.getByText(`Showing ${all} of ${all}`)).toBeVisible();
+  await page.getByLabel("The fix is").selectOption("bad");
+  await page.getByLabel("FixReferee said").selectOption("REJECT");
+  const some = explore.fixes.filter(
+    (f: { label: string; verdict: string }) => f.label === "bad" && f.verdict === "REJECT",
+  ).length;
+  await expect(page.getByText(`Showing ${some} of ${all}`)).toBeVisible();
+  await page.reload();
+  await expect(page.getByText(`Showing ${some} of ${all}`)).toBeVisible();
+  await page.goto("/explore/?label=unknown&verdict=REJECT");
+  await expect(page.getByText("No fix matches these filters.")).toBeVisible();
+  await page.getByRole("button", { name: "Clear filters" }).click();
+  await expect(page.getByText(`Showing ${all} of ${all}`)).toBeVisible();
+});
+
+test("every fix has its own page, without any script", async ({ page, isMobile }) => {
+  test.skip(isMobile);
+  for (const f of explore.fixes) {
+    const page_ = await page.request.get(`/explore/${f.slug}/`);
+    expect(page_.status(), f.slug).toBe(200);
+    expect(await page_.text()).not.toContain("<script");
+  }
+  expect((await page.request.get("/explore/nothing/")).status()).toBe(404);
+});
+
+test("every link on the site leads somewhere", async ({ page, isMobile }) => {
+  test.skip(isMobile);
+  const seen = new Set<string>();
+  const waiting = ["/", "/play/score/"];
+  while (waiting.length) {
+    const path = waiting.pop()!;
+    if (seen.has(path)) continue;
+    seen.add(path);
+    const response = await page.request.get(path);
+    expect(response.status(), path).toBe(200);
+    for (const [, to] of (await response.text()).matchAll(/href="(\/[^"#?]*)"/g))
+      if (to && !to.includes(".")) waiting.push(to);
+  }
+  expect(seen.size).toBeGreaterThan(60);
+});
+
+const PAGES = [
+  "/",
+  "/play/3/",
+  "/play/reply-5/",
+  "/play/score/",
+  "/explore/",
+  "/explore/c01-gpt-6-2-sol/",
+  "/explore/c12-claude-opus-5-6/",
+  "/nothing",
+];
+for (const scheme of ["light", "dark"] as const) {
+  test(`no accessibility errors in ${scheme}, and nothing runs off the side`, async ({ page, problems }) => {
+    test.setTimeout(60_000);
+    await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
+    const check = async (name: string) => {
+      const found = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
+        .analyze();
+      expect(found.violations.map((v) => `${name}: ${v.id} ${v.nodes[0]?.html}`)).toEqual([]);
+      expect(await noSideways(page), name).toBeLessThanOrEqual(0);
+    };
+    for (const path of PAGES) {
+      await page.goto(path);
+      await check(path);
+    }
+    for (const id of [1, 5]) {
+      await page.goto(address(id));
+      await page.getByRole("button", { name: "Approve" }).click();
+      await page.getByText("Written by").waitFor();
+      await check(`answer ${id}`);
+    }
+    problems.splice(0, problems.length, ...problems.filter((p) => !p.includes("404")));
+  });
+}
+
+test("the page fits at 200% zoom, and with larger text", async ({ page, isMobile }) => {
+  test.skip(isMobile);
+  await page.setViewportSize({ width: 683, height: 384 });
+  for (const path of PAGES.slice(0, 6)) {
+    await page.goto(path);
+    expect(await noSideways(page), path).toBeLessThanOrEqual(0);
+    await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));
+    expect(await noSideways(page), `${path} with large text`).toBeLessThanOrEqual(0);
+  }
+});
+
+test("the receipt prints its last line only when motion is welcome", async ({ page }) => {
+  for (const [motion, name] of [
+    ["no-preference", "print"],
+    ["reduce", "none"],
+  ] as const) {
+    await page.emulateMedia({ reducedMotion: motion });
+    await page.goto("/play/");
+    await page.getByRole("button", { name: "Approve" }).click();
+    await expect(page.locator(".print")).toHaveCSS("animation-name", name);
+  }
+});

@@ -1,0 +1,108 @@
+import { list, number, object, oneOf, orNull, text, whole, yesNo, type Of, type Shape } from "./shape";
+
+const verdict = oneOf("APPROVE", "REJECT", "NEEDS_HUMAN");
+const label = oneOf("good", "bad", "unknown");
+// A sentence from results/web/, which also lists its source files. Those stay in the results, so by the
+// time a sentence reaches the browser it is plain text.
+const fact: Shape<string> = (x, at) => (typeof x === "string" ? x : object({ text })(x, at).text);
+const reason = object({ check: text, why: text, trips: whole });
+const charge = object({ name: text, cents: whole });
+const tripFields = {
+  taxi: text,
+  file: text,
+  row: whole,
+  when: text,
+  miles: number,
+  charges: list(charge),
+  totalCents: whole,
+  validToday: yesNo,
+};
+const counts = object({ good: whole, bad: whole, unknown: whole });
+
+export const common = object({ ordinaryTests: whole, site: text, labels: fact, picked: fact });
+export const round = object({
+  id: whole,
+  changed: fact,
+  says: fact,
+  sql: list(object({ before: orNull(text), after: orNull(text) })),
+  trip: object(tripFields),
+});
+export const answer = object({
+  id: whole,
+  slug: text,
+  title: text,
+  model: text,
+  label: oneOf("good", "bad"),
+  headline: fact,
+  proof: list(fact),
+  dbt: verdict,
+  dbtNote: fact,
+  referee: verdict,
+  reasons: list(reason),
+  validAfter: yesNo,
+  taxAfterCents: orNull(whole),
+});
+export const home = object({
+  score: fact,
+  story: object({ title: fact, body: fact, link: text }),
+  chart: object({
+    title: fact,
+    caveat: fact,
+    rows: list(object({ name: text, counts: object({ APPROVE: counts, REJECT: counts, NEEDS_HUMAN: counts }) })),
+    later: fact,
+    laterLink: text,
+  }),
+  loses: list(object({ figure: text, words: fact })),
+  limitsLink: text,
+});
+const row = {
+  slug: text,
+  change: text,
+  title: text,
+  model: text,
+  verdict,
+  label,
+  heldOut: yesNo,
+};
+export const explore = object({ intro: fact, fixes: list(object({ ...row, challenged: yesNo })) });
+export const fix = object({
+  ...row,
+  date: text,
+  claim: object({ changed: text, why: text }),
+  sql: list(
+    object({
+      kind: oneOf("same", "changed", "skipped"),
+      before: optional(text),
+      after: optional(text),
+      lines: optional(whole),
+    }),
+  ),
+  reasons: list(reason),
+  checked: fact,
+  later: orNull(object({ verdict, note: fact, reasons: list(reason) })),
+  dbt: verdict,
+  dbtNote: fact,
+  labelNote: fact,
+  firstLabel: oneOf("good", "bad", "could not run"),
+  firstLabelNote: fact,
+  challenge: orNull(fact),
+  trip: orNull(object({ ...tripFields, validAfter: yesNo, taxAfterCents: orNull(whole) })),
+  link: text,
+});
+export const reply = object({ id: whole, text });
+
+function optional<T>(shape: Shape<T>): Shape<T | null> {
+  return (x, at) => (x === undefined || x === null ? null : shape(x, at));
+}
+
+export type Verdict = Of<typeof verdict>;
+export type Label = Of<typeof label>;
+export type Common = Of<typeof common>;
+export type Round = Of<typeof round>;
+export type Answer = Of<typeof answer>;
+export type Home = Of<typeof home>;
+export type Explore = Of<typeof explore>;
+export type Fix = Of<typeof fix>;
+export type Reason = Of<typeof reason>;
+export type Reply = Of<typeof reply>;
+export type Trip = Round["trip"];

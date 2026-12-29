@@ -1,0 +1,24 @@
+{
+  "name": "fixreferee-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc && vite build && vite build --ssr src/pages.tsx --outDir .ssr && node prerender.mjs",
+    "serve": "node serve.mjs",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
