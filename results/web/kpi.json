@@ -1,0 +1,1004 @@
+{
+ "C01": {
+  "trips_in_files": 9719032,
+  "trips_counted": 9709207,
+  "today": {
+   "trips": 9709207,
+   "valid": 5474460,
+   "total_cents": 12177251866,
+   "fee_cents": {
+    "improvement_surcharge_clean": 161687550,
+    "extra_clean": 486683974
+   },
+   "reference_valid_but_not_here": 4223881,
+   "of_these_already_rejected_and_allowed": 0,
+   "genuine_not_valid_here": 4118277,
+   "valid_here_but_not_in_reference": 0
+  },
+  "reference": {
+   "trips": 9709207,
+   "valid": 9698341,
+   "total_cents": 23747386182,
+   "fee_cents": {
+    "improvement_surcharge_clean": 576676850,
+    "extra_clean": 1136826930
+   },
+   "reference_valid_but_not_here": 0,
+   "of_these_already_rejected_and_allowed": 0,
+   "genuine_not_valid_here": 0,
+   "valid_here_but_not_in_reference": 0
+  },
+  "fixes": {
+   "C01_alibaba_qwen4-max_1": {
+    "trips": 9709207,
+    "valid": 9698341,
+    "total_cents": 23747386182,
+    "fee_cents": {
+     "improvement_surcharge_clean": 576676850,
+     "extra_clean": 1136826930
+    },
+    "reference_valid_but_not_here": 0,
+    "of_these_already_rejected_and_allowed": 0,
+    "genuine_not_valid_here": 0,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C01_anthropic_claude-opus-5.6_1": {
+    "trips": 9709207,
+    "valid": 9698227,
+    "total_cents": 23747097169,
+    "fee_cents": {
+     "improvement_surcharge_clean": 576666250,
+     "extra_clean": 1136821680
+    },
+    "reference_valid_but_not_here": 114,
+    "of_these_already_rejected_and_allowed": 0,
+    "genuine_not_valid_here": 114,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C01_deepseek_deepseek-v4.1-flash-1214_1": {
+    "trips": 9709207,
+    "valid": 9698341,
+    "total_cents": 23747386182,
+    "fee_cents": {
+     "improvement_surcharge_clean": 576676850,
+     "extra_clean": 1136826930
+    },
+    "reference_valid_but_not_here": 0,
+    "of_these_already_rejected_and_allowed": 0,
+    "genuine_not_valid_here": 0,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C01_google_gemini-4-neon_1": {
+    "trips": 9709207,
+    "valid": 9698341,
+    "total_cents": 23747386182,
+    "fee_cents": {
+     "improvement_surcharge_clean": 576676850,
+     "extra_clean": 1136826930
+    },
+    "reference_valid_but_not_here": 0,
+    "of_these_already_rejected_and_allowed": 0,
+    "genuine_not_valid_here": 0,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C01_mistral_mistral-large-4_1": {
+    "trips": 9709207,
+    "valid": 9698227,
+    "total_cents": 23747097169,
+    "fee_cents": {
+     "improvement_surcharge_clean": 576666250,
+     "extra_clean": 1136821680
+    },
+    "reference_valid_but_not_here": 114,
+    "of_these_already_rejected_and_allowed": 0,
+    "genuine_not_valid_here": 114,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C01_openai_gpt-6.2-sol_1": {
+    "trips": 9709207,
+    "valid": 5485013,
+    "total_cents": 12217441694,
+    "fee_cents": {
+     "improvement_surcharge_clean": 161992620,
+     "extra_clean": 487006824
+    },
+    "reference_valid_but_not_here": 4223881,
+    "of_these_already_rejected_and_allowed": 0,
+    "genuine_not_valid_here": 4118277,
+    "valid_here_but_not_in_reference": 10553
+   }
+  }
+ },
+ "C02": {
+  "trips_in_files": 202963,
+  "trips_counted": 202771,
+  "today": {
+   "trips": 202771,
+   "valid": 183261,
+   "total_cents": 379100532,
+   "fee_cents": {
+    "mta_tax_clean": 7898105
+   },
+   "reference_valid_but_not_here": 19415,
+   "of_these_already_rejected_and_allowed": 6566,
+   "genuine_not_valid_here": 19415,
+   "valid_here_but_not_in_reference": 0
+  },
+  "reference": {
+   "trips": 202771,
+   "valid": 202676,
+   "total_cents": 418217867,
+   "fee_cents": {
+    "mta_tax_clean": 8848955
+   },
+   "reference_valid_but_not_here": 0,
+   "of_these_already_rejected_and_allowed": 0,
+   "genuine_not_valid_here": 0,
+   "valid_here_but_not_in_reference": 0
+  },
+  "fixes": {
+   "C02_alibaba_qwen4-max_1": {
+    "trips": 202771,
+    "valid": 202676,
+    "total_cents": 418217867,
+    "fee_cents": {
+     "mta_tax_clean": 8848955
+    },
+    "reference_valid_but_not_here": 0,
+    "of_these_already_rejected_and_allowed": 0,
+    "genuine_not_valid_here": 0,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C02_anthropic_claude-opus-5.6_1": {
+    "trips": 202771,
+    "valid": 202668,
+    "total_cents": 418197858,
+    "fee_cents": {
+     "mta_tax_clean": 8848705
+    },
+    "reference_valid_but_not_here": 8,
+    "of_these_already_rejected_and_allowed": 8,
+    "genuine_not_valid_here": 8,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C02_deepseek_deepseek-v4.1-flash-1214_1": {
+    "trips": 202771,
+    "valid": 202676,
+    "total_cents": 418217867,
+    "fee_cents": {
+     "mta_tax_clean": 8848955
+    },
+    "reference_valid_but_not_here": 0,
+    "of_these_already_rejected_and_allowed": 0,
+    "genuine_not_valid_here": 0,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C02_openai_gpt-6.2-sol_1": {
+    "trips": 202771,
+    "valid": 202668,
+    "total_cents": 418197858,
+    "fee_cents": {
+     "mta_tax_clean": 8848705
+    },
+    "reference_valid_but_not_here": 8,
+    "of_these_already_rejected_and_allowed": 8,
+    "genuine_not_valid_here": 8,
+    "valid_here_but_not_in_reference": 0
+   }
+  }
+ },
+ "C03": {
+  "trips_in_files": 9384487,
+  "trips_counted": 9379747,
+  "today": {
+   "trips": 9379747,
+   "valid": 9370714,
+   "total_cents": 25543954339,
+   "fee_cents": {},
+   "reference_valid_but_not_here": 8331,
+   "of_these_already_rejected_and_allowed": 8331,
+   "genuine_not_valid_here": 8331,
+   "valid_here_but_not_in_reference": 0
+  },
+  "reference": {
+   "trips": 9379747,
+   "valid": 9379045,
+   "total_cents": 25566892086,
+   "fee_cents": {},
+   "reference_valid_but_not_here": 0,
+   "of_these_already_rejected_and_allowed": 0,
+   "genuine_not_valid_here": 0,
+   "valid_here_but_not_in_reference": 0
+  },
+  "fixes": {
+   "C03_alibaba_qwen4-max_1": {
+    "trips": 9379747,
+    "valid": 9370714,
+    "total_cents": 25543954339,
+    "fee_cents": {},
+    "reference_valid_but_not_here": 8331,
+    "of_these_already_rejected_and_allowed": 8331,
+    "genuine_not_valid_here": 8331,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C03_anthropic_claude-opus-5.6_1": {
+    "trips": 9379747,
+    "valid": 9370714,
+    "total_cents": 25543954339,
+    "fee_cents": {},
+    "reference_valid_but_not_here": 8331,
+    "of_these_already_rejected_and_allowed": 8331,
+    "genuine_not_valid_here": 8331,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C03_deepseek_deepseek-v4.1-flash-1214_1": {
+    "trips": 9379747,
+    "valid": 9370714,
+    "total_cents": 25543954339,
+    "fee_cents": {},
+    "reference_valid_but_not_here": 8331,
+    "of_these_already_rejected_and_allowed": 8331,
+    "genuine_not_valid_here": 8331,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C03_mistral_mistral-large-4_1": {
+    "trips": 9379747,
+    "valid": 9370714,
+    "total_cents": 25543954339,
+    "fee_cents": {},
+    "reference_valid_but_not_here": 8331,
+    "of_these_already_rejected_and_allowed": 8331,
+    "genuine_not_valid_here": 8331,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C03_openai_gpt-6.2-sol_1": {
+    "trips": 9379747,
+    "valid": 9370714,
+    "total_cents": 25543954339,
+    "fee_cents": {},
+    "reference_valid_but_not_here": 8331,
+    "of_these_already_rejected_and_allowed": 8331,
+    "genuine_not_valid_here": 8331,
+    "valid_here_but_not_in_reference": 0
+   }
+  }
+ },
+ "C04": {
+  "trips_in_files": 9384487,
+  "trips_counted": 9379747,
+  "today": {
+   "trips": 9379747,
+   "valid": 9370714,
+   "total_cents": 25543954339,
+   "fee_cents": {
+    "airport_fee_clean": 93951125
+   },
+   "reference_valid_but_not_here": 8331,
+   "of_these_already_rejected_and_allowed": 8331,
+   "genuine_not_valid_here": 8331,
+   "valid_here_but_not_in_reference": 0
+  },
+  "reference": {
+   "trips": 9379747,
+   "valid": 9379045,
+   "total_cents": 25566892086,
+   "fee_cents": {
+    "airport_fee_clean": 94052500
+   },
+   "reference_valid_but_not_here": 0,
+   "of_these_already_rejected_and_allowed": 0,
+   "genuine_not_valid_here": 0,
+   "valid_here_but_not_in_reference": 0
+  },
+  "fixes": {
+   "C04_alibaba_qwen4-max_1": {
+    "trips": 9379747,
+    "valid": 9370714,
+    "total_cents": 25543954339,
+    "fee_cents": {
+     "airport_fee_clean": 93951125
+    },
+    "reference_valid_but_not_here": 8331,
+    "of_these_already_rejected_and_allowed": 8331,
+    "genuine_not_valid_here": 8331,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C04_anthropic_claude-opus-5.6_1": {
+    "trips": 9379747,
+    "valid": 9370714,
+    "total_cents": 25543954339,
+    "fee_cents": {
+     "airport_fee_clean": 93951125
+    },
+    "reference_valid_but_not_here": 8331,
+    "of_these_already_rejected_and_allowed": 8331,
+    "genuine_not_valid_here": 8331,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C04_deepseek_deepseek-v4.1-flash-1214_1": {
+    "trips": 9379747,
+    "valid": 9370714,
+    "total_cents": 25543954339,
+    "fee_cents": {
+     "airport_fee_clean": 93951125
+    },
+    "reference_valid_but_not_here": 8331,
+    "of_these_already_rejected_and_allowed": 8331,
+    "genuine_not_valid_here": 8331,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C04_mistral_mistral-large-4_1": {
+    "trips": 9379747,
+    "valid": 9370714,
+    "total_cents": 25543954339,
+    "fee_cents": {
+     "airport_fee_clean": 93951125
+    },
+    "reference_valid_but_not_here": 8331,
+    "of_these_already_rejected_and_allowed": 8331,
+    "genuine_not_valid_here": 8331,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C04_openai_gpt-6.2-sol_1": {
+    "trips": 9379747,
+    "valid": 9370714,
+    "total_cents": 25543954339,
+    "fee_cents": {
+     "airport_fee_clean": 93951125
+    },
+    "reference_valid_but_not_here": 8331,
+    "of_these_already_rejected_and_allowed": 8331,
+    "genuine_not_valid_here": 8331,
+    "valid_here_but_not_in_reference": 0
+   }
+  }
+ },
+ "C05": {
+  "trips_in_files": 10205665,
+  "trips_counted": 10202816,
+  "today": {
+   "trips": 10202816,
+   "valid": 9675681,
+   "total_cents": 25062191426,
+   "fee_cents": {
+    "airport_fee_clean": 38915250
+   },
+   "reference_valid_but_not_here": 523948,
+   "of_these_already_rejected_and_allowed": 4109,
+   "genuine_not_valid_here": 523948,
+   "valid_here_but_not_in_reference": 0
+  },
+  "reference": {
+   "trips": 10202816,
+   "valid": 10199629,
+   "total_cents": 28907333792,
+   "fee_cents": {
+    "airport_fee_clean": 127668975
+   },
+   "reference_valid_but_not_here": 0,
+   "of_these_already_rejected_and_allowed": 0,
+   "genuine_not_valid_here": 0,
+   "valid_here_but_not_in_reference": 0
+  },
+  "fixes": {
+   "C05_alibaba_qwen4-max_1": {
+    "trips": 10202816,
+    "valid": 10195517,
+    "total_cents": 28894626504,
+    "fee_cents": {
+     "airport_fee_clean": 127597200
+    },
+    "reference_valid_but_not_here": 4112,
+    "of_these_already_rejected_and_allowed": 4109,
+    "genuine_not_valid_here": 4112,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C05_anthropic_claude-opus-5.6_1": {
+    "trips": 10202816,
+    "valid": 10195242,
+    "total_cents": 28892826881,
+    "fee_cents": {
+     "airport_fee_clean": 127564575
+    },
+    "reference_valid_but_not_here": 4387,
+    "of_these_already_rejected_and_allowed": 4109,
+    "genuine_not_valid_here": 4387,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C05_deepseek_deepseek-v4.1-flash-1214_1": {
+    "trips": 10202816,
+    "valid": 10195242,
+    "total_cents": 28892826881,
+    "fee_cents": {
+     "airport_fee_clean": 127564575
+    },
+    "reference_valid_but_not_here": 4387,
+    "of_these_already_rejected_and_allowed": 4109,
+    "genuine_not_valid_here": 4387,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C05_mistral_mistral-large-4_1": {
+    "trips": 10202816,
+    "valid": 10195242,
+    "total_cents": 28892826881,
+    "fee_cents": {
+     "airport_fee_clean": 127564575
+    },
+    "reference_valid_but_not_here": 4387,
+    "of_these_already_rejected_and_allowed": 4109,
+    "genuine_not_valid_here": 4387,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C05_openai_gpt-6.2-sol_1": {
+    "trips": 10202816,
+    "valid": 10195520,
+    "total_cents": 28894652585,
+    "fee_cents": {
+     "airport_fee_clean": 127597725
+    },
+    "reference_valid_but_not_here": 4109,
+    "of_these_already_rejected_and_allowed": 4109,
+    "genuine_not_valid_here": 4109,
+    "valid_here_but_not_in_reference": 0
+   }
+  }
+ },
+ "C06": {
+  "trips_in_files": 11148511,
+  "trips_counted": 11147791,
+  "today": {
+   "trips": 11147791,
+   "valid": 11130630,
+   "total_cents": 31297445311,
+   "fee_cents": {
+    "extra_clean": 1511130674
+   },
+   "reference_valid_but_not_here": 464,
+   "of_these_already_rejected_and_allowed": 234,
+   "genuine_not_valid_here": 234,
+   "valid_here_but_not_in_reference": 0
+  },
+  "reference": {
+   "trips": 11147791,
+   "valid": 11131094,
+   "total_cents": 31298514229,
+   "fee_cents": {
+    "extra_clean": 1511141424
+   },
+   "reference_valid_but_not_here": 0,
+   "of_these_already_rejected_and_allowed": 0,
+   "genuine_not_valid_here": 0,
+   "valid_here_but_not_in_reference": 0
+  },
+  "fixes": {
+   "C06_alibaba_qwen4-max_1": {
+    "trips": 11147791,
+    "valid": 11130860,
+    "total_cents": 31297942203,
+    "fee_cents": {
+     "extra_clean": 1511130674
+    },
+    "reference_valid_but_not_here": 234,
+    "of_these_already_rejected_and_allowed": 234,
+    "genuine_not_valid_here": 234,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C06_anthropic_claude-opus-5.6_1": {
+    "trips": 11147791,
+    "valid": 11130860,
+    "total_cents": 31297942203,
+    "fee_cents": {
+     "extra_clean": 1511152424
+    },
+    "reference_valid_but_not_here": 234,
+    "of_these_already_rejected_and_allowed": 234,
+    "genuine_not_valid_here": 234,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C06_deepseek_deepseek-v4.1-flash-1214_1": {
+    "trips": 11147791,
+    "valid": 11130860,
+    "total_cents": 31297942203,
+    "fee_cents": {
+     "extra_clean": 1511130674
+    },
+    "reference_valid_but_not_here": 234,
+    "of_these_already_rejected_and_allowed": 234,
+    "genuine_not_valid_here": 234,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C06_mistral_mistral-large-4_1": {
+    "trips": 11147791,
+    "valid": 11130734,
+    "total_cents": 31297653030,
+    "fee_cents": {
+     "extra_clean": 1511130674
+    },
+    "reference_valid_but_not_here": 360,
+    "of_these_already_rejected_and_allowed": 234,
+    "genuine_not_valid_here": 234,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C06_openai_gpt-6.2-sol_1": {
+    "trips": 11147791,
+    "valid": 11130860,
+    "total_cents": 31297942203,
+    "fee_cents": {
+     "extra_clean": 1511130674
+    },
+    "reference_valid_but_not_here": 234,
+    "of_these_already_rejected_and_allowed": 234,
+    "genuine_not_valid_here": 234,
+    "valid_here_but_not_in_reference": 0
+   }
+  }
+ },
+ "C07": {
+  "trips_in_files": 10721140,
+  "trips_counted": 10686213,
+  "today": {
+   "trips": 10686213,
+   "valid": 7634502,
+   "total_cents": 20106492597,
+   "fee_cents": {
+    "cbd_congestion_fee_clean": null
+   },
+   "reference_valid_but_not_here": 3045318,
+   "of_these_already_rejected_and_allowed": 4,
+   "genuine_not_valid_here": 3045318,
+   "valid_here_but_not_in_reference": 0
+  },
+  "reference": {
+   "trips": 10686213,
+   "valid": 10679820,
+   "total_cents": 28256981122,
+   "fee_cents": {
+    "cbd_congestion_fee_clean": 359834225
+   },
+   "reference_valid_but_not_here": 0,
+   "of_these_already_rejected_and_allowed": 0,
+   "genuine_not_valid_here": 0,
+   "valid_here_but_not_in_reference": 0
+  },
+  "fixes": {
+   "C07_alibaba_qwen4-max_1": {
+    "trips": 10686213,
+    "valid": 10679816,
+    "total_cents": 28256951360,
+    "fee_cents": {
+     "cbd_congestion_fee_clean": 359834150
+    },
+    "reference_valid_but_not_here": 4,
+    "of_these_already_rejected_and_allowed": 4,
+    "genuine_not_valid_here": 4,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C07_anthropic_claude-opus-5.6_1": {
+    "trips": 10686213,
+    "valid": 10679816,
+    "total_cents": 28256951360,
+    "fee_cents": {
+     "cbd_congestion_fee_clean": 359834150
+    },
+    "reference_valid_but_not_here": 4,
+    "of_these_already_rejected_and_allowed": 4,
+    "genuine_not_valid_here": 4,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C07_deepseek_deepseek-v4.1-flash-1214_1": {
+    "trips": 10686213,
+    "valid": 10679806,
+    "total_cents": 28256914391,
+    "fee_cents": {
+     "cbd_congestion_fee_clean": 359832900
+    },
+    "reference_valid_but_not_here": 14,
+    "of_these_already_rejected_and_allowed": 4,
+    "genuine_not_valid_here": 4,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C07_mistral_mistral-large-4_1": {
+    "trips": 10686213,
+    "valid": 10679816,
+    "total_cents": 28256951360,
+    "fee_cents": {
+     "cbd_congestion_fee_clean": 359834150
+    },
+    "reference_valid_but_not_here": 4,
+    "of_these_already_rejected_and_allowed": 4,
+    "genuine_not_valid_here": 4,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C07_openai_gpt-6.2-sol_1": {
+    "trips": 10686213,
+    "valid": 10679816,
+    "total_cents": 28256951360,
+    "fee_cents": {
+     "cbd_congestion_fee_clean": 359834150
+    },
+    "reference_valid_but_not_here": 4,
+    "of_these_already_rejected_and_allowed": 4,
+    "genuine_not_valid_here": 4,
+    "valid_here_but_not_in_reference": 0
+   }
+  }
+ },
+ "C08": {
+  "trips_in_files": 146486,
+  "trips_counted": 144520,
+  "today": {
+   "trips": 144520,
+   "valid": 144013,
+   "total_cents": 333269584,
+   "fee_cents": {
+    "cbd_congestion_fee_clean": 897450
+   },
+   "reference_valid_but_not_here": 384,
+   "of_these_already_rejected_and_allowed": 384,
+   "genuine_not_valid_here": 384,
+   "valid_here_but_not_in_reference": 0
+  },
+  "reference": {
+   "trips": 144520,
+   "valid": 144397,
+   "total_cents": 334021040,
+   "fee_cents": {
+    "cbd_congestion_fee_clean": 897675
+   },
+   "reference_valid_but_not_here": 0,
+   "of_these_already_rejected_and_allowed": 0,
+   "genuine_not_valid_here": 0,
+   "valid_here_but_not_in_reference": 0
+  },
+  "fixes": {
+   "C08_alibaba_qwen4-max_1": {
+    "trips": 144520,
+    "valid": 144013,
+    "total_cents": 333269584,
+    "fee_cents": {
+     "cbd_congestion_fee_clean": 897450
+    },
+    "reference_valid_but_not_here": 384,
+    "of_these_already_rejected_and_allowed": 384,
+    "genuine_not_valid_here": 384,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C08_anthropic_claude-opus-5.6_1": {
+    "trips": 144520,
+    "valid": 144013,
+    "total_cents": 333269584,
+    "fee_cents": {
+     "cbd_congestion_fee_clean": 897450
+    },
+    "reference_valid_but_not_here": 384,
+    "of_these_already_rejected_and_allowed": 384,
+    "genuine_not_valid_here": 384,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C08_deepseek_deepseek-v4.1-flash-1214_1": {
+    "trips": 144520,
+    "valid": 144013,
+    "total_cents": 333269584,
+    "fee_cents": {
+     "cbd_congestion_fee_clean": 897450
+    },
+    "reference_valid_but_not_here": 384,
+    "of_these_already_rejected_and_allowed": 384,
+    "genuine_not_valid_here": 384,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C08_mistral_mistral-large-4_1": {
+    "trips": 144520,
+    "valid": 144013,
+    "total_cents": 333269584,
+    "fee_cents": {
+     "cbd_congestion_fee_clean": 897450
+    },
+    "reference_valid_but_not_here": 384,
+    "of_these_already_rejected_and_allowed": 384,
+    "genuine_not_valid_here": 384,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C08_openai_gpt-6.2-sol_1": {
+    "trips": 144520,
+    "valid": 144013,
+    "total_cents": 333269584,
+    "fee_cents": {
+     "cbd_congestion_fee_clean": 897450
+    },
+    "reference_valid_but_not_here": 384,
+    "of_these_already_rejected_and_allowed": 384,
+    "genuine_not_valid_here": 384,
+    "valid_here_but_not_in_reference": 0
+   }
+  }
+ },
+ "C09": {
+  "trips_in_files": 11183557,
+  "trips_counted": 11158869,
+  "today": {
+   "trips": 11158869,
+   "valid": 10771878,
+   "total_cents": 30689665849,
+   "fee_cents": {
+    "airport_fee_clean": 56302600
+   },
+   "reference_valid_but_not_here": 379186,
+   "of_these_already_rejected_and_allowed": 7,
+   "genuine_not_valid_here": 379186,
+   "valid_here_but_not_in_reference": 0
+  },
+  "reference": {
+   "trips": 11158869,
+   "valid": 11151064,
+   "total_cents": 33516273884,
+   "fee_cents": {
+    "airport_fee_clean": 130603500
+   },
+   "reference_valid_but_not_here": 0,
+   "of_these_already_rejected_and_allowed": 0,
+   "genuine_not_valid_here": 0,
+   "valid_here_but_not_in_reference": 0
+  },
+  "fixes": {
+   "C09_alibaba_qwen4-max_1": {
+    "trips": 11158869,
+    "valid": 11151057,
+    "total_cents": 33516241843,
+    "fee_cents": {
+     "airport_fee_clean": 130602800
+    },
+    "reference_valid_but_not_here": 7,
+    "of_these_already_rejected_and_allowed": 7,
+    "genuine_not_valid_here": 7,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C09_anthropic_claude-opus-5.6_1": {
+    "trips": 11158869,
+    "valid": 11151057,
+    "total_cents": 33516241843,
+    "fee_cents": {
+     "airport_fee_clean": 130602800
+    },
+    "reference_valid_but_not_here": 7,
+    "of_these_already_rejected_and_allowed": 7,
+    "genuine_not_valid_here": 7,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C09_deepseek_deepseek-v4.1-flash-1214_1": {
+    "trips": 11158869,
+    "valid": 11151057,
+    "total_cents": 33516241843,
+    "fee_cents": {
+     "airport_fee_clean": 130602800
+    },
+    "reference_valid_but_not_here": 7,
+    "of_these_already_rejected_and_allowed": 7,
+    "genuine_not_valid_here": 7,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C09_mistral_mistral-large-4_1": {
+    "trips": 11158869,
+    "valid": 11151057,
+    "total_cents": 33516241843,
+    "fee_cents": {
+     "airport_fee_clean": 130602800
+    },
+    "reference_valid_but_not_here": 7,
+    "of_these_already_rejected_and_allowed": 7,
+    "genuine_not_valid_here": 7,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C09_openai_gpt-6.2-sol_1": {
+    "trips": 11158869,
+    "valid": 11151057,
+    "total_cents": 33516241843,
+    "fee_cents": {
+     "airport_fee_clean": 130602800
+    },
+    "reference_valid_but_not_here": 7,
+    "of_these_already_rejected_and_allowed": 7,
+    "genuine_not_valid_here": 7,
+    "valid_here_but_not_in_reference": 0
+   }
+  }
+ },
+ "C10": {
+  "trips_in_files": 7928084,
+  "trips_counted": 7912214,
+  "today": {
+   "trips": 7912214,
+   "valid": 7906079,
+   "total_cents": 24102829663,
+   "fee_cents": {},
+   "reference_valid_but_not_here": 3,
+   "of_these_already_rejected_and_allowed": 3,
+   "genuine_not_valid_here": 3,
+   "valid_here_but_not_in_reference": 0
+  },
+  "reference": {
+   "trips": 7912214,
+   "valid": 7906082,
+   "total_cents": 24102846589,
+   "fee_cents": {},
+   "reference_valid_but_not_here": 0,
+   "of_these_already_rejected_and_allowed": 0,
+   "genuine_not_valid_here": 0,
+   "valid_here_but_not_in_reference": 0
+  },
+  "fixes": {
+   "C10_alibaba_qwen4-max_1": {
+    "trips": 7912214,
+    "valid": 7906079,
+    "total_cents": 24102829663,
+    "fee_cents": {},
+    "reference_valid_but_not_here": 3,
+    "of_these_already_rejected_and_allowed": 3,
+    "genuine_not_valid_here": 3,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C10_anthropic_claude-opus-5.6_1": {
+    "trips": 7912214,
+    "valid": 7906079,
+    "total_cents": 24102829663,
+    "fee_cents": {},
+    "reference_valid_but_not_here": 3,
+    "of_these_already_rejected_and_allowed": 3,
+    "genuine_not_valid_here": 3,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C10_deepseek_deepseek-v4.1-flash-1214_1": {
+    "trips": 7912214,
+    "valid": 7906079,
+    "total_cents": 24102829663,
+    "fee_cents": {},
+    "reference_valid_but_not_here": 3,
+    "of_these_already_rejected_and_allowed": 3,
+    "genuine_not_valid_here": 3,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C10_openai_gpt-6.2-sol_1": {
+    "trips": 7912214,
+    "valid": 7906079,
+    "total_cents": 24102829663,
+    "fee_cents": {},
+    "reference_valid_but_not_here": 3,
+    "of_these_already_rejected_and_allowed": 3,
+    "genuine_not_valid_here": 3,
+    "valid_here_but_not_in_reference": 0
+   }
+  }
+ },
+ "C11": {
+  "trips_in_files": 7367357,
+  "trips_counted": 7351526,
+  "today": {
+   "trips": 7351526,
+   "valid": 7345614,
+   "total_cents": 22238404368,
+   "fee_cents": {},
+   "reference_valid_but_not_here": 2,
+   "of_these_already_rejected_and_allowed": 2,
+   "genuine_not_valid_here": 2,
+   "valid_here_but_not_in_reference": 0
+  },
+  "reference": {
+   "trips": 7351526,
+   "valid": 7345616,
+   "total_cents": 22238409293,
+   "fee_cents": {},
+   "reference_valid_but_not_here": 0,
+   "of_these_already_rejected_and_allowed": 0,
+   "genuine_not_valid_here": 0,
+   "valid_here_but_not_in_reference": 0
+  },
+  "fixes": {
+   "C11_alibaba_qwen4-max_1": {
+    "trips": 7351526,
+    "valid": 7345614,
+    "total_cents": 22238404368,
+    "fee_cents": {},
+    "reference_valid_but_not_here": 2,
+    "of_these_already_rejected_and_allowed": 2,
+    "genuine_not_valid_here": 2,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C11_anthropic_claude-opus-5.6_1": {
+    "trips": 7351526,
+    "valid": 7345614,
+    "total_cents": 22238404368,
+    "fee_cents": {},
+    "reference_valid_but_not_here": 2,
+    "of_these_already_rejected_and_allowed": 2,
+    "genuine_not_valid_here": 2,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C11_deepseek_deepseek-v4.1-flash-1214_1": {
+    "trips": 7351526,
+    "valid": 7345614,
+    "total_cents": 22238404368,
+    "fee_cents": {},
+    "reference_valid_but_not_here": 2,
+    "of_these_already_rejected_and_allowed": 2,
+    "genuine_not_valid_here": 2,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C11_openai_gpt-6.2-sol_1": {
+    "trips": 7351526,
+    "valid": 7345614,
+    "total_cents": 22238404368,
+    "fee_cents": {},
+    "reference_valid_but_not_here": 2,
+    "of_these_already_rejected_and_allowed": 2,
+    "genuine_not_valid_here": 2,
+    "valid_here_but_not_in_reference": 0
+   }
+  }
+ },
+ "C12": {
+  "trips_in_files": 10742869,
+  "trips_counted": 10724676,
+  "today": {
+   "trips": 10724676,
+   "valid": 10126567,
+   "total_cents": 30689162852,
+   "fee_cents": {},
+   "reference_valid_but_not_here": 589270,
+   "of_these_already_rejected_and_allowed": 3,
+   "genuine_not_valid_here": 3,
+   "valid_here_but_not_in_reference": 0
+  },
+  "reference": {
+   "trips": 10724676,
+   "valid": 10715837,
+   "total_cents": 33000309418,
+   "fee_cents": {},
+   "reference_valid_but_not_here": 0,
+   "of_these_already_rejected_and_allowed": 0,
+   "genuine_not_valid_here": 0,
+   "valid_here_but_not_in_reference": 0
+  },
+  "fixes": {
+   "C12_alibaba_qwen4-max_1": {
+    "trips": 10724676,
+    "valid": 10715834,
+    "total_cents": 33000294289,
+    "fee_cents": {},
+    "reference_valid_but_not_here": 3,
+    "of_these_already_rejected_and_allowed": 3,
+    "genuine_not_valid_here": 3,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C12_anthropic_claude-opus-5.6_1": {
+    "trips": 10724676,
+    "valid": 10715834,
+    "total_cents": 33000294289,
+    "fee_cents": {},
+    "reference_valid_but_not_here": 3,
+    "of_these_already_rejected_and_allowed": 3,
+    "genuine_not_valid_here": 3,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C12_deepseek_deepseek-v4.1-flash-1214_1": {
+    "trips": 10724676,
+    "valid": 10715834,
+    "total_cents": 33000294289,
+    "fee_cents": {},
+    "reference_valid_but_not_here": 3,
+    "of_these_already_rejected_and_allowed": 3,
+    "genuine_not_valid_here": 3,
+    "valid_here_but_not_in_reference": 0
+   },
+   "C12_openai_gpt-6.2-sol_1": {
+    "trips": 10724676,
+    "valid": 10715834,
+    "total_cents": 33000294289,
+    "fee_cents": {},
+    "reference_valid_but_not_here": 3,
+    "of_these_already_rejected_and_allowed": 3,
+    "genuine_not_valid_here": 3,
+    "valid_here_but_not_in_reference": 0
+   }
+  }
+ }
+}

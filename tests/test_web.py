@@ -65,3 +65,36 @@ def test_no_number_or_date_is_typed_into_the_app() -> None:
         words += re.findall(r'"([^"\n]* [^"\n]*)"', code)
         for text in words:
             assert not re.search(rf"\d|\b({MONTHS})\b", text) or text in ALLOWED, (path, text)
+
+
+def test_the_kpis_agree_with_the_published_labels_and_never_reach_a_verdict() -> None:
+    kpis = json.loads((OUT / "kpi.json").read_text("utf-8"))
+    labels = json.loads(Path("results/fixes/labels_v2.json").read_text("utf-8"))
+    judged = [x for x in labels if x["label"] in ("good", "bad", "unknown")]
+    assert sum(len(c["fixes"]) for c in kpis.values()) == len(judged)
+    for x in judged:
+        change = kpis[x["change"]]
+        fix = change["fixes"][f"{x['change']}_{x['model'].replace('/', '_')}_{x['try']}"]
+        right = change["reference"]
+        missing, extra = (
+            fix[k] for k in ("reference_valid_but_not_here", "valid_here_but_not_in_reference")
+        )
+        assert fix["valid"] == right["valid"] - missing + extra
+        if "scored_trips" in x:
+            assert fix["trips"] == x["scored_trips"]
+            assert fix["genuine_not_valid_here"] == x["genuine_trips_still_rejected"]
+    # Only the page builder may read them.
+    code = [*Path("referee").glob("*"), *Path("sandbox").glob("*"), Path("action.yml")]
+    code += [p for p in Path("src/fixreferee").glob("*.py") if p.stem not in ("kpi", "web")]
+    for path in code:
+        if path.is_file():
+            assert "kpi" not in path.read_text("utf-8").lower(), path
+
+
+def test_rows_are_numbered_the_same_way_everywhere() -> None:
+    receipt = json.loads(Path("results/story/receipt.json").read_text("utf-8"))
+    first = json.loads((OUT / "rounds.json").read_text("utf-8"))[0]["trip"]
+    assert (first["file"], first["row"]) == (receipt["file"], receipt["row"])
+    page = Path("site/index.html").read_text("utf-8")
+    assert f"Row {receipt['row']:,} of {receipt['file']}, counting from zero" in page
+    assert "{trip.file}, counting from zero" in Path("web/src/parts.tsx").read_text("utf-8")

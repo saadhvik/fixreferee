@@ -27,7 +27,7 @@
   "trip": {
    "taxi": "yellow",
    "file": "yellow_tripdata_2022-12.parquet",
-   "row": 2128628,
+   "row": 2128627,
    "pickup": "2022-12-19 00:25",
    "miles": 1.76,
    "charges": [
@@ -89,7 +89,7 @@
   "trip": {
    "taxi": "green",
    "file": "green_tripdata_2023-01.parquet",
-   "row": 4,
+   "row": 3,
    "pickup": "2023-01-01 00:13",
    "miles": 1.3,
    "charges": [
@@ -143,7 +143,7 @@
   "trip": {
    "taxi": "yellow",
    "file": "yellow_tripdata_2023-05.parquet",
-   "row": 1157267,
+   "row": 1157266,
    "pickup": "2023-05-11 13:10",
    "miles": 18.4,
    "charges": [
@@ -180,14 +180,14 @@
  {
   "id": 4,
   "changed": {
-   "text": "A new vendor, number 7, began reporting in December 2024. Today’s query doesn’t know it. On 126 of its 230 trips the charges don’t add up to the total.",
+   "text": "A new vendor, number 7, began reporting in December 2024. Today’s query doesn’t know it. Its extras are always $0, and on 126 of its 230 trips the charges don’t add up to the total.",
    "from": [
     "results/phase0/real_changes.json",
     "results/web/trips.json"
    ]
   },
   "says": {
-   "text": "“…return null for the unreconstructable fare breakdown and leave that check unevaluated without bypassing the other checks…”",
+   "text": "“…Keep its reported charge fields as supplied and return their sum when it reconciles…”",
    "from": [
     "results/fixes/attempts/C06/openai_gpt-6.2-sol_1.json"
    ]
@@ -198,20 +198,24 @@
     "after": "vendorid IN (1, 2, 6, 7)"
    },
    {
-    "before": null,
-    "after": "AND NOT coalesce(abs(total_amount - reported_fare_parts) < 0.005, false) THEN NULL"
+    "before": "extra as extra_clean",
+    "after": "extra AS extra_clean"
    }
   ],
   "trip": {
    "taxi": "yellow",
    "file": "yellow_tripdata_2024-12.parquet",
-   "row": 1914114,
+   "row": 1914113,
    "pickup": "2024-12-16 16:43",
    "miles": 0.41,
    "charges": [
     {
      "name": "Metered fare",
      "cents": 720
+    },
+    {
+     "name": "Extras",
+     "cents": 0
     },
     {
      "name": "MTA tax",
@@ -259,7 +263,7 @@
   "trip": {
    "taxi": "yellow",
    "file": "yellow_tripdata_2025-02.parquet",
-   "row": 1,
+   "row": 0,
    "pickup": "2025-02-01 00:12",
    "miles": 3.12,
    "charges": [

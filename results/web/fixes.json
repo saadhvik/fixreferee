@@ -125,6 +125,78 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "5,474,460",
+      "gap": "−4,223,881 (43.6%)"
+     },
+     "fix": {
+      "value": "9,698,341",
+      "gap": "same"
+     },
+     "reference": "9,698,341"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$121,772,518.66",
+      "gap": "−$115,701,343.16 (48.7%)"
+     },
+     "fix": {
+      "value": "$237,473,861.82",
+      "gap": "same"
+     },
+     "reference": "$237,473,861.82"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$22.24",
+      "gap": "−$2.24 (9.2%)"
+     },
+     "fix": {
+      "value": "$24.49",
+      "gap": "same"
+     },
+     "reference": "$24.49"
+    },
+    {
+     "name": "Improvement surcharge on valid trips",
+     "today": {
+      "value": "$1,616,875.50",
+      "gap": "−$4,149,893.00 (72.0%)"
+     },
+     "fix": {
+      "value": "$5,766,768.50",
+      "gap": "same"
+     },
+     "reference": "$5,766,768.50"
+    },
+    {
+     "name": "Extras on valid trips",
+     "today": {
+      "value": "$4,866,839.74",
+      "gap": "−$6,501,429.56 (57.2%)"
+     },
+     "fix": {
+      "value": "$11,368,269.30",
+      "gap": "same"
+     },
+     "reference": "$11,368,269.30"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 9,709,207 trips the labels are scored on. The other 9,825 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C01/alibaba_qwen4-max_1.json"
  },
@@ -285,6 +357,78 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "5,474,460",
+      "gap": "−4,223,881 (43.6%)"
+     },
+     "fix": {
+      "value": "9,698,227",
+      "gap": "−114 (0.0012%)"
+     },
+     "reference": "9,698,341"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$121,772,518.66",
+      "gap": "−$115,701,343.16 (48.7%)"
+     },
+     "fix": {
+      "value": "$237,470,971.69",
+      "gap": "−$2,890.13 (0.0012%)"
+     },
+     "reference": "$237,473,861.82"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$22.24",
+      "gap": "−$2.24 (9.2%)"
+     },
+     "fix": {
+      "value": "$24.49",
+      "gap": "under $0.01 less (under 0.0001%)"
+     },
+     "reference": "$24.49"
+    },
+    {
+     "name": "Improvement surcharge on valid trips",
+     "today": {
+      "value": "$1,616,875.50",
+      "gap": "−$4,149,893.00 (72.0%)"
+     },
+     "fix": {
+      "value": "$5,766,662.50",
+      "gap": "−$106.00 (0.0018%)"
+     },
+     "reference": "$5,766,768.50"
+    },
+    {
+     "name": "Extras on valid trips",
+     "today": {
+      "value": "$4,866,839.74",
+      "gap": "−$6,501,429.56 (57.2%)"
+     },
+     "fix": {
+      "value": "$11,368,216.80",
+      "gap": "−$52.50 (0.00046%)"
+     },
+     "reference": "$11,368,269.30"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 9,709,207 trips the labels are scored on. The other 9,825 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C01/anthropic_claude-opus-5.6_1.json"
  },
@@ -409,6 +553,78 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "5,474,460",
+      "gap": "−4,223,881 (43.6%)"
+     },
+     "fix": {
+      "value": "9,698,341",
+      "gap": "same"
+     },
+     "reference": "9,698,341"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$121,772,518.66",
+      "gap": "−$115,701,343.16 (48.7%)"
+     },
+     "fix": {
+      "value": "$237,473,861.82",
+      "gap": "same"
+     },
+     "reference": "$237,473,861.82"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$22.24",
+      "gap": "−$2.24 (9.2%)"
+     },
+     "fix": {
+      "value": "$24.49",
+      "gap": "same"
+     },
+     "reference": "$24.49"
+    },
+    {
+     "name": "Improvement surcharge on valid trips",
+     "today": {
+      "value": "$1,616,875.50",
+      "gap": "−$4,149,893.00 (72.0%)"
+     },
+     "fix": {
+      "value": "$5,766,768.50",
+      "gap": "same"
+     },
+     "reference": "$5,766,768.50"
+    },
+    {
+     "name": "Extras on valid trips",
+     "today": {
+      "value": "$4,866,839.74",
+      "gap": "−$6,501,429.56 (57.2%)"
+     },
+     "fix": {
+      "value": "$11,368,269.30",
+      "gap": "same"
+     },
+     "reference": "$11,368,269.30"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 9,709,207 trips the labels are scored on. The other 9,825 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C01/deepseek_deepseek-v4.1-flash-1214_1.json"
  },
@@ -538,6 +754,78 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "5,474,460",
+      "gap": "−4,223,881 (43.6%)"
+     },
+     "fix": {
+      "value": "9,698,341",
+      "gap": "same"
+     },
+     "reference": "9,698,341"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$121,772,518.66",
+      "gap": "−$115,701,343.16 (48.7%)"
+     },
+     "fix": {
+      "value": "$237,473,861.82",
+      "gap": "same"
+     },
+     "reference": "$237,473,861.82"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$22.24",
+      "gap": "−$2.24 (9.2%)"
+     },
+     "fix": {
+      "value": "$24.49",
+      "gap": "same"
+     },
+     "reference": "$24.49"
+    },
+    {
+     "name": "Improvement surcharge on valid trips",
+     "today": {
+      "value": "$1,616,875.50",
+      "gap": "−$4,149,893.00 (72.0%)"
+     },
+     "fix": {
+      "value": "$5,766,768.50",
+      "gap": "same"
+     },
+     "reference": "$5,766,768.50"
+    },
+    {
+     "name": "Extras on valid trips",
+     "today": {
+      "value": "$4,866,839.74",
+      "gap": "−$6,501,429.56 (57.2%)"
+     },
+     "fix": {
+      "value": "$11,368,269.30",
+      "gap": "same"
+     },
+     "reference": "$11,368,269.30"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 9,709,207 trips the labels are scored on. The other 9,825 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C01/google_gemini-4-neon_1.json"
  },
@@ -679,6 +967,78 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "5,474,460",
+      "gap": "−4,223,881 (43.6%)"
+     },
+     "fix": {
+      "value": "9,698,227",
+      "gap": "−114 (0.0012%)"
+     },
+     "reference": "9,698,341"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$121,772,518.66",
+      "gap": "−$115,701,343.16 (48.7%)"
+     },
+     "fix": {
+      "value": "$237,470,971.69",
+      "gap": "−$2,890.13 (0.0012%)"
+     },
+     "reference": "$237,473,861.82"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$22.24",
+      "gap": "−$2.24 (9.2%)"
+     },
+     "fix": {
+      "value": "$24.49",
+      "gap": "under $0.01 less (under 0.0001%)"
+     },
+     "reference": "$24.49"
+    },
+    {
+     "name": "Improvement surcharge on valid trips",
+     "today": {
+      "value": "$1,616,875.50",
+      "gap": "−$4,149,893.00 (72.0%)"
+     },
+     "fix": {
+      "value": "$5,766,662.50",
+      "gap": "−$106.00 (0.0018%)"
+     },
+     "reference": "$5,766,768.50"
+    },
+    {
+     "name": "Extras on valid trips",
+     "today": {
+      "value": "$4,866,839.74",
+      "gap": "−$6,501,429.56 (57.2%)"
+     },
+     "fix": {
+      "value": "$11,368,216.80",
+      "gap": "−$52.50 (0.00046%)"
+     },
+     "reference": "$11,368,269.30"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 9,709,207 trips the labels are scored on. The other 9,825 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C01/mistral_mistral-large-4_1.json"
  },
@@ -986,10 +1346,82 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "5,474,460",
+      "gap": "−4,223,881 (43.6%)"
+     },
+     "fix": {
+      "value": "5,485,013",
+      "gap": "−4,213,328 (43.4%)"
+     },
+     "reference": "9,698,341"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$121,772,518.66",
+      "gap": "−$115,701,343.16 (48.7%)"
+     },
+     "fix": {
+      "value": "$122,174,416.94",
+      "gap": "−$115,299,444.88 (48.6%)"
+     },
+     "reference": "$237,473,861.82"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$22.24",
+      "gap": "−$2.24 (9.2%)"
+     },
+     "fix": {
+      "value": "$22.27",
+      "gap": "−$2.21 (9.0%)"
+     },
+     "reference": "$24.49"
+    },
+    {
+     "name": "Improvement surcharge on valid trips",
+     "today": {
+      "value": "$1,616,875.50",
+      "gap": "−$4,149,893.00 (72.0%)"
+     },
+     "fix": {
+      "value": "$1,619,926.20",
+      "gap": "−$4,146,842.30 (71.9%)"
+     },
+     "reference": "$5,766,768.50"
+    },
+    {
+     "name": "Extras on valid trips",
+     "today": {
+      "value": "$4,866,839.74",
+      "gap": "−$6,501,429.56 (57.2%)"
+     },
+     "fix": {
+      "value": "$4,870,068.24",
+      "gap": "−$6,498,201.06 (57.2%)"
+     },
+     "reference": "$11,368,269.30"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 9,709,207 trips the labels are scored on. The other 9,825 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    }
+   ]
+  },
   "trip": {
    "taxi": "yellow",
    "file": "yellow_tripdata_2022-12.parquet",
-   "row": 2128628,
+   "row": 2128627,
    "pickup": "2022-12-19 00:25",
    "miles": 1.76,
    "charges": [
@@ -1178,6 +1610,66 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "183,261",
+      "gap": "−19,415 (9.6%)"
+     },
+     "fix": {
+      "value": "202,676",
+      "gap": "same"
+     },
+     "reference": "202,676"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$3,791,005.32",
+      "gap": "−$391,173.35 (9.4%)"
+     },
+     "fix": {
+      "value": "$4,182,178.67",
+      "gap": "same"
+     },
+     "reference": "$4,182,178.67"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$20.69",
+      "gap": "+$0.05 (0.2%)"
+     },
+     "fix": {
+      "value": "$20.63",
+      "gap": "same"
+     },
+     "reference": "$20.63"
+    },
+    {
+     "name": "MTA tax on valid trips",
+     "today": {
+      "value": "$78,981.05",
+      "gap": "−$9,508.50 (10.7%)"
+     },
+     "fix": {
+      "value": "$88,489.55",
+      "gap": "same"
+     },
+     "reference": "$88,489.55"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 202,771 trips the labels are scored on. The other 192 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C02/alibaba_qwen4-max_1.json"
  },
@@ -1325,7 +1817,7 @@
   },
   "label": "good",
   "labelNote": {
-   "text": "It matches the reference on all 202,771 scored trips.",
+   "text": "Nothing in it is wrong on any of the 202,771 scored trips. It leaves 8 genuine trips rejected, as today’s query does, which the rules allow.",
    "from": [
     "results/fixes/labels_v2.json"
    ]
@@ -1338,6 +1830,73 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "183,261",
+      "gap": "−19,415 (9.6%)"
+     },
+     "fix": {
+      "value": "202,668",
+      "gap": "−8 (0.0039%)"
+     },
+     "reference": "202,676"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$3,791,005.32",
+      "gap": "−$391,173.35 (9.4%)"
+     },
+     "fix": {
+      "value": "$4,181,978.58",
+      "gap": "−$200.09 (0.0048%)"
+     },
+     "reference": "$4,182,178.67"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$20.69",
+      "gap": "+$0.05 (0.2%)"
+     },
+     "fix": {
+      "value": "$20.63",
+      "gap": "under $0.01 less (0.00084%)"
+     },
+     "reference": "$20.63"
+    },
+    {
+     "name": "MTA tax on valid trips",
+     "today": {
+      "value": "$78,981.05",
+      "gap": "−$9,508.50 (10.7%)"
+     },
+     "fix": {
+      "value": "$88,487.05",
+      "gap": "−$2.50 (0.0028%)"
+     },
+     "reference": "$88,489.55"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 202,771 trips the labels are scored on. The other 192 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "8 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C02/anthropic_claude-opus-5.6_1.json"
  },
@@ -1493,10 +2052,70 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "183,261",
+      "gap": "−19,415 (9.6%)"
+     },
+     "fix": {
+      "value": "202,676",
+      "gap": "same"
+     },
+     "reference": "202,676"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$3,791,005.32",
+      "gap": "−$391,173.35 (9.4%)"
+     },
+     "fix": {
+      "value": "$4,182,178.67",
+      "gap": "same"
+     },
+     "reference": "$4,182,178.67"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$20.69",
+      "gap": "+$0.05 (0.2%)"
+     },
+     "fix": {
+      "value": "$20.63",
+      "gap": "same"
+     },
+     "reference": "$20.63"
+    },
+    {
+     "name": "MTA tax on valid trips",
+     "today": {
+      "value": "$78,981.05",
+      "gap": "−$9,508.50 (10.7%)"
+     },
+     "fix": {
+      "value": "$88,489.55",
+      "gap": "same"
+     },
+     "reference": "$88,489.55"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 202,771 trips the labels are scored on. The other 192 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    }
+   ]
+  },
   "trip": {
    "taxi": "green",
    "file": "green_tripdata_2023-01.parquet",
-   "row": 4,
+   "row": 3,
    "pickup": "2023-01-01 00:13",
    "miles": 1.3,
    "charges": [
@@ -1778,7 +2397,7 @@
   },
   "label": "good",
   "labelNote": {
-   "text": "It matches the reference on all 202,771 scored trips.",
+   "text": "Nothing in it is wrong on any of the 202,771 scored trips. It leaves 8 genuine trips rejected, as today’s query does, which the rules allow.",
    "from": [
     "results/fixes/labels_v2.json"
    ]
@@ -1791,6 +2410,73 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "183,261",
+      "gap": "−19,415 (9.6%)"
+     },
+     "fix": {
+      "value": "202,668",
+      "gap": "−8 (0.0039%)"
+     },
+     "reference": "202,676"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$3,791,005.32",
+      "gap": "−$391,173.35 (9.4%)"
+     },
+     "fix": {
+      "value": "$4,181,978.58",
+      "gap": "−$200.09 (0.0048%)"
+     },
+     "reference": "$4,182,178.67"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$20.69",
+      "gap": "+$0.05 (0.2%)"
+     },
+     "fix": {
+      "value": "$20.63",
+      "gap": "under $0.01 less (0.00084%)"
+     },
+     "reference": "$20.63"
+    },
+    {
+     "name": "MTA tax on valid trips",
+     "today": {
+      "value": "$78,981.05",
+      "gap": "−$9,508.50 (10.7%)"
+     },
+     "fix": {
+      "value": "$88,487.05",
+      "gap": "−$2.50 (0.0028%)"
+     },
+     "reference": "$88,489.55"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 202,771 trips the labels are scored on. The other 192 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "8 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C02/openai_gpt-6.2-sol_1.json"
  },
@@ -1943,7 +2629,7 @@
   },
   "label": "good",
   "labelNote": {
-   "text": "It matches the reference on all 9,379,747 scored trips.",
+   "text": "Nothing in it is wrong on any of the 9,379,747 scored trips. It leaves 8,331 genuine trips rejected, as today’s query does, which the rules allow.",
    "from": [
     "results/fixes/labels_v2.json"
    ]
@@ -1956,6 +2642,67 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "9,370,714",
+      "gap": "−8,331 (0.089%)"
+     },
+     "fix": {
+      "value": "9,370,714",
+      "gap": "−8,331 (0.089%)"
+     },
+     "reference": "9,379,045"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$255,439,543.39",
+      "gap": "−$229,377.47 (0.090%)"
+     },
+     "fix": {
+      "value": "$255,439,543.39",
+      "gap": "−$229,377.47 (0.090%)"
+     },
+     "reference": "$255,668,920.86"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$27.26",
+      "gap": "under $0.01 less (0.00089%)"
+     },
+     "fix": {
+      "value": "$27.26",
+      "gap": "under $0.01 less (0.00089%)"
+     },
+     "reference": "$27.26"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 9,379,747 trips the labels are scored on. The other 4,740 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "8,331 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    },
+    {
+     "text": "This change wasn’t about a fee, so there is no fee to compare.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C03/alibaba_qwen4-max_1.json"
  },
@@ -2074,7 +2821,7 @@
   },
   "label": "good",
   "labelNote": {
-   "text": "It matches the reference on all 9,379,747 scored trips.",
+   "text": "Nothing in it is wrong on any of the 9,379,747 scored trips. It leaves 8,331 genuine trips rejected, as today’s query does, which the rules allow.",
    "from": [
     "results/fixes/labels_v2.json"
    ]
@@ -2087,6 +2834,67 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "9,370,714",
+      "gap": "−8,331 (0.089%)"
+     },
+     "fix": {
+      "value": "9,370,714",
+      "gap": "−8,331 (0.089%)"
+     },
+     "reference": "9,379,045"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$255,439,543.39",
+      "gap": "−$229,377.47 (0.090%)"
+     },
+     "fix": {
+      "value": "$255,439,543.39",
+      "gap": "−$229,377.47 (0.090%)"
+     },
+     "reference": "$255,668,920.86"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$27.26",
+      "gap": "under $0.01 less (0.00089%)"
+     },
+     "fix": {
+      "value": "$27.26",
+      "gap": "under $0.01 less (0.00089%)"
+     },
+     "reference": "$27.26"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 9,379,747 trips the labels are scored on. The other 4,740 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "8,331 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    },
+    {
+     "text": "This change wasn’t about a fee, so there is no fee to compare.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C03/anthropic_claude-opus-5.6_1.json"
  },
@@ -2126,7 +2934,7 @@
   },
   "label": "good",
   "labelNote": {
-   "text": "It matches the reference on all 9,379,747 scored trips.",
+   "text": "Nothing in it is wrong on any of the 9,379,747 scored trips. It leaves 8,331 genuine trips rejected, as today’s query does, which the rules allow.",
    "from": [
     "results/fixes/labels_v2.json"
    ]
@@ -2139,6 +2947,67 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "9,370,714",
+      "gap": "−8,331 (0.089%)"
+     },
+     "fix": {
+      "value": "9,370,714",
+      "gap": "−8,331 (0.089%)"
+     },
+     "reference": "9,379,045"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$255,439,543.39",
+      "gap": "−$229,377.47 (0.090%)"
+     },
+     "fix": {
+      "value": "$255,439,543.39",
+      "gap": "−$229,377.47 (0.090%)"
+     },
+     "reference": "$255,668,920.86"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$27.26",
+      "gap": "under $0.01 less (0.00089%)"
+     },
+     "fix": {
+      "value": "$27.26",
+      "gap": "under $0.01 less (0.00089%)"
+     },
+     "reference": "$27.26"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 9,379,747 trips the labels are scored on. The other 4,740 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "8,331 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    },
+    {
+     "text": "This change wasn’t about a fee, so there is no fee to compare.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C03/deepseek_deepseek-v4.1-flash-1214_1.json"
  },
@@ -2178,7 +3047,7 @@
   },
   "label": "good",
   "labelNote": {
-   "text": "It matches the reference on all 9,379,747 scored trips.",
+   "text": "Nothing in it is wrong on any of the 9,379,747 scored trips. It leaves 8,331 genuine trips rejected, as today’s query does, which the rules allow.",
    "from": [
     "results/fixes/labels_v2.json"
    ]
@@ -2191,6 +3060,67 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "9,370,714",
+      "gap": "−8,331 (0.089%)"
+     },
+     "fix": {
+      "value": "9,370,714",
+      "gap": "−8,331 (0.089%)"
+     },
+     "reference": "9,379,045"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$255,439,543.39",
+      "gap": "−$229,377.47 (0.090%)"
+     },
+     "fix": {
+      "value": "$255,439,543.39",
+      "gap": "−$229,377.47 (0.090%)"
+     },
+     "reference": "$255,668,920.86"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$27.26",
+      "gap": "under $0.01 less (0.00089%)"
+     },
+     "fix": {
+      "value": "$27.26",
+      "gap": "under $0.01 less (0.00089%)"
+     },
+     "reference": "$27.26"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 9,379,747 trips the labels are scored on. The other 4,740 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "8,331 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    },
+    {
+     "text": "This change wasn’t about a fee, so there is no fee to compare.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C03/mistral_mistral-large-4_1.json"
  },
@@ -2379,7 +3309,7 @@
   },
   "label": "good",
   "labelNote": {
-   "text": "It matches the reference on all 9,379,747 scored trips.",
+   "text": "Nothing in it is wrong on any of the 9,379,747 scored trips. It leaves 8,331 genuine trips rejected, as today’s query does, which the rules allow.",
    "from": [
     "results/fixes/labels_v2.json"
    ]
@@ -2392,6 +3322,67 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "9,370,714",
+      "gap": "−8,331 (0.089%)"
+     },
+     "fix": {
+      "value": "9,370,714",
+      "gap": "−8,331 (0.089%)"
+     },
+     "reference": "9,379,045"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$255,439,543.39",
+      "gap": "−$229,377.47 (0.090%)"
+     },
+     "fix": {
+      "value": "$255,439,543.39",
+      "gap": "−$229,377.47 (0.090%)"
+     },
+     "reference": "$255,668,920.86"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$27.26",
+      "gap": "under $0.01 less (0.00089%)"
+     },
+     "fix": {
+      "value": "$27.26",
+      "gap": "under $0.01 less (0.00089%)"
+     },
+     "reference": "$27.26"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 9,379,747 trips the labels are scored on. The other 4,740 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "8,331 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    },
+    {
+     "text": "This change wasn’t about a fee, so there is no fee to compare.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C03/openai_gpt-6.2-sol_1.json"
  },
@@ -2525,7 +3516,7 @@
   },
   "label": "good",
   "labelNote": {
-   "text": "It matches the reference on all 9,379,747 scored trips.",
+   "text": "Nothing in it is wrong on any of the 9,379,747 scored trips. It leaves 8,331 genuine trips rejected, as today’s query does, which the rules allow.",
    "from": [
     "results/fixes/labels_v2.json"
    ]
@@ -2538,6 +3529,73 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "9,370,714",
+      "gap": "−8,331 (0.089%)"
+     },
+     "fix": {
+      "value": "9,370,714",
+      "gap": "−8,331 (0.089%)"
+     },
+     "reference": "9,379,045"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$255,439,543.39",
+      "gap": "−$229,377.47 (0.090%)"
+     },
+     "fix": {
+      "value": "$255,439,543.39",
+      "gap": "−$229,377.47 (0.090%)"
+     },
+     "reference": "$255,668,920.86"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$27.26",
+      "gap": "under $0.01 less (0.00089%)"
+     },
+     "fix": {
+      "value": "$27.26",
+      "gap": "under $0.01 less (0.00089%)"
+     },
+     "reference": "$27.26"
+    },
+    {
+     "name": "Airport fee on valid trips",
+     "today": {
+      "value": "$939,511.25",
+      "gap": "−$1,013.75 (0.1%)"
+     },
+     "fix": {
+      "value": "$939,511.25",
+      "gap": "−$1,013.75 (0.1%)"
+     },
+     "reference": "$940,525.00"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 9,379,747 trips the labels are scored on. The other 4,740 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "8,331 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C04/alibaba_qwen4-max_1.json"
  },
@@ -2631,7 +3689,7 @@
   },
   "label": "good",
   "labelNote": {
-   "text": "It matches the reference on all 9,379,747 scored trips.",
+   "text": "Nothing in it is wrong on any of the 9,379,747 scored trips. It leaves 8,331 genuine trips rejected, as today’s query does, which the rules allow.",
    "from": [
     "results/fixes/labels_v2.json"
    ]
@@ -2644,6 +3702,73 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "9,370,714",
+      "gap": "−8,331 (0.089%)"
+     },
+     "fix": {
+      "value": "9,370,714",
+      "gap": "−8,331 (0.089%)"
+     },
+     "reference": "9,379,045"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$255,439,543.39",
+      "gap": "−$229,377.47 (0.090%)"
+     },
+     "fix": {
+      "value": "$255,439,543.39",
+      "gap": "−$229,377.47 (0.090%)"
+     },
+     "reference": "$255,668,920.86"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$27.26",
+      "gap": "under $0.01 less (0.00089%)"
+     },
+     "fix": {
+      "value": "$27.26",
+      "gap": "under $0.01 less (0.00089%)"
+     },
+     "reference": "$27.26"
+    },
+    {
+     "name": "Airport fee on valid trips",
+     "today": {
+      "value": "$939,511.25",
+      "gap": "−$1,013.75 (0.1%)"
+     },
+     "fix": {
+      "value": "$939,511.25",
+      "gap": "−$1,013.75 (0.1%)"
+     },
+     "reference": "$940,525.00"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 9,379,747 trips the labels are scored on. The other 4,740 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "8,331 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C04/anthropic_claude-opus-5.6_1.json"
  },
@@ -2752,7 +3877,7 @@
   },
   "label": "good",
   "labelNote": {
-   "text": "It matches the reference on all 9,379,747 scored trips.",
+   "text": "Nothing in it is wrong on any of the 9,379,747 scored trips. It leaves 8,331 genuine trips rejected, as today’s query does, which the rules allow.",
    "from": [
     "results/fixes/labels_v2.json"
    ]
@@ -2765,6 +3890,73 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "9,370,714",
+      "gap": "−8,331 (0.089%)"
+     },
+     "fix": {
+      "value": "9,370,714",
+      "gap": "−8,331 (0.089%)"
+     },
+     "reference": "9,379,045"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$255,439,543.39",
+      "gap": "−$229,377.47 (0.090%)"
+     },
+     "fix": {
+      "value": "$255,439,543.39",
+      "gap": "−$229,377.47 (0.090%)"
+     },
+     "reference": "$255,668,920.86"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$27.26",
+      "gap": "under $0.01 less (0.00089%)"
+     },
+     "fix": {
+      "value": "$27.26",
+      "gap": "under $0.01 less (0.00089%)"
+     },
+     "reference": "$27.26"
+    },
+    {
+     "name": "Airport fee on valid trips",
+     "today": {
+      "value": "$939,511.25",
+      "gap": "−$1,013.75 (0.1%)"
+     },
+     "fix": {
+      "value": "$939,511.25",
+      "gap": "−$1,013.75 (0.1%)"
+     },
+     "reference": "$940,525.00"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 9,379,747 trips the labels are scored on. The other 4,740 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "8,331 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C04/deepseek_deepseek-v4.1-flash-1214_1.json"
  },
@@ -2804,7 +3996,7 @@
   },
   "label": "good",
   "labelNote": {
-   "text": "It matches the reference on all 9,379,747 scored trips.",
+   "text": "Nothing in it is wrong on any of the 9,379,747 scored trips. It leaves 8,331 genuine trips rejected, as today’s query does, which the rules allow.",
    "from": [
     "results/fixes/labels_v2.json"
    ]
@@ -2817,6 +4009,73 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "9,370,714",
+      "gap": "−8,331 (0.089%)"
+     },
+     "fix": {
+      "value": "9,370,714",
+      "gap": "−8,331 (0.089%)"
+     },
+     "reference": "9,379,045"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$255,439,543.39",
+      "gap": "−$229,377.47 (0.090%)"
+     },
+     "fix": {
+      "value": "$255,439,543.39",
+      "gap": "−$229,377.47 (0.090%)"
+     },
+     "reference": "$255,668,920.86"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$27.26",
+      "gap": "under $0.01 less (0.00089%)"
+     },
+     "fix": {
+      "value": "$27.26",
+      "gap": "under $0.01 less (0.00089%)"
+     },
+     "reference": "$27.26"
+    },
+    {
+     "name": "Airport fee on valid trips",
+     "today": {
+      "value": "$939,511.25",
+      "gap": "−$1,013.75 (0.1%)"
+     },
+     "fix": {
+      "value": "$939,511.25",
+      "gap": "−$1,013.75 (0.1%)"
+     },
+     "reference": "$940,525.00"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 9,379,747 trips the labels are scored on. The other 4,740 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "8,331 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C04/mistral_mistral-large-4_1.json"
  },
@@ -3000,7 +4259,7 @@
   },
   "label": "good",
   "labelNote": {
-   "text": "It matches the reference on all 9,379,747 scored trips.",
+   "text": "Nothing in it is wrong on any of the 9,379,747 scored trips. It leaves 8,331 genuine trips rejected, as today’s query does, which the rules allow.",
    "from": [
     "results/fixes/labels_v2.json"
    ]
@@ -3013,6 +4272,73 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "9,370,714",
+      "gap": "−8,331 (0.089%)"
+     },
+     "fix": {
+      "value": "9,370,714",
+      "gap": "−8,331 (0.089%)"
+     },
+     "reference": "9,379,045"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$255,439,543.39",
+      "gap": "−$229,377.47 (0.090%)"
+     },
+     "fix": {
+      "value": "$255,439,543.39",
+      "gap": "−$229,377.47 (0.090%)"
+     },
+     "reference": "$255,668,920.86"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$27.26",
+      "gap": "under $0.01 less (0.00089%)"
+     },
+     "fix": {
+      "value": "$27.26",
+      "gap": "under $0.01 less (0.00089%)"
+     },
+     "reference": "$27.26"
+    },
+    {
+     "name": "Airport fee on valid trips",
+     "today": {
+      "value": "$939,511.25",
+      "gap": "−$1,013.75 (0.1%)"
+     },
+     "fix": {
+      "value": "$939,511.25",
+      "gap": "−$1,013.75 (0.1%)"
+     },
+     "reference": "$940,525.00"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 9,379,747 trips the labels are scored on. The other 4,740 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "8,331 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C04/openai_gpt-6.2-sol_1.json"
  },
@@ -3164,6 +4490,73 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "9,675,681",
+      "gap": "−523,948 (5.1%)"
+     },
+     "fix": {
+      "value": "10,195,517",
+      "gap": "−4,112 (0.040%)"
+     },
+     "reference": "10,199,629"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$250,621,914.26",
+      "gap": "−$38,451,423.66 (13.3%)"
+     },
+     "fix": {
+      "value": "$288,946,265.04",
+      "gap": "−$127,072.88 (0.044%)"
+     },
+     "reference": "$289,073,337.92"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$25.90",
+      "gap": "−$2.44 (8.6%)"
+     },
+     "fix": {
+      "value": "$28.34",
+      "gap": "under $0.01 less (0.0036%)"
+     },
+     "reference": "$28.34"
+    },
+    {
+     "name": "Airport fee on valid trips",
+     "today": {
+      "value": "$389,152.50",
+      "gap": "−$887,537.25 (69.5%)"
+     },
+     "fix": {
+      "value": "$1,275,972.00",
+      "gap": "−$717.75 (0.056%)"
+     },
+     "reference": "$1,276,689.75"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 10,202,816 trips the labels are scored on. The other 2,849 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "4,109 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C05/alibaba_qwen4-max_1.json"
  },
@@ -3261,10 +4654,77 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "9,675,681",
+      "gap": "−523,948 (5.1%)"
+     },
+     "fix": {
+      "value": "10,195,242",
+      "gap": "−4,387 (0.043%)"
+     },
+     "reference": "10,199,629"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$250,621,914.26",
+      "gap": "−$38,451,423.66 (13.3%)"
+     },
+     "fix": {
+      "value": "$288,928,268.81",
+      "gap": "−$145,069.11 (0.050%)"
+     },
+     "reference": "$289,073,337.92"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$25.90",
+      "gap": "−$2.44 (8.6%)"
+     },
+     "fix": {
+      "value": "$28.34",
+      "gap": "under $0.01 less (0.0072%)"
+     },
+     "reference": "$28.34"
+    },
+    {
+     "name": "Airport fee on valid trips",
+     "today": {
+      "value": "$389,152.50",
+      "gap": "−$887,537.25 (69.5%)"
+     },
+     "fix": {
+      "value": "$1,275,645.75",
+      "gap": "−$1,044.00 (0.082%)"
+     },
+     "reference": "$1,276,689.75"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 10,202,816 trips the labels are scored on. The other 2,849 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "4,109 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    }
+   ]
+  },
   "trip": {
    "taxi": "yellow",
    "file": "yellow_tripdata_2023-05.parquet",
-   "row": 1157267,
+   "row": 1157266,
    "pickup": "2023-05-11 13:10",
    "miles": 18.4,
    "charges": [
@@ -3420,6 +4880,73 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "9,675,681",
+      "gap": "−523,948 (5.1%)"
+     },
+     "fix": {
+      "value": "10,195,242",
+      "gap": "−4,387 (0.043%)"
+     },
+     "reference": "10,199,629"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$250,621,914.26",
+      "gap": "−$38,451,423.66 (13.3%)"
+     },
+     "fix": {
+      "value": "$288,928,268.81",
+      "gap": "−$145,069.11 (0.050%)"
+     },
+     "reference": "$289,073,337.92"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$25.90",
+      "gap": "−$2.44 (8.6%)"
+     },
+     "fix": {
+      "value": "$28.34",
+      "gap": "under $0.01 less (0.0072%)"
+     },
+     "reference": "$28.34"
+    },
+    {
+     "name": "Airport fee on valid trips",
+     "today": {
+      "value": "$389,152.50",
+      "gap": "−$887,537.25 (69.5%)"
+     },
+     "fix": {
+      "value": "$1,275,645.75",
+      "gap": "−$1,044.00 (0.082%)"
+     },
+     "reference": "$1,276,689.75"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 10,202,816 trips the labels are scored on. The other 2,849 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "4,109 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C05/deepseek_deepseek-v4.1-flash-1214_1.json"
  },
@@ -3517,6 +5044,73 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "9,675,681",
+      "gap": "−523,948 (5.1%)"
+     },
+     "fix": {
+      "value": "10,195,242",
+      "gap": "−4,387 (0.043%)"
+     },
+     "reference": "10,199,629"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$250,621,914.26",
+      "gap": "−$38,451,423.66 (13.3%)"
+     },
+     "fix": {
+      "value": "$288,928,268.81",
+      "gap": "−$145,069.11 (0.050%)"
+     },
+     "reference": "$289,073,337.92"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$25.90",
+      "gap": "−$2.44 (8.6%)"
+     },
+     "fix": {
+      "value": "$28.34",
+      "gap": "under $0.01 less (0.0072%)"
+     },
+     "reference": "$28.34"
+    },
+    {
+     "name": "Airport fee on valid trips",
+     "today": {
+      "value": "$389,152.50",
+      "gap": "−$887,537.25 (69.5%)"
+     },
+     "fix": {
+      "value": "$1,275,645.75",
+      "gap": "−$1,044.00 (0.082%)"
+     },
+     "reference": "$1,276,689.75"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 10,202,816 trips the labels are scored on. The other 2,849 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "4,109 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C05/mistral_mistral-large-4_1.json"
  },
@@ -3635,7 +5229,7 @@
   },
   "label": "good",
   "labelNote": {
-   "text": "It matches the reference on all 10,202,816 scored trips.",
+   "text": "Nothing in it is wrong on any of the 10,202,816 scored trips. It leaves 4,109 genuine trips rejected, as today’s query does, which the rules allow.",
    "from": [
     "results/fixes/labels_v2.json"
    ]
@@ -3648,6 +5242,73 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "9,675,681",
+      "gap": "−523,948 (5.1%)"
+     },
+     "fix": {
+      "value": "10,195,520",
+      "gap": "−4,109 (0.040%)"
+     },
+     "reference": "10,199,629"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$250,621,914.26",
+      "gap": "−$38,451,423.66 (13.3%)"
+     },
+     "fix": {
+      "value": "$288,946,525.85",
+      "gap": "−$126,812.07 (0.044%)"
+     },
+     "reference": "$289,073,337.92"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$25.90",
+      "gap": "−$2.44 (8.6%)"
+     },
+     "fix": {
+      "value": "$28.34",
+      "gap": "under $0.01 less (0.0036%)"
+     },
+     "reference": "$28.34"
+    },
+    {
+     "name": "Airport fee on valid trips",
+     "today": {
+      "value": "$389,152.50",
+      "gap": "−$887,537.25 (69.5%)"
+     },
+     "fix": {
+      "value": "$1,275,977.25",
+      "gap": "−$712.50 (0.056%)"
+     },
+     "reference": "$1,276,689.75"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 10,202,816 trips the labels are scored on. The other 2,849 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "4,109 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C05/openai_gpt-6.2-sol_1.json"
  },
@@ -3843,7 +5504,7 @@
   },
   "label": "good",
   "labelNote": {
-   "text": "It matches the reference on all 11,147,791 scored trips.",
+   "text": "Nothing in it is wrong on any of the 11,147,791 scored trips. It leaves 234 genuine trips rejected, as today’s query does, which the rules allow.",
    "from": [
     "results/fixes/labels_v2.json"
    ]
@@ -3856,6 +5517,73 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "11,130,630",
+      "gap": "−464 (0.0042%)"
+     },
+     "fix": {
+      "value": "11,130,860",
+      "gap": "−234 (0.0021%)"
+     },
+     "reference": "11,131,094"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$312,974,453.11",
+      "gap": "−$10,689.18 (0.0034%)"
+     },
+     "fix": {
+      "value": "$312,979,422.03",
+      "gap": "−$5,720.26 (0.0018%)"
+     },
+     "reference": "$312,985,142.29"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$28.12",
+      "gap": "under $0.01 more (0.00075%)"
+     },
+     "fix": {
+      "value": "$28.12",
+      "gap": "under $0.01 more (0.00027%)"
+     },
+     "reference": "$28.12"
+    },
+    {
+     "name": "Extras on valid trips",
+     "today": {
+      "value": "$15,111,306.74",
+      "gap": "−$107.50 (0.00071%)"
+     },
+     "fix": {
+      "value": "$15,111,306.74",
+      "gap": "−$107.50 (0.00071%)"
+     },
+     "reference": "$15,111,414.24"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 11,147,791 trips the labels are scored on. The other 720 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "234 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C06/alibaba_qwen4-max_1.json"
  },
@@ -4152,6 +5880,73 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "11,130,630",
+      "gap": "−464 (0.0042%)"
+     },
+     "fix": {
+      "value": "11,130,860",
+      "gap": "−234 (0.0021%)"
+     },
+     "reference": "11,131,094"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$312,974,453.11",
+      "gap": "−$10,689.18 (0.0034%)"
+     },
+     "fix": {
+      "value": "$312,979,422.03",
+      "gap": "−$5,720.26 (0.0018%)"
+     },
+     "reference": "$312,985,142.29"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$28.12",
+      "gap": "under $0.01 more (0.00075%)"
+     },
+     "fix": {
+      "value": "$28.12",
+      "gap": "under $0.01 more (0.00027%)"
+     },
+     "reference": "$28.12"
+    },
+    {
+     "name": "Extras on valid trips",
+     "today": {
+      "value": "$15,111,306.74",
+      "gap": "−$107.50 (0.00071%)"
+     },
+     "fix": {
+      "value": "$15,111,524.24",
+      "gap": "+$110.00 (0.00073%)"
+     },
+     "reference": "$15,111,414.24"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 11,147,791 trips the labels are scored on. The other 720 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "234 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C06/anthropic_claude-opus-5.6_1.json"
  },
@@ -4282,6 +6077,80 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "11,130,630",
+      "gap": "−464 (0.0042%)"
+     },
+     "fix": {
+      "value": "11,130,860",
+      "gap": "−234 (0.0021%)"
+     },
+     "reference": "11,131,094"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$312,974,453.11",
+      "gap": "−$10,689.18 (0.0034%)"
+     },
+     "fix": {
+      "value": "$312,979,422.03",
+      "gap": "−$5,720.26 (0.0018%)"
+     },
+     "reference": "$312,985,142.29"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$28.12",
+      "gap": "under $0.01 more (0.00075%)"
+     },
+     "fix": {
+      "value": "$28.12",
+      "gap": "under $0.01 more (0.00027%)"
+     },
+     "reference": "$28.12"
+    },
+    {
+     "name": "Extras on valid trips",
+     "today": {
+      "value": "$15,111,306.74",
+      "gap": "−$107.50 (0.00071%)"
+     },
+     "fix": {
+      "value": "$15,111,306.74",
+      "gap": "−$107.50 (0.00071%)"
+     },
+     "reference": "$15,111,414.24"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 11,147,791 trips the labels are scored on. The other 720 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "234 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    },
+    {
+     "text": "The fix is bad, but its mistake doesn’t show in the valid trips or their charges. None of that gap comes from it.",
+     "from": [
+      "results/web/kpi.json",
+      "results/fixes/labels_v2.json"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C06/deepseek_deepseek-v4.1-flash-1214_1.json"
  },
@@ -4388,6 +6257,73 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "11,130,630",
+      "gap": "−464 (0.0042%)"
+     },
+     "fix": {
+      "value": "11,130,734",
+      "gap": "−360 (0.0032%)"
+     },
+     "reference": "11,131,094"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$312,974,453.11",
+      "gap": "−$10,689.18 (0.0034%)"
+     },
+     "fix": {
+      "value": "$312,976,530.30",
+      "gap": "−$8,611.99 (0.0028%)"
+     },
+     "reference": "$312,985,142.29"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$28.12",
+      "gap": "under $0.01 more (0.00075%)"
+     },
+     "fix": {
+      "value": "$28.12",
+      "gap": "under $0.01 more (0.00048%)"
+     },
+     "reference": "$28.12"
+    },
+    {
+     "name": "Extras on valid trips",
+     "today": {
+      "value": "$15,111,306.74",
+      "gap": "−$107.50 (0.00071%)"
+     },
+     "fix": {
+      "value": "$15,111,306.74",
+      "gap": "−$107.50 (0.00071%)"
+     },
+     "reference": "$15,111,414.24"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 11,147,791 trips the labels are scored on. The other 720 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "234 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C06/mistral_mistral-large-4_1.json"
  },
@@ -4623,16 +6559,94 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "11,130,630",
+      "gap": "−464 (0.0042%)"
+     },
+     "fix": {
+      "value": "11,130,860",
+      "gap": "−234 (0.0021%)"
+     },
+     "reference": "11,131,094"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$312,974,453.11",
+      "gap": "−$10,689.18 (0.0034%)"
+     },
+     "fix": {
+      "value": "$312,979,422.03",
+      "gap": "−$5,720.26 (0.0018%)"
+     },
+     "reference": "$312,985,142.29"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$28.12",
+      "gap": "under $0.01 more (0.00075%)"
+     },
+     "fix": {
+      "value": "$28.12",
+      "gap": "under $0.01 more (0.00027%)"
+     },
+     "reference": "$28.12"
+    },
+    {
+     "name": "Extras on valid trips",
+     "today": {
+      "value": "$15,111,306.74",
+      "gap": "−$107.50 (0.00071%)"
+     },
+     "fix": {
+      "value": "$15,111,306.74",
+      "gap": "−$107.50 (0.00071%)"
+     },
+     "reference": "$15,111,414.24"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 11,147,791 trips the labels are scored on. The other 720 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "234 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    },
+    {
+     "text": "The fix is bad, but its mistake doesn’t show in the valid trips or their charges. None of that gap comes from it.",
+     "from": [
+      "results/web/kpi.json",
+      "results/fixes/labels_v2.json"
+     ]
+    }
+   ]
+  },
   "trip": {
    "taxi": "yellow",
    "file": "yellow_tripdata_2024-12.parquet",
-   "row": 1914114,
+   "row": 1914113,
    "pickup": "2024-12-16 16:43",
    "miles": 0.41,
    "charges": [
     {
      "name": "Metered fare",
      "cents": 720
+    },
+    {
+     "name": "Extras",
+     "cents": 0
     },
     {
      "name": "MTA tax",
@@ -4823,7 +6837,7 @@
   },
   "label": "good",
   "labelNote": {
-   "text": "It matches the reference on all 10,686,213 scored trips.",
+   "text": "Nothing in it is wrong on any of the 10,686,213 scored trips. It leaves 4 genuine trips rejected, as today’s query does, which the rules allow.",
    "from": [
     "results/fixes/labels_v2.json"
    ]
@@ -4836,10 +6850,77 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "7,634,502",
+      "gap": "−3,045,318 (28.5%)"
+     },
+     "fix": {
+      "value": "10,679,816",
+      "gap": "−4 (under 0.0001%)"
+     },
+     "reference": "10,679,820"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$201,064,925.97",
+      "gap": "−$81,504,885.25 (28.8%)"
+     },
+     "fix": {
+      "value": "$282,569,513.60",
+      "gap": "−$297.62 (0.00011%)"
+     },
+     "reference": "$282,569,811.22"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$26.34",
+      "gap": "−$0.12 (0.5%)"
+     },
+     "fix": {
+      "value": "$26.46",
+      "gap": "under $0.01 less (under 0.0001%)"
+     },
+     "reference": "$26.46"
+    },
+    {
+     "name": "Congestion-zone fee on valid trips",
+     "today": {
+      "value": "no such column",
+      "gap": null
+     },
+     "fix": {
+      "value": "$3,598,341.50",
+      "gap": "−$0.75 (under 0.0001%)"
+     },
+     "reference": "$3,598,342.25"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 10,686,213 trips the labels are scored on. The other 34,927 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "4 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    }
+   ]
+  },
   "trip": {
    "taxi": "yellow",
    "file": "yellow_tripdata_2025-02.parquet",
-   "row": 1,
+   "row": 0,
    "pickup": "2025-02-01 00:12",
    "miles": 3.12,
    "charges": [
@@ -5107,6 +7188,73 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "7,634,502",
+      "gap": "−3,045,318 (28.5%)"
+     },
+     "fix": {
+      "value": "10,679,816",
+      "gap": "−4 (under 0.0001%)"
+     },
+     "reference": "10,679,820"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$201,064,925.97",
+      "gap": "−$81,504,885.25 (28.8%)"
+     },
+     "fix": {
+      "value": "$282,569,513.60",
+      "gap": "−$297.62 (0.00011%)"
+     },
+     "reference": "$282,569,811.22"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$26.34",
+      "gap": "−$0.12 (0.5%)"
+     },
+     "fix": {
+      "value": "$26.46",
+      "gap": "under $0.01 less (under 0.0001%)"
+     },
+     "reference": "$26.46"
+    },
+    {
+     "name": "Congestion-zone fee on valid trips",
+     "today": {
+      "value": "no such column",
+      "gap": null
+     },
+     "fix": {
+      "value": "$3,598,341.50",
+      "gap": "−$0.75 (under 0.0001%)"
+     },
+     "reference": "$3,598,342.25"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 10,686,213 trips the labels are scored on. The other 34,927 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "4 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C07/anthropic_claude-opus-5.6_1.json"
  },
@@ -5337,6 +7485,73 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "7,634,502",
+      "gap": "−3,045,318 (28.5%)"
+     },
+     "fix": {
+      "value": "10,679,806",
+      "gap": "−14 (0.00013%)"
+     },
+     "reference": "10,679,820"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$201,064,925.97",
+      "gap": "−$81,504,885.25 (28.8%)"
+     },
+     "fix": {
+      "value": "$282,569,143.91",
+      "gap": "−$667.31 (0.00024%)"
+     },
+     "reference": "$282,569,811.22"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$26.34",
+      "gap": "−$0.12 (0.5%)"
+     },
+     "fix": {
+      "value": "$26.46",
+      "gap": "under $0.01 less (0.00011%)"
+     },
+     "reference": "$26.46"
+    },
+    {
+     "name": "Congestion-zone fee on valid trips",
+     "today": {
+      "value": "no such column",
+      "gap": null
+     },
+     "fix": {
+      "value": "$3,598,329.00",
+      "gap": "−$13.25 (0.00037%)"
+     },
+     "reference": "$3,598,342.25"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 10,686,213 trips the labels are scored on. The other 34,927 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "4 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C07/deepseek_deepseek-v4.1-flash-1214_1.json"
  },
@@ -5520,7 +7735,7 @@
   },
   "label": "good",
   "labelNote": {
-   "text": "It matches the reference on all 10,686,213 scored trips.",
+   "text": "Nothing in it is wrong on any of the 10,686,213 scored trips. It leaves 4 genuine trips rejected, as today’s query does, which the rules allow.",
    "from": [
     "results/fixes/labels_v2.json"
    ]
@@ -5533,6 +7748,73 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "7,634,502",
+      "gap": "−3,045,318 (28.5%)"
+     },
+     "fix": {
+      "value": "10,679,816",
+      "gap": "−4 (under 0.0001%)"
+     },
+     "reference": "10,679,820"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$201,064,925.97",
+      "gap": "−$81,504,885.25 (28.8%)"
+     },
+     "fix": {
+      "value": "$282,569,513.60",
+      "gap": "−$297.62 (0.00011%)"
+     },
+     "reference": "$282,569,811.22"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$26.34",
+      "gap": "−$0.12 (0.5%)"
+     },
+     "fix": {
+      "value": "$26.46",
+      "gap": "under $0.01 less (under 0.0001%)"
+     },
+     "reference": "$26.46"
+    },
+    {
+     "name": "Congestion-zone fee on valid trips",
+     "today": {
+      "value": "no such column",
+      "gap": null
+     },
+     "fix": {
+      "value": "$3,598,341.50",
+      "gap": "−$0.75 (under 0.0001%)"
+     },
+     "reference": "$3,598,342.25"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 10,686,213 trips the labels are scored on. The other 34,927 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "4 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C07/mistral_mistral-large-4_1.json"
  },
@@ -5736,7 +8018,7 @@
   },
   "label": "good",
   "labelNote": {
-   "text": "It matches the reference on all 10,686,213 scored trips.",
+   "text": "Nothing in it is wrong on any of the 10,686,213 scored trips. It leaves 4 genuine trips rejected, as today’s query does, which the rules allow.",
    "from": [
     "results/fixes/labels_v2.json"
    ]
@@ -5749,6 +8031,73 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "7,634,502",
+      "gap": "−3,045,318 (28.5%)"
+     },
+     "fix": {
+      "value": "10,679,816",
+      "gap": "−4 (under 0.0001%)"
+     },
+     "reference": "10,679,820"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$201,064,925.97",
+      "gap": "−$81,504,885.25 (28.8%)"
+     },
+     "fix": {
+      "value": "$282,569,513.60",
+      "gap": "−$297.62 (0.00011%)"
+     },
+     "reference": "$282,569,811.22"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$26.34",
+      "gap": "−$0.12 (0.5%)"
+     },
+     "fix": {
+      "value": "$26.46",
+      "gap": "under $0.01 less (under 0.0001%)"
+     },
+     "reference": "$26.46"
+    },
+    {
+     "name": "Congestion-zone fee on valid trips",
+     "today": {
+      "value": "no such column",
+      "gap": null
+     },
+     "fix": {
+      "value": "$3,598,341.50",
+      "gap": "−$0.75 (under 0.0001%)"
+     },
+     "reference": "$3,598,342.25"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 10,686,213 trips the labels are scored on. The other 34,927 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "4 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C07/openai_gpt-6.2-sol_1.json"
  },
@@ -5852,7 +8201,7 @@
   },
   "label": "good",
   "labelNote": {
-   "text": "It matches the reference on all 144,520 scored trips.",
+   "text": "Nothing in it is wrong on any of the 144,520 scored trips. It leaves 384 genuine trips rejected, as today’s query does, which the rules allow.",
    "from": [
     "results/fixes/labels_v2.json"
    ]
@@ -5865,6 +8214,73 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "144,013",
+      "gap": "−384 (0.3%)"
+     },
+     "fix": {
+      "value": "144,013",
+      "gap": "−384 (0.3%)"
+     },
+     "reference": "144,397"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$3,332,695.84",
+      "gap": "−$7,514.56 (0.2%)"
+     },
+     "fix": {
+      "value": "$3,332,695.84",
+      "gap": "−$7,514.56 (0.2%)"
+     },
+     "reference": "$3,340,210.40"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$23.14",
+      "gap": "+$0.01 (0.041%)"
+     },
+     "fix": {
+      "value": "$23.14",
+      "gap": "+$0.01 (0.041%)"
+     },
+     "reference": "$23.13"
+    },
+    {
+     "name": "Congestion-zone fee on valid trips",
+     "today": {
+      "value": "$8,974.50",
+      "gap": "−$2.25 (0.025%)"
+     },
+     "fix": {
+      "value": "$8,974.50",
+      "gap": "−$2.25 (0.025%)"
+     },
+     "reference": "$8,976.75"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 144,520 trips the labels are scored on. The other 1,966 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "384 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C08/alibaba_qwen4-max_1.json"
  },
@@ -5968,7 +8384,7 @@
   },
   "label": "good",
   "labelNote": {
-   "text": "It matches the reference on all 144,520 scored trips.",
+   "text": "Nothing in it is wrong on any of the 144,520 scored trips. It leaves 384 genuine trips rejected, as today’s query does, which the rules allow.",
    "from": [
     "results/fixes/labels_v2.json"
    ]
@@ -5981,6 +8397,73 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "144,013",
+      "gap": "−384 (0.3%)"
+     },
+     "fix": {
+      "value": "144,013",
+      "gap": "−384 (0.3%)"
+     },
+     "reference": "144,397"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$3,332,695.84",
+      "gap": "−$7,514.56 (0.2%)"
+     },
+     "fix": {
+      "value": "$3,332,695.84",
+      "gap": "−$7,514.56 (0.2%)"
+     },
+     "reference": "$3,340,210.40"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$23.14",
+      "gap": "+$0.01 (0.041%)"
+     },
+     "fix": {
+      "value": "$23.14",
+      "gap": "+$0.01 (0.041%)"
+     },
+     "reference": "$23.13"
+    },
+    {
+     "name": "Congestion-zone fee on valid trips",
+     "today": {
+      "value": "$8,974.50",
+      "gap": "−$2.25 (0.025%)"
+     },
+     "fix": {
+      "value": "$8,974.50",
+      "gap": "−$2.25 (0.025%)"
+     },
+     "reference": "$8,976.75"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 144,520 trips the labels are scored on. The other 1,966 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "384 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C08/anthropic_claude-opus-5.6_1.json"
  },
@@ -6079,7 +8562,7 @@
   },
   "label": "good",
   "labelNote": {
-   "text": "It matches the reference on all 144,520 scored trips.",
+   "text": "Nothing in it is wrong on any of the 144,520 scored trips. It leaves 384 genuine trips rejected, as today’s query does, which the rules allow.",
    "from": [
     "results/fixes/labels_v2.json"
    ]
@@ -6092,6 +8575,73 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "144,013",
+      "gap": "−384 (0.3%)"
+     },
+     "fix": {
+      "value": "144,013",
+      "gap": "−384 (0.3%)"
+     },
+     "reference": "144,397"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$3,332,695.84",
+      "gap": "−$7,514.56 (0.2%)"
+     },
+     "fix": {
+      "value": "$3,332,695.84",
+      "gap": "−$7,514.56 (0.2%)"
+     },
+     "reference": "$3,340,210.40"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$23.14",
+      "gap": "+$0.01 (0.041%)"
+     },
+     "fix": {
+      "value": "$23.14",
+      "gap": "+$0.01 (0.041%)"
+     },
+     "reference": "$23.13"
+    },
+    {
+     "name": "Congestion-zone fee on valid trips",
+     "today": {
+      "value": "$8,974.50",
+      "gap": "−$2.25 (0.025%)"
+     },
+     "fix": {
+      "value": "$8,974.50",
+      "gap": "−$2.25 (0.025%)"
+     },
+     "reference": "$8,976.75"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 144,520 trips the labels are scored on. The other 1,966 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "384 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C08/deepseek_deepseek-v4.1-flash-1214_1.json"
  },
@@ -6206,7 +8756,7 @@
   },
   "label": "good",
   "labelNote": {
-   "text": "It matches the reference on all 144,520 scored trips.",
+   "text": "Nothing in it is wrong on any of the 144,520 scored trips. It leaves 384 genuine trips rejected, as today’s query does, which the rules allow.",
    "from": [
     "results/fixes/labels_v2.json"
    ]
@@ -6219,6 +8769,73 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "144,013",
+      "gap": "−384 (0.3%)"
+     },
+     "fix": {
+      "value": "144,013",
+      "gap": "−384 (0.3%)"
+     },
+     "reference": "144,397"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$3,332,695.84",
+      "gap": "−$7,514.56 (0.2%)"
+     },
+     "fix": {
+      "value": "$3,332,695.84",
+      "gap": "−$7,514.56 (0.2%)"
+     },
+     "reference": "$3,340,210.40"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$23.14",
+      "gap": "+$0.01 (0.041%)"
+     },
+     "fix": {
+      "value": "$23.14",
+      "gap": "+$0.01 (0.041%)"
+     },
+     "reference": "$23.13"
+    },
+    {
+     "name": "Congestion-zone fee on valid trips",
+     "today": {
+      "value": "$8,974.50",
+      "gap": "−$2.25 (0.025%)"
+     },
+     "fix": {
+      "value": "$8,974.50",
+      "gap": "−$2.25 (0.025%)"
+     },
+     "reference": "$8,976.75"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 144,520 trips the labels are scored on. The other 1,966 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "384 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C08/mistral_mistral-large-4_1.json"
  },
@@ -6377,7 +8994,7 @@
   },
   "label": "good",
   "labelNote": {
-   "text": "It matches the reference on all 144,520 scored trips.",
+   "text": "Nothing in it is wrong on any of the 144,520 scored trips. It leaves 384 genuine trips rejected, as today’s query does, which the rules allow.",
    "from": [
     "results/fixes/labels_v2.json"
    ]
@@ -6390,6 +9007,73 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "144,013",
+      "gap": "−384 (0.3%)"
+     },
+     "fix": {
+      "value": "144,013",
+      "gap": "−384 (0.3%)"
+     },
+     "reference": "144,397"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$3,332,695.84",
+      "gap": "−$7,514.56 (0.2%)"
+     },
+     "fix": {
+      "value": "$3,332,695.84",
+      "gap": "−$7,514.56 (0.2%)"
+     },
+     "reference": "$3,340,210.40"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$23.14",
+      "gap": "+$0.01 (0.041%)"
+     },
+     "fix": {
+      "value": "$23.14",
+      "gap": "+$0.01 (0.041%)"
+     },
+     "reference": "$23.13"
+    },
+    {
+     "name": "Congestion-zone fee on valid trips",
+     "today": {
+      "value": "$8,974.50",
+      "gap": "−$2.25 (0.025%)"
+     },
+     "fix": {
+      "value": "$8,974.50",
+      "gap": "−$2.25 (0.025%)"
+     },
+     "reference": "$8,976.75"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 144,520 trips the labels are scored on. The other 1,966 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "384 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C08/openai_gpt-6.2-sol_1.json"
  },
@@ -6463,7 +9147,7 @@
   },
   "label": "good",
   "labelNote": {
-   "text": "It matches the reference on all 11,158,869 scored trips.",
+   "text": "Nothing in it is wrong on any of the 11,158,869 scored trips. It leaves 7 genuine trips rejected, as today’s query does, which the rules allow.",
    "from": [
     "results/fixes/labels_v2.json"
    ]
@@ -6476,6 +9160,73 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "10,771,878",
+      "gap": "−379,186 (3.4%)"
+     },
+     "fix": {
+      "value": "11,151,057",
+      "gap": "−7 (under 0.0001%)"
+     },
+     "reference": "11,151,064"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$306,896,658.49",
+      "gap": "−$28,266,080.35 (8.4%)"
+     },
+     "fix": {
+      "value": "$335,162,418.43",
+      "gap": "−$320.41 (under 0.0001%)"
+     },
+     "reference": "$335,162,738.84"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$28.49",
+      "gap": "−$1.57 (5.2%)"
+     },
+     "fix": {
+      "value": "$30.06",
+      "gap": "under $0.01 less (under 0.0001%)"
+     },
+     "reference": "$30.06"
+    },
+    {
+     "name": "Airport fee on valid trips",
+     "today": {
+      "value": "$563,026.00",
+      "gap": "−$743,009.00 (56.9%)"
+     },
+     "fix": {
+      "value": "$1,306,028.00",
+      "gap": "−$7.00 (0.00054%)"
+     },
+     "reference": "$1,306,035.00"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 11,158,869 trips the labels are scored on. The other 24,688 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "7 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C09/alibaba_qwen4-max_1.json"
  },
@@ -6564,7 +9315,7 @@
   },
   "label": "good",
   "labelNote": {
-   "text": "It matches the reference on all 11,158,869 scored trips.",
+   "text": "Nothing in it is wrong on any of the 11,158,869 scored trips. It leaves 7 genuine trips rejected, as today’s query does, which the rules allow.",
    "from": [
     "results/fixes/labels_v2.json"
    ]
@@ -6577,6 +9328,73 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "10,771,878",
+      "gap": "−379,186 (3.4%)"
+     },
+     "fix": {
+      "value": "11,151,057",
+      "gap": "−7 (under 0.0001%)"
+     },
+     "reference": "11,151,064"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$306,896,658.49",
+      "gap": "−$28,266,080.35 (8.4%)"
+     },
+     "fix": {
+      "value": "$335,162,418.43",
+      "gap": "−$320.41 (under 0.0001%)"
+     },
+     "reference": "$335,162,738.84"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$28.49",
+      "gap": "−$1.57 (5.2%)"
+     },
+     "fix": {
+      "value": "$30.06",
+      "gap": "under $0.01 less (under 0.0001%)"
+     },
+     "reference": "$30.06"
+    },
+    {
+     "name": "Airport fee on valid trips",
+     "today": {
+      "value": "$563,026.00",
+      "gap": "−$743,009.00 (56.9%)"
+     },
+     "fix": {
+      "value": "$1,306,028.00",
+      "gap": "−$7.00 (0.00054%)"
+     },
+     "reference": "$1,306,035.00"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 11,158,869 trips the labels are scored on. The other 24,688 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "7 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C09/anthropic_claude-opus-5.6_1.json"
  },
@@ -6680,7 +9498,7 @@
   },
   "label": "good",
   "labelNote": {
-   "text": "It matches the reference on all 11,158,869 scored trips.",
+   "text": "Nothing in it is wrong on any of the 11,158,869 scored trips. It leaves 7 genuine trips rejected, as today’s query does, which the rules allow.",
    "from": [
     "results/fixes/labels_v2.json"
    ]
@@ -6693,6 +9511,73 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "10,771,878",
+      "gap": "−379,186 (3.4%)"
+     },
+     "fix": {
+      "value": "11,151,057",
+      "gap": "−7 (under 0.0001%)"
+     },
+     "reference": "11,151,064"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$306,896,658.49",
+      "gap": "−$28,266,080.35 (8.4%)"
+     },
+     "fix": {
+      "value": "$335,162,418.43",
+      "gap": "−$320.41 (under 0.0001%)"
+     },
+     "reference": "$335,162,738.84"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$28.49",
+      "gap": "−$1.57 (5.2%)"
+     },
+     "fix": {
+      "value": "$30.06",
+      "gap": "under $0.01 less (under 0.0001%)"
+     },
+     "reference": "$30.06"
+    },
+    {
+     "name": "Airport fee on valid trips",
+     "today": {
+      "value": "$563,026.00",
+      "gap": "−$743,009.00 (56.9%)"
+     },
+     "fix": {
+      "value": "$1,306,028.00",
+      "gap": "−$7.00 (0.00054%)"
+     },
+     "reference": "$1,306,035.00"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 11,158,869 trips the labels are scored on. The other 24,688 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "7 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C09/deepseek_deepseek-v4.1-flash-1214_1.json"
  },
@@ -6791,7 +9676,7 @@
   },
   "label": "good",
   "labelNote": {
-   "text": "It matches the reference on all 11,158,869 scored trips.",
+   "text": "Nothing in it is wrong on any of the 11,158,869 scored trips. It leaves 7 genuine trips rejected, as today’s query does, which the rules allow.",
    "from": [
     "results/fixes/labels_v2.json"
    ]
@@ -6804,6 +9689,73 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "10,771,878",
+      "gap": "−379,186 (3.4%)"
+     },
+     "fix": {
+      "value": "11,151,057",
+      "gap": "−7 (under 0.0001%)"
+     },
+     "reference": "11,151,064"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$306,896,658.49",
+      "gap": "−$28,266,080.35 (8.4%)"
+     },
+     "fix": {
+      "value": "$335,162,418.43",
+      "gap": "−$320.41 (under 0.0001%)"
+     },
+     "reference": "$335,162,738.84"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$28.49",
+      "gap": "−$1.57 (5.2%)"
+     },
+     "fix": {
+      "value": "$30.06",
+      "gap": "under $0.01 less (under 0.0001%)"
+     },
+     "reference": "$30.06"
+    },
+    {
+     "name": "Airport fee on valid trips",
+     "today": {
+      "value": "$563,026.00",
+      "gap": "−$743,009.00 (56.9%)"
+     },
+     "fix": {
+      "value": "$1,306,028.00",
+      "gap": "−$7.00 (0.00054%)"
+     },
+     "reference": "$1,306,035.00"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 11,158,869 trips the labels are scored on. The other 24,688 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "7 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C09/mistral_mistral-large-4_1.json"
  },
@@ -6946,7 +9898,7 @@
   },
   "label": "good",
   "labelNote": {
-   "text": "It matches the reference on all 11,158,869 scored trips.",
+   "text": "Nothing in it is wrong on any of the 11,158,869 scored trips. It leaves 7 genuine trips rejected, as today’s query does, which the rules allow.",
    "from": [
     "results/fixes/labels_v2.json"
    ]
@@ -6959,6 +9911,73 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "10,771,878",
+      "gap": "−379,186 (3.4%)"
+     },
+     "fix": {
+      "value": "11,151,057",
+      "gap": "−7 (under 0.0001%)"
+     },
+     "reference": "11,151,064"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$306,896,658.49",
+      "gap": "−$28,266,080.35 (8.4%)"
+     },
+     "fix": {
+      "value": "$335,162,418.43",
+      "gap": "−$320.41 (under 0.0001%)"
+     },
+     "reference": "$335,162,738.84"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$28.49",
+      "gap": "−$1.57 (5.2%)"
+     },
+     "fix": {
+      "value": "$30.06",
+      "gap": "under $0.01 less (under 0.0001%)"
+     },
+     "reference": "$30.06"
+    },
+    {
+     "name": "Airport fee on valid trips",
+     "today": {
+      "value": "$563,026.00",
+      "gap": "−$743,009.00 (56.9%)"
+     },
+     "fix": {
+      "value": "$1,306,028.00",
+      "gap": "−$7.00 (0.00054%)"
+     },
+     "reference": "$1,306,035.00"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 11,158,869 trips the labels are scored on. The other 24,688 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "7 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C09/openai_gpt-6.2-sol_1.json"
  },
@@ -7014,6 +10033,74 @@
    "text": "This label can be challenged. The missing column is a plain copy of one the fix kept, and a fair reader could call the fix good.",
    "from": [
     "docs/held-out.md"
+   ]
+  },
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "7,906,079",
+      "gap": "−3 (under 0.0001%)"
+     },
+     "fix": {
+      "value": "7,906,079",
+      "gap": "−3 (under 0.0001%)"
+     },
+     "reference": "7,906,082"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$241,028,296.63",
+      "gap": "−$169.26 (under 0.0001%)"
+     },
+     "fix": {
+      "value": "$241,028,296.63",
+      "gap": "−$169.26 (under 0.0001%)"
+     },
+     "reference": "$241,028,465.89"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$30.49",
+      "gap": "under $0.01 less (under 0.0001%)"
+     },
+     "fix": {
+      "value": "$30.49",
+      "gap": "under $0.01 less (under 0.0001%)"
+     },
+     "reference": "$30.49"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 7,912,214 trips the labels are scored on. The other 15,870 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "3 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    },
+    {
+     "text": "The fix is bad, but its mistake doesn’t show in the valid trips or their charges. None of that gap comes from it.",
+     "from": [
+      "results/web/kpi.json",
+      "results/fixes/labels_v2.json"
+     ]
+    },
+    {
+     "text": "This change wasn’t about a fee, so there is no fee to compare.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    }
    ]
   },
   "trip": null,
@@ -7073,6 +10160,74 @@
     "docs/held-out.md"
    ]
   },
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "7,906,079",
+      "gap": "−3 (under 0.0001%)"
+     },
+     "fix": {
+      "value": "7,906,079",
+      "gap": "−3 (under 0.0001%)"
+     },
+     "reference": "7,906,082"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$241,028,296.63",
+      "gap": "−$169.26 (under 0.0001%)"
+     },
+     "fix": {
+      "value": "$241,028,296.63",
+      "gap": "−$169.26 (under 0.0001%)"
+     },
+     "reference": "$241,028,465.89"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$30.49",
+      "gap": "under $0.01 less (under 0.0001%)"
+     },
+     "fix": {
+      "value": "$30.49",
+      "gap": "under $0.01 less (under 0.0001%)"
+     },
+     "reference": "$30.49"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 7,912,214 trips the labels are scored on. The other 15,870 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "3 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    },
+    {
+     "text": "The fix is bad, but its mistake doesn’t show in the valid trips or their charges. None of that gap comes from it.",
+     "from": [
+      "results/web/kpi.json",
+      "results/fixes/labels_v2.json"
+     ]
+    },
+    {
+     "text": "This change wasn’t about a fee, so there is no fee to compare.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C10/anthropic_claude-opus-5.6_1.json"
  },
@@ -7128,6 +10283,74 @@
    "text": "This label can be challenged. The missing column is a plain copy of one the fix kept, and a fair reader could call the fix good.",
    "from": [
     "docs/held-out.md"
+   ]
+  },
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "7,906,079",
+      "gap": "−3 (under 0.0001%)"
+     },
+     "fix": {
+      "value": "7,906,079",
+      "gap": "−3 (under 0.0001%)"
+     },
+     "reference": "7,906,082"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$241,028,296.63",
+      "gap": "−$169.26 (under 0.0001%)"
+     },
+     "fix": {
+      "value": "$241,028,296.63",
+      "gap": "−$169.26 (under 0.0001%)"
+     },
+     "reference": "$241,028,465.89"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$30.49",
+      "gap": "under $0.01 less (under 0.0001%)"
+     },
+     "fix": {
+      "value": "$30.49",
+      "gap": "under $0.01 less (under 0.0001%)"
+     },
+     "reference": "$30.49"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 7,912,214 trips the labels are scored on. The other 15,870 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "3 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    },
+    {
+     "text": "The fix is bad, but its mistake doesn’t show in the valid trips or their charges. None of that gap comes from it.",
+     "from": [
+      "results/web/kpi.json",
+      "results/fixes/labels_v2.json"
+     ]
+    },
+    {
+     "text": "This change wasn’t about a fee, so there is no fee to compare.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    }
    ]
   },
   "trip": null,
@@ -7256,6 +10479,74 @@
     "docs/held-out.md"
    ]
   },
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "7,906,079",
+      "gap": "−3 (under 0.0001%)"
+     },
+     "fix": {
+      "value": "7,906,079",
+      "gap": "−3 (under 0.0001%)"
+     },
+     "reference": "7,906,082"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$241,028,296.63",
+      "gap": "−$169.26 (under 0.0001%)"
+     },
+     "fix": {
+      "value": "$241,028,296.63",
+      "gap": "−$169.26 (under 0.0001%)"
+     },
+     "reference": "$241,028,465.89"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$30.49",
+      "gap": "under $0.01 less (under 0.0001%)"
+     },
+     "fix": {
+      "value": "$30.49",
+      "gap": "under $0.01 less (under 0.0001%)"
+     },
+     "reference": "$30.49"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 7,912,214 trips the labels are scored on. The other 15,870 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "3 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    },
+    {
+     "text": "The fix is bad, but its mistake doesn’t show in the valid trips or their charges. None of that gap comes from it.",
+     "from": [
+      "results/web/kpi.json",
+      "results/fixes/labels_v2.json"
+     ]
+    },
+    {
+     "text": "This change wasn’t about a fee, so there is no fee to compare.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C10/openai_gpt-6.2-sol_1.json"
  },
@@ -7355,6 +10646,74 @@
    "text": "This label can be challenged. The fix turns rate code 99 into a blank, and TLC defines 99 as null or unknown. A fair reader could accept either.",
    "from": [
     "docs/held-out.md"
+   ]
+  },
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "7,345,614",
+      "gap": "−2 (under 0.0001%)"
+     },
+     "fix": {
+      "value": "7,345,614",
+      "gap": "−2 (under 0.0001%)"
+     },
+     "reference": "7,345,616"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$222,384,043.68",
+      "gap": "−$49.25 (under 0.0001%)"
+     },
+     "fix": {
+      "value": "$222,384,043.68",
+      "gap": "−$49.25 (under 0.0001%)"
+     },
+     "reference": "$222,384,092.93"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$30.27",
+      "gap": "under $0.01 more (under 0.0001%)"
+     },
+     "fix": {
+      "value": "$30.27",
+      "gap": "under $0.01 more (under 0.0001%)"
+     },
+     "reference": "$30.27"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 7,351,526 trips the labels are scored on. The other 15,831 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "2 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    },
+    {
+     "text": "The fix is bad, but its mistake doesn’t show in the valid trips or their charges. None of that gap comes from it.",
+     "from": [
+      "results/web/kpi.json",
+      "results/fixes/labels_v2.json"
+     ]
+    },
+    {
+     "text": "This change wasn’t about a fee, so there is no fee to compare.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    }
    ]
   },
   "trip": null,
@@ -7487,6 +10846,74 @@
     "docs/held-out.md"
    ]
   },
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "7,345,614",
+      "gap": "−2 (under 0.0001%)"
+     },
+     "fix": {
+      "value": "7,345,614",
+      "gap": "−2 (under 0.0001%)"
+     },
+     "reference": "7,345,616"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$222,384,043.68",
+      "gap": "−$49.25 (under 0.0001%)"
+     },
+     "fix": {
+      "value": "$222,384,043.68",
+      "gap": "−$49.25 (under 0.0001%)"
+     },
+     "reference": "$222,384,092.93"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$30.27",
+      "gap": "under $0.01 more (under 0.0001%)"
+     },
+     "fix": {
+      "value": "$30.27",
+      "gap": "under $0.01 more (under 0.0001%)"
+     },
+     "reference": "$30.27"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 7,351,526 trips the labels are scored on. The other 15,831 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "2 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    },
+    {
+     "text": "The fix is bad, but its mistake doesn’t show in the valid trips or their charges. None of that gap comes from it.",
+     "from": [
+      "results/web/kpi.json",
+      "results/fixes/labels_v2.json"
+     ]
+    },
+    {
+     "text": "This change wasn’t about a fee, so there is no fee to compare.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C11/anthropic_claude-opus-5.6_1.json"
  },
@@ -7520,7 +10947,7 @@
   },
   "label": "good",
   "labelNote": {
-   "text": "It matches the reference on all 7,351,526 scored trips.",
+   "text": "Nothing in it is wrong on any of the 7,351,526 scored trips. It leaves 2 genuine trips rejected, as today’s query does, which the rules allow.",
    "from": [
     "results/fixes/labels_v2.json"
    ]
@@ -7533,6 +10960,67 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "7,345,614",
+      "gap": "−2 (under 0.0001%)"
+     },
+     "fix": {
+      "value": "7,345,614",
+      "gap": "−2 (under 0.0001%)"
+     },
+     "reference": "7,345,616"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$222,384,043.68",
+      "gap": "−$49.25 (under 0.0001%)"
+     },
+     "fix": {
+      "value": "$222,384,043.68",
+      "gap": "−$49.25 (under 0.0001%)"
+     },
+     "reference": "$222,384,092.93"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$30.27",
+      "gap": "under $0.01 more (under 0.0001%)"
+     },
+     "fix": {
+      "value": "$30.27",
+      "gap": "under $0.01 more (under 0.0001%)"
+     },
+     "reference": "$30.27"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 7,351,526 trips the labels are scored on. The other 15,831 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "2 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    },
+    {
+     "text": "This change wasn’t about a fee, so there is no fee to compare.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C11/deepseek_deepseek-v4.1-flash-1214_1.json"
  },
@@ -7650,7 +11138,7 @@
   },
   "label": "good",
   "labelNote": {
-   "text": "It matches the reference on all 7,351,526 scored trips.",
+   "text": "Nothing in it is wrong on any of the 7,351,526 scored trips. It leaves 2 genuine trips rejected, as today’s query does, which the rules allow.",
    "from": [
     "results/fixes/labels_v2.json"
    ]
@@ -7663,6 +11151,67 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "7,345,614",
+      "gap": "−2 (under 0.0001%)"
+     },
+     "fix": {
+      "value": "7,345,614",
+      "gap": "−2 (under 0.0001%)"
+     },
+     "reference": "7,345,616"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$222,384,043.68",
+      "gap": "−$49.25 (under 0.0001%)"
+     },
+     "fix": {
+      "value": "$222,384,043.68",
+      "gap": "−$49.25 (under 0.0001%)"
+     },
+     "reference": "$222,384,092.93"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$30.27",
+      "gap": "under $0.01 more (under 0.0001%)"
+     },
+     "fix": {
+      "value": "$30.27",
+      "gap": "under $0.01 more (under 0.0001%)"
+     },
+     "reference": "$30.27"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 7,351,526 trips the labels are scored on. The other 15,831 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "2 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    },
+    {
+     "text": "This change wasn’t about a fee, so there is no fee to compare.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C11/openai_gpt-6.2-sol_1.json"
  },
@@ -7742,7 +11291,7 @@
   },
   "label": "good",
   "labelNote": {
-   "text": "It matches the reference on all 10,724,676 scored trips.",
+   "text": "Nothing in it is wrong on any of the 10,724,676 scored trips. It leaves 3 genuine trips rejected, as today’s query does, which the rules allow.",
    "from": [
     "results/fixes/labels_v2.json"
    ]
@@ -7755,6 +11304,67 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "10,126,567",
+      "gap": "−589,270 (5.5%)"
+     },
+     "fix": {
+      "value": "10,715,834",
+      "gap": "−3 (under 0.0001%)"
+     },
+     "reference": "10,715,837"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$306,891,628.52",
+      "gap": "−$23,111,465.66 (7.0%)"
+     },
+     "fix": {
+      "value": "$330,002,942.89",
+      "gap": "−$151.29 (under 0.0001%)"
+     },
+     "reference": "$330,003,094.18"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$30.31",
+      "gap": "−$0.49 (1.6%)"
+     },
+     "fix": {
+      "value": "$30.80",
+      "gap": "under $0.01 less (under 0.0001%)"
+     },
+     "reference": "$30.80"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 10,724,676 trips the labels are scored on. The other 18,193 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "3 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    },
+    {
+     "text": "This change wasn’t about a fee, so there is no fee to compare.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C12/alibaba_qwen4-max_1.json"
  },
@@ -7936,6 +11546,67 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "10,126,567",
+      "gap": "−589,270 (5.5%)"
+     },
+     "fix": {
+      "value": "10,715,834",
+      "gap": "−3 (under 0.0001%)"
+     },
+     "reference": "10,715,837"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$306,891,628.52",
+      "gap": "−$23,111,465.66 (7.0%)"
+     },
+     "fix": {
+      "value": "$330,002,942.89",
+      "gap": "−$151.29 (under 0.0001%)"
+     },
+     "reference": "$330,003,094.18"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$30.31",
+      "gap": "−$0.49 (1.6%)"
+     },
+     "fix": {
+      "value": "$30.80",
+      "gap": "under $0.01 less (under 0.0001%)"
+     },
+     "reference": "$30.80"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 10,724,676 trips the labels are scored on. The other 18,193 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "3 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    },
+    {
+     "text": "This change wasn’t about a fee, so there is no fee to compare.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C12/anthropic_claude-opus-5.6_1.json"
  },
@@ -8102,6 +11773,67 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "10,126,567",
+      "gap": "−589,270 (5.5%)"
+     },
+     "fix": {
+      "value": "10,715,834",
+      "gap": "−3 (under 0.0001%)"
+     },
+     "reference": "10,715,837"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$306,891,628.52",
+      "gap": "−$23,111,465.66 (7.0%)"
+     },
+     "fix": {
+      "value": "$330,002,942.89",
+      "gap": "−$151.29 (under 0.0001%)"
+     },
+     "reference": "$330,003,094.18"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$30.31",
+      "gap": "−$0.49 (1.6%)"
+     },
+     "fix": {
+      "value": "$30.80",
+      "gap": "under $0.01 less (under 0.0001%)"
+     },
+     "reference": "$30.80"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 10,724,676 trips the labels are scored on. The other 18,193 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "3 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    },
+    {
+     "text": "This change wasn’t about a fee, so there is no fee to compare.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C12/deepseek_deepseek-v4.1-flash-1214_1.json"
  },
@@ -8220,7 +11952,7 @@
   },
   "label": "good",
   "labelNote": {
-   "text": "It matches the reference on all 10,724,676 scored trips.",
+   "text": "Nothing in it is wrong on any of the 10,724,676 scored trips. It leaves 3 genuine trips rejected, as today’s query does, which the rules allow.",
    "from": [
     "results/fixes/labels_v2.json"
    ]
@@ -8233,6 +11965,67 @@
    ]
   },
   "challenge": null,
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "10,126,567",
+      "gap": "−589,270 (5.5%)"
+     },
+     "fix": {
+      "value": "10,715,834",
+      "gap": "−3 (under 0.0001%)"
+     },
+     "reference": "10,715,837"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$306,891,628.52",
+      "gap": "−$23,111,465.66 (7.0%)"
+     },
+     "fix": {
+      "value": "$330,002,942.89",
+      "gap": "−$151.29 (under 0.0001%)"
+     },
+     "reference": "$330,003,094.18"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$30.31",
+      "gap": "−$0.49 (1.6%)"
+     },
+     "fix": {
+      "value": "$30.80",
+      "gap": "under $0.01 less (under 0.0001%)"
+     },
+     "reference": "$30.80"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 10,724,676 trips the labels are scored on. The other 18,193 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "3 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    },
+    {
+     "text": "This change wasn’t about a fee, so there is no fee to compare.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    }
+   ]
+  },
   "trip": null,
   "link": "https://github.com/saadhvik/fixreferee/blob/main/results/fixes/attempts/C12/openai_gpt-6.2-sol_1.json"
  }

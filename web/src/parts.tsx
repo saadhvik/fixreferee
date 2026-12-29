@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { Label, Reason, Trip, Verdict } from "./data";
+import type { Kpi, Label, Reason, Trip, Verdict } from "./data";
 
 const MONEY = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2 });
 const COUNT = new Intl.NumberFormat("en-US");
@@ -117,31 +117,76 @@ export function Receipt({ trip, after }: { trip: Trip; after: After | null }) {
         </tbody>
       </table>
       <p className="src">
-        Row {count(trip.row)} of {trip.file}
+        Row {count(trip.row)} of {trip.file}, counting from zero
       </p>
     </div>
   );
 }
 
-export function SqlPair({ lines }: { lines: { before: string | null; after: string | null }[] }) {
+type SqlProps = { lines: { before: string | null; after: string | null }[]; left: string; right: string };
+
+export function SqlPair({ lines, left, right }: SqlProps) {
   return (
     <table className="sql">
-      <caption className="hidden">The lines that matter</caption>
+      <caption className="hidden">
+        {left} beside {right}
+      </caption>
       <thead>
         <tr>
-          <th scope="col">Today’s query</th>
-          <th scope="col">The AI’s fix</th>
+          <th scope="col">{left}</th>
+          <th scope="col">{right}</th>
         </tr>
       </thead>
       <tbody>
         {lines.map((line, i) => (
           <tr key={i}>
-            <td data-t="Today’s query">{line.before ? <code>{line.before}</code> : <i>not there</i>}</td>
-            <td data-t="The AI’s fix">{line.after ? <code>{line.after}</code> : <i>line removed</i>}</td>
+            <td data-t={left}>{line.before ? <code>{line.before}</code> : <i>not there</i>}</td>
+            <td data-t={right}>{line.after ? <code>{line.after}</code> : <i>line removed</i>}</td>
           </tr>
         ))}
       </tbody>
     </table>
+  );
+}
+
+// For scale only. No verdict or label uses these numbers.
+export function KpiTable({ kpi }: { kpi: Kpi }) {
+  return (
+    <>
+      <table className="kpi">
+        <caption className="hidden">What each query would report</caption>
+        <thead>
+          <tr>
+            <td />
+            <th scope="col">Today’s query</th>
+            <th scope="col">The AI’s fix</th>
+            <th scope="col">Reference</th>
+          </tr>
+        </thead>
+        <tbody>
+          {kpi.rows.map((r) => (
+            <tr key={r.name}>
+              <th scope="row">{r.name}</th>
+              <KpiCell of={r.today} name="Today’s query" />
+              <KpiCell of={r.fix} name="The AI’s fix" />
+              <td data-t="Reference">{r.reference}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="muted">
+        The smaller figure is the gap from the reference. {kpi.notes.join(" ")} This table plays no part in any verdict.
+      </p>
+    </>
+  );
+}
+
+function KpiCell({ of, name }: { of: Kpi["rows"][number]["fix"]; name: string }) {
+  return (
+    <td data-t={name}>
+      {of.value}
+      {of.gap === null ? null : <small className={of.gap === "same" ? undefined : "gap"}>{of.gap}</small>}
+    </td>
   );
 }
 
@@ -202,9 +247,6 @@ export function Frame({ here, children }: { here: string; children: ReactNode })
         {children}
       </main>
       <footer>
-        <p>
-          I directed the project, set the rules and approved the reference fixes. AI (Claude) wrote much of the code.
-        </p>
         <p>Trips are from the NYC Taxi and Limousine Commission’s public files. No cookies, no tracking.</p>
       </footer>
     </>

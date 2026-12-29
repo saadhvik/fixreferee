@@ -729,3 +729,58 @@ table + h2 {
 #label {
   margin-top: 4px;
 }
+.kpi {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.kpi th,
+.kpi td {
+  border-top: 1px solid var(--line);
+  padding: 9px 0 9px 16px;
+  text-align: right;
+  vertical-align: top;
+  font-weight: 400;
+}
+.kpi thead th,
+.kpi thead td {
+  border: 0;
+  color: var(--muted);
+}
+.kpi tbody th {
+  padding-left: 0;
+  text-align: left;
+  font-weight: 600;
+}
+.kpi small {
+  display: block;
+  color: var(--muted);
+}
+.kpi small.gap {
+  color: var(--ink);
+}
+.kpi + p {
+  font-size: 14px;
+}
+@media (max-width: 820px) {
+  .kpi thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .kpi tr {
+    display: block;
+    border-top: 1px solid var(--line);
+    padding: 10px 0;
+  }
+  .kpi tbody th,
+  .kpi td {
+    display: block;
+    border: 0;
+    padding: 3px 0;
+  }
+  .kpi td::before {
+    content: attr(data-t);
+    float: left;
+    color: var(--muted);
+  }
+}

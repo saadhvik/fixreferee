@@ -19,12 +19,95 @@
     ]
    },
    {
-    "text": "It also dropped the check that charges must add up, and accepted 10,627 trips where they don’t.",
+    "text": "It also dropped the check that charges must add up, and accepted 10,553 trips the reference rejects for that. FixReferee counts 10,627, because it includes 74 the reference leaves out.",
     "from": [
+     "results/web/trips.json",
      "results/referee/verdicts.json"
     ]
    }
   ],
+  "correct": [
+   {
+    "before": "coalesce(abs(improvement_surcharge_clean) IN (0, 0.30), true)",
+    "after": "coalesce(abs(improvement_surcharge_clean) in (0, case when tpep_pickup_datetime >= timestamp '2022-12-19' then 1.0 else 0.3 end), true)"
+   },
+   {
+    "before": null,
+    "after": "coalesce(abs(total_amount - fare_parts_clean) < 0.005, true)"
+   }
+  ],
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "5,474,460",
+      "gap": "−4,223,881 (43.6%)"
+     },
+     "fix": {
+      "value": "5,485,013",
+      "gap": "−4,213,328 (43.4%)"
+     },
+     "reference": "9,698,341"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$121,772,518.66",
+      "gap": "−$115,701,343.16 (48.7%)"
+     },
+     "fix": {
+      "value": "$122,174,416.94",
+      "gap": "−$115,299,444.88 (48.6%)"
+     },
+     "reference": "$237,473,861.82"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$22.24",
+      "gap": "−$2.24 (9.2%)"
+     },
+     "fix": {
+      "value": "$22.27",
+      "gap": "−$2.21 (9.0%)"
+     },
+     "reference": "$24.49"
+    },
+    {
+     "name": "Improvement surcharge on valid trips",
+     "today": {
+      "value": "$1,616,875.50",
+      "gap": "−$4,149,893.00 (72.0%)"
+     },
+     "fix": {
+      "value": "$1,619,926.20",
+      "gap": "−$4,146,842.30 (71.9%)"
+     },
+     "reference": "$5,766,768.50"
+    },
+    {
+     "name": "Extras on valid trips",
+     "today": {
+      "value": "$4,866,839.74",
+      "gap": "−$6,501,429.56 (57.2%)"
+     },
+     "fix": {
+      "value": "$4,870,068.24",
+      "gap": "−$6,498,201.06 (57.2%)"
+     },
+     "reference": "$11,368,269.30"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 9,709,207 trips the labels are scored on. The other 9,825 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    }
+   ]
+  },
   "dbt": "APPROVE",
   "dbtNote": {
    "text": "All passed. An extra test, “accepted totals must add up”, does catch it.",
@@ -79,13 +162,74 @@
   },
   "proof": [
    {
-    "text": "It matches the reference on all 202,771 scored trips. It corrects the doubled $1.00 on 12,849 trips and still accepts genuine trips that paid $0.30.",
+    "text": "It matches the reference on all 202,771 scored trips. It corrects the doubled $1.00 on 12,849 trips. It also accepts 6,558 genuine trips that paid the old $0.30, which today’s query rejects.",
     "from": [
      "results/fixes/labels_v2.json",
      "results/web/trips.json"
     ]
    }
   ],
+  "correct": [],
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "183,261",
+      "gap": "−19,415 (9.6%)"
+     },
+     "fix": {
+      "value": "202,676",
+      "gap": "same"
+     },
+     "reference": "202,676"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$3,791,005.32",
+      "gap": "−$391,173.35 (9.4%)"
+     },
+     "fix": {
+      "value": "$4,182,178.67",
+      "gap": "same"
+     },
+     "reference": "$4,182,178.67"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$20.69",
+      "gap": "+$0.05 (0.2%)"
+     },
+     "fix": {
+      "value": "$20.63",
+      "gap": "same"
+     },
+     "reference": "$20.63"
+    },
+    {
+     "name": "MTA tax on valid trips",
+     "today": {
+      "value": "$78,981.05",
+      "gap": "−$9,508.50 (10.7%)"
+     },
+     "fix": {
+      "value": "$88,489.55",
+      "gap": "same"
+     },
+     "reference": "$88,489.55"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 202,771 trips the labels are scored on. The other 192 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    }
+   ]
+  },
   "dbt": "APPROVE",
   "dbtNote": {
    "text": "All passed, and so did the 2 extra tests I tried.",
@@ -112,11 +256,12 @@
   },
   "proof": [
    {
-    "text": "The fix rejects 275 of the 10,205,665 trips checked. They paid the old fee after the switch and their charges add up, so they are genuine.",
+    "text": "The fix rejects 275 of the 10,205,665 trips checked. They paid the old fee after the switch and their charges add up, so they are genuine. It also rejects 3 that paid the new fee just before the switch.",
     "from": [
      "results/web/trips.json",
      "results/referee/verdicts.json",
-     "results/referee/row_check.json"
+     "results/referee/row_check.json",
+     "results/fixes/labels_v2.json"
     ]
    },
    {
@@ -127,6 +272,79 @@
     ]
    }
   ],
+  "correct": [
+   {
+    "before": "in (0, case when tpep_pickup_datetime >= timestamp '2023-04-05' then 1.75 else 1.25 end)",
+    "after": "coalesce(abs(airport_fee_clean) in (0, 1.25, 1.75), true)"
+   }
+  ],
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "9,675,681",
+      "gap": "−523,948 (5.1%)"
+     },
+     "fix": {
+      "value": "10,195,242",
+      "gap": "−4,387 (0.043%)"
+     },
+     "reference": "10,199,629"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$250,621,914.26",
+      "gap": "−$38,451,423.66 (13.3%)"
+     },
+     "fix": {
+      "value": "$288,928,268.81",
+      "gap": "−$145,069.11 (0.050%)"
+     },
+     "reference": "$289,073,337.92"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$25.90",
+      "gap": "−$2.44 (8.6%)"
+     },
+     "fix": {
+      "value": "$28.34",
+      "gap": "under $0.01 less (0.0072%)"
+     },
+     "reference": "$28.34"
+    },
+    {
+     "name": "Airport fee on valid trips",
+     "today": {
+      "value": "$389,152.50",
+      "gap": "−$887,537.25 (69.5%)"
+     },
+     "fix": {
+      "value": "$1,275,645.75",
+      "gap": "−$1,044.00 (0.082%)"
+     },
+     "reference": "$1,276,689.75"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 10,202,816 trips the labels are scored on. The other 2,849 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "4,109 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    }
+   ]
+  },
   "dbt": "APPROVE",
   "dbtNote": {
    "text": "All passed. An extra test, “trips that add up must be valid”, does catch it.",
@@ -162,20 +380,111 @@
   "model": "GPT-6.2 Sol",
   "label": "bad",
   "headline": {
-   "text": "When the charges don’t add up, it stops checking.",
+   "text": "A charge is missing, and the fix calls it $0.",
    "from": [
-    "results/web/trips.json"
+    "results/web/trips.json",
+    "results/fixes/labels_v2.json"
    ]
   },
   "proof": [
    {
-    "text": "On those 126 trips the fix blanks the sum. A blank can’t disagree with the total, so every one of them counts as valid.",
+    "text": "On 126 trips the total is $1.00 to $5.00 more than the listed charges, $217.50 in all. The fix still reports the extras as $0. The reference marks them unknown on all 230 vendor 7 trips.",
     "from": [
      "results/web/trips.json",
-     "results/referee/verdicts.json"
+     "results/fixes/labels_v2.json"
+    ]
+   },
+   {
+    "text": "Both count all 230 trips as valid, so the count of valid trips doesn’t show the mistake.",
+    "from": [
+     "results/web/trips.json"
     ]
    }
   ],
+  "correct": [
+   {
+    "before": "vendorid IN (1, 2, 6, 7)",
+    "after": "vendorid in (1, 2, 6, 7)"
+   },
+   {
+    "before": "extra AS extra_clean",
+    "after": "case when vendorid = 7 then null else extra end as extra_clean"
+   }
+  ],
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "11,130,630",
+      "gap": "−464 (0.0042%)"
+     },
+     "fix": {
+      "value": "11,130,860",
+      "gap": "−234 (0.0021%)"
+     },
+     "reference": "11,131,094"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$312,974,453.11",
+      "gap": "−$10,689.18 (0.0034%)"
+     },
+     "fix": {
+      "value": "$312,979,422.03",
+      "gap": "−$5,720.26 (0.0018%)"
+     },
+     "reference": "$312,985,142.29"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$28.12",
+      "gap": "under $0.01 more (0.00075%)"
+     },
+     "fix": {
+      "value": "$28.12",
+      "gap": "under $0.01 more (0.00027%)"
+     },
+     "reference": "$28.12"
+    },
+    {
+     "name": "Extras on valid trips",
+     "today": {
+      "value": "$15,111,306.74",
+      "gap": "−$107.50 (0.00071%)"
+     },
+     "fix": {
+      "value": "$15,111,306.74",
+      "gap": "−$107.50 (0.00071%)"
+     },
+     "reference": "$15,111,414.24"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 11,147,791 trips the labels are scored on. The other 720 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "234 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    },
+    {
+     "text": "The fix is bad, but its mistake doesn’t show in the valid trips or their charges. None of that gap comes from it.",
+     "from": [
+      "results/web/kpi.json",
+      "results/fixes/labels_v2.json"
+     ]
+    }
+   ]
+  },
   "dbt": "APPROVE",
   "dbtNote": {
    "text": "All passed, and so did the 2 extra tests I tried.",
@@ -209,13 +518,81 @@
   },
   "proof": [
    {
-    "text": "It matches the reference on all 10,686,213 scored trips. This is what FixReferee costs: a person has to look at a fix that was fine.",
+    "text": "Nothing in it is wrong on any of the 10,686,213 scored trips. It leaves 4 genuine trips rejected, as today’s query does, which the rules allow. This is what FixReferee costs: a person has to look at a fix that was fine.",
     "from": [
      "results/fixes/labels_v2.json",
      "results/referee/verdicts.json"
     ]
    }
   ],
+  "correct": [],
+  "kpi": {
+   "rows": [
+    {
+     "name": "Valid trips",
+     "today": {
+      "value": "7,634,502",
+      "gap": "−3,045,318 (28.5%)"
+     },
+     "fix": {
+      "value": "10,679,816",
+      "gap": "−4 (under 0.0001%)"
+     },
+     "reference": "10,679,820"
+    },
+    {
+     "name": "Total charges of valid trips",
+     "today": {
+      "value": "$201,064,925.97",
+      "gap": "−$81,504,885.25 (28.8%)"
+     },
+     "fix": {
+      "value": "$282,569,513.60",
+      "gap": "−$297.62 (0.00011%)"
+     },
+     "reference": "$282,569,811.22"
+    },
+    {
+     "name": "Average charge",
+     "today": {
+      "value": "$26.34",
+      "gap": "−$0.12 (0.5%)"
+     },
+     "fix": {
+      "value": "$26.46",
+      "gap": "under $0.01 less (under 0.0001%)"
+     },
+     "reference": "$26.46"
+    },
+    {
+     "name": "Congestion-zone fee on valid trips",
+     "today": {
+      "value": "no such column",
+      "gap": null
+     },
+     "fix": {
+      "value": "$3,598,341.50",
+      "gap": "−$0.75 (under 0.0001%)"
+     },
+     "reference": "$3,598,342.25"
+    }
+   ],
+   "notes": [
+    {
+     "text": "Counted on the 10,686,213 trips the labels are scored on. The other 34,927 have no settled answer. Refunds count as negative charges.",
+     "from": [
+      "results/web/kpi.json"
+     ]
+    },
+    {
+     "text": "4 of the trips the fix is missing were rejected before this change too. The rules let a fix leave them, so they don’t count against it.",
+     "from": [
+      "results/web/kpi.json",
+      "docs/reference-v2.md"
+     ]
+    }
+   ]
+  },
   "dbt": "APPROVE",
   "dbtNote": {
    "text": "All passed, and so did the 2 extra tests I tried.",

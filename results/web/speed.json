@@ -7,24 +7,8 @@
  "pages": {
   "home": {
    "largest_paint_ms": {
-    "median": 772,
-    "worst": 904
-   },
-   "layout_shift": {
-    "median": 0,
-    "worst": 0
-   },
-   "press_to_paint_ms": {
-    "median": 104,
-    "worst": 128
-   },
-   "total_kb": 70,
-   "script_kb": 63
-  },
-  "round": {
-   "largest_paint_ms": {
-    "median": 652,
-    "worst": 924
+    "median": 720,
+    "worst": 840
    },
    "layout_shift": {
     "median": 0,
@@ -32,38 +16,54 @@
    },
    "press_to_paint_ms": {
     "median": 120,
-    "worst": 208
+    "worst": 160
    },
-   "total_kb": 69,
-   "script_kb": 62
+   "total_kb": 71,
+   "script_kb": 63
   },
-  "explore": {
+  "round": {
    "largest_paint_ms": {
-    "median": 756,
-    "worst": 784
+    "median": 632,
+    "worst": 736
    },
    "layout_shift": {
     "median": 0,
     "worst": 0
    },
    "press_to_paint_ms": {
-    "median": 64,
-    "worst": 96
+    "median": 128,
+    "worst": 312
+   },
+   "total_kb": 69,
+   "script_kb": 63
+  },
+  "explore": {
+   "largest_paint_ms": {
+    "median": 708,
+    "worst": 1040
+   },
+   "layout_shift": {
+    "median": 0,
+    "worst": 0
+   },
+   "press_to_paint_ms": {
+    "median": 56,
+    "worst": 152
    },
    "total_kb": 67,
    "script_kb": 60
   },
   "fix": {
    "largest_paint_ms": {
-    "median": 688,
-    "worst": 724
+    "median": 672,
+    "worst": 720
    },
    "layout_shift": {
     "median": 0,
     "worst": 0
    },
    "press_to_paint_ms": null,
-   "total_kb": 6,
+   "total_kb": 7,
    "script_kb": 0
   }
  }

@@ -19,6 +19,12 @@ const tripFields = {
 };
 const counts = object({ good: whole, bad: whole, unknown: whole });
 
+const cell = object({ value: text, gap: orNull(text) });
+const kpi = object({
+  rows: list(object({ name: text, today: cell, fix: cell, reference: text })),
+  notes: list(fact),
+});
+
 export const common = object({ ordinaryTests: whole, site: text, labels: fact, picked: fact });
 export const round = object({
   id: whole,
@@ -35,6 +41,8 @@ export const answer = object({
   label: oneOf("good", "bad"),
   headline: fact,
   proof: list(fact),
+  correct: list(object({ before: orNull(text), after: orNull(text) })),
+  kpi,
   dbt: verdict,
   dbtNote: fact,
   referee: verdict,
@@ -86,6 +94,7 @@ export const fix = object({
   firstLabel: oneOf("good", "bad", "could not run"),
   firstLabelNote: fact,
   challenge: orNull(fact),
+  kpi,
   trip: orNull(object({ ...tripFields, validAfter: yesNo, taxAfterCents: orNull(whole) })),
   link: text,
 });
@@ -103,6 +112,7 @@ export type Answer = Of<typeof answer>;
 export type Home = Of<typeof home>;
 export type Explore = Of<typeof explore>;
 export type Fix = Of<typeof fix>;
+export type Kpi = Of<typeof kpi>;
 export type Reason = Of<typeof reason>;
 export type Reply = Of<typeof reply>;
 export type Trip = Round["trip"];

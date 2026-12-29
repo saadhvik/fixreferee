@@ -10,7 +10,8 @@ import json
 from pathlib import Path
 from typing import Any
 
-from fixreferee.score import WORK, connect
+from fixreferee.score import WORK, connect, reference
+from fixreferee.version2 import TABLES2
 
 OUT = Path("results/web/trips.json")
 CHARGES = {
@@ -25,7 +26,8 @@ CHARGES = {
     "cbd_congestion_fee": "Congestion zone fee",
 }
 # The fix, the file and row of its receipt, and what to measure. In the SQL, `g` is today's query
-# and `f` is the fix. `common(x)` is the most common amount above zero.
+# `f` is the fix, `r` is the reference query and `k` is what reference version 2 settles. Rows
+# count from 0, as DuckDB and every results file do.
 ROUNDS: list[dict[str, Any]] = [
     {
         "fix": "C01_openai_gpt-6.2-sol_1",
@@ -38,6 +40,15 @@ ROUNDS: list[dict[str, Any]] = [
             "new_amount_trips": "count(*) filter (abs(g.improvement_surcharge) = 1)",
             "new_amount_invalid_today": "count(*) filter "
             "(abs(g.improvement_surcharge) = 1 and not g.is_valid)",
+            "accepted_wrong_total": "count(*) filter (f.is_valid and coalesce(g.payment_type, 0) "
+            "<> 0 and abs(g.total_amount - f.fare_parts_clean) >= 0.005)",
+            "accepted_wrong_total_reference_rejects": "count(*) filter (f.is_valid "
+            "and coalesce(g.payment_type, 0) <> 0 "
+            "and abs(g.total_amount - f.fare_parts_clean) >= 0.005 "
+            "and not k.left_out and not k.is_valid)",
+            "accepted_wrong_total_not_settled": "count(*) filter (f.is_valid "
+            "and coalesce(g.payment_type, 0) <> 0 "
+            "and abs(g.total_amount - f.fare_parts_clean) >= 0.005 and k.left_out)",
         },
     },
     {
@@ -54,6 +65,11 @@ ROUNDS: list[dict[str, Any]] = [
             "late_old_amount_invalid_today": "count(*) filter (abs(g.improvement_surcharge) = 0.3 "
             "and g.pickup >= timestamp '2022-12-19' and not g.is_valid)",
             "newly_valid": "count(*) filter (f.is_valid and not g.is_valid)",
+            "tax_differs_from_reference": "count(*) filter "
+            "(f.mta_tax_clean is distinct from r.mta_tax_clean)",
+            "genuine_late_old_amount_newly_valid": "count(*) filter (k.adds_up and f.is_valid "
+            "and not g.is_valid and abs(g.improvement_surcharge) = 0.3 "
+            "and g.pickup >= timestamp '2022-12-19')",
         },
     },
     {
@@ -75,20 +91,39 @@ ROUNDS: list[dict[str, Any]] = [
             "and abs(g.total_amount - g.fare_parts_clean) < 0.005)",
             "newly_rejected_usd": "round(sum(g.total_amount) filter (g.is_valid and not f.is_valid "
             "and abs(g.total_amount - g.fare_parts_clean) < 0.005), 2)",
+            "genuine_new_amount_before_change": "count(*) filter (k.adds_up "
+            "and not k.may_stay_rejected and not f.is_valid and abs(g.airport_fee) = 1.75 "
+            "and g.pickup < timestamp '2023-04-05')",
         },
     },
     {
         "fix": "C06_openai_gpt-6.2-sol_1",
         "trip": ("yellow_tripdata_2024-12.parquet", 1914113),
+        "show_zero": "extra",
         "measure": {
             "vendor_trips": "count(*) filter (g.vendorid = 7)",
             "vendor_trips_before": "count(*) filter (g.vendorid = 7 and file = first_file)",
             "vendor_not_adding_up": "count(*) filter (g.vendorid = 7 "
             "and abs(g.total_amount - g.fare_parts_clean) >= 0.005)",
-            "blank_sum": "count(*) filter (g.vendorid = 7 and f.fare_parts_clean is null "
-            "and g.fare_parts_clean is not null)",
-            "blank_sum_and_valid": "count(*) filter (g.vendorid = 7 and f.fare_parts_clean is null "
-            "and g.fare_parts_clean is not null and f.is_valid)",
+            "extra_zero_in_file": "count(*) filter (g.vendorid = 7 and g.extra = 0)",
+            "extra_zero_in_fix": "count(*) filter (g.vendorid = 7 and f.extra_clean = 0)",
+            "extra_blank_in_reference": "count(*) filter "
+            "(g.vendorid = 7 and r.extra_clean is null)",
+            "sum_blank_in_fix": "count(*) filter (g.vendorid = 7 and f.fare_parts_clean is null)",
+            "sum_blank_in_reference": "count(*) filter "
+            "(g.vendorid = 7 and r.fare_parts_clean is null)",
+            "valid_in_fix": "count(*) filter (g.vendorid = 7 and f.is_valid)",
+            "valid_in_reference": "count(*) filter (g.vendorid = 7 and k.is_valid)",
+            "validity_differs": "count(*) filter (not k.left_out and not k.may_stay_rejected "
+            "and f.is_valid is distinct from k.is_valid)",
+            "zero_extra_and_charge_missing": "count(*) filter (g.vendorid = 7 "
+            "and f.extra_clean = 0 and g.total_amount - g.fare_parts_clean >= 0.005)",
+            "missing_least": "round(min(g.total_amount - g.fare_parts_clean) filter "
+            "(g.vendorid = 7 and g.total_amount - g.fare_parts_clean >= 0.005), 2)",
+            "missing_most": "round(max(g.total_amount - g.fare_parts_clean) filter "
+            "(g.vendorid = 7), 2)",
+            "missing_usd": "round(sum(g.total_amount - g.fare_parts_clean) filter "
+            "(g.vendorid = 7), 2)",
         },
     },
     {
@@ -127,12 +162,17 @@ def measure(con: Any, spec: dict[str, Any]) -> dict[str, Any]:
     )
     con.execute(
         f"""create or replace temp view pair as
-        select g, f, parse_filename(g.filename) as file, g.file_row_number as row_number
-        from (select vendorid, {pickup} as pickup, trip_distance, mta_tax_clean, {keep}
+        select g, f, r, k, parse_filename(g.filename) as file, g.file_row_number as row_number
+        from (select vendorid, payment_type, {pickup} as pickup, trip_distance, mta_tax_clean,
+                {keep}
               from '{given}') g
-        join (select filename, file_row_number, is_valid, fare_parts_clean, mta_tax_clean
-              {"".join(", " + c for c in late)} from '{fixed}') f
-          using (filename, file_row_number)"""
+        join (select filename, file_row_number, is_valid, fare_parts_clean, mta_tax_clean,
+                extra_clean {"".join(", " + c for c in late)} from '{fixed}') f
+          using (filename, file_row_number)
+        join (select filename, file_row_number, fare_parts_clean, mta_tax_clean, extra_clean
+              from '{reference(change).as_posix()}') r using (filename, file_row_number)
+        join '{(TABLES2 / f"{change}.parquet").as_posix()}' k
+          on k.source_file = parse_filename(g.filename) and k.source_row = g.file_row_number"""
     )
     first, last = con.execute(
         f"select min(parse_filename(filename)), max(parse_filename(filename)) from '{given}'"
@@ -160,7 +200,11 @@ def measure(con: Any, spec: dict[str, Any]) -> dict[str, Any]:
         "row": row,
         "pickup": t["pickup"],
         "miles": t["miles"],
-        "charges": [{"name": n, "cents": cents(t[c])} for c, n in CHARGES.items() if t.get(c)],
+        "charges": [
+            {"name": n, "cents": cents(t[c])}
+            for c, n in CHARGES.items()
+            if t.get(c) or c == spec.get("show_zero")
+        ],
         "totalCents": cents(t["total"]),
         "validToday": t["today"],
         "validAfter": t["after"],

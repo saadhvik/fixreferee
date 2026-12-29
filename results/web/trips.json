@@ -6,7 +6,10 @@
    "old_amount": 0.3,
    "new_amount": 1.0,
    "new_amount_trips": 4224196,
-   "new_amount_invalid_today": 4224196
+   "new_amount_invalid_today": 4224196,
+   "accepted_wrong_total": 10627,
+   "accepted_wrong_total_reference_rejects": 10553,
+   "accepted_wrong_total_not_settled": 74
   },
   "trip": {
    "taxi": "yellow",
@@ -55,7 +58,9 @@
    "doubled": 12849,
    "doubled_invalid_today": 12849,
    "late_old_amount_invalid_today": 6713,
-   "newly_valid": 19568
+   "newly_valid": 19568,
+   "tax_differs_from_reference": 0,
+   "genuine_late_old_amount_newly_valid": 6558
   },
   "trip": {
    "taxi": "green",
@@ -101,7 +106,8 @@
    "new_amount_invalid_today": 520309,
    "newly_rejected": 275,
    "newly_rejected_old_amount_after_change": 275,
-   "newly_rejected_usd": 17996.23
+   "newly_rejected_usd": 17996.23,
+   "genuine_new_amount_before_change": 3
   },
   "trip": {
    "taxi": "yellow",
@@ -148,8 +154,18 @@
    "vendor_trips": 230,
    "vendor_trips_before": 0,
    "vendor_not_adding_up": 126,
-   "blank_sum": 126,
-   "blank_sum_and_valid": 126
+   "extra_zero_in_file": 230,
+   "extra_zero_in_fix": 230,
+   "extra_blank_in_reference": 230,
+   "sum_blank_in_fix": 126,
+   "sum_blank_in_reference": 230,
+   "valid_in_fix": 230,
+   "valid_in_reference": 230,
+   "validity_differs": 0,
+   "zero_extra_and_charge_missing": 126,
+   "missing_least": 1.0,
+   "missing_most": 5.0,
+   "missing_usd": 217.5
   },
   "trip": {
    "taxi": "yellow",
@@ -161,6 +177,10 @@
     {
      "name": "Metered fare",
      "cents": 720
+    },
+    {
+     "name": "Extras",
+     "cents": 0
     },
     {
      "name": "MTA tax",

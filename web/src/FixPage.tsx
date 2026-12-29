@@ -1,5 +1,5 @@
 import type { Common, Fix } from "./data";
-import { count, Frame, Reasons, Receipt, Stamp, Words } from "./parts";
+import { count, Frame, KpiTable, Reasons, Receipt, Stamp, Words } from "./parts";
 
 // Plain HTML. This page runs no script.
 export function FixPage({ fix, common }: { fix: Fix; common: Common }) {
@@ -80,6 +80,10 @@ export function FixPage({ fix, common }: { fix: Fix; common: Common }) {
             after={{ valid: fix.trip.validAfter, taxCents: fix.trip.taxAfterCents, print: false }}
           />
         ) : null}
+      </section>
+      <section>
+        <h2>What it would do to the numbers</h2>
+        <KpiTable kpi={fix.kpi} />
       </section>
       <section>
         <h2>What it changed in the query</h2>

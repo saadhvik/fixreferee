@@ -59,6 +59,17 @@ test("all five rounds show what the results say, and add up to a score", async (
     await page.getByRole("button", { name: "Approve" }).click();
     for (const p of answer.proof) await expect(page.getByText(p.text)).toBeVisible();
     await expect(page.getByText(`Written by ${answer.model}.`)).toBeVisible();
+    // Every figure in the KPI table, as the results have it.
+    for (const row of answer.kpi.rows) {
+      const line = page
+        .locator(".kpi tbody tr")
+        .filter({ has: page.getByRole("rowheader", { name: row.name, exact: true }) });
+      await expect(line.getByRole("cell")).toHaveText([
+        `${row.today.value}${row.today.gap ?? ""}`,
+        `${row.fix.value}${row.fix.gap ?? ""}`,
+        row.reference,
+      ]);
+    }
     for (const r of answer.reasons) {
       const line = page.getByRole("listitem").filter({ hasText: r.why });
       await expect(line).toContainText(r.trips.toLocaleString("en-US"));
@@ -160,6 +171,15 @@ test("every fix has its own page, without any script", async ({ page, isMobile }
     expect(await page_.text()).not.toContain("<script");
   }
   expect((await page.request.get("/explore/nothing/")).status()).toBe(404);
+});
+
+test("a fix page shows the numbers from the results", async ({ page }) => {
+  for (const slug of ["c06-gpt-6-2-sol", "c10-qwen4-max"]) {
+    const fix = results("fixes.json").find((f: { slug: string }) => f.slug === slug);
+    await page.goto(`/explore/${slug}/`);
+    await expect(page.locator(".kpi tbody tr")).toHaveCount(fix.kpi.rows.length);
+    for (const note of fix.kpi.notes) await expect(page.getByText(note.text)).toBeVisible();
+  }
 });
 
 test("every link on the site leads somewhere", async ({ page, isMobile }) => {

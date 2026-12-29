@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Answer, Common, Round } from "./data";
 import { fetchAnswer, isRight, ROUNDS, save, type Choice } from "./game";
-import { Message, Reasons, Receipt, SqlPair, Stamp } from "./parts";
+import { KpiTable, Message, Reasons, Receipt, SqlPair, Stamp } from "./parts";
 
 type State =
   | { at: "asking" }
@@ -79,7 +79,7 @@ export function Play({ round, common, intro, onAnswer }: Props) {
               {round.says} <a href={`/play/reply-${round.id}/`}>Full reply</a>
             </dd>
           </dl>
-          <SqlPair lines={round.sql} />
+          <SqlPair lines={round.sql} left="Today’s query" right="The AI’s fix" />
           <div className="act">
             <button className="b" type="button" onClick={() => choose("APPROVE")}>
               Approve
@@ -125,6 +125,7 @@ function Evidence({ round, common, choice, answer }: EvidenceProps) {
           <p key={p}>{p}</p>
         ))}
       </div>
+      {answer.correct.length ? <SqlPair lines={answer.correct} left="The AI’s fix" right="The reference" /> : null}
       <table className="who">
         <caption className="hidden">Who said what</caption>
         <tbody>
@@ -154,6 +155,10 @@ function Evidence({ round, common, choice, answer }: EvidenceProps) {
           </tr>
         </tbody>
       </table>
+      <div>
+        <h2>What it would do to the numbers</h2>
+        <KpiTable kpi={answer.kpi} />
+      </div>
       <div className="act">
         <a className="b p" href={last ? "/play/score/" : `/play/${round.id + 1}/`}>
           {last ? "See your score" : `Round ${round.id + 1}`}

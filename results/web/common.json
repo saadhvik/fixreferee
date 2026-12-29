@@ -2,7 +2,7 @@
  "ordinaryTests": 9,
  "site": "https://d87lriqk1c7mf.cloudfront.net",
  "labels": {
-  "text": "“Good” and “bad” come from comparing each scored trip with a reference fix. Claude drafted the references and I approved them.",
+  "text": "“Good” and “bad” come from comparing each scored trip with a reference fix.",
   "from": [
    "docs/reference-v2.md",
    "results/fixes/labels_v2.json"

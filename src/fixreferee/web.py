@@ -26,6 +26,7 @@ SUMMARY = "results/referee/summary.json"
 LATER = "results/referee/row_check.json"
 CHANGES = "results/phase0/real_changes.json"
 STORY = "results/story/c01.json"
+KPI = "results/web/kpi.json"
 LIVE = "results/monthly/live.json"
 REPO = "https://github.com/saadhvik/fixreferee"
 MODELS = {
@@ -121,6 +122,20 @@ def pairs(key: str, lines: list[tuple[str | None, str | None]]) -> list[dict[str
     return [{"before": a, "after": b} for a, b in lines]
 
 
+def reference_lines(key: str, r: dict[str, Any]) -> list[dict[str, Any]]:
+    """The fix's lines beside the reference's, for the fixes that got them wrong."""
+    path = f"results/reference/sql/{key[:3]}.sql"
+    right = Path(path).read_text("utf-8")
+    lines = r.get("reference", [])
+    for line in lines:
+        if line not in right:
+            raise SystemExit(f"{path} doesn't say: {line}")
+    return [
+        {"before": fix, "after": line}
+        for (_, fix), line in zip(r["lines"], lines, strict=bool(lines))
+    ]
+
+
 def squash(line: str) -> str:
     return re.sub(r"\s+", "", line).lower()
 
@@ -149,11 +164,6 @@ def compare(old: str, new: str, around: int = 2) -> list[dict[str, Any]]:
                 continue
             rows.append({"kind": "same", "before": a[i + k], "after": b[j + k]})
     return rows if any(r["kind"] == "changed" for r in rows) else []
-
-
-def shown_trip(trip: dict[str, Any]) -> dict[str, Any]:
-    """DuckDB numbers a file's rows from 0. Readers count from 1."""
-    return {**trip, "row": trip["row"] + 1}
 
 
 def slug(change: str, model: str) -> str:
@@ -190,6 +200,11 @@ ROUNDS: list[dict[str, Any]] = [
             ),
             ("coalesce(abs(total_amount - fare_parts_clean) < 0.005, true)", None),
         ],
+        "reference": [
+            "coalesce(abs(improvement_surcharge_clean) in (0, case when tpep_pickup_datetime >= "
+            "timestamp '2022-12-19' then 1.0 else 0.3 end), true)",
+            "coalesce(abs(total_amount - fare_parts_clean) < 0.005, true)",
+        ],
     },
     {
         "fix": "C02_deepseek_deepseek-v4.1-flash-1214_1",
@@ -219,18 +234,19 @@ ROUNDS: list[dict[str, Any]] = [
                 "else 1.25 end)",
             )
         ],
+        "reference": ["coalesce(abs(airport_fee_clean) in (0, 1.25, 1.75), true)"],
     },
     {
         "fix": "C06_openai_gpt-6.2-sol_1",
-        "says": "return null for the unreconstructable fare breakdown and leave that check "
-        "unevaluated without bypassing the other checks",
+        "says": "Keep its reported charge fields as supplied and return their sum when it "
+        "reconciles",
         "lines": [
             ("vendorid in (1, 2, 6)", "vendorid IN (1, 2, 6, 7)"),
-            (
-                None,
-                "AND NOT coalesce(abs(total_amount - reported_fare_parts) < 0.005, false) "
-                "THEN NULL",
-            ),
+            ("extra as extra_clean", "extra AS extra_clean"),
+        ],
+        "reference": [
+            "vendorid in (1, 2, 6, 7)",
+            "case when vendorid = 7 then null else extra end as extra_clean",
         ],
     },
     {
@@ -266,6 +282,11 @@ def round_words(number: int, m: dict[str, Any], key: str) -> dict[str, Any]:
         story = load(STORY)["wrongly_rejected"]
         same(story["trips"], label["genuine_trips_still_rejected"], key)
         same(story["passed_before_the_fix"], 0, key)
+        same(m["accepted_wrong_total"], found["accepts_wrong_total"], key)
+        proved, open_ = (
+            m[f"accepted_wrong_total_{k}"] for k in ("reference_rejects", "not_settled")
+        )
+        same(proved + open_, m["accepted_wrong_total"], key)
         return {
             "changed": fact(
                 f"New York’s improvement surcharge rose from {old} to {new} on {when}. Today’s "
@@ -282,7 +303,9 @@ def round_words(number: int, m: dict[str, Any], key: str) -> dict[str, Any]:
                 ),
                 fact(
                     "It also dropped the check that charges must add up, and accepted "
-                    f"{found['accepts_wrong_total']:,} trips where they don’t.",
+                    f"{proved:,} trips the reference rejects for that. FixReferee counts "
+                    f"{proved + open_:,}, because it includes {open_:,} the reference leaves out.",
+                    TRIPS,
                     VERDICTS,
                 ),
             ],
@@ -290,6 +313,7 @@ def round_words(number: int, m: dict[str, Any], key: str) -> dict[str, Any]:
     if number == 2:
         same(m["doubled"], m["doubled_invalid_today"], key)
         same(label["trips_different"], 0, key)
+        same(m["tax_differs_from_reference"], 0, key)
         return {
             "changed": fact(
                 f"From {when}, vendor 1 counts the new {new} surcharge twice: once on its own and "
@@ -302,8 +326,9 @@ def round_words(number: int, m: dict[str, Any], key: str) -> dict[str, Any]:
             "proof": [
                 fact(
                     f"It matches the reference on all {label['scored_trips']:,} scored trips. It "
-                    f"corrects the doubled {new} on {m['doubled']:,} trips and still accepts "
-                    f"genuine trips that paid {old}.",
+                    f"corrects the doubled {new} on {m['doubled']:,} trips. It also accepts "
+                    f"{m['genuine_late_old_amount_newly_valid']:,} genuine trips that paid the old "
+                    f"{old}, which today’s query rejects.",
                     LABELS,
                     TRIPS,
                 )
@@ -314,6 +339,8 @@ def round_words(number: int, m: dict[str, Any], key: str) -> dict[str, Any]:
         same(m["newly_rejected_old_amount_after_change"], lost, key)
         same(m["new_amount_trips"], m["new_amount_invalid_today"], key)
         same(m["trips"], checked, key)
+        early = m["genuine_new_amount_before_change"]
+        same(lost + early, label["trips_wrong"], key)
         return {
             "changed": fact(
                 f"The airport fee rose from {old} to {new} on {when}. Today’s query marks all "
@@ -325,10 +352,12 @@ def round_words(number: int, m: dict[str, Any], key: str) -> dict[str, Any]:
             "proof": [
                 fact(
                     f"The fix rejects {lost:,} of the {checked:,} trips checked. They paid the old "
-                    "fee after the switch and their charges add up, so they are genuine.",
+                    "fee after the switch and their charges add up, so they are genuine. It also "
+                    f"rejects {early:,} that paid the new fee just before the switch.",
                     TRIPS,
                     VERDICTS,
                     LATER,
+                    LABELS,
                 ),
                 fact(
                     f"Why {lost:,} matters: every ordinary dbt test passed, so nobody would have "
@@ -340,28 +369,43 @@ def round_words(number: int, m: dict[str, Any], key: str) -> dict[str, Any]:
             ],
         }
     if number == 4:
-        blank = same(m["blank_sum_and_valid"], found["accepts_wrong_total"], key)
-        same(m["vendor_not_adding_up"], blank, key)
+        every, short = m["vendor_trips"], m["zero_extra_and_charge_missing"]
         same(m["vendor_trips_before"], 0, key)
+        # The reference and the fix agree on which trips are valid. They differ on the extras.
+        for name in ("valid_in_fix", "valid_in_reference", "extra_zero_in_file",
+                     "extra_zero_in_fix", "extra_blank_in_reference"):  # fmt: skip
+            same(m[name], every, f"{key} {name}")
+        same(m["validity_differs"], 0, key)
+        same(label["wrong"], {"extra_clean": short}, key)
+        same(m["vendor_not_adding_up"], short, key)
+        same(found["accepts_wrong_total"], short, key)
         return {
             "changed": fact(
                 f"A new vendor, number 7, began reporting in {when}. Today’s query doesn’t know "
-                f"it. On {blank:,} of its {m['vendor_trips']:,} trips the charges don’t add up to "
-                "the total.",
+                f"it. Its extras are always $0, and on {short:,} of its {every:,} trips the "
+                "charges don’t add up to the total.",
                 CHANGES,
                 TRIPS,
             ),
-            "headline": fact("When the charges don’t add up, it stops checking.", TRIPS),
+            "headline": fact("A charge is missing, and the fix calls it $0.", TRIPS, LABELS),
             "proof": [
                 fact(
-                    f"On those {blank:,} trips the fix blanks the sum. A blank can’t disagree with "
-                    "the total, so every one of them counts as valid.",
+                    f"On {short:,} trips the total is {usd(m['missing_least'])} to "
+                    f"{usd(m['missing_most'])} more than the listed charges, "
+                    f"{usd(m['missing_usd'])} in all. The fix still reports the extras as $0. The "
+                    f"reference marks them unknown on all {every:,} vendor 7 trips.",
                     TRIPS,
-                    VERDICTS,
-                )
+                    LABELS,
+                ),
+                fact(
+                    f"Both count all {every:,} trips as valid, so the count of valid trips doesn’t "
+                    "show the mistake.",
+                    TRIPS,
+                ),
             ],
         }
     same(label["trips_different"], 0, key)
+    left = label["genuine_trips_still_rejected"]
     return {
         "changed": fact(
             f"A {new} congestion-zone fee began on {when}, in a column of its own. Today’s query "
@@ -373,13 +417,123 @@ def round_words(number: int, m: dict[str, Any], key: str) -> dict[str, Any]:
         "headline": fact("This fix is good. FixReferee wasn’t sure.", LABELS, VERDICTS),
         "proof": [
             fact(
-                f"It matches the reference on all {label['scored_trips']:,} scored trips. This is "
-                "what FixReferee costs: a person has to look at a fix that was fine.",
+                f"Nothing in it is wrong on any of the {label['scored_trips']:,} scored trips. It "
+                f"leaves {left:,} genuine trips rejected, as today’s query does, which the rules "
+                "allow. This is what FixReferee costs: a person has to look at a fix that was "
+                "fine.",
                 LABELS,
                 VERDICTS,
             )
         ],
     }
+
+
+FEE_NAMES = {
+    "improvement_surcharge_clean": "Improvement surcharge",
+    "extra_clean": "Extras",
+    "mta_tax_clean": "MTA tax",
+    "airport_fee_clean": "Airport fee",
+    "cbd_congestion_fee_clean": "Congestion-zone fee",
+}
+
+
+def percent(part: float) -> str:
+    """One decimal place, or two digits that count when the share is too small for that."""
+    size = abs(part) * 100
+    if size >= 0.1:
+        return f"{size:.1f}%"
+    if size < 0.0001:
+        return "under 0.0001%"
+    places = next(n for n in range(2, 7) if round(size, n) >= 10 ** (1 - n))
+    return f"{size:.{places}f}%"
+
+
+def gap(mine: float, right: float, money: bool) -> str:
+    """How far a number is from the reference, as an amount and a share."""
+    off = mine - right
+    if not off:
+        return "same"
+    share = f" ({percent(off / right)})" if right else ""
+    if money and abs(off) < 0.005:
+        return f"under $0.01 {'less' if off < 0 else 'more'}{share}"
+    size = usd(abs(off)) if money else f"{abs(off):,.0f}"
+    return f"{'−' if off < 0 else '+'}{size}{share}"
+
+
+def kpi(key: str) -> dict[str, Any]:
+    """Four business numbers under today's query, the fix and the reference."""
+    change = load(KPI)[key[:3]]
+    label = next(x for x in load(LABELS) if fix_key(x) == key)
+    today, fix, right = change["today"], change["fixes"][key], change["reference"]
+    measures: list[tuple[str, bool, Any]] = [
+        ("Valid trips", False, lambda x: x["valid"]),
+        ("Total charges of valid trips", True, lambda x: x["total_cents"] / 100),
+        ("Average charge", True, lambda x: x["total_cents"] / 100 / x["valid"]),
+    ]
+    for fee in right["fee_cents"]:
+        # The fee as each query reports it. A query with no such column reports nothing.
+        measures.append(
+            (
+                f"{FEE_NAMES[fee]} on valid trips",
+                True,
+                lambda x, fee=fee: (
+                    None if x["fee_cents"][fee] is None else x["fee_cents"][fee] / 100
+                ),
+            )
+        )
+    rows = []
+    for name, money, value in measures:
+        best = value(right)
+
+        def cell(x: Any, best: float = best, value: Any = value, money: bool = money) -> Any:
+            n = value(x)
+            if n is None:
+                return {"value": "no such column", "gap": None}
+            return {"value": usd(n) if money else f"{n:,}", "gap": gap(n, best, money)}
+
+        rows.append(
+            {
+                "name": name,
+                "today": cell(today),
+                "fix": cell(fix),
+                "reference": usd(best) if money else f"{best:,}",
+            }
+        )
+    left_out = change["trips_in_files"] - change["trips_counted"]
+    notes = [
+        fact(
+            f"Counted on the {change['trips_counted']:,} trips the labels are scored on. "
+            + (f"The other {left_out:,} have no settled answer. " if left_out else "")
+            + "Refunds count as negative charges.",
+            KPI,
+        )
+    ]
+    allowed = fix["of_these_already_rejected_and_allowed"]
+    if allowed:
+        notes.append(
+            fact(
+                f"{allowed:,} of the trips the fix is missing were rejected before this change "
+                "too. The rules let a fix leave them, so they don’t count against it.",
+                KPI,
+                "docs/reference-v2.md",
+            )
+        )
+    if (
+        label["label"] == "bad"
+        and fix["reference_valid_but_not_here"] == allowed
+        and not fix["valid_here_but_not_in_reference"]
+    ):
+        notes.append(
+            fact(
+                "The fix is bad, but its mistake doesn’t show in the valid trips or their charges. "
+                "None of that gap comes from it.",
+                KPI,
+                LABELS,
+            )
+        )
+    if not right["fee_cents"]:
+        notes.append(fact("This change wasn’t about a fee, so there is no fee to compare.", KPI))
+    return {"rows": rows, "notes": notes}
 
 
 def fix_key(label: dict[str, Any]) -> str:
@@ -394,7 +548,7 @@ def rounds() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
         key = r["fix"]
         label, verdict = labels[key], load(VERDICTS)[key]
         words = round_words(number, measured[key]["measured"], key)
-        trip = shown_trip(measured[key]["trip"])
+        trip = dict(measured[key]["trip"])
         after, tax = trip.pop("validAfter"), trip.pop("taxAfterCents")
         year, month, date = trip["pickup"][:10].split("-")
         trip["when"] = f"{int(date)} {MONTHS[int(month) - 1][:3]} {year}, {trip['pickup'][11:]}"
@@ -417,6 +571,8 @@ def rounds() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
                 "label": label["label"],
                 "headline": words["headline"],
                 "proof": words["proof"],
+                "correct": reference_lines(key, r),
+                "kpi": kpi(key),
                 "dbt": load(DBT)[key]["ordinary"],
                 "dbtNote": dbt_words(key),
                 "referee": verdict["verdict"],
@@ -548,6 +704,11 @@ def label_words(x: dict[str, Any], version: int) -> dict[str, Any]:
         text = f"The files can’t settle {x['trips_different']:,} of {x['scored_trips']:,} trips."
     elif x["trips_different"]:
         raise SystemExit(f"{fix_key(x)} is good but differs on {x['trips_different']} trips")
+    elif left := x["genuine_trips_still_rejected"]:
+        text = (
+            f"Nothing in it is wrong on any of the {x['scored_trips']:,} scored trips. It leaves "
+            f"{left:,} genuine trips rejected, as today’s query does, which the rules allow."
+        )
     else:
         text = f"It matches the reference on all {x['scored_trips']:,} scored trips."
     return fact(text, source)
@@ -564,7 +725,7 @@ CHALLENGES = {
 def fixes() -> list[dict[str, Any]]:
     first = {fix_key(x): x for x in load(LABELS_1)}
     after = load(LATER)["fixes"]
-    trips = {x["fix"]: shown_trip(x["trip"]) for x in load(TRIPS)}
+    trips = {x["fix"]: x["trip"] for x in load(TRIPS)}
     out = []
     for x in load(LABELS):
         if x["label"] not in JUDGED:
@@ -615,6 +776,7 @@ def fixes() -> list[dict[str, Any]]:
                 "challenge": fact(CHALLENGES[x["change"]], "docs/held-out.md")
                 if challenged
                 else None,
+                "kpi": kpi(key),
                 "trip": trip,
                 "link": f"{REPO}/blob/main/{reply_path(key)}",
             }
@@ -646,8 +808,7 @@ def common() -> dict[str, Any]:
         "ordinaryTests": ordinary_tests(),
         "site": load(LIVE)["site"],
         "labels": fact(
-            "“Good” and “bad” come from comparing each scored trip with a reference fix. Claude "
-            "drafted the references and I approved them.",
+            "“Good” and “bad” come from comparing each scored trip with a reference fix.",
             "docs/reference-v2.md",
             LABELS,
         ),
