@@ -167,7 +167,7 @@ def receipt(trip: dict[str, Any]) -> str:
         f"<table><caption>New York yellow taxi<br>{day(when[:10])}, {when[11:16]} · "
         f"{trip['miles']} miles</caption><tbody>{lines}</tbody>"
         f"<tfoot><tr><td>Total charged</td><td>${trip['total']:.2f}</td></tr></tfoot></table>"
-        f"<p>Row {trip['row']:,} of {trip['file']}</p>"
+        f"<p>Row {trip['row']:,} of {trip['file']}, counting from zero</p>"
     )
 
 

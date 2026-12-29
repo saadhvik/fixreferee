@@ -73,8 +73,6 @@ The [site]({live_site}) and a monthly check are live, built with Terraform for a
 - **Data science:** rules and answers frozen before a held-out test, exact confidence intervals on independent groups, and a result I report even though it doesn't settle the question.
 - **Analytics:** reconciling every trip's charges to its total, turning a one-line mistake into a dollar figure, and tracing each published number to a file.
 
-**How it was made:** I directed the project, set the rules and approved the reference fixes. AI (Claude) wrote much of the code and drafted the references.
-
 ## Try it
 
 You need Python 3.12, Docker with 6 GB free, and three TLC files. The downloader asks for one file at a time and stops if TLC refuses.
