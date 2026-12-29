@@ -1,0 +1,71 @@
+{
+ "months": {
+  "2026-01": {
+   "trips": 3724889,
+   "valid": 3717948,
+   "total_cents": 10868676873
+  },
+  "2026-02": {
+   "trips": 3399866,
+   "valid": 3391603,
+   "total_cents": 10238102174
+  },
+  "2026-03": {
+   "trips": 3952451,
+   "valid": 3940852,
+   "total_cents": 11895845718
+  },
+  "2026-04": {
+   "trips": 3831240,
+   "valid": 3818602,
+   "total_cents": 11493858708
+  },
+  "2026-05": {
+   "trips": 4090836,
+   "valid": 4080289,
+   "total_cents": 12470972143
+  },
+  "2026-06": {
+   "trips": 3837248,
+   "valid": 3825790,
+   "total_cents": 11709390213
+  },
+  "2026-07": {
+   "trips": 3530109,
+   "valid": 3519824,
+   "total_cents": 10605620955
+  },
+  "2026-08": {
+   "trips": 3336716,
+   "valid": 3328076,
+   "total_cents": 10034647746
+  },
+  "2026-09": {
+   "trips": 3876044,
+   "valid": 3867934,
+   "total_cents": 12455684078
+  },
+  "2026-10": {
+   "trips": 4366094,
+   "valid": 4357943,
+   "total_cents": 13952593407
+  }
+ },
+ "flagged": {
+  "2026-10": {
+   "vendor": 6,
+   "all_trips_of_the_vendor": 4734,
+   "this_month": {
+    "trips": 4734,
+    "invalid": 4505
+   },
+   "two_months_before": {
+    "trips": 11887,
+    "invalid": 10956
+   },
+   "surcharges_on_the_invalid_trips": [
+    0.3
+   ]
+  }
+ }
+}

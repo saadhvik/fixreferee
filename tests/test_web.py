@@ -4,7 +4,7 @@ import json
 import re
 from pathlib import Path
 
-from fixreferee.web import MODELS, OUT, build, written
+from fixreferee.web import MODELS, OUT, build, month_after, month_state, next_check, written
 
 SOURCES = sorted(Path("web/src").rglob("*.ts*"))
 MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
@@ -98,3 +98,30 @@ def test_rows_are_numbered_the_same_way_everywhere() -> None:
     page = Path("site/index.html").read_text("utf-8")
     assert f"Row {receipt['row']:,} of {receipt['file']}, counting from zero" in page
     assert "{trip.file}, counting from zero" in Path("web/src/parts.tsx").read_text("utf-8")
+
+
+def test_the_next_check_follows_the_schedule_aws_was_given() -> None:
+    assert next_check("2026-12-29")["at"] == "2027-01-15T10:00:00-05:00"
+    assert next_check("2027-01-14")["day"] == "2027-01-15"
+    # On the day itself the run may have started, so the page looks to the next one.
+    assert next_check("2027-01-15")["day"] == "2027-02-15"
+    assert next_check("2027-03-01")["at"] == "2027-03-15T10:00:00-04:00"
+    assert next_check("2027-11-01")["at"] == "2027-11-15T10:00:00-05:00"
+    assert (month_after("2026-12"), month_after("2026-01")) == ("2027-01", "2026-02")
+
+
+def test_a_month_without_a_verdict_is_never_shown_as_checked() -> None:
+    # The words the monthly job writes, read from its own code.
+    job = Path("infra/image/handler.py").read_text("utf-8")
+    assert '"result": "not available"' in job and '"result": "fetched"' in job
+    assert month_state({"fetch": {"result": "not available"}}) == "late"
+    assert month_state({"fetch": {"result": "fetched"}, "changes": {}}) == "failed"
+    assert month_state({}) == "failed"
+    assert month_state({"fetch": {"result": "fetched"}, "verdict": {}}) == "checked"
+
+
+def test_only_october_is_said_to_have_run_on_aws() -> None:
+    page = json.loads((OUT / "monitor.json").read_text("utf-8"))
+    first = json.loads(Path("results/monthly/first_run.json").read_text("utf-8"))
+    assert [m["month"] for m in page["months"] if m["aws"]] == ["October 2026"]
+    assert first["month"] == "2026-10"

@@ -7,6 +7,7 @@ const rounds = results("rounds.json");
 const answers = results("answers.json");
 const explore = results("explore.json");
 const home = results("home.json");
+const monitor = results("monitor.json");
 
 // Any script error or blocked asset fails the test, unless a test expects it.
 const test = base.extend<{ problems: string[] }>({
@@ -70,6 +71,8 @@ test("all five rounds show what the results say, and add up to a score", async (
         row.reference,
       ]);
     }
+    if (answer.kpi.headline) await expect(page.getByText(answer.kpi.headline.text)).toBeVisible();
+    if (answer.why) await expect(page.getByText(answer.why.text)).toBeVisible();
     for (const r of answer.reasons) {
       const line = page.getByRole("listitem").filter({ hasText: r.why });
       await expect(line).toContainText(r.trips.toLocaleString("en-US"));
@@ -182,6 +185,38 @@ test("a fix page shows the numbers from the results", async ({ page }) => {
   }
 });
 
+test("monitor shows every month as the results have it", async ({ page }) => {
+  await page.clock.setFixedTime(new Date(Date.parse(monitor.next.at) - 60_000));
+  await page.goto("/monitor/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(monitor.title.text);
+  for (const w of [monitor.meaning, ...monitor.why, ...monitor.notes, monitor.tested])
+    await expect(page.getByText(w.text)).toBeVisible();
+  await expect(page.locator(".months tbody tr")).toHaveCount(monitor.months.length);
+  for (const m of monitor.months) {
+    const line = page.locator(".months tbody tr").filter({ hasText: m.month });
+    await expect(line.locator("td")).toHaveText([
+      m.aws ? "AWS" : "My computer",
+      m.verdict.replace("_", " "),
+      m.flagged === null ? "none" : m.flagged.toLocaleString("en-US"),
+      m.trips,
+      m.valid,
+      m.invalid,
+      m.charges,
+    ]);
+  }
+  await expect(page.getByRole("heading", { name: monitor.next.title.text })).toBeVisible();
+  await expect(page.getByText("Example, not a record")).toHaveCount(monitor.examples.length);
+  for (const x of monitor.examples) await expect(page.getByText(x.body.text)).toBeVisible();
+});
+
+test("monitor doesn't promise a check that is already due", async ({ page }) => {
+  await page.clock.setFixedTime(new Date(Date.parse(monitor.next.at) + 60_000));
+  await page.goto("/monitor/");
+  await expect(page.getByRole("heading", { name: monitor.next.passed.text })).toBeVisible();
+  await expect(page.getByText(monitor.next.passedBody.text)).toBeVisible();
+  await expect(page.getByText(monitor.next.title.text)).toHaveCount(0);
+});
+
 test("every link on the site leads somewhere", async ({ page, isMobile }) => {
   test.skip(isMobile);
   const seen = new Set<string>();
@@ -204,6 +239,7 @@ const PAGES = [
   "/play/reply-5/",
   "/play/score/",
   "/explore/",
+  "/monitor/",
   "/explore/c01-gpt-6-2-sol/",
   "/explore/c12-claude-opus-5-6/",
   "/nothing",
@@ -236,7 +272,7 @@ for (const scheme of ["light", "dark"] as const) {
 test("the page fits at 200% zoom, and with larger text", async ({ page, isMobile }) => {
   test.skip(isMobile);
   await page.setViewportSize({ width: 683, height: 384 });
-  for (const path of PAGES.slice(0, 6)) {
+  for (const path of PAGES.slice(0, 7)) {
     await page.goto(path);
     expect(await noSideways(page), path).toBeLessThanOrEqual(0);
     await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));

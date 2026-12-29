@@ -126,6 +126,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -358,6 +359,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -554,6 +556,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -755,6 +758,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -968,6 +972,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -1347,6 +1352,12 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": {
+    "text": "With this fix, the report shows $122.2 million. The correct figure is $237.5 million.",
+    "from": [
+     "results/web/kpi.json"
+    ]
+   },
    "rows": [
     {
      "name": "Valid trips",
@@ -1611,6 +1622,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -1831,6 +1843,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -2053,6 +2066,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -2411,6 +2425,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -2643,6 +2658,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -2835,6 +2851,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -2948,6 +2965,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -3061,6 +3079,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -3323,6 +3342,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -3530,6 +3550,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -3703,6 +3724,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -3891,6 +3913,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -4010,6 +4033,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -4273,6 +4297,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -4491,6 +4516,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -4655,6 +4681,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -4881,6 +4908,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -5045,6 +5073,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -5243,6 +5272,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -5518,6 +5548,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -5881,6 +5912,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -6078,6 +6110,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -6258,6 +6291,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -6560,6 +6594,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -6851,6 +6886,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -7189,6 +7225,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -7486,6 +7523,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -7749,6 +7787,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -8032,6 +8071,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -8215,6 +8255,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -8398,6 +8439,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -8576,6 +8618,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -8770,6 +8813,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -9008,6 +9052,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -9161,6 +9206,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -9329,6 +9375,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -9512,6 +9559,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -9690,6 +9738,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -9912,6 +9961,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -10036,6 +10086,7 @@
    ]
   },
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -10161,6 +10212,7 @@
    ]
   },
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -10286,6 +10338,7 @@
    ]
   },
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -10480,6 +10533,7 @@
    ]
   },
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -10649,6 +10703,7 @@
    ]
   },
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -10847,6 +10902,7 @@
    ]
   },
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -10961,6 +11017,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -11152,6 +11209,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -11305,6 +11363,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -11547,6 +11606,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -11774,6 +11834,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -11966,6 +12027,7 @@
   },
   "challenge": null,
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",

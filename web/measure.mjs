@@ -6,7 +6,13 @@ import { chromium } from "@playwright/test";
 
 const RUNS = 15;
 const SITE = "http://127.0.0.1:4173";
-const PAGES = { home: "/", round: "/play/3/", explore: "/explore/", fix: "/explore/c05-claude-opus-5-6/" };
+const PAGES = {
+  home: "/",
+  round: "/play/3/",
+  explore: "/explore/",
+  monitor: "/monitor/",
+  fix: "/explore/c05-claude-opus-5-6/",
+};
 const middle = (xs) => xs.toSorted((a, b) => a - b)[Math.floor(xs.length / 2)];
 const sum = (xs) => ({ median: middle(xs), worst: Math.max(...xs) });
 
@@ -71,7 +77,7 @@ for (const [name, path] of Object.entries(PAGES)) {
   out.pages[name] = {
     largest_paint_ms: sum(got.map((g) => Math.round(g.lcp))),
     layout_shift: sum(got.map((g) => Number(g.cls.toFixed(4)))),
-    press_to_paint_ms: name === "fix" ? null : sum(got.map((g) => g.press)),
+    press_to_paint_ms: ["fix", "monitor"].includes(name) ? null : sum(got.map((g) => g.press)),
     total_kb: Math.round(middle(got.map((g) => g.bytes)) / 1024),
     script_kb: Math.round(middle(got.map((g) => g.scripts)) / 1024),
   };

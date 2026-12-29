@@ -158,6 +158,7 @@ function Evidence({ round, common, choice, answer }: EvidenceProps) {
       <div>
         <h2>What it would do to the numbers</h2>
         <KpiTable kpi={answer.kpi} />
+        {answer.why === null ? null : <p>{answer.why}</p>}
       </div>
       <div className="act">
         <a className="b p" href={last ? "/play/score/" : `/play/${round.id + 1}/`}>

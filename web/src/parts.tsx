@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { Kpi, Label, Reason, Trip, Verdict } from "./data";
+import type { Kpi, Reason, Trip } from "./data";
 
 const MONEY = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2 });
 const COUNT = new Intl.NumberFormat("en-US");
@@ -15,6 +15,8 @@ const STAMPS = {
   unknown: ["ask", "ring", "UNKNOWN"],
   valid: ["yes", "tick", "valid"],
   invalid: ["no", "cross", "invalid"],
+  late: ["ask", "ring", "FILE LATE"],
+  failed: ["ask", "cross", "RUN FAILED"],
 } as const;
 
 // Drawn, not typed: no common font has a tick, so the browser would search every font for one.
@@ -33,7 +35,7 @@ function Mark({ shape }: { shape: keyof typeof MARKS }) {
   );
 }
 
-export function Stamp({ of, big = false }: { of: Verdict | Label | "valid" | "invalid"; big?: boolean }) {
+export function Stamp({ of, big = false }: { of: keyof typeof STAMPS; big?: boolean }) {
   const [tone, mark, word] = STAMPS[of];
   return (
     <span className={`v ${tone}${big ? " big" : ""}`}>
@@ -153,6 +155,11 @@ export function SqlPair({ lines, left, right }: SqlProps) {
 export function KpiTable({ kpi }: { kpi: Kpi }) {
   return (
     <>
+      {kpi.headline === null ? null : (
+        <p>
+          <b>{kpi.headline}</b>
+        </p>
+      )}
       <table className="kpi">
         <caption className="hidden">What each query would report</caption>
         <thead>
@@ -217,6 +224,7 @@ export function Message({ title, children }: { title: string; children?: ReactNo
 const LINKS = [
   ["Play", "/play/"],
   ["Explore", "/explore/"],
+  ["Monitor", "/monitor/"],
   ["Code", "https://github.com/saadhvik/fixreferee"],
 ] as const;
 

@@ -9,7 +9,10 @@
    "new_amount_invalid_today": 4224196,
    "accepted_wrong_total": 10627,
    "accepted_wrong_total_reference_rejects": 10553,
-   "accepted_wrong_total_not_settled": 74
+   "accepted_wrong_total_not_settled": 74,
+   "wrongly_accepted_cents": 40189828,
+   "no_payment_code_still_invalid": 105604,
+   "no_payment_code_still_invalid_cents": 329502490
   },
   "trip": {
    "taxi": "yellow",

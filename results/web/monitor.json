@@ -1,0 +1,252 @@
+{
+ "newest": {
+  "month": "October 2026",
+  "aws": true,
+  "verdict": "NEEDS_HUMAN",
+  "flagged": 4505,
+  "trips": "4,366,094",
+  "valid": "4,357,943",
+  "charges": "$139,525,934.07",
+  "invalid": "0.19%"
+ },
+ "title": {
+  "text": "October 2026 needs a person.",
+  "from": [
+   "results/monthly/first_run.json"
+  ]
+ },
+ "meaning": {
+  "text": "FixReferee didn’t find the query wrong, but it found something it can’t settle from the file. So it asks a person instead of guessing. That isn’t a pass.",
+  "from": [
+   "results/monthly/first_run.json",
+   "docs/referee.md"
+  ]
+ },
+ "why": [
+  {
+   "text": "Today’s query marked 4,505 of vendor 6’s 4,734 trips as invalid. That is 95.2%, up from 92.2% over the two months before. FixReferee flags a rise of 1 point or more.",
+   "from": [
+    "results/web/months.json",
+    "referee/judge.py"
+   ]
+  },
+  {
+   "text": "All 4,505 were charged the old $0.30 surcharge, which became $1.00 in December 2022. None has a payment code, and FixReferee calls a trip genuine only if it has one.",
+   "from": [
+    "results/web/months.json",
+    "results/phase0/real_changes.json",
+    "referee/judge.py"
+   ]
+  },
+  {
+   "text": "A person has to decide whether to change the query for vendor 6 or leave it. No decision is recorded yet. February and June were flagged for the same reason.",
+   "from": [
+    "results/monthly/first_run.json",
+    "results/monthly/history.json"
+   ]
+  }
+ ],
+ "file": {
+  "text": "Fetched and checked on 29 December 2026. AWS and my computer gave the same verdict.",
+  "from": [
+   "results/monthly/first_run.json"
+  ]
+ },
+ "next": {
+  "at": "2027-01-15T10:00:00-05:00",
+  "title": {
+   "text": "Next check: 15 January 2027, 10:00 am in New York",
+   "from": [
+    "infra/2-app/monthly.tf",
+    "results/monthly/live.json"
+   ]
+  },
+  "body": {
+   "text": "It will ask TLC for November 2026. The schedule is on but hasn’t started a run yet. I started October’s by hand.",
+   "from": [
+    "results/monthly/live.json",
+    "docs/aws.md"
+   ]
+  },
+  "passed": {
+   "text": "A check was due on 15 January 2027.",
+   "from": [
+    "infra/2-app/monthly.tf"
+   ]
+  },
+  "passedBody": {
+   "text": "This page was saved on 29 December 2026, before that check, so it can’t say how it went.",
+   "from": [
+    "results/monthly/live.json"
+   ]
+  }
+ },
+ "months": [
+  {
+   "month": "October 2026",
+   "aws": true,
+   "verdict": "NEEDS_HUMAN",
+   "flagged": 4505,
+   "trips": "4,366,094",
+   "valid": "4,357,943",
+   "charges": "$139,525,934.07",
+   "invalid": "0.19%"
+  },
+  {
+   "month": "September 2026",
+   "aws": false,
+   "verdict": "APPROVE",
+   "flagged": null,
+   "trips": "3,876,044",
+   "valid": "3,867,934",
+   "charges": "$124,556,840.78",
+   "invalid": "0.21%"
+  },
+  {
+   "month": "August 2026",
+   "aws": false,
+   "verdict": "APPROVE",
+   "flagged": null,
+   "trips": "3,336,716",
+   "valid": "3,328,076",
+   "charges": "$100,346,477.46",
+   "invalid": "0.26%"
+  },
+  {
+   "month": "July 2026",
+   "aws": false,
+   "verdict": "APPROVE",
+   "flagged": null,
+   "trips": "3,530,109",
+   "valid": "3,519,824",
+   "charges": "$106,056,209.55",
+   "invalid": "0.29%"
+  },
+  {
+   "month": "June 2026",
+   "aws": false,
+   "verdict": "NEEDS_HUMAN",
+   "flagged": 8596,
+   "trips": "3,837,248",
+   "valid": "3,825,790",
+   "charges": "$117,093,902.13",
+   "invalid": "0.30%"
+  },
+  {
+   "month": "May 2026",
+   "aws": false,
+   "verdict": "APPROVE",
+   "flagged": null,
+   "trips": "4,090,836",
+   "valid": "4,080,289",
+   "charges": "$124,709,721.43",
+   "invalid": "0.26%"
+  },
+  {
+   "month": "April 2026",
+   "aws": false,
+   "verdict": "APPROVE",
+   "flagged": null,
+   "trips": "3,831,240",
+   "valid": "3,818,602",
+   "charges": "$114,938,587.08",
+   "invalid": "0.33%"
+  },
+  {
+   "month": "March 2026",
+   "aws": false,
+   "verdict": "APPROVE",
+   "flagged": null,
+   "trips": "3,952,451",
+   "valid": "3,940,852",
+   "charges": "$118,958,457.18",
+   "invalid": "0.29%"
+  },
+  {
+   "month": "February 2026",
+   "aws": false,
+   "verdict": "NEEDS_HUMAN",
+   "flagged": 5579,
+   "trips": "3,399,866",
+   "valid": "3,391,603",
+   "charges": "$102,381,021.74",
+   "invalid": "0.24%"
+  },
+  {
+   "month": "January 2026",
+   "aws": false,
+   "verdict": "APPROVE",
+   "flagged": null,
+   "trips": "3,724,889",
+   "valid": "3,717,948",
+   "charges": "$108,686,768.73",
+   "invalid": "0.19%"
+  }
+ ],
+ "notes": [
+  {
+   "text": "The nine earlier months were checked afterwards on my computer, with the same query and the same referee. They aren’t alerts the monthly job sent.",
+   "from": [
+    "results/monthly/history.json",
+    "docs/aws.md"
+   ]
+  },
+  {
+   "text": "APPROVE means today’s query still handles that month’s file. “Invalid” means the query found a problem with a trip’s codes, fees or total. It doesn’t mean fraud.",
+   "from": [
+    "docs/aws.md"
+   ]
+  },
+  {
+   "text": "Total charges cover every trip, valid or not, with refunds taken off. Athena, in AWS, counts the same trips and the same invalid trips in all 10 months.",
+   "from": [
+    "results/web/months.json",
+    "results/monthly/live.json"
+   ]
+  }
+ ],
+ "examples": [
+  {
+   "state": "late",
+   "month": "November 2026",
+   "name": "If the file is late",
+   "title": {
+    "text": "November 2026 wasn’t available.",
+    "from": [
+     "infra/image/handler.py"
+    ]
+   },
+   "body": {
+    "text": "TLC gives the same answer for a file it hasn’t published and for a refusal, so this could be either. The job stopped, emailed me and asked for nothing else. It will ask again on 15 February 2027.",
+    "from": [
+     "infra/image/handler.py",
+     "infra/2-app/monthly.tf"
+    ]
+   }
+  },
+  {
+   "state": "failed",
+   "month": "November 2026",
+   "name": "If a run fails",
+   "title": {
+    "text": "November 2026 has no verdict. The run failed.",
+    "from": [
+     "infra/image/handler.py"
+    ]
+   },
+   "body": {
+    "text": "The file was saved, but its check didn’t finish. The job emailed me. The next run, on 15 February 2027, will finish this month first.",
+    "from": [
+     "infra/image/handler.py",
+     "infra/2-app/monthly.tf"
+    ]
+   }
+  }
+ ],
+ "tested": {
+  "text": "I made October’s check fail in two ways on my computer. Both times no verdict was saved, and the next run finished it without asking TLC for the file again.",
+  "from": [
+   "results/monthly/resume.json"
+  ]
+ }
+}

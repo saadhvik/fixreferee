@@ -784,3 +784,89 @@ table + h2 {
     color: var(--muted);
   }
 }
+.round .msg {
+  margin: 8px 0 0;
+}
+.round > div > p + h2 {
+  margin-top: 24px;
+}
+.msg h2 {
+  font-size: 1.2rem;
+  margin-bottom: 4px;
+}
+.months {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+}
+.months th,
+.months td {
+  border-top: 1px solid var(--line);
+  padding: 9px 0 9px 16px;
+  text-align: right;
+  font-weight: 400;
+}
+.months thead th {
+  border: 0;
+  color: var(--muted);
+  vertical-align: bottom;
+}
+.months :is(th, td):nth-child(-n + 3) {
+  text-align: left;
+}
+.months th:first-child {
+  padding-left: 0;
+}
+.months tbody th {
+  font-weight: 600;
+}
+.examples {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 48px;
+  margin: 20px 0;
+}
+.example {
+  border: 1px dashed var(--muted);
+  padding: 16px;
+}
+.example .title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-bottom: 8px;
+}
+.example p:last-child {
+  margin: 12px 0 0;
+}
+@media (max-width: 820px) {
+  .examples {
+    grid-template-columns: 1fr;
+  }
+  .months thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .months tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 16px;
+    border-top: 1px solid var(--line);
+    padding: 14px 0;
+  }
+  .months tbody th,
+  .months td {
+    border: 0;
+    padding: 0;
+    text-align: left;
+  }
+  .months tbody th {
+    grid-column: 1 / -1;
+  }
+  .months td::before {
+    content: attr(data-t);
+    display: block;
+    color: var(--muted);
+    font-size: 14px;
+  }
+}

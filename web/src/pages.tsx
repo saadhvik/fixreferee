@@ -5,6 +5,7 @@ import * as data from "./data";
 import { Explore } from "./ExplorePage";
 import { FixPage } from "./FixPage";
 import { Home } from "./HomePage";
+import { Monitor } from "./MonitorPage";
 import { NotFound, ReplyPage } from "./ReplyPage";
 import { RoundPage } from "./RoundPage";
 import { Score } from "./ScorePage";
@@ -19,6 +20,7 @@ export function build(read: Read): { pages: Page[]; answers: data.Answer[]; desc
   const rounds = list(data.round)(read("rounds.json"), "rounds");
   const answers = list(data.answer)(read("answers.json"), "answers");
   const explore = data.explore(read("explore.json"), "explore");
+  const monitor = data.monitor(read("monitor.json"), "monitor");
   const fixes = list(data.fix)(read("fixes.json"), "fixes");
   const replies = list(data.reply)(read("replies.json"), "replies");
   const first = rounds[0];
@@ -34,6 +36,7 @@ export function build(read: Read): { pages: Page[]; answers: data.Answer[]; desc
     ),
     live("/play/score/", "Your score", "score", Score, { common }),
     live("/explore/", "Every fix", "explore", Explore, { explore }),
+    live("/monitor/", "Monthly checks", "monitor", Monitor, { monitor }),
     ...fixes.map((fix) =>
       still(`/explore/${fix.slug}/`, `${fix.change} by ${fix.model}`, <FixPage fix={fix} common={common} />),
     ),

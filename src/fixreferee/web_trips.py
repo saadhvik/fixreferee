@@ -49,6 +49,13 @@ ROUNDS: list[dict[str, Any]] = [
             "accepted_wrong_total_not_settled": "count(*) filter (f.is_valid "
             "and coalesce(g.payment_type, 0) <> 0 "
             "and abs(g.total_amount - f.fare_parts_clean) >= 0.005 and k.left_out)",
+            "wrongly_accepted_cents": "sum(round(g.total_amount * 100)::bigint) filter "
+            "(f.is_valid and not k.left_out and not k.is_valid)::bigint",
+            "no_payment_code_still_invalid": "count(*) filter (coalesce(g.payment_type, 0) = 0 "
+            "and not f.is_valid and not k.left_out and k.is_valid)",
+            "no_payment_code_still_invalid_cents": "sum(round(g.total_amount * 100)::bigint) "
+            "filter (coalesce(g.payment_type, 0) = 0 and not f.is_valid and not k.left_out "
+            "and k.is_valid)::bigint",
         },
     },
     {

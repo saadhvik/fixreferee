@@ -37,6 +37,12 @@
    }
   ],
   "kpi": {
+   "headline": {
+    "text": "With this fix, the report shows $122.2 million. The correct figure is $237.5 million.",
+    "from": [
+     "results/web/kpi.json"
+    ]
+   },
    "rows": [
     {
      "name": "Valid trips",
@@ -108,6 +114,14 @@
     }
    ]
   },
+  "why": {
+   "text": "The $112.4 million above covers genuine trips only, while the table’s $115.3 million also counts the 105,604 trips without a payment code and subtracts the 10,553 wrongly accepted ones.",
+   "from": [
+    "results/story/c01.json",
+    "results/web/trips.json",
+    "results/web/kpi.json"
+   ]
+  },
   "dbt": "APPROVE",
   "dbtNote": {
    "text": "All passed. An extra test, “accepted totals must add up”, does catch it.",
@@ -171,6 +185,7 @@
   ],
   "correct": [],
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -230,6 +245,7 @@
     }
    ]
   },
+  "why": null,
   "dbt": "APPROVE",
   "dbtNote": {
    "text": "All passed, and so did the 2 extra tests I tried.",
@@ -279,6 +295,7 @@
    }
   ],
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -345,6 +362,7 @@
     }
    ]
   },
+  "why": null,
   "dbt": "APPROVE",
   "dbtNote": {
    "text": "All passed. An extra test, “trips that add up must be valid”, does catch it.",
@@ -412,6 +430,7 @@
    }
   ],
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -485,6 +504,7 @@
     }
    ]
   },
+  "why": null,
   "dbt": "APPROVE",
   "dbtNote": {
    "text": "All passed, and so did the 2 extra tests I tried.",
@@ -527,6 +547,7 @@
   ],
   "correct": [],
   "kpi": {
+   "headline": null,
    "rows": [
     {
      "name": "Valid trips",
@@ -593,6 +614,7 @@
     }
    ]
   },
+  "why": null,
   "dbt": "APPROVE",
   "dbtNote": {
    "text": "All passed, and so did the 2 extra tests I tried.",

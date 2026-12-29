@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import re
+from datetime import date
 from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
@@ -28,6 +29,12 @@ CHANGES = "results/phase0/real_changes.json"
 STORY = "results/story/c01.json"
 KPI = "results/web/kpi.json"
 LIVE = "results/monthly/live.json"
+FIRST_RUN = "results/monthly/first_run.json"
+HISTORY = "results/monthly/history.json"
+RESUME = "results/monthly/resume.json"
+BY_MONTH = "results/web/months.json"
+SCHEDULE = "infra/2-app/monthly.tf"
+JOB = "infra/image/handler.py"
 REPO = "https://github.com/saadhvik/fixreferee"
 MODELS = {
     "openai/gpt-6.2-sol": "GPT-6.2 Sol",
@@ -60,6 +67,10 @@ def day(iso: str) -> str:
 
 def usd(x: float) -> str:
     return f"${x:,.2f}"
+
+
+def millions(cents: int) -> str:
+    return f"${cents / 1e8:,.1f} million"
 
 
 def fact(text: str, *sources: str) -> dict[str, Any]:
@@ -279,6 +290,8 @@ def round_words(number: int, m: dict[str, Any], key: str) -> dict[str, Any]:
     checked = load(LATER)["fixes"][key]["trips_in_files"]
     old, new = (usd(m[k]) if k in m else "" for k in ("old_amount", "new_amount"))
     if number == 1:
+        money = load(KPI)[key[:3]]
+        fix, right = money["fixes"][key], money["reference"]
         story = load(STORY)["wrongly_rejected"]
         same(story["trips"], label["genuine_trips_still_rejected"], key)
         same(story["passed_before_the_fix"], 0, key)
@@ -287,7 +300,23 @@ def round_words(number: int, m: dict[str, Any], key: str) -> dict[str, Any]:
             m[f"accepted_wrong_total_{k}"] for k in ("reference_rejects", "not_settled")
         )
         same(proved + open_, m["accepted_wrong_total"], key)
+        # The two amounts on this page differ, so check that the parts explain it, to the cent.
+        uncoded = m["no_payment_code_still_invalid"]
+        genuine = round(story["net_total_usd"] * 100)
+        short = right["total_cents"] - fix["total_cents"]
+        same(proved, fix["valid_here_but_not_in_reference"], key)
+        same(story["trips"] + uncoded - proved, right["valid"] - fix["valid"], key)
+        parts = genuine + m["no_payment_code_still_invalid_cents"] - m["wrongly_accepted_cents"]
+        same(parts, short, key)
         return {
+            "why": fact(
+                f"The {millions(genuine)} above covers genuine trips only, while the table’s "
+                f"{millions(short)} also counts the {uncoded:,} trips without a payment code and "
+                f"subtracts the {proved:,} wrongly accepted ones.",
+                STORY,
+                TRIPS,
+                KPI,
+            ),
             "changed": fact(
                 f"New York’s improvement surcharge rose from {old} to {new} on {when}. Today’s "
                 f"query marks {m['new_amount_invalid_today']:,} trips that paid {new} as invalid.",
@@ -437,6 +466,9 @@ FEE_NAMES = {
 }
 
 
+LARGE_GAP = 0.01  # Say it in words only when total charges are off by 1% or more.
+
+
 def percent(part: float) -> str:
     """One decimal place, or two digits that count when the share is too small for that."""
     size = abs(part) * 100
@@ -533,7 +565,14 @@ def kpi(key: str) -> dict[str, Any]:
         )
     if not right["fee_cents"]:
         notes.append(fact("This change wasn’t about a fee, so there is no fee to compare.", KPI))
-    return {"rows": rows, "notes": notes}
+    headline = None
+    if abs(1 - fix["total_cents"] / right["total_cents"]) >= LARGE_GAP:
+        headline = fact(
+            f"With this fix, the report shows {millions(fix['total_cents'])}. The correct figure "
+            f"is {millions(right['total_cents'])}.",
+            KPI,
+        )
+    return {"headline": headline, "rows": rows, "notes": notes}
 
 
 def fix_key(label: dict[str, Any]) -> str:
@@ -573,6 +612,7 @@ def rounds() -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
                 "proof": words["proof"],
                 "correct": reference_lines(key, r),
                 "kpi": kpi(key),
+                "why": words.get("why"),
                 "dbt": load(DBT)[key]["ordinary"],
                 "dbtNote": dbt_words(key),
                 "referee": verdict["verdict"],
@@ -803,6 +843,205 @@ def explore(all_fixes: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def month_after(month: str) -> str:
+    year, number = (int(x) for x in month.split("-"))
+    return f"{year + number // 12}-{number % 12 + 1:02d}"
+
+
+def next_check(after: str) -> dict[str, Any]:
+    """The first scheduled run after a date, from the schedule that AWS was given."""
+    terraform = Path(SCHEDULE).read_text("utf-8")
+    cron = re.search(r'"cron\((\d+) (\d+) (\d+) \* \? \*\)"', terraform)
+    if not cron or '"America/New_York"' not in terraform or load(LIVE)["schedule"] != "ENABLED":
+        raise SystemExit("The schedule is off or has changed. Reword the Monitor page.")
+    minute, hour, of_month = (int(x) for x in cron.groups())
+    month = after[:7] if date.fromisoformat(after).day < of_month else month_after(after[:7])
+    # New York is on summer time on the 15th of each month from March to October.
+    offset = "-04:00" if 3 <= int(month[5:]) <= 10 else "-05:00"
+    return {
+        "day": f"{month}-{of_month:02d}",
+        "at": f"{month}-{of_month:02d}T{hour:02d}:{minute:02d}:00{offset}",
+        "clock": f"{hour % 12 or 12}:{minute:02d} {'am' if hour < 12 else 'pm'} in New York",
+    }
+
+
+def month_state(records: dict[str, Any]) -> str:
+    """What the monthly job's own records say about a month it was due to check."""
+    if "verdict" in records:
+        return "checked"
+    return "late" if records.get("fetch", {}).get("result") == "not available" else "failed"
+
+
+def monitor() -> dict[str, Any]:
+    first, story, live = load(FIRST_RUN), load(HISTORY), load(LIVE)
+    measured = load(BY_MONTH)
+    newest, verdict = first["month"], first["records"]["verdict"]
+    same(month_state(first["records"]), "checked", newest)
+    same(live["athena"]["matches_this_computer"], True, "Athena")
+    judged = [{**m, "aws": False} for m in story["months"]]
+    judged.append({**verdict, "month": newest, "aws": True})
+    # One query and one referee for every month, or the months could not be compared.
+    for name in ("query_sha256", "referee_sha256"):
+        same(verdict[name], story[name], name)
+    months = []
+    for m in reversed(judged):
+        got = measured["months"][m["month"]]
+        same(got["trips"], m["trips"], m["month"])
+        found = m["reject"] + m["human"]
+        months.append(
+            {
+                "month": day(m["month"]),
+                "aws": m["aws"],
+                "verdict": m["verdict"],
+                "flagged": sum(x["trips"] for x in found) or None,
+                "trips": f"{got['trips']:,}",
+                "valid": f"{got['valid']:,}",
+                "charges": usd(got["total_cents"] / 100),
+                "invalid": f"{1 - got['valid'] / got['trips']:.2%}",
+            }
+        )
+    same(verdict["verdict"], "NEEDS_HUMAN", newest)
+    same(verdict["reject"], [], newest)
+    group = measured["flagged"][newest]
+    now, before = group["this_month"], group["two_months_before"]
+    same(now["trips"], group["all_trips_of_the_vendor"], "vendor trips without a payment code")
+    same(now["invalid"], verdict["human"][0]["trips"], "flagged trips")
+    surcharge = load(TRIPS)[0]["measured"]
+    same(group["surcharges_on_the_invalid_trips"], [surcharge["old_amount"]], "surcharge")
+    limit = re.search(r"^RISE = ([\d.]+)", Path("referee/judge.py").read_text("utf-8"), re.M)
+    if not limit or now["invalid"] / now["trips"] - before["invalid"] / before["trips"] < float(
+        limit[1]
+    ):
+        raise SystemExit("The rise is under the referee's limit")
+    also = [
+        day(m["month"]).split()[0]
+        for m in story["months"]
+        if [x["why"] for x in m["human"]] == [x["why"] for x in verdict["human"]]
+    ]
+    same(len(also), sum(m["verdict"] != "APPROVE" for m in story["months"]), "months flagged")
+    changed = next(x for x in load(CHANGES) if x["id"] == "C01")["date"]
+    saved = live["checked"][:10]
+    due = next_check(saved)
+    wanted, retry = month_after(newest), next_check(due["day"])
+    # A forced failure, on October's real file: the next run finished it without asking TLC again.
+    for test in load(RESUME)["tests"]:
+        same(test["verdict"]["verdict"], verdict["verdict"], "the finished run")
+        same(any(newest in f for f in test["asked_tlc_for_in_second_run"]), False, "asked again")
+    return {
+        "newest": months[0],
+        "title": fact(f"{day(newest)} needs a person.", FIRST_RUN),
+        "meaning": fact(
+            "FixReferee didn’t find the query wrong, but it found something it can’t settle from "
+            "the file. So it asks a person instead of guessing. That isn’t a pass.",
+            FIRST_RUN,
+            "docs/referee.md",
+        ),
+        "why": [
+            fact(
+                f"Today’s query marked {now['invalid']:,} of vendor {group['vendor']}’s "
+                f"{now['trips']:,} trips as invalid. That is {now['invalid'] / now['trips']:.1%}, "
+                f"up from {before['invalid'] / before['trips']:.1%} over the two months before. "
+                f"FixReferee flags a rise of {float(limit[1]) * 100:.0f} point or more.",
+                BY_MONTH,
+                "referee/judge.py",
+            ),
+            fact(
+                f"All {now['invalid']:,} were charged the old {usd(surcharge['old_amount'])} "
+                f"surcharge, which became {usd(surcharge['new_amount'])} in {day(changed[:7])}. "
+                "None has a payment code, and FixReferee calls a trip genuine only if it has one.",
+                BY_MONTH,
+                CHANGES,
+                "referee/judge.py",
+            ),
+            fact(
+                f"A person has to decide whether to change the query for vendor {group['vendor']} "
+                "or leave it. No decision is recorded yet. "
+                f"{' and '.join(also)} were flagged for the same reason.",
+                FIRST_RUN,
+                HISTORY,
+            ),
+        ],
+        "file": fact(
+            f"Fetched and checked on {day(first['started'][:10])}. AWS and my computer gave the "
+            "same verdict.",
+            FIRST_RUN,
+        ),
+        "next": {
+            "at": due["at"],
+            "title": fact(f"Next check: {day(due['day'])}, {due['clock']}", SCHEDULE, LIVE),
+            "body": fact(
+                f"It will ask TLC for {day(wanted)}. The schedule is on but hasn’t started a run "
+                "yet. I started October’s by hand.",
+                LIVE,
+                "docs/aws.md",
+            ),
+            "passed": fact(f"A check was due on {day(due['day'])}.", SCHEDULE),
+            "passedBody": fact(
+                f"This page was saved on {day(saved)}, before that check, so it can’t say how it "
+                "went.",
+                LIVE,
+            ),
+        },
+        "months": months,
+        "notes": [
+            fact(
+                "The nine earlier months were checked afterwards on my computer, with the same "
+                "query and the same referee. They aren’t alerts the monthly job sent."
+                if same(len(story["months"]), 9, "earlier months")
+                else "",
+                HISTORY,
+                "docs/aws.md",
+            ),
+            fact(
+                "APPROVE means today’s query still handles that month’s file. “Invalid” means the "
+                "query found a problem with a trip’s codes, fees or total. It doesn’t mean fraud.",
+                "docs/aws.md",
+            ),
+            fact(
+                "Total charges cover every trip, valid or not, with refunds taken off. Athena, in "
+                f"AWS, counts the same trips and the same invalid trips in all {len(months)} "
+                "months.",
+                BY_MONTH,
+                LIVE,
+            ),
+        ],
+        "examples": [
+            {
+                "state": month_state({"fetch": {"result": "not available"}}),
+                "month": day(wanted),
+                "name": "If the file is late",
+                "title": fact(f"{day(wanted)} wasn’t available.", JOB),
+                "body": fact(
+                    "TLC gives the same answer for a file it hasn’t published and for a refusal, "
+                    "so this could be either. The job stopped, emailed me and asked for nothing "
+                    f"else. It will ask again on {day(retry['day'])}.",
+                    JOB,
+                    SCHEDULE,
+                ),
+            },
+            {
+                "state": month_state({"fetch": {"result": "fetched"}}),
+                "month": day(wanted),
+                "name": "If a run fails",
+                "title": fact(f"{day(wanted)} has no verdict. The run failed.", JOB),
+                "body": fact(
+                    "The file was saved, but its check didn’t finish. The job emailed me. The next "
+                    f"run, on {day(retry['day'])}, will finish this month first.",
+                    JOB,
+                    SCHEDULE,
+                ),
+            },
+        ],
+        "tested": fact(
+            "I made October’s check fail in two ways on my computer. Both times no verdict was "
+            "saved, and the next run finished it without asking TLC for the file again."
+            if same(len(load(RESUME)["tests"]), 2, "failure tests")
+            else "",
+            RESUME,
+        ),
+    }
+
+
 def common() -> dict[str, Any]:
     return {
         "ordinaryTests": ordinary_tests(),
@@ -830,6 +1069,7 @@ def build() -> dict[str, Any]:
         "rounds.json": asked,
         "answers.json": answers,
         "explore.json": explore(every),
+        "monitor.json": monitor(),
         "fixes.json": every,
         "replies.json": [
             {"id": i, "text": reply(r["fix"])["text"]} for i, r in enumerate(ROUNDS, 1)

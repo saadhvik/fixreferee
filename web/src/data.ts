@@ -21,6 +21,7 @@ const counts = object({ good: whole, bad: whole, unknown: whole });
 
 const cell = object({ value: text, gap: orNull(text) });
 const kpi = object({
+  headline: orNull(fact),
   rows: list(object({ name: text, today: cell, fix: cell, reference: text })),
   notes: list(fact),
 });
@@ -43,6 +44,7 @@ export const answer = object({
   proof: list(fact),
   correct: list(object({ before: orNull(text), after: orNull(text) })),
   kpi,
+  why: orNull(fact),
   dbt: verdict,
   dbtNote: fact,
   referee: verdict,
@@ -98,6 +100,28 @@ export const fix = object({
   trip: orNull(object({ ...tripFields, validAfter: yesNo, taxAfterCents: orNull(whole) })),
   link: text,
 });
+const month = object({
+  month: text,
+  aws: yesNo,
+  verdict,
+  flagged: orNull(whole),
+  trips: text,
+  valid: text,
+  charges: text,
+  invalid: text,
+});
+export const monitor = object({
+  newest: month,
+  title: fact,
+  meaning: fact,
+  why: list(fact),
+  file: fact,
+  next: object({ at: text, title: fact, body: fact, passed: fact, passedBody: fact }),
+  months: list(month),
+  notes: list(fact),
+  examples: list(object({ state: oneOf("late", "failed"), month: text, name: text, title: fact, body: fact })),
+  tested: fact,
+});
 export const reply = object({ id: whole, text });
 
 function optional<T>(shape: Shape<T>): Shape<T | null> {
@@ -112,6 +136,7 @@ export type Answer = Of<typeof answer>;
 export type Home = Of<typeof home>;
 export type Explore = Of<typeof explore>;
 export type Fix = Of<typeof fix>;
+export type Monitor = Of<typeof monitor>;
 export type Kpi = Of<typeof kpi>;
 export type Reason = Of<typeof reason>;
 export type Reply = Of<typeof reply>;

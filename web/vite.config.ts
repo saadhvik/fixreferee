@@ -15,6 +15,7 @@ export default defineConfig(({ isSsrBuild }) => ({
             "src/entry/round.tsx",
             "src/entry/score.tsx",
             "src/entry/explore.tsx",
+            "src/entry/monitor.tsx",
             "src/style.css",
           ],
         },

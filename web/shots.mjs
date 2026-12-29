@@ -25,6 +25,7 @@ for (const [size, options] of Object.entries(sizes)) {
   for (const [name, path] of [
     ["score", "/play/score/"],
     ["explore", "/explore/"],
+    ["monitor", "/monitor/"],
     ["fix", "/explore/c05-claude-opus-5-6/"],
     ["reply", "/play/reply-3/"],
   ]) {
@@ -32,5 +33,9 @@ for (const [size, options] of Object.entries(sizes)) {
     await page.waitForLoadState("networkidle");
     await shoot(name, name !== "explore");
   }
+  // The same page, opened after the next check was due.
+  await page.clock.setFixedTime(new Date("2027-01-20T12:00:00Z"));
+  await page.goto("/monitor/");
+  await shoot("monitor-overdue", false);
 }
 await browser.close();
