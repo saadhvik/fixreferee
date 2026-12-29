@@ -1,4 +1,4 @@
-"""Run the row check and then the frozen referee, in one locked-down container.
+"""Run the row check, the frozen referee and the column check, in one locked-down container.
 
 Pull requests and scoring runs both come through here. The limits are those of `judge_all.py`, which
 is frozen and starts the referee without the row check, so nothing should call that one any more.
@@ -18,11 +18,12 @@ from fixreferee.sandbox import IMAGE
 HOME = Path(__file__).resolve().parents[2]
 JUDGE = HOME / "referee" / "judge.py"
 ROWS = HOME / "referee" / "check_rows.py"
+COLUMNS = HOME / "referee" / "check_columns.py"
 SECONDS = 300
 
 
 def judge(fix: Path, given: Path, files: list[Path], new_file: str) -> dict[str, Any]:
-    mounts = {ROWS: "/check_rows.py", JUDGE: "/judge.py",
+    mounts = {ROWS: "/check_rows.py", COLUMNS: "/check_columns.py", JUDGE: "/judge.py",
               fix: "/in/fix.parquet", given: "/in/given.parquet"}  # fmt: skip
     mounts |= {f: f"/data/{f.name}" for f in files}
     name = f"referee-{uuid.uuid4().hex[:12]}"

@@ -16,7 +16,7 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-from fixreferee.checked import HOME, JUDGE, ROWS, judge
+from fixreferee.checked import COLUMNS, HOME, JUDGE, ROWS, judge
 from fixreferee.sandbox import run
 
 FROZEN = HOME / "results" / "referee" / "frozen.json"
@@ -85,7 +85,8 @@ def comment(result: dict[str, Any], path: str, files: list[Path], new_file: str)
         "A person decides.",
         "",
         f"<sub>Referee `{hashlib.sha256(JUDGE.read_bytes()).hexdigest()[:12]}`, "
-        f"row check `{hashlib.sha256(ROWS.read_bytes()).hexdigest()[:12]}`</sub>",
+        f"row check `{hashlib.sha256(ROWS.read_bytes()).hexdigest()[:12]}`, "
+        f"column check `{hashlib.sha256(COLUMNS.read_bytes()).hexdigest()[:12]}`</sub>",
     ]
     return "\n".join(lines) + "\n"
 

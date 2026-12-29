@@ -67,7 +67,7 @@ The referee saw 9,719,032 of 9,719,032 trips.
 
 Only that query was checked, not other files in this pull request. The referee comes from the main branch, so this pull request cannot change it. It never merges anything. A person decides.
 
-<sub>Referee `a79a15dfacd4`, row check `0b5f0e300e11`</sub>
+<sub>Referee `a79a15dfacd4`, row check `c7b0d317f51b`, column check `d83dcb7b5055`</sub>
 
 </blockquote>
 

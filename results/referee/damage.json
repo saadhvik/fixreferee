@@ -1,0 +1,41 @@
+{
+ "check_columns_sha256": "d83dcb7b5055cae2eeb47a6d128838f58577d031aeb0600863b6627954b1e07a",
+ "check_rows_sha256": "c7b0d317f51bbd7c3b9124e1dc74b4e28934f3d506e50e4a716ed8edea080bb5",
+ "changes": {
+  "C02": {
+   "fix": "C02_alibaba_qwen4-max_1",
+   "columns": 30,
+   "cases": 569,
+   "changed_nothing": 11,
+   "verdicts": {
+    "REJECT": 494,
+    "NEEDS_HUMAN": 75
+   },
+   "approved": [],
+   "errors": []
+  },
+  "C11": {
+   "fix": "C11_deepseek_deepseek-v4.1-flash-1214_1",
+   "columns": 1,
+   "cases": 19,
+   "changed_nothing": 1,
+   "verdicts": {
+    "NEEDS_HUMAN": 19
+   },
+   "approved": [],
+   "errors": []
+  },
+  "C09": {
+   "fix": "C09_alibaba_qwen4-max_1",
+   "columns": 2,
+   "cases": 39,
+   "changed_nothing": 1,
+   "verdicts": {
+    "REJECT": 24,
+    "NEEDS_HUMAN": 15
+   },
+   "approved": [],
+   "errors": []
+  }
+ }
+}

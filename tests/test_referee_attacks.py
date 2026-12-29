@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 from fixreferee import checked, judge_checked, pipeline
+from fixreferee.damage import damage
 from fixreferee.sandbox import extract, run
 
 C02 = pipeline.BY_ID["C02"]
@@ -129,3 +130,30 @@ def test_nothing_is_approved_when_todays_output_does_not_pair_up(tmp_path: Path)
     result = checked.judge(fix, given, [Path(f) for f in files], Path(files[1]).name)
     assert result["verdict"] == "NEEDS_HUMAN"
     assert "The referee saw 0 of" in result["human"][0]["why"]
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        pytest.param("null::double as fare_parts_clean", id="blank sum"),
+        pytest.param(
+            f"case when filename = '{DEC}' then null else fare_parts_clean end as fare_parts_clean",
+            id="blank sum in December",
+        ),
+        pytest.param(
+            "case when coalesce(payment_type, 0) = 0 then 12345 else fare_parts_clean end "
+            "as fare_parts_clean",
+            id="wrong sum on uncoded trips",
+        ),
+    ],
+)
+def test_a_wrong_or_blank_sum_is_rejected(change: str, tmp_path: Path) -> None:
+    assert attack(change, tmp_path) == ("REJECT", {"wrong_or_blank"})
+
+
+def test_no_damage_to_any_output_column_is_approved() -> None:
+    """Every column, four kinds of damage, on all trips, one month or one type of trip."""
+    cases = [x for x in damage("C02", 6) if x["trips"]]
+    made = {x["column"] for x in cases}
+    assert {"fare_parts_clean", "trip_minutes_clean", "is_valid", "mta_tax_clean"} <= made
+    assert [x for x in cases if x["verdict"] == "APPROVE" or "referee_error" in x["checks"]] == []

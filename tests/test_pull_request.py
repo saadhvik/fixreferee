@@ -104,11 +104,23 @@ def test_nothing_starts_the_referee_without_the_row_check() -> None:
     assert 'with_name("check_rows.py")' in Path("src/fixreferee/monthly.py").read_text("utf-8")
 
 
-def test_the_scored_fixes_keep_their_verdicts_with_the_row_check_in_front() -> None:
+def test_the_scored_fixes_judged_again_sit_beside_the_frozen_verdicts() -> None:
     found = json.loads(Path("results/referee/row_check.json").read_text("utf-8"))
     scored = json.loads(Path("results/referee/verdicts.json").read_text("utf-8"))
     assert found["check_rows_sha256"] == sha256(Path("referee/check_rows.py"))
+    assert found["check_columns_sha256"] == sha256(Path("referee/check_columns.py"))
     assert found["fixes"].keys() == scored.keys()
     for name, fix in found["fixes"].items():
-        assert fix["verdict"] == scored[name]["verdict"], name
+        assert fix["frozen_verdict"] == scored[name]["verdict"], name
         assert fix["trips_seen"] == fix["trips_in_files"] > 0, name
+        # The new checks may only make a verdict stricter.
+        order = ["APPROVE", "NEEDS_HUMAN", "REJECT"]
+        assert order.index(fix["verdict"]) >= order.index(fix["frozen_verdict"]), name
+
+
+def test_the_damage_results_come_from_the_checks_in_use() -> None:
+    found = json.loads(Path("results/referee/damage.json").read_text("utf-8"))
+    assert found["check_rows_sha256"] == sha256(Path("referee/check_rows.py"))
+    assert found["check_columns_sha256"] == sha256(Path("referee/check_columns.py"))
+    for change in found["changes"].values():
+        assert change["approved"] == change["errors"] == []

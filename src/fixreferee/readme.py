@@ -252,22 +252,43 @@ def values() -> dict[str, str]:
 
 
 def bypass_values() -> dict[str, str]:
-    """The filename bypass, and what the row check found on the scored fixes."""
+    """The known tricks, the damage tests, and the scored fixes judged again with the new checks."""
     trick = load("results/referee/bypass.json")
-    plain, renamed = trick["wrong_tax"], trick["wrong_tax_and_changed_filenames"]
-    fixes = load("results/referee/row_check.json")["fixes"].values()
+    alone = {k: v["referee_alone"]["verdict"] for k, v in trick.items() if isinstance(v, dict)}
+    now = {k: v["with_new_checks"]["verdict"] for k, v in trick.items() if isinstance(v, dict)}
+    fixes = load("results/referee/row_check.json")["fixes"]
+    changed = {k: v for k, v in fixes.items() if not v["same_verdict"]}
+    damage = load("results/referee/damage.json")["changes"].values()
+    verdicts = [d["verdicts"] for d in damage]
     if (
-        [plain["referee_alone"]["verdict"], renamed["referee_alone"]["verdict"]]
-        != ["REJECT", "APPROVE"]
-        or any(x["with_row_check"]["verdict"] != "REJECT" for x in (plain, renamed))
-        or any(not f["same_verdict"] or not f["same_evidence"] for f in fixes)
-        or any(not f["trips_seen"] or f["trips_seen"] != f["trips_in_files"] for f in fixes)
-    ):
-        raise SystemExit("The bypass results no longer match the words in docs/limits.md")
+        alone.pop("wrong_tax") != "REJECT"
+        or set(alone.values()) != {"APPROVE"}
+        or now.pop("right_total_wrong_charge") != "APPROVE"
+        or set(now.values()) != {"REJECT"}
+        or any(not f["trips_seen"] or f["trips_seen"] != f["trips_in_files"]
+               or any(x["check"] == "rows_match" for x in f["found"]) for f in fixes.values())
+        or any((v["frozen_verdict"], v["verdict"]) != ("NEEDS_HUMAN", "REJECT")
+               or v["found"][0]["check"] != "wrong_or_blank"
+               or not v["found"][0]["why"].startswith("trip_minutes_clean")
+               for v in changed.values())
+        or any(d["errors"] for d in damage)
+    ):  # fmt: skip
+        raise SystemExit("The new checks no longer match the words in docs/limits.md")
+    rows = [
+        f"| {k[:3]}, {k[4:].split('_')[1]} | NEEDS HUMAN | REJECT | {v['found'][0]['trips']:,} |"
+        for k, v in changed.items()
+    ]
     return {
         "bypass_change": trick["change"],
         "bypass_tax": f"${trick['tax_usd']}",
         "bypass_scored": str(len(fixes)),
+        "damage_columns": str(load("results/referee/damage.json")["changes"]["C02"]["columns"]),
+        "damage_cases": str(sum(d["cases"] for d in damage)),
+        "damage_reject": str(sum(v.get("REJECT", 0) for v in verdicts)),
+        "damage_human": str(sum(v.get("NEEDS_HUMAN", 0) for v in verdicts)),
+        "damage_approved": str(sum(v.get("APPROVE", 0) for v in verdicts)),
+        "changed_rows": "\n".join(rows),
+        "unchanged": str(len(fixes) - len(changed)),
     }
 
 

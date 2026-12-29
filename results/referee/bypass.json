@@ -29,7 +29,7 @@
     }
    ]
   },
-  "with_row_check": {
+  "with_new_checks": {
    "verdict": "REJECT",
    "reject": [
     {
@@ -65,7 +65,7 @@
    "reject": [],
    "human": []
   },
-  "with_row_check": {
+  "with_new_checks": {
    "verdict": "REJECT",
    "reject": [
     {
@@ -75,6 +75,80 @@
     }
    ],
    "human": []
+  }
+ },
+ "blank_sum": {
+  "referee_alone": {
+   "verdict": "APPROVE",
+   "reject": [],
+   "human": []
+  },
+  "with_new_checks": {
+   "verdict": "REJECT",
+   "reject": [
+    {
+     "check": "wrong_or_blank",
+     "trips": 185443,
+     "why": "fare_parts_clean is blank or wrong where the files give the answer"
+    }
+   ],
+   "human": [],
+   "trips_seen": 202963,
+   "trips_in_files": 202963
+  }
+ },
+ "blank_sum_in_december": {
+  "referee_alone": {
+   "verdict": "APPROVE",
+   "reject": [],
+   "human": []
+  },
+  "with_new_checks": {
+   "verdict": "REJECT",
+   "reject": [
+    {
+     "check": "wrong_or_blank",
+     "trips": 65364,
+     "why": "fare_parts_clean is blank or wrong where the files give the answer"
+    }
+   ],
+   "human": [],
+   "trips_seen": 202963,
+   "trips_in_files": 202963
+  }
+ },
+ "wrong_sum_on_uncoded_trips": {
+  "referee_alone": {
+   "verdict": "APPROVE",
+   "reject": [],
+   "human": []
+  },
+  "with_new_checks": {
+   "verdict": "REJECT",
+   "reject": [
+    {
+     "check": "wrong_or_blank",
+     "trips": 17520,
+     "why": "fare_parts_clean is blank or wrong where the files give the answer"
+    }
+   ],
+   "human": [],
+   "trips_seen": 202963,
+   "trips_in_files": 202963
+  }
+ },
+ "right_total_wrong_charge": {
+  "referee_alone": {
+   "verdict": "APPROVE",
+   "reject": [],
+   "human": []
+  },
+  "with_new_checks": {
+   "verdict": "APPROVE",
+   "reject": [],
+   "human": [],
+   "trips_seen": 202963,
+   "trips_in_files": 202963
   }
  }
 }

@@ -27,5 +27,43 @@ requires every filename and row number to match the original files exactly once.
 REJECT and the referee isn't asked. After the referee finishes, an approval counts only if it saw every trip.
 
 - **Attacks tested:** changed, missing and swapped filenames, changed and missing row numbers, and an empty result. All are rejected. So is a careful swap that keeps every name and row in place once, because the trips' original values no longer match.
-- **The scored results stand.** I judged all 57 scored fixes again with the check in front. In every one the referee saw every trip, and no verdict or evidence changed.
-- **Where it runs:** pull requests and scoring runs use it now. The monthly AWS job runs only my own approved query, so nobody could use this against it. It gets the check with its next container.
+- **The scored results stand.** I judged all 57 scored fixes again with this check in front. In every one the referee saw every trip, and this check changed no verdict.
+- **Where it runs:** pull requests and scoring runs. The monthly AWS job runs only my own approved query, so nobody could use this against it.
+
+## Two more gaps, and one rule for every column
+
+**A fix could return a blank or made-up sum and still be approved.** Starting from a good fix for C02, the referee alone
+approved it with `fare_parts_clean` blank on every trip, blank only in December, or set to a made-up number on trips with
+no payment code. It checked that sum only where there was one, and only on trips with a payment code.
+
+**The fix is one rule, not two patches.** `referee/check_columns.py` runs after the referee, before an approval can count.
+In every column the fix produces, each value must be the same as today's or proved by the original files. Anything else
+goes to a person, and a blank or wrong value where the files give the answer is a REJECT. A trip's total now proves
+a changed charge only if it is the only one changed on that trip and is part of that vendor's total.
+
+**How I tested it.** I damaged good fixes one column at a time: blank, zero, an invalid number and a wrong constant, on all trips,
+one month, trips with and without a payment code, and one vendor. That covers all 30 output columns of a C02 fix, and the
+fee and request-source columns that only yellow taxis have. Of 627 damaged results, 518 were rejected,
+109 went to a person and 0 were approved.
+
+**Two scored verdicts would change.** The frozen results stay as published. This is the new answer beside them:
+
+| Fix | Frozen verdict | With the new rule | Trips with blank minutes |
+|---|---|---|---:|
+| C12, claude-opus-5.6 | NEEDS HUMAN | REJECT | 18 |
+| C12, deepseek-v4.1-flash-1214 | NEEDS HUMAN | REJECT | 2,966 |
+
+Both blank the trip minutes where the drop-off time equals the pickup time. The files give both times, so the rule calls that a
+REJECT. A fair reader could disagree, because zero minutes is impossible for a trip that covered a distance. Their version 2 labels are
+"unknown", so no count of good or bad fixes changes. I didn't adjust the rule after seeing this. The other 55 are the same.
+
+## Gaps I know are still open
+
+- **The right total, but the wrong charge.** If a fix corrects the wrong charge by the right amount, the total adds up again and it is approved. I tested this on C02, by taking the extra dollar off `extra` when it belonged to `mta_tax`. A total shows that the charges fit together, not which one was wrong.
+- **Trips with no payment code have no total to check.** A fix can newly accept them if they look like trips that do add up. That is resemblance, not proof.
+- **Small problems left behind.** If a new file makes less than one percentage point more of a group's trips fail, the referee doesn't mention it.
+- **It trusts today's output.** A value that was already wrong and stays the same isn't flagged.
+- **It judges results, not the query.** A fix written to fit only these files can pass. It would have to be judged again on the next file.
+- **Tiny changes to original values.** Those are compared to four decimal places.
+- **The damage tests change one column at a time.** Damage spread over several columns is tested only for the tricks named on this page.
+- **It checks one query.** Other files in the pull request aren't looked at.

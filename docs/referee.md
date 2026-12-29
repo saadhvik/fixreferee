@@ -15,6 +15,12 @@ The referee pairs trips by the filename and row number in the fix's output. `ref
 the same container, and rejects any fix where those don't match the original files exactly once (`rows_match`). It was
 added after the referee was frozen, to close [a bypass](limits.md#a-bypass-i-found-and-the-fix).
 
+## The check that runs last
+
+`referee/check_columns.py` runs after the referee, before an approval can count. Every value a fix produces must be the
+same as today's or proved by the original files. If not, a person decides (`unproved_column`, `changed_type`). A blank or
+wrong value where the files give the answer is a REJECT (`wrong_or_blank`). [Why it was added](limits.md#two-more-gaps-and-one-rule-for-every-column).
+
 ## The main idea
 
 A coded trip whose reported charges add up to its reported total is genuine. That needs no answer key.
@@ -44,7 +50,7 @@ A coded trip whose reported charges add up to its reported total is genuine. Tha
 | `unexplained_acceptance`, `unexplained_rejection` | It accepts or rejects trips that today's query treats differently, and no matching trip that adds up shows why |
 | `could_not_run`, `referee_error` | It ran out of time or memory, or the referee did not finish |
 
-**APPROVE** only when neither list has an entry.
+**APPROVE** only when neither list has an entry and both added checks pass.
 
 The two rows starting with `unchecked` and `unexplained` are one general rule: if a fix adds or
 changes any output the referee has no check for, a person decides. It names no column and no code.

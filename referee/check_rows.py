@@ -3,7 +3,8 @@
 The referee pairs trips by the filename and row number in the fix's own output. A fix that changed
 those values would leave it with nothing to compare, and so nothing wrong to find. This check does
 not trust them: each pair must match one row of the original files. If any does not, the verdict is
-REJECT and the referee is not asked. Afterwards, no approval counts unless it saw every trip.
+REJECT and the referee is not asked. Afterwards, no approval counts unless it saw every trip and
+every column passes `check_columns.py`.
 """
 
 from __future__ import annotations
@@ -56,6 +57,14 @@ def wrong_rows(con: duckdb.DuckDBPyConnection, fix: str, source: dict[str, int])
     return wrong, f"{want} original rows, {returned} returned, {matched} matched exactly once"
 
 
+def load(name: str, path: str) -> Any:
+    spec = importlib.util.spec_from_file_location(name, path)
+    assert spec and spec.loader  # noqa: S101
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def judge(data: str, fix: str, given: str, new_file: str, referee: str) -> dict[str, Any]:
     try:
         files = sorted(glob.glob(f"{data}/*.parquet"))
@@ -71,10 +80,7 @@ def judge(data: str, fix: str, given: str, new_file: str, referee: str) -> dict[
             wrong, why = wrong_rows(con, fix, source)
         if wrong:
             return result("REJECT", "rows_match", wrong, why)
-        spec = importlib.util.spec_from_file_location("referee_judge", referee)
-        assert spec and spec.loader  # noqa: S101
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
+        module = load("referee_judge", referee)
         case = module.Case(data, fix, given, new_file)
         found = dict(case.decide())
         if any(x["check"] in ("columns", "rows") for x in found["reject"]):
@@ -82,6 +88,14 @@ def judge(data: str, fix: str, given: str, new_file: str, referee: str) -> dict[
         seen = int(case.one("select count(*) from t")[0])
         if seen != want and not found["reject"]:
             raise RuntimeError(f"The referee saw {seen} of {want} trips")
+        # The monthly job judges today's query against itself, so no column can differ there.
+        if not found["reject"] and fix != given:
+            beside = os.path.join(os.path.dirname(os.path.abspath(__file__)), "check_columns.py")
+            reject, human = load("referee_check_columns", beside).check(case, module)
+            if reject:
+                found |= {"verdict": "REJECT", "reject": reject}
+            elif found["verdict"] == "APPROVE" and human:
+                found |= {"verdict": "NEEDS_HUMAN", "human": human}
         return found | {"trips_seen": seen, "trips_in_files": want}
     except Exception as e:  # A check that could not finish is never an approval.
         return result("NEEDS_HUMAN", "referee_error", 0, f"{type(e).__name__}: {e}"[:600])
