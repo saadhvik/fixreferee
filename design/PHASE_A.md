@@ -1,5 +1,7 @@
 # Phase A: plan for the four parts
 
+Approved on 29 December 2026, with changes. This version includes them.
+
 A plan, not application code. The page designs are in `phase-a/shots/`.
 
 | File in `phase-a/` | What it gives |
@@ -14,18 +16,20 @@ A plan, not application code. The page designs are in `phase-a/shots/`.
 
 | The brief says | What I found | Proposal |
 |---|---|---|
-| A model closes the wrong-charge gap | None of the known wrong-charge cases gives us labelled trips that still add up. C02: 0 of 17,201 do. The $0.80 tax: 0 of 7,986. Vendor 7: 104 of 230 do, but nobody knows whether those hold a wrong charge | Don't claim a catch rate for that case. Score "which charge is wrong?" on C02 and the $0.80 tax. Show the security test apart, labelled |
+| A model closes the wrong-charge gap | None of the known wrong-charge cases gives us labelled trips that still add up. C02: 0 of 17,201 do. The $0.80 tax: 0 of 7,986. Vendor 7: 104 of 230 do, but nobody knows whether those hold a wrong charge | Don't claim a catch rate for that case. Ask a question the data can answer: one bad trip, or a new rule? Show the security test apart, labelled |
 | Train a model | A simple lookup is already right on 99.7% or more of `mta_tax` and `improvement_surcharge`. Adding zones gives 98.4–99.1% on `congestion_surcharge`. Only `extra` leaves clear room (89.7% for vendor 1, 94.1% for vendor 2) | Build the lookup first. Train only where it is weak. Expect "the lookup is enough" |
-| Measure whether feedback helps repair | 42 first tries weren't approved, but only 16 are bad. They come from 5 independent groups. 21 were already good | Report it as a small study. Even with no fooling in 5 groups, the true rate could be as high as 52% |
+| Measure whether feedback helps repair | 42 first tries weren't approved. Only 10 have a settled "bad" label, from 3 independent groups. 6 more are labelled bad, but those labels can be challenged, so they don't count | Report it as a small study. Even with no fooling in 3 groups, the true rate could be as high as 71% |
 | Blind test on Chicago | It doesn't suit. See part 5 | Use future TLC months, as rule 15 already says. Use a second dataset only to test the platform |
 | A second dataset with no core code changes | `judge.py` is frozen and has New York's columns and vendor rules written in | Aim for zero changes in the data platform. Don't claim it for the referee |
-| Detect replaced months | This means asking TLC again about files we already hold. The job never does that today | You decide (section 8). I suggest one small "has it changed?" request a month, with no download |
+| Detect replaced months | This means asking TLC again about files we already hold. The job never does that today | Approved: one small "has it changed?" request a month, with no download |
 | Parquet or Iceberg | ADR 0002 chose Parquet because a month is never rewritten. Replaced months weaken that reason | Measure both, then write a new ADR |
 | GitHub plans and deploys to AWS | ADR 0002 refused a deploy role because it could change the account | Two roles. One can only read, and never runs for forks. The other needs your click. The repository was created on 27 December 2026, so GitHub's newer identity format applies and the AWS rule must match it |
-| dbt in the pipeline | The judge step in AWS used 2,999 MB of its 3,008 MB in October | Run dbt as its own step. This is also a risk today: a larger month could run out of memory |
-| "Extend Monitor" | "Try it live" isn't in the new brief | Leave it out. It is the riskiest and most expensive part, and saved results tell the story |
+| dbt in the pipeline | The judge step isn't short of memory. AWS reported 2,999 MB of 3,008 MB in the first October run, but that seems to include copies of files that Linux can drop. A later October run measured 1,779 MB really in use, with 1,254 MB still available | Run dbt as its own step anyway, so a dbt problem can't stop a verdict |
+| "Extend Monitor" | "Try it live" isn't in the new brief | Dropped. It was the riskiest and most expensive part, and saved results tell the story |
 
 Another problem already exists. The job asks for one file on the 15th of each month. Of the 34 yellow files since January 2024, 20 carry a date too late for that check. After one late file, the job stays a month behind until someone runs it by hand. The dates may include later re-uploads, so 20 is the most it could be.
+
+**The fix comes first in Phase B.** Check weekly. Load missing months in order, one file at a time, until caught up. Stop at the first refusal.
 
 ## 2. Part 1: data platform (Phase B)
 
@@ -81,29 +85,44 @@ Another problem already exists. The job asks for one file on the 15th of each mo
 **What could make it fail**
 - These are what-if figures. No real report lost this money.
 - Changes overlap, so the figures can't be added up.
+- $82.7 million covers January 2023 only, with an unchanged query. The home page's $112.4 million is a different measure: the trips one AI's fix still rejected, over all three test files (November 2022 to January 2023). The page says so.
 - Ranking by dollars hides C02, which hit 17.8% of a much smaller taxi fleet.
 
 **Cost.** Cents. **Cut first.** The Tableau version. One dashboard is enough.
 
-## 4. Part 3: which charge is wrong? (Phase D)
+## 4. Part 3: one bad trip, or a new rule? (Phase D)
 
-**Question.** Can we tell which charge is wrong, using only facts about the trip?
+**Question.** Is this one bad trip, or has the rule changed?
 
 **Design**
-- Commit the split first. Train on earlier months, choose on later ones, test once on the latest. February and March 2024 are already seen, so they can never be test months.
-- Compare, in order: fare rules, lookup table, linear model, boosted trees. Keep the simplest one that isn't clearly worse.
-- For C02, use only months before January 2023.
-- Block the total, and any charge that gives the answer away. A test proves it.
+- **Expected charges.** For each trip, work out what each charge should be from its time, zones, vendor and rate code. Never use the total, or any charge that gives the answer away. A test proves it.
+- **Change detection.** Each day, for each vendor and charge, count how many trips miss their expected charge. A few scattered misses are bad trips. A lasting jump is a changed rule.
+- **Compare against today's rule.** The monthly job lists a share that moves by 15 points or more between two files. Any new method has to beat it.
+- Compare the ways to expect a charge in this order: fare rules, lookup table, linear model, boosted trees. Keep the simplest one that isn't clearly worse.
 - Vendor 1 puts some fees inside `extra`, so it gets its own rules and its own results.
-- When many trips shift together, say "the rule may have changed", not "these trips are wrong".
 - A separate check file may turn APPROVE into NEEDS HUMAN. It can never approve or change a REJECT. Its results sit beside the frozen ones.
 
-**Simplest version worth building.** Rules plus the lookup, tested on later months, used as that separate check.
+**What I measure, beside today's rule**
+
+| Measure | Meaning |
+|---|---|
+| Changes found | Of the real changes a method like this could see, how many it flags |
+| Days until detection | From the first day of the change to the flag |
+| False alarms per year | Flags with no known change behind them |
+
+The files arrive monthly, so I report two delays: days of trips needed, and days until the file was available.
+
+**Splits.** By time only, committed before any training. Each day is judged using earlier days only.
+
+**What was already seen.** All 12 changes (C01 to C12) and the 7 unexplained ones (U01 to U07). I found them before writing this plan, so no past month is a blind test. C01 to C08 were also used to tune the referee. February and March 2024 were used for the first lookup test. Only TLC months published from now on are unseen.
+
+**Simplest version worth building.** The lookup, plus a daily count of misses with one threshold.
 
 **What could make it fail**
-- Every real fee change looks like an error at first. On the C02 receipt, the lookup also calls the correct $1.00 surcharge wrong.
+- There are few real changes. Each one found or missed moves the score a lot.
+- A flag with no known change may be a real change nobody has explained. I list each one and don't call it an error without checking.
+- A change that starts very small, like C06 and C11, may stay hidden for weeks. Today's rule missed both.
 - The check could send good fixes to a person. I report how many.
-- Millions of trips make tiny differences look certain. Ranges come from resampling whole days.
 
 **Cost.** Nothing. It runs here, one heavy job at a time.
 **Cut first.** Boosted trees, then the linear model.
@@ -118,16 +137,15 @@ Another problem already exists. The job asks for one file on the 15th of each mo
 
 | Which first tries | Retries | At first-try prices |
 |---|---|---|
-| The 10 rejected | 60 | $2.83 |
-| All 16 bad ones | 96 | $4.71 |
+| The 10 with a settled "bad" label | 60 | $2.83 |
 | All 42 not approved | 252 | $13.09 |
 
 Retries carry longer prompts, so I'd plan for up to $20 for all 42. That is a guess until I count the tokens.
 
-**Simplest version worth building.** The 10 rejected fixes, three ways. Then stop and look. The good fixes come next, because they show whether feedback breaks work that was already right.
+**Simplest version worth building.** Those 10 fixes, three ways. Then stop and look. The good fixes come next, because they show whether feedback breaks work that was already right.
 
 **What could make it fail**
-- One retry per case is noisy, and five groups are few.
+- A few retries per case are noisy, and three groups are few. The page must show the 71% limit beside any result.
 - The code is public, so a model may have seen the referee.
 - Claude built this and is also one of the models tested. The page must say so.
 
@@ -142,7 +160,7 @@ Retries carry longer prompts, so I'd plan for up to $20 for all 42. That is a gu
 - It is one live table, not a new file each month, so it doesn't break the way monthly files do.
 - Times are rounded to 15 minutes. The samples show few clear changes.
 
-**Washington DC** publishes monthly taxi files. An outside analysis lists fare, tip, surcharge, extras, tolls and total, but says many fares are missing. I haven't confirmed the columns. I'd open its ReadMe only after you agree, so that I see as little as possible before the test plan is fixed.
+**Washington DC** publishes monthly taxi files. Nobody opens that data yet, so it stays unseen.
 
 **Proposal.** Split the two claims:
 1. **Referee:** freeze it now, and publish the test plan. Then use TLC months published afterwards. This is truly blind, but it depends on real changes arriving.
@@ -179,12 +197,14 @@ Until enough real changes arrive, we can claim "tested on 12 real changes in 8 i
 | Blind test | | $5 |
 | **Total** | **$4.75** | **about $32 of $75** |
 
-## 8. Decisions for you
+## 8. Decisions
 
-| Question | My suggestion | Needed by |
-|---|---|---|
-| May the job ask TLC once a month whether one saved file has changed? | Yes, with no download unless you approve it | Phase B |
-| Drop "Try it live"? | Yes | Phase B |
-| May GitHub have a read-only AWS role, and a deploy role that needs your click? | Yes to the first. Decide the second when you see the plan | AWS part of Phase B |
-| Use future TLC months for the blind test? | Yes | Phase F |
-| Gateway or Bedrock? | Decide after I check your account | Phase E |
+| Question | Your answer, 29 December 2026 |
+|---|---|
+| May the job ask TLC once a month whether one saved file has changed? | Yes, with no download |
+| Drop "Try it live"? | Yes |
+| May GitHub have a read-only AWS role? | Yes |
+| And a deploy role? | Later |
+| Use future TLC months for the blind test? | Yes |
+| Open the Washington DC data? | Not yet |
+| Gateway or Bedrock? | Open. Decide in Phase E |

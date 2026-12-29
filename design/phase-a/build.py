@@ -18,8 +18,13 @@ def load(p):
 N = load(HERE / "numbers.json")
 FIX = next(x for x in load("results/web/fixes.json") if x["slug"] == "c01-gpt-6-2-sol")
 ROUND = load("results/web/rounds.json")[0]
+HOME = round(load("results/story/c01.json")["wrongly_rejected"]["net_total_usd"] * 100)
 RUN = load("results/monthly/first_run.json")
 MONTHS = load("results/web/months.json")["months"]
+_groups = load("results/referee/summary.json")["version_2"]["tuning"]["systems"]["FixReferee"]
+_groups = _groups["groups_with_a_false_approval"]
+assert (_groups["count"], _groups["of"]) == (0, 3)
+LIMIT = _groups["ci95"][1]
 CSS = Path("web/src/style.css").read_text("utf-8")
 MORE = """
 .todo{border:1px dashed var(--muted);padding:12px 14px;color:var(--muted);margin:0 0 12px}
@@ -88,10 +93,11 @@ page(
     "impact",
     "Impact",
     f"""<div class=top><p class=lead>What broke the revenue report?</p>
-<h1>The surcharge change would have hidden {big(most)} in one month.</h1>
-<p>If nobody had updated the query, valid trips would have been missing {last[top[0]]["missing_cents"] / last[top[0]]["correct_cents"]:.1%} of January 2023’s charges.</p></div>
+<h1>The surcharge change would have hidden {big(most)} in January 2023.</h1>
+<p>If nobody had updated the query, valid trips would have been missing {last[top[0]]["missing_cents"] / last[top[0]]["correct_cents"]:.1%} of that month’s charges.</p></div>
 <section><h2>Charges missing from one full month</h2><p>For each change, the latest month in its test files, with today’s query left as it was.</p><div class=bars>{bars}</div>
 <p>The other {len(ranked) - len(top)} changes each hide under {big(small + 10_000_000 - small % 10_000_000)[:-9]} thousand a month.</p>
+<p><b>{big(most)} covers January 2023 only</b>, with today’s query left unchanged. The home page’s {big(HOME)} is a different measure: the trips one AI’s fix still rejected, over all three test files, November 2022 to January 2023.</p>
 <p class=muted>Don’t add these up. Some changes share the same trips. Total charges are what riders paid, not a company’s revenue. Refunds are taken off.</p></section>
 <section><h2>What each number means</h2><dl class=facts><dt>Valid trips</dt><dd>Trips the query accepts. It misleads when a rule is out of date.</dd><dt>Total charges</dt><dd>What riders paid on those trips, less refunds.</dd><dt>Missing charges</dt><dd>Charges on trips the reference accepts and the query rejects.</dd></dl><p><a href="#">All definitions, with formulas</a></p></section>
 <section><h2>What to fix first</h2><p class=todo>Saadhvik writes this. Links to the dashboard and memo go here.</p></section>
@@ -124,15 +130,16 @@ for name, k in (
 page(
     "charge",
     "Play",
-    f"""<div class=round><div><p class=lead>Which charge is wrong?</p><h1>One of these charges is wrong. Tap it.</h1></div>
+    f"""<div class=round><div><p class=lead>One bad trip, or a new rule?</p><h1>One of these charges is wrong. Tap it.</h1></div>
 <div class=paper><table><caption>New York green taxi<br>1 Jan 2023, just after midnight</caption><tbody>{lines}
 <tr class=sum><th scope=row>Charges added up</th><td>{added:.2f}</td></tr><tr class=sum><th scope=row>Total charged</th><td>${t["total_amount"]:.2f}</td></tr>
 <tr class=gap><th scope=row>✕ Difference</th><td>{gap:+.2f}</td></tr></tbody></table><p class=src>Row 3 of green_tripdata_2023-01.parquet, counting from zero</p></div>
 <div><h2>After you answer</h2><p><b>It’s the MTA tax.</b> Vendor 1 put the new $1.00 surcharge inside the tax too, so it was counted twice.</p>
 <table class=kpi><thead><tr><td></td><th scope=col>Receipt says</th><th scope=col>Lookup table says</th><th scope=col>Model says</th></tr></thead><tbody>{rows}</tbody></table>
-<p>The lookup table also calls the correct $1.00 surcharge wrong, because it only knows months before the change. When many trips shift together, the page must say “the rule may have changed”.</p></div></div>
-<section><h2>Cases the model gets wrong</h2><p class=todo>Filled in Phase D with real trips. If a lookup table does as well as the model, this page says so.</p></section>
-{foot("Not tested yet. Phase D tests later months once.", "A total that adds up can still hide a wrong charge. No confirmed real case of that has been found so far.")}""",
+<p>The lookup table also calls the correct $1.00 surcharge wrong, because it only knows months before the change. One receipt can’t tell a bad trip from a new rule. Many trips shifting on the same day can.</p></div></div>
+<section><h2>One bad trip, or a new rule?</h2><p class=todo>Phase D shows this charge day by day, for real trips. It will give changes found, days until detection and false alarms per year, beside today’s simple rule.</p></section>
+<section><h2>What it gets wrong</h2><p class=todo>Filled in Phase D with real misses. If a lookup table does as well as a model, this page says so.</p></section>
+{foot("Not tested yet. Every change in past months was already known, so only future months are a blind test.", "A total that adds up can still hide a wrong charge. No confirmed real case of that has been found so far.")}""",
 )
 
 # 3. Watch AI repair it
@@ -152,7 +159,7 @@ page(
 <table class=sql style="margin-top:12px"><thead><tr><th scope=col>Today’s query</th><th scope=col>The AI’s fix</th></tr></thead><tbody>{sql}</tbody></table><p style="margin-top:12px"><b>What the referee sends back</b></p><ul class=reasons>{why}</ul></li>
 <li><h3>Try 2 of 3</h3><p class=todo>Not run yet. The same first try goes three ways: no feedback, “tests failed” only, and the referee’s evidence.</p></li>
 <li><h3>Try 3 of 3</h3><p class=todo>Not run yet. After this, a person decides.</p></li></ol><div class=act><button class="b p">Next step</button><button class=b>Start again</button></div></section>
-{foot("Not tested yet. Phase E scores every try against the frozen reference.", "Only five groups of changes have a bad first fix, so any difference between feedback types may be too small to prove.")}""",
+{foot("Not tested yet. Phase E scores every try against the frozen reference.", f"Only 10 first fixes are settled as bad, from 3 independent groups. Even if none fools the referee, the true rate could be as high as {LIMIT:.0%}.")}""",
 )
 
 # 4. Monitor, data engineering view
