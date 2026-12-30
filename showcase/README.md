@@ -29,7 +29,7 @@ The six files in `data/` are exported from the [FixReferee project](https://gith
 
 ## The Power BI report
 
-`public/report` holds pictures of three real pages, taken in Power BI Desktop. The page list on the left is cropped off, and the Time to detect footnote is in the text instead. `public/FixReferee-PowerBI.zip` is a copy of the report with its data tables. Its folder is set to `C:\\fixreferee`, and no private path is inside.
+`public/report` holds pictures of three real pages, taken in Power BI Desktop. The page list on the left is cropped off, and the Time to detect footnote is in the text instead. `public/FixReferee-PowerBI.zip` is a copy of the report with its data tables. Its folder is set to `C:\fixreferee`, and no private path is inside.
 
 ## How it is built
 

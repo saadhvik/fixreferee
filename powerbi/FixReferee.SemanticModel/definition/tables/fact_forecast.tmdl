@@ -23,7 +23,7 @@ table fact_forecast
 	measure 'Next month range' = VAR F = MINX(FILTER(ALL(fact_forecast), NOT ISBLANK(fact_forecast[forecast])), fact_forecast[month_start]) VAR L = CALCULATE([Low end], fact_forecast[month_start] = F) VAR H = CALCULATE([High end], fact_forecast[month_start] = F) RETURN "Likely $" & FORMAT(L / 1000000, "0") & "M to $" & FORMAT(H / 1000000, "0") & "M"
 		lineageTag: 95094fb5-bcdc-41e9-a36f-d052b265bfe1
 
-	measure 'Outlook headline' = "Metered charges should be about " & [Next month text] & " in November 2026. The method was " & FORMAT(MINX(ALL(fact_forecast_test), fact_forecast_test[average_error]), "0.0%") & " off on months it had not seen"
+	measure 'Outlook headline' = "Metered charges: about " & [Next month text] & " in November 2026. Past tests averaged " & FORMAT(MINX(ALL(fact_forecast_test), fact_forecast_test[average_error]), "0.0%") & " off"
 		lineageTag: dafa0d8a-0218-4482-9796-99175c4e4458
 
 	column month_start

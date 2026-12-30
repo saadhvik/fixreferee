@@ -58,8 +58,12 @@ def hyper(path):
         "integer": SqlType.big_int(),
         "real": SqlType.double(),
     }
+    # The engine writes a log where it is started. Send it to a folder that is thrown away.
     with (
-        HyperProcess(Telemetry.DO_NOT_SEND_USAGE_DATA_TO_TABLEAU) as h,
+        tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as logs,
+        HyperProcess(
+            Telemetry.DO_NOT_SEND_USAGE_DATA_TO_TABLEAU, parameters={"log_dir": logs}
+        ) as h,
         Connection(h.endpoint, path, CreateMode.CREATE_AND_REPLACE) as c,
     ):
         c.catalog.create_schema("Extract")

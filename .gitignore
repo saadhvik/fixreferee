@@ -23,3 +23,5 @@ web/shots/
 !/showcase/data/
 # Files Tableau writes while a workbook is open
 ~*.twbr
+# The log its data engine leaves behind
+hyperd*.log

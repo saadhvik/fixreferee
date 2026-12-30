@@ -32,6 +32,25 @@ jobs:
           tests/test_evaluate.py tests/test_fetch.py tests/test_intake.py tests/test_monthly.py tests/test_predictions.py tests/test_readme.py
           tests/test_site.py tests/test_tables.py tests/test_web.py
 
+  # The website in showcase/: its totals must match the published results to the cent.
+  showcase:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: showcase
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+      - run: npm run typecheck
+      - run: npm run build
+
   infrastructure:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
