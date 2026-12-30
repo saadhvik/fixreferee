@@ -1,0 +1,62 @@
+{
+ "written": "2026-12-29",
+ "about": "Yellow taxi trips in TLC's March 2027 file, which does not exist yet. TLC's newest file is October 2026.",
+ "event": "The airport pickup fee for taxis rises from $2.00 to $2.25 on 15 March 2027",
+ "source": {
+  "document": "Port Authority of New York and New Jersey, Airport Ground Transportation Access Fee, approved changes",
+  "url": "https://www.panynj.gov/content/dam/corporate/public-hearings-pdfs/Approved_Fee_Changes_Aviation.pdf",
+  "sha256": "51a541c0d5c8edcd236f6590dd2ea705b3d3d0abb791d910eefc75e528bd0f40",
+  "read": "2026-12-29",
+  "says": "Taxi pick-up rate: $2.00 from 03/15/2026, $2.25 from 03/15/2027, $2.50 from 03/15/2028"
+ },
+ "tested_with": {
+  "query": "results/reference/sql/C12.sql",
+  "query_sha256": "00e5ef41d60e8a90ce21a2bb958291cc8f25f541b2ed386f020faefc5d65c88c",
+  "referee": "referee/judge.py",
+  "referee_sha256": "a79a15dfacd4d7010c72aca54e495957d76805238d8716205d82b4cade049a73",
+  "files": "March 2027 with January and February 2027"
+ },
+ "evidence": {
+  "earlier_rises": "results/predictions/earlier_rises.json",
+  "missing_share_march_2026": 0.0835,
+  "missing_share_april_2026": 0.1604
+ },
+ "predictions": [
+  {
+   "id": 1,
+   "claim": "The fee changes on time.",
+   "right_if": "At least 90% of vendor 2's fee-paying trips that start on or after 15 March 2027, and have a payment code, show $2.25.",
+   "wrong_if": "Fewer than 90% do."
+  },
+  {
+   "id": 2,
+   "claim": "Today's query marks every one of those trips invalid, though their charges add up.",
+   "right_if": "It rejects every $2.25 trip from vendors 1 and 2. At least 99% of the ones with a payment code add up to the total.",
+   "wrong_if": "It accepts any $2.25 trip from vendors 1 or 2, or fewer than 99% add up."
+  },
+  {
+   "id": 3,
+   "claim": "About half a month of airport trips goes missing from the report.",
+   "right_if": "Rejecting $2.25 trips removes between 6% and 11% of March 2027's charges.",
+   "wrong_if": "The share is outside that range."
+  },
+  {
+   "id": 4,
+   "claim": "The monthly check lists the new amount.",
+   "right_if": "It lists \"airport_fee is 2.25, among trips that pay it\" for vendor 2.",
+   "wrong_if": "It doesn't."
+  },
+  {
+   "id": 5,
+   "claim": "FixReferee says REJECT.",
+   "right_if": "The verdict on today's query is REJECT, with the reason change_not_handled for vendor 2's trips with a payment code.",
+   "wrong_if": "The verdict is APPROVE or NEEDS_HUMAN, or REJECT without that reason."
+  }
+ ],
+ "less_sure": "Vendor 1. In 2026 it switched about four days late. If it switches after about 25 March 2027, too few of its March trips change for the referee's 1-point threshold, and the referee may not name it. Naming vendor 1 is not part of the prediction.",
+ "no_result_if": [
+  "TLC never publishes the file, or publishes it without the airport fee column.",
+  "The Port Authority postpones or cancels the rise before 15 March 2027. Prediction 1 is then wrong, and 2 to 5 can't be tested."
+ ],
+ "checked_how": "Run the query and referee named above, even if the live query has been updated by then. Use TLC's first published file. The result goes in a new file. This one is never edited."
+}

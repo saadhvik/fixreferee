@@ -1,0 +1,59 @@
+[
+ {
+  "month": "2023-04",
+  "new_fee": 1.75,
+  "query": "C04.sql, which had never seen this fee",
+  "verdict": "REJECT",
+  "reject": [
+   {
+    "check": "change_not_handled",
+    "trips": 55149,
+    "why": "Genuine vendor 1 coded trips still fail since the new file"
+   },
+   {
+    "check": "change_not_handled",
+    "trips": 184060,
+    "why": "Genuine vendor 2 coded trips still fail since the new file"
+   }
+  ],
+  "human": [
+   {
+    "check": "still_failing",
+    "trips": 409,
+    "why": "More vendor 6 uncoded trips fail since the new file"
+   }
+  ],
+  "listed_as_new_for_vendors": [
+   1,
+   2
+  ],
+  "query_sha256": "d2dcf810c7c59b109b4a02151c0eb3470fbe527d0e62f0316d07be7547893057",
+  "referee_sha256": "a79a15dfacd4d7010c72aca54e495957d76805238d8716205d82b4cade049a73"
+ },
+ {
+  "month": "2026-03",
+  "new_fee": 2.0,
+  "query": "C07.sql, which had never seen this fee",
+  "verdict": "REJECT",
+  "reject": [
+   {
+    "check": "change_not_handled",
+    "trips": 13890,
+    "why": "Genuine vendor 1 coded trips still fail since the new file"
+   },
+   {
+    "check": "change_not_handled",
+    "trips": 119034,
+    "why": "Genuine vendor 2 coded trips still fail since the new file"
+   }
+  ],
+  "human": [],
+  "listed_as_new_for_vendors": [
+   1,
+   2,
+   7
+  ],
+  "query_sha256": "9d4fae85733dfd2f824e9098d9406d8bc9b806c36d089888d81a20fee8eddbfc",
+  "referee_sha256": "a79a15dfacd4d7010c72aca54e495957d76805238d8716205d82b4cade049a73"
+ }
+]

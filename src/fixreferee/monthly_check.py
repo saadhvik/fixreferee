@@ -633,6 +633,27 @@ def plain(value: Any) -> Any:
     return {k: plain(v) for k, v in value.items()}
 
 
+def earlier_rises() -> None:
+    """What the frozen referee says of the last two airport fee rises, given the query before each.
+
+    These months were already known. This is the evidence for a prediction, not a test of one.
+    """
+    out = []
+    for month, query, fee in (("2023-04", "C04", 1.75), ("2026-03", "C07", 2.00)):
+        got = in_container(f"yellow_tripdata_{month}.parquet", MEMORY, query)["records"]
+        changes, verdict = got
+        listed = f"airport_fee is {fee:.2f}, among trips that pay it"
+        out.append({
+            "month": month, "new_fee": fee, "query": f"{query}.sql, which had never seen this fee",
+            "verdict": verdict["verdict"], "reject": verdict["reject"], "human": verdict["human"],
+            "listed_as_new_for_vendors": [c["vendor"] for c in changes["changes"] if c["what"] == listed],
+            "query_sha256": verdict["query_sha256"], "referee_sha256": verdict["referee_sha256"],
+        })  # fmt: skip
+        print(month, verdict["verdict"], flush=True)
+    path = Path("results/predictions/earlier_rises.json")
+    path.write_text(json.dumps(out, indent=1) + "\n", "utf-8", newline="\n")
+
+
 if __name__ == "__main__":
     steps: dict[str, Callable[..., None]] = {
         "backtest": backtest,
@@ -646,5 +667,6 @@ if __name__ == "__main__":
         "rerun": rerun,
         "live": live,
         "schedule": schedule,
+        "earlier_rises": earlier_rises,
     }
     steps[sys.argv[1]](*sys.argv[2:])
