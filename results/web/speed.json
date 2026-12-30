@@ -7,8 +7,8 @@
  "pages": {
   "home": {
    "largest_paint_ms": {
-    "median": 804,
-    "worst": 1112
+    "median": 724,
+    "worst": 848
    },
    "layout_shift": {
     "median": 0,
@@ -18,29 +18,29 @@
     "median": 120,
     "worst": 184
    },
-   "total_kb": 72,
+   "total_kb": 73,
    "script_kb": 63
   },
   "round": {
    "largest_paint_ms": {
-    "median": 648,
-    "worst": 720
+    "median": 624,
+    "worst": 656
    },
    "layout_shift": {
     "median": 0,
     "worst": 0
    },
    "press_to_paint_ms": {
-    "median": 136,
-    "worst": 224
+    "median": 120,
+    "worst": 136
    },
-   "total_kb": 70,
+   "total_kb": 71,
    "script_kb": 63
   },
   "fixes": {
    "largest_paint_ms": {
-    "median": 732,
-    "worst": 900
+    "median": 712,
+    "worst": 772
    },
    "layout_shift": {
     "median": 0,
@@ -48,35 +48,51 @@
    },
    "press_to_paint_ms": {
     "median": 56,
-    "worst": 96
+    "worst": 64
    },
-   "total_kb": 67,
+   "total_kb": 69,
    "script_kb": 60
+  },
+  "impact": {
+   "largest_paint_ms": {
+    "median": 764,
+    "worst": 1052
+   },
+   "layout_shift": {
+    "median": 0,
+    "worst": 0
+   },
+   "press_to_paint_ms": {
+    "median": 72,
+    "worst": 104
+   },
+   "total_kb": 85,
+   "script_kb": 63
   },
   "monitor": {
    "largest_paint_ms": {
-    "median": 688,
-    "worst": 740
+    "median": 656,
+    "worst": 904
    },
    "layout_shift": {
     "median": 0,
     "worst": 0
    },
    "press_to_paint_ms": null,
-   "total_kb": 67,
+   "total_kb": 69,
    "script_kb": 60
   },
   "fix": {
    "largest_paint_ms": {
-    "median": 732,
-    "worst": 1192
+    "median": 684,
+    "worst": 760
    },
    "layout_shift": {
     "median": 0,
     "worst": 0
    },
    "press_to_paint_ms": null,
-   "total_kb": 7,
+   "total_kb": 8,
    "script_kb": 0
   }
  }
