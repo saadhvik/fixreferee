@@ -88,6 +88,10 @@ const tests = {
     assert(end.y + end.height - top.y < 700, "too tall");
     await plain.locator(".rule").last().tap();
     assert(plain.url().endsWith("off=source_hv0005"));
+    const y = async () => (await plain.locator(".rule").first().boundingBox()).y;
+    const before = await y();
+    await plain.locator(".rule").nth(3).tap();
+    assert(Math.abs((await y()) - before) < 1, "the switches moved");
   },
   "desktop: the first switch to try is on screen": async () => {
     const b = await (await open()).locator(".rule").last().boundingBox();
