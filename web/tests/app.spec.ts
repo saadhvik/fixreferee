@@ -273,6 +273,58 @@ test("addresses work with or without the last slash, and a wrong one says so", a
   expect(problems.splice(0).every((p) => p.includes("404"))).toBe(true);
 });
 
+test("every page has its own link preview, and the picture loads", async ({ page, isMobile }) => {
+  test.skip(isMobile);
+  const site = results("common.json").site;
+  const plain = (s: string) => s.replaceAll("&quot;", '"').replaceAll("&lt;", "<").replaceAll("&amp;", "&");
+  const paths = ["/", "/play/", "/play/score/", "/fixes/", "/monitor/", "/404.html"];
+  paths.push(...[2, 3, 4, 5].map((n) => `/play/${n}/`), ...[1, 2, 3, 4, 5].map((n) => `/play/reply-${n}/`));
+  paths.push(...explore.fixes.map((f: { slug: string }) => `/fixes/${f.slug}/`));
+  const seen = new Set<string>();
+  for (const path of paths) {
+    const html = await (await page.request.get(path)).text();
+    const tag = (name: string) =>
+      plain(html.match(new RegExp(`<meta (?:name|property)="${name}" content="([^"]*)">`))?.[1] ?? "");
+    const title = plain(html.match(/<title>([^<]*)</)?.[1] ?? "");
+    const about = tag("description");
+    expect(title.length, path).toBeGreaterThan(5);
+    expect([tag("og:title"), tag("twitter:title")], path).toEqual([title, title]);
+    expect(about.length, path).toBeGreaterThan(20);
+    expect([tag("og:description"), tag("twitter:description")], path).toEqual([about, about]);
+    expect(tag("og:url"), path).toBe(`${site}${path}`);
+    expect([tag("og:image"), tag("twitter:image")], path).toEqual([`${site}/preview.png`, `${site}/preview.png`]);
+    expect(tag("twitter:card"), path).toBe("summary_large_image");
+    expect(tag("og:image:alt"), path).toBe(`FixReferee. ${home.score.text}`);
+    seen.add(`${title} ${about}`);
+  }
+  expect(seen.size).toBe(paths.length);
+  expect(paths.length).toBe(72);
+  const picture = await page.request.get("/preview.png");
+  expect([picture.status(), picture.headers()["content-type"]]).toEqual([200, "image/png"]);
+  // Width and height are stored at fixed places in a PNG.
+  const bytes = await picture.body();
+  expect([bytes.readUInt32BE(16), bytes.readUInt32BE(20)]).toEqual([1200, 630]);
+});
+
+test("a fix page's preview says what the results say", async ({ page, isMobile }) => {
+  test.skip(isMobile);
+  const said = { APPROVE: "approved it", REJECT: "rejected it", NEEDS_HUMAN: "sent it to a person" };
+  for (const f of results("fixes.json")) {
+    const html = await (await page.request.get(`/fixes/${f.slug}/`)).text();
+    const about = html.match(/<meta name="description" content="([^"]*)">/)?.[1] ?? "";
+    const right = f.label === "unknown" ? "couldn’t settle" : `a ${f.label} fix`;
+    expect(about, f.slug).toContain(f.model);
+    expect(about, f.slug).toContain(right);
+    expect(about.includes("can be challenged"), f.slug).toBe(f.challenge !== null);
+    const both = `both ${said[f.verdict as keyof typeof said]}`;
+    if (f.verdict === f.dbt) expect(about, f.slug).toContain(both);
+    else {
+      expect(about, f.slug).toContain(`FixReferee ${said[f.verdict as keyof typeof said]}`);
+      expect(about, f.slug).toContain(`dbt tests ${said[f.dbt as keyof typeof said]}`);
+    }
+  }
+});
+
 test("the browser refuses scripts that aren't ours", async ({ page, problems }) => {
   await page.goto("/");
   await page.evaluate(() => {

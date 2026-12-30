@@ -12,7 +12,8 @@ const write = (path, body) => {
   writeFileSync(file, body);
 };
 
-const { pages, answers, description } = build(read);
+const { pages, answers, site } = build(read);
+const home = pages.find((p) => p.path === "/");
 const style = manifest["src/style.css"].file;
 for (const page of pages) {
   const entry = page.script && manifest[`src/entry/${page.script}.tsx`];
@@ -28,7 +29,20 @@ for (const page of pages) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${safe(title)}</title>
-<meta name="description" content="${safe(description)}">
+<meta name="description" content="${safe(page.about)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FixReferee">
+<meta property="og:title" content="${safe(title)}">
+<meta property="og:description" content="${safe(page.about)}">
+<meta property="og:url" content="${site}${page.path}">
+<meta property="og:image" content="${site}/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${safe(`FixReferee. ${home.about}`)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${safe(title)}">
+<meta name="twitter:description" content="${safe(page.about)}">
+<meta name="twitter:image" content="${site}/preview.png">
 <link rel="icon" href="/icon.svg">
 <link rel="stylesheet" href="/${style}">
 ${early}${entry ? `<script type="module" src="/${entry.file}"></script>` : ""}

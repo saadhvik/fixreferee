@@ -12,6 +12,7 @@ const TYPES = {
   ".css": "text/css",
   ".json": "application/json",
   ".svg": "image/svg+xml",
+  ".png": "image/png",
 };
 const INFRA = "../infra/2-app";
 const HEADERS = {
