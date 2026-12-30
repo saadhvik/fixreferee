@@ -1,0 +1,407 @@
+month,scenario,vendor_id,step_order,step_name,kind,rule_id,trips,charges
+2022-11,never updated,1,0,Reported by the out-of-date query,start,,740043,15610326.67
+2022-11,never updated,2,0,Reported by the out-of-date query,start,,2497840,55547367.57
+2022-11,never updated,6,0,Reported by the out-of-date query,start,,4518,235484.80
+2022-11,never updated,2,8,Today's query still leaves these out,step,,13,618.12
+2022-11,never updated,1,10,Correct figure,end,,740043,15610326.67
+2022-11,never updated,2,10,Correct figure,end,,2497853,55547985.69
+2022-11,never updated,6,10,Correct figure,end,,4518,235484.80
+2022-12,never updated,1,0,Reported by the out-of-date query,start,,624574,13386337.22
+2022-12,never updated,2,0,Reported by the out-of-date query,start,,1601822,36843774.75
+2022-12,never updated,6,0,Reported by the out-of-date query,start,,436,21827.90
+2022-12,never updated,1,1,$1.00 improvement surcharge,step,surcharge_100,308849,8153000.45
+2022-12,never updated,2,1,$1.00 improvement surcharge,step,surcharge_100,854623,24845435.36
+2022-12,never updated,2,8,Today's query still leaves these out,step,,100,2191.46
+2022-12,never updated,1,10,Correct figure,end,,933423,21539337.67
+2022-12,never updated,2,10,Correct figure,end,,2456545,61691401.57
+2022-12,never updated,6,10,Correct figure,end,,436,21827.90
+2022-12,newest rule missed,1,0,Reported by the out-of-date query,start,,624574,13386337.22
+2022-12,newest rule missed,2,0,Reported by the out-of-date query,start,,1601822,36843774.75
+2022-12,newest rule missed,6,0,Reported by the out-of-date query,start,,436,21827.90
+2022-12,newest rule missed,1,1,$1.00 improvement surcharge,step,surcharge_100,308849,8153000.45
+2022-12,newest rule missed,2,1,$1.00 improvement surcharge,step,surcharge_100,854623,24845435.36
+2022-12,newest rule missed,2,8,Today's query still leaves these out,step,,100,2191.46
+2022-12,newest rule missed,1,10,Correct figure,end,,933423,21539337.67
+2022-12,newest rule missed,2,10,Correct figure,end,,2456545,61691401.57
+2022-12,newest rule missed,6,10,Correct figure,end,,436,21827.90
+2023-01,never updated,1,0,Reported by the out-of-date query,start,,542,5991.12
+2023-01,never updated,2,0,Reported by the out-of-date query,start,,4685,121408.63
+2023-01,never updated,1,1,$1.00 improvement surcharge,step,surcharge_100,826037,21283357.46
+2023-01,never updated,2,1,$1.00 improvement surcharge,step,surcharge_100,2234258,61416659.76
+2023-01,never updated,2,8,Today's query still leaves these out,step,,1,80.55
+2023-01,never updated,1,10,Correct figure,end,,826579,21289348.58
+2023-01,never updated,2,10,Correct figure,end,,2238944,61538148.94
+2023-01,newest rule missed,1,0,Reported by the out-of-date query,start,,542,5991.12
+2023-01,newest rule missed,2,0,Reported by the out-of-date query,start,,4685,121408.63
+2023-01,newest rule missed,1,1,$1.00 improvement surcharge,step,surcharge_100,826037,21283357.46
+2023-01,newest rule missed,2,1,$1.00 improvement surcharge,step,surcharge_100,2234258,61416659.76
+2023-01,newest rule missed,2,8,Today's query still leaves these out,step,,1,80.55
+2023-01,newest rule missed,1,10,Correct figure,end,,826579,21289348.58
+2023-01,newest rule missed,2,10,Correct figure,end,,2238944,61538148.94
+2023-02,never updated,1,0,Reported by the out-of-date query,start,,1511,34953.54
+2023-02,never updated,2,0,Reported by the out-of-date query,start,,2669,81276.43
+2023-02,never updated,6,0,Reported by the out-of-date query,start,,100,5415.00
+2023-02,never updated,1,1,$1.00 improvement surcharge,step,surcharge_100,785917,20335515.98
+2023-02,never updated,2,1,$1.00 improvement surcharge,step,surcharge_100,2121730,57844107.94
+2023-02,never updated,2,8,Today's query still leaves these out,step,,5,134.85
+2023-02,never updated,1,10,Correct figure,end,,787428,20370469.52
+2023-02,never updated,2,10,Correct figure,end,,2124404,57925519.22
+2023-02,never updated,6,10,Correct figure,end,,100,5415.00
+2023-02,newest rule missed,1,0,Reported by the out-of-date query,start,,1511,34953.54
+2023-02,newest rule missed,2,0,Reported by the out-of-date query,start,,2669,81276.43
+2023-02,newest rule missed,6,0,Reported by the out-of-date query,start,,100,5415.00
+2023-02,newest rule missed,1,1,$1.00 improvement surcharge,step,surcharge_100,785917,20335515.98
+2023-02,newest rule missed,2,1,$1.00 improvement surcharge,step,surcharge_100,2121730,57844107.94
+2023-02,newest rule missed,2,8,Today's query still leaves these out,step,,5,134.85
+2023-02,newest rule missed,1,10,Correct figure,end,,787428,20370469.52
+2023-02,newest rule missed,2,10,Correct figure,end,,2124404,57925519.22
+2023-02,newest rule missed,6,10,Correct figure,end,,100,5415.00
+2023-03,never updated,1,0,Reported by the out-of-date query,start,,1952,48222.78
+2023-03,never updated,2,0,Reported by the out-of-date query,start,,2044,73097.98
+2023-03,never updated,6,0,Reported by the out-of-date query,start,,232,12393.00
+2023-03,never updated,1,1,$1.00 improvement surcharge,step,surcharge_100,940662,25085209.02
+2023-03,never updated,2,1,$1.00 improvement surcharge,step,surcharge_100,2456689,69320480.09
+2023-03,never updated,2,8,Today's query still leaves these out,step,,11,616.73
+2023-03,never updated,1,10,Correct figure,end,,942614,25133431.80
+2023-03,never updated,2,10,Correct figure,end,,2458744,69394194.80
+2023-03,never updated,6,10,Correct figure,end,,232,12393.00
+2023-03,newest rule missed,1,0,Reported by the out-of-date query,start,,1952,48222.78
+2023-03,newest rule missed,2,0,Reported by the out-of-date query,start,,2044,73097.98
+2023-03,newest rule missed,6,0,Reported by the out-of-date query,start,,232,12393.00
+2023-03,newest rule missed,1,1,$1.00 improvement surcharge,step,surcharge_100,940662,25085209.02
+2023-03,newest rule missed,2,1,$1.00 improvement surcharge,step,surcharge_100,2456689,69320480.09
+2023-03,newest rule missed,2,8,Today's query still leaves these out,step,,11,616.73
+2023-03,newest rule missed,1,10,Correct figure,end,,942614,25133431.80
+2023-03,newest rule missed,2,10,Correct figure,end,,2458744,69394194.80
+2023-03,newest rule missed,6,10,Correct figure,end,,232,12393.00
+2023-04,never updated,1,0,Reported by the out-of-date query,start,,1652,40216.61
+2023-04,never updated,2,0,Reported by the out-of-date query,start,,1470,40270.48
+2023-04,never updated,6,0,Reported by the out-of-date query,start,,29,1505.25
+2023-04,never updated,1,1,$1.00 improvement surcharge,step,surcharge_100,827159,19816884.19
+2023-04,never updated,2,1,$1.00 improvement surcharge,step,surcharge_100,2218911,55475020.12
+2023-04,never updated,1,2,$1.75 airport fee,step,airport_175,55149,4087641.50
+2023-04,never updated,2,2,$1.75 airport fee,step,airport_175,182766,13441740.54
+2023-04,never updated,2,8,Today's query still leaves these out,step,,128,9328.37
+2023-04,never updated,1,10,Correct figure,end,,883960,23944742.30
+2023-04,never updated,2,10,Correct figure,end,,2403275,68966359.51
+2023-04,never updated,6,10,Correct figure,end,,29,1505.25
+2023-04,newest rule missed,1,0,Reported by the out-of-date query,start,,828811,19857100.80
+2023-04,newest rule missed,2,0,Reported by the out-of-date query,start,,2219215,55486666.46
+2023-04,newest rule missed,6,0,Reported by the out-of-date query,start,,29,1505.25
+2023-04,newest rule missed,1,2,$1.75 airport fee,step,airport_175,55149,4087641.50
+2023-04,newest rule missed,2,2,$1.75 airport fee,step,airport_175,182766,13441740.54
+2023-04,newest rule missed,2,8,Today's query still leaves these out,step,,1294,37952.51
+2023-04,newest rule missed,1,10,Correct figure,end,,883960,23944742.30
+2023-04,newest rule missed,2,10,Correct figure,end,,2403275,68966359.51
+2023-04,newest rule missed,6,10,Correct figure,end,,29,1505.25
+2023-05,never updated,1,0,Reported by the out-of-date query,start,,1176,27402.15
+2023-05,never updated,2,0,Reported by the out-of-date query,start,,1304,37081.80
+2023-05,never updated,1,1,$1.00 improvement surcharge,step,surcharge_100,866367,21079750.36
+2023-05,never updated,2,1,$1.00 improvement surcharge,step,surcharge_100,2359906,59673565.24
+2023-05,never updated,1,2,$1.75 airport fee,step,airport_175,63241,4681806.96
+2023-05,never updated,2,2,$1.75 airport fee,step,airport_175,218683,16113422.59
+2023-05,never updated,2,8,Today's query still leaves these out,step,,98,7682.16
+2023-05,never updated,1,10,Correct figure,end,,930784,25788959.47
+2023-05,never updated,2,10,Correct figure,end,,2579991,75831751.79
+2023-05,newest rule missed,1,0,Reported by the out-of-date query,start,,867543,21107152.51
+2023-05,newest rule missed,2,0,Reported by the out-of-date query,start,,2360216,59686600.59
+2023-05,newest rule missed,1,2,$1.75 airport fee,step,airport_175,63241,4681806.96
+2023-05,newest rule missed,2,2,$1.75 airport fee,step,airport_175,218683,16113422.59
+2023-05,newest rule missed,2,8,Today's query still leaves these out,step,,1092,31728.61
+2023-05,newest rule missed,1,10,Correct figure,end,,930784,25788959.47
+2023-05,newest rule missed,2,10,Correct figure,end,,2579991,75831751.79
+2024-10,never updated,1,0,Reported by the out-of-date query,start,,40191,1423504.37
+2024-10,never updated,2,0,Reported by the out-of-date query,start,,491,8919.64
+2024-10,never updated,1,1,$1.00 improvement surcharge,step,surcharge_100,799301,19310971.38
+2024-10,never updated,2,1,$1.00 improvement surcharge,step,surcharge_100,2671704,64863246.49
+2024-10,never updated,1,2,$1.75 airport fee,step,airport_175,53467,4000697.73
+2024-10,never updated,2,2,$1.75 airport fee,step,airport_175,263159,19149544.79
+2024-10,never updated,2,8,Today's query still leaves these out,step,,1,82.69
+2024-10,never updated,1,10,Correct figure,end,,892959,24735173.48
+2024-10,never updated,2,10,Correct figure,end,,2935355,84021793.61
+2024-10,newest rule missed,1,0,Reported by the out-of-date query,start,,839492,20734475.75
+2024-10,newest rule missed,2,0,Reported by the out-of-date query,start,,2671968,64866873.33
+2024-10,newest rule missed,1,2,$1.75 airport fee,step,airport_175,53467,4000697.73
+2024-10,newest rule missed,2,2,$1.75 airport fee,step,airport_175,263159,19149544.79
+2024-10,newest rule missed,2,8,Today's query still leaves these out,step,,228,5375.49
+2024-10,newest rule missed,1,10,Correct figure,end,,892959,24735173.48
+2024-10,newest rule missed,2,10,Correct figure,end,,2935355,84021793.61
+2024-11,never updated,1,0,Reported by the out-of-date query,start,,38414,1362009.12
+2024-11,never updated,2,0,Reported by the out-of-date query,start,,289,4257.34
+2024-11,never updated,1,1,$1.00 improvement surcharge,step,surcharge_100,763601,18409618.87
+2024-11,never updated,2,1,$1.00 improvement surcharge,step,surcharge_100,2567622,61175530.61
+2024-11,never updated,1,2,$1.75 airport fee,step,airport_175,44524,3339764.14
+2024-11,never updated,2,2,$1.75 airport fee,step,airport_175,226765,16320598.23
+2024-11,never updated,2,8,Today's query still leaves these out,step,,3,154.90
+2024-11,never updated,1,10,Correct figure,end,,846539,23111392.13
+2024-11,never updated,2,10,Correct figure,end,,2794679,77500541.08
+2024-11,newest rule missed,1,0,Reported by the out-of-date query,start,,802015,19771627.99
+2024-11,newest rule missed,2,0,Reported by the out-of-date query,start,,2567911,61179787.95
+2024-11,newest rule missed,1,2,$1.75 airport fee,step,airport_175,44524,3339764.14
+2024-11,newest rule missed,2,2,$1.75 airport fee,step,airport_175,226765,16320598.23
+2024-11,newest rule missed,2,8,Today's query still leaves these out,step,,3,154.90
+2024-11,newest rule missed,1,10,Correct figure,end,,846539,23111392.13
+2024-11,newest rule missed,2,10,Correct figure,end,,2794679,77500541.08
+2024-12,never updated,1,0,Reported by the out-of-date query,start,,38568,1367432.95
+2024-12,never updated,2,0,Reported by the out-of-date query,start,,711,4359.61
+2024-12,never updated,1,1,$1.00 improvement surcharge,step,surcharge_100,747666,18367922.48
+2024-12,never updated,2,1,$1.00 improvement surcharge,step,surcharge_100,2609372,64836741.27
+2024-12,never updated,1,2,$1.75 airport fee,step,airport_175,43008,3220511.84
+2024-12,never updated,2,2,$1.75 airport fee,step,airport_175,222004,15814115.05
+2024-12,never updated,7,3,Vendor 7 began reporting,step,,230,4968.92
+2024-12,never updated,2,8,Today's query still leaves these out,step,,3,189.87
+2024-12,never updated,1,10,Correct figure,end,,829242,22955867.27
+2024-12,never updated,2,10,Correct figure,end,,2832090,80655405.80
+2024-12,never updated,7,10,Correct figure,end,,230,4968.92
+2024-12,newest rule missed,1,0,Reported by the out-of-date query,start,,786234,19735355.43
+2024-12,newest rule missed,2,0,Reported by the out-of-date query,start,,2610083,64841100.88
+2024-12,newest rule missed,7,0,Reported by the out-of-date query,start,,230,4968.92
+2024-12,newest rule missed,1,2,$1.75 airport fee,step,airport_175,43008,3220511.84
+2024-12,newest rule missed,2,2,$1.75 airport fee,step,airport_175,222004,15814115.05
+2024-12,newest rule missed,2,8,Today's query still leaves these out,step,,3,189.87
+2024-12,newest rule missed,1,10,Correct figure,end,,829242,22955867.27
+2024-12,newest rule missed,2,10,Correct figure,end,,2832090,80655405.80
+2024-12,newest rule missed,7,10,Correct figure,end,,230,4968.92
+2025-01,never updated,1,0,Reported by the out-of-date query,start,,37432,1316580.52
+2025-01,never updated,2,0,Reported by the out-of-date query,start,,108,2061.72
+2025-01,never updated,6,0,Reported by the out-of-date query,start,,1,0.00
+2025-01,never updated,1,1,$1.00 improvement surcharge,step,surcharge_100,680932,15463022.13
+2025-01,never updated,2,1,$1.00 improvement surcharge,step,surcharge_100,1116319,22493850.59
+2025-01,never updated,1,2,$1.75 airport fee,step,airport_175,35306,3403357.01
+2025-01,never updated,2,2,$1.75 airport fee,step,airport_175,118350,7174306.68
+2025-01,never updated,7,3,Vendor 7 began reporting,step,,1206,26420.20
+2025-01,never updated,2,4,$0.75 congestion-zone fee,step,congestion_075,1454383,39653979.10
+2025-01,never updated,1,8,Today's query still leaves these out,step,,1,107.75
+2025-01,never updated,1,10,Correct figure,end,,753671,20183067.41
+2025-01,never updated,2,10,Correct figure,end,,2689160,69324198.09
+2025-01,never updated,6,10,Correct figure,end,,1,0.00
+2025-01,never updated,7,10,Correct figure,end,,1206,26420.20
+2025-01,newest rule missed,1,0,Reported by the out-of-date query,start,,753670,20182959.66
+2025-01,newest rule missed,2,0,Reported by the out-of-date query,start,,1234777,29670218.99
+2025-01,newest rule missed,6,0,Reported by the out-of-date query,start,,1,0.00
+2025-01,newest rule missed,7,0,Reported by the out-of-date query,start,,1206,26420.20
+2025-01,newest rule missed,2,4,$0.75 congestion-zone fee,step,congestion_075,1454383,39653979.10
+2025-01,newest rule missed,1,8,Today's query still leaves these out,step,,1,107.75
+2025-01,newest rule missed,1,10,Correct figure,end,,753671,20183067.41
+2025-01,newest rule missed,2,10,Correct figure,end,,2689160,69324198.09
+2025-01,newest rule missed,6,10,Correct figure,end,,1,0.00
+2025-01,newest rule missed,7,10,Correct figure,end,,1206,26420.20
+2025-02,never updated,1,0,Reported by the out-of-date query,start,,35412,1290093.03
+2025-02,never updated,2,0,Reported by the out-of-date query,start,,115,1930.91
+2025-02,never updated,1,1,$1.00 improvement surcharge,step,surcharge_100,686297,15730564.49
+2025-02,never updated,2,1,$1.00 improvement surcharge,step,surcharge_100,1122805,22086858.31
+2025-02,never updated,1,2,$1.75 airport fee,step,airport_175,33281,2410049.95
+2025-02,never updated,2,2,$1.75 airport fee,step,airport_175,100959,5948121.85
+2025-02,never updated,7,3,Vendor 7 began reporting,step,,4420,101656.46
+2025-02,never updated,2,4,$0.75 congestion-zone fee,step,congestion_075,1590931,41850608.53
+2025-02,never updated,1,10,Correct figure,end,,754990,19430707.47
+2025-02,never updated,2,10,Correct figure,end,,2814810,69887519.60
+2025-02,never updated,7,10,Correct figure,end,,4420,101656.46
+2025-02,newest rule missed,1,0,Reported by the out-of-date query,start,,754990,19430707.47
+2025-02,newest rule missed,2,0,Reported by the out-of-date query,start,,1223879,28036911.07
+2025-02,newest rule missed,7,0,Reported by the out-of-date query,start,,4420,101656.46
+2025-02,newest rule missed,2,4,$0.75 congestion-zone fee,step,congestion_075,1590931,41850608.53
+2025-02,newest rule missed,1,10,Correct figure,end,,754990,19430707.47
+2025-02,newest rule missed,2,10,Correct figure,end,,2814810,69887519.60
+2025-02,newest rule missed,7,10,Correct figure,end,,4420,101656.46
+2026-02,never updated,1,0,Reported by the out-of-date query,start,,101127,3634328.60
+2026-02,never updated,2,0,Reported by the out-of-date query,start,,195,515.09
+2026-02,never updated,6,0,Reported by the out-of-date query,start,,20,582.76
+2026-02,never updated,1,1,$1.00 improvement surcharge,step,surcharge_100,512245,12993522.40
+2026-02,never updated,2,1,$1.00 improvement surcharge,step,surcharge_100,1275378,38249339.56
+2026-02,never updated,1,2,$1.75 airport fee,step,airport_175,24236,1818025.94
+2026-02,never updated,2,2,$1.75 airport fee,step,airport_175,105134,6674713.84
+2026-02,never updated,7,3,Vendor 7 began reporting,step,,40241,1066475.78
+2026-02,never updated,2,4,$0.75 congestion-zone fee,step,congestion_075,1333027,37669700.49
+2026-02,never updated,1,8,Today's query still leaves these out,step,,1,64.86
+2026-02,never updated,1,10,Correct figure,end,,637609,18445941.80
+2026-02,never updated,2,10,Correct figure,end,,2713734,82594268.98
+2026-02,never updated,6,10,Correct figure,end,,20,582.76
+2026-02,never updated,7,10,Correct figure,end,,40241,1066475.78
+2026-02,newest rule missed,1,0,Reported by the out-of-date query,start,,637608,18445876.94
+2026-02,newest rule missed,2,0,Reported by the out-of-date query,start,,1380707,44924568.49
+2026-02,newest rule missed,6,0,Reported by the out-of-date query,start,,20,582.76
+2026-02,newest rule missed,7,0,Reported by the out-of-date query,start,,40241,1066475.78
+2026-02,newest rule missed,2,4,$0.75 congestion-zone fee,step,congestion_075,1333027,37669700.49
+2026-02,newest rule missed,1,8,Today's query still leaves these out,step,,1,64.86
+2026-02,newest rule missed,1,10,Correct figure,end,,637609,18445941.80
+2026-02,newest rule missed,2,10,Correct figure,end,,2713734,82594268.98
+2026-02,newest rule missed,6,10,Correct figure,end,,20,582.76
+2026-02,newest rule missed,7,10,Correct figure,end,,40241,1066475.78
+2026-03,never updated,1,0,Reported by the out-of-date query,start,,139776,5144169.62
+2026-03,never updated,2,0,Reported by the out-of-date query,start,,184,1219.00
+2026-03,never updated,6,0,Reported by the out-of-date query,start,,86,2130.39
+2026-03,never updated,1,1,$1.00 improvement surcharge,step,surcharge_100,593171,14710678.00
+2026-03,never updated,2,1,$1.00 improvement surcharge,step,surcharge_100,1281917,37938882.31
+2026-03,never updated,1,2,$1.75 airport fee,step,airport_175,17587,1318330.08
+2026-03,never updated,2,2,$1.75 airport fee,step,airport_175,55097,3563278.24
+2026-03,never updated,7,3,Vendor 7 began reporting,step,,48796,1286310.18
+2026-03,never updated,2,4,$0.75 congestion-zone fee,step,congestion_075,1671316,44681684.68
+2026-03,never updated,1,5,$2.00 airport fee,step,airport_200,13890,1055963.00
+2026-03,never updated,2,5,$2.00 airport fee,step,airport_200,119032,8848344.83
+2026-03,never updated,2,8,Today's query still leaves these out,step,,2,135.69
+2026-03,never updated,1,10,Correct figure,end,,764424,22229140.70
+2026-03,never updated,2,10,Correct figure,end,,3127548,95033544.75
+2026-03,never updated,6,10,Correct figure,end,,86,2130.39
+2026-03,never updated,7,10,Correct figure,end,,48796,1286310.18
+2026-03,newest rule missed,1,0,Reported by the out-of-date query,start,,750534,21173177.70
+2026-03,newest rule missed,2,0,Reported by the out-of-date query,start,,3008514,86185064.23
+2026-03,newest rule missed,6,0,Reported by the out-of-date query,start,,86,2130.39
+2026-03,newest rule missed,7,0,Reported by the out-of-date query,start,,48796,1286310.18
+2026-03,newest rule missed,1,5,$2.00 airport fee,step,airport_200,13890,1055963.00
+2026-03,newest rule missed,2,5,$2.00 airport fee,step,airport_200,119032,8848344.83
+2026-03,newest rule missed,2,8,Today's query still leaves these out,step,,2,135.69
+2026-03,newest rule missed,1,10,Correct figure,end,,764424,22229140.70
+2026-03,newest rule missed,2,10,Correct figure,end,,3127548,95033544.75
+2026-03,newest rule missed,6,10,Correct figure,end,,86,2130.39
+2026-03,newest rule missed,7,10,Correct figure,end,,48796,1286310.18
+2026-04,never updated,1,0,Reported by the out-of-date query,start,,146196,5292597.36
+2026-04,never updated,2,0,Reported by the out-of-date query,start,,165,1747.06
+2026-04,never updated,6,0,Reported by the out-of-date query,start,,138,5364.35
+2026-04,never updated,1,1,$1.00 improvement surcharge,step,surcharge_100,583743,14467991.64
+2026-04,never updated,2,1,$1.00 improvement surcharge,step,surcharge_100,1152430,32469524.68
+2026-04,never updated,7,3,Vendor 7 began reporting,step,,49264,1320802.70
+2026-04,never updated,2,4,$0.75 congestion-zone fee,step,congestion_075,1640409,42584743.74
+2026-04,never updated,1,5,$2.00 airport fee,step,airport_200,31608,2393742.31
+2026-04,never updated,2,5,$2.00 airport fee,step,airport_200,214649,15967709.80
+2026-04,never updated,2,8,Today's query still leaves these out,step,,4,119.86
+2026-04,never updated,1,10,Correct figure,end,,761547,22154331.31
+2026-04,never updated,2,10,Correct figure,end,,3007657,91023845.14
+2026-04,never updated,6,10,Correct figure,end,,138,5364.35
+2026-04,never updated,7,10,Correct figure,end,,49264,1320802.70
+2026-04,newest rule missed,1,0,Reported by the out-of-date query,start,,729939,19760589.00
+2026-04,newest rule missed,2,0,Reported by the out-of-date query,start,,2793004,75056015.48
+2026-04,newest rule missed,6,0,Reported by the out-of-date query,start,,138,5364.35
+2026-04,newest rule missed,7,0,Reported by the out-of-date query,start,,49264,1320802.70
+2026-04,newest rule missed,1,5,$2.00 airport fee,step,airport_200,31608,2393742.31
+2026-04,newest rule missed,2,5,$2.00 airport fee,step,airport_200,214649,15967709.80
+2026-04,newest rule missed,2,8,Today's query still leaves these out,step,,4,119.86
+2026-04,newest rule missed,1,10,Correct figure,end,,761547,22154331.31
+2026-04,newest rule missed,2,10,Correct figure,end,,3007657,91023845.14
+2026-04,newest rule missed,6,10,Correct figure,end,,138,5364.35
+2026-04,newest rule missed,7,10,Correct figure,end,,49264,1320802.70
+2026-05,never updated,1,0,Reported by the out-of-date query,start,,141293,5022126.04
+2026-05,never updated,2,0,Reported by the out-of-date query,start,,218,1178.51
+2026-05,never updated,6,0,Reported by the out-of-date query,start,,375,13372.59
+2026-05,never updated,1,1,$1.00 improvement surcharge,step,surcharge_100,630716,16584149.35
+2026-05,never updated,2,1,$1.00 improvement surcharge,step,surcharge_100,1318414,37377038.14
+2026-05,never updated,7,3,Vendor 7 began reporting,step,,51750,1436052.01
+2026-05,never updated,2,4,$0.75 congestion-zone fee,step,congestion_075,1684103,44750130.49
+2026-05,never updated,1,5,$2.00 airport fee,step,airport_200,33211,2542391.33
+2026-05,never updated,2,5,$2.00 airport fee,step,airport_200,220209,16611811.77
+2026-05,never updated,2,8,Today's query still leaves these out,step,,2,137.91
+2026-05,never updated,1,10,Correct figure,end,,805220,24148666.72
+2026-05,never updated,2,10,Correct figure,end,,3222946,98740296.82
+2026-05,never updated,6,10,Correct figure,end,,375,13372.59
+2026-05,never updated,7,10,Correct figure,end,,51750,1436052.01
+2026-05,newest rule missed,1,0,Reported by the out-of-date query,start,,772009,21606275.39
+2026-05,newest rule missed,2,0,Reported by the out-of-date query,start,,3002735,82128347.14
+2026-05,newest rule missed,6,0,Reported by the out-of-date query,start,,375,13372.59
+2026-05,newest rule missed,7,0,Reported by the out-of-date query,start,,51750,1436052.01
+2026-05,newest rule missed,1,5,$2.00 airport fee,step,airport_200,33211,2542391.33
+2026-05,newest rule missed,2,5,$2.00 airport fee,step,airport_200,220209,16611811.77
+2026-05,newest rule missed,2,8,Today's query still leaves these out,step,,2,137.91
+2026-05,newest rule missed,1,10,Correct figure,end,,805220,24148666.72
+2026-05,newest rule missed,2,10,Correct figure,end,,3222946,98740296.82
+2026-05,newest rule missed,6,10,Correct figure,end,,375,13372.59
+2026-05,newest rule missed,7,10,Correct figure,end,,51750,1436052.01
+2026-06,never updated,1,0,Reported by the out-of-date query,start,,1447,38318.18
+2026-06,never updated,2,0,Reported by the out-of-date query,start,,207,1837.57
+2026-06,never updated,6,0,Reported by the out-of-date query,start,,80,2791.41
+2026-06,never updated,1,1,$1.00 improvement surcharge,step,surcharge_100,578216,14675591.33
+2026-06,never updated,2,1,$1.00 improvement surcharge,step,surcharge_100,1340272,39088652.13
+2026-06,never updated,7,3,Vendor 7 began reporting,step,,49524,1353823.10
+2026-06,never updated,2,4,$0.75 congestion-zone fee,step,congestion_075,1608711,42834882.56
+2026-06,never updated,1,5,$2.00 airport fee,step,airport_200,33482,2560351.02
+2026-06,never updated,2,5,$2.00 airport fee,step,airport_200,213851,16133799.10
+2026-06,never updated,2,8,Today's query still leaves these out,step,,1,31.35
+2026-06,never updated,1,10,Correct figure,end,,613145,17274260.53
+2026-06,never updated,2,10,Correct figure,end,,3163042,98059202.71
+2026-06,never updated,6,10,Correct figure,end,,80,2791.41
+2026-06,never updated,7,10,Correct figure,end,,49524,1353823.10
+2026-06,newest rule missed,1,0,Reported by the out-of-date query,start,,579663,14713909.51
+2026-06,newest rule missed,2,0,Reported by the out-of-date query,start,,2949190,81925372.26
+2026-06,newest rule missed,6,0,Reported by the out-of-date query,start,,80,2791.41
+2026-06,newest rule missed,7,0,Reported by the out-of-date query,start,,49524,1353823.10
+2026-06,newest rule missed,1,5,$2.00 airport fee,step,airport_200,33482,2560351.02
+2026-06,newest rule missed,2,5,$2.00 airport fee,step,airport_200,213851,16133799.10
+2026-06,newest rule missed,2,8,Today's query still leaves these out,step,,1,31.35
+2026-06,newest rule missed,1,10,Correct figure,end,,613145,17274260.53
+2026-06,newest rule missed,2,10,Correct figure,end,,3163042,98059202.71
+2026-06,newest rule missed,6,10,Correct figure,end,,80,2791.41
+2026-06,newest rule missed,7,10,Correct figure,end,,49524,1353823.10
+2026-07,never updated,1,0,Reported by the out-of-date query,start,,971,18518.83
+2026-07,never updated,2,0,Reported by the out-of-date query,start,,171,1993.19
+2026-07,never updated,6,0,Reported by the out-of-date query,start,,256,9247.02
+2026-07,never updated,1,1,$1.00 improvement surcharge,step,surcharge_100,562979,13952325.95
+2026-07,never updated,2,1,$1.00 improvement surcharge,step,surcharge_100,1224597,35482254.30
+2026-07,never updated,7,3,Vendor 7 began reporting,step,,42040,1128760.62
+2026-07,never updated,2,4,$0.75 congestion-zone fee,step,congestion_075,1450164,37566389.39
+2026-07,never updated,1,5,$2.00 airport fee,step,airport_200,31978,2394242.20
+2026-07,never updated,2,5,$2.00 airport fee,step,airport_200,206668,15140265.78
+2026-07,never updated,2,8,Today's query still leaves these out,step,,1,17.90
+2026-07,never updated,1,10,Correct figure,end,,595928,16365086.98
+2026-07,never updated,2,10,Correct figure,end,,2881601,88190920.56
+2026-07,never updated,6,10,Correct figure,end,,256,9247.02
+2026-07,never updated,7,10,Correct figure,end,,42040,1128760.62
+2026-07,newest rule missed,1,0,Reported by the out-of-date query,start,,563950,13970844.78
+2026-07,newest rule missed,2,0,Reported by the out-of-date query,start,,2674932,73050636.88
+2026-07,newest rule missed,6,0,Reported by the out-of-date query,start,,256,9247.02
+2026-07,newest rule missed,7,0,Reported by the out-of-date query,start,,42040,1128760.62
+2026-07,newest rule missed,1,5,$2.00 airport fee,step,airport_200,31978,2394242.20
+2026-07,newest rule missed,2,5,$2.00 airport fee,step,airport_200,206668,15140265.78
+2026-07,newest rule missed,2,8,Today's query still leaves these out,step,,1,17.90
+2026-07,newest rule missed,1,10,Correct figure,end,,595928,16365086.98
+2026-07,newest rule missed,2,10,Correct figure,end,,2881601,88190920.56
+2026-07,newest rule missed,6,10,Correct figure,end,,256,9247.02
+2026-07,newest rule missed,7,10,Correct figure,end,,42040,1128760.62
+2026-08,never updated,1,0,Reported by the out-of-date query,start,,1614,22412.93
+2026-08,never updated,2,0,Reported by the out-of-date query,start,,120,749.04
+2026-08,never updated,6,0,Reported by the out-of-date query,start,,555,20291.44
+2026-08,never updated,1,1,$1.00 improvement surcharge,step,surcharge_100,547111,13361007.61
+2026-08,never updated,2,1,$1.00 improvement surcharge,step,surcharge_100,973324,28095565.27
+2026-08,never updated,7,3,Vendor 7 began reporting,step,,40800,1086543.46
+2026-08,never updated,2,4,$0.75 congestion-zone fee,step,congestion_075,1345550,34288847.00
+2026-08,never updated,1,5,$2.00 airport fee,step,airport_200,30045,2216186.74
+2026-08,never updated,2,5,$2.00 airport fee,step,airport_200,207726,15001042.34
+2026-08,never updated,2,7,Request source HV0005 (Lyft),step,source_hv0005,181231,5953416.35
+2026-08,never updated,2,8,Today's query still leaves these out,step,,1,33.66
+2026-08,never updated,1,10,Correct figure,end,,578770,15599607.28
+2026-08,never updated,2,10,Correct figure,end,,2707952,83339653.66
+2026-08,never updated,6,10,Correct figure,end,,555,20291.44
+2026-08,never updated,7,10,Correct figure,end,,40800,1086543.46
+2026-08,newest rule missed,1,0,Reported by the out-of-date query,start,,578770,15599607.28
+2026-08,newest rule missed,2,0,Reported by the out-of-date query,start,,2526718,77386195.29
+2026-08,newest rule missed,6,0,Reported by the out-of-date query,start,,555,20291.44
+2026-08,newest rule missed,7,0,Reported by the out-of-date query,start,,40800,1086543.46
+2026-08,newest rule missed,2,7,Request source HV0005 (Lyft),step,source_hv0005,181233,5953424.71
+2026-08,newest rule missed,2,8,Today's query still leaves these out,step,,1,33.66
+2026-08,newest rule missed,1,10,Correct figure,end,,578770,15599607.28
+2026-08,newest rule missed,2,10,Correct figure,end,,2707952,83339653.66
+2026-08,newest rule missed,6,10,Correct figure,end,,555,20291.44
+2026-08,newest rule missed,7,10,Correct figure,end,,40800,1086543.46
+2026-09,never updated,1,0,Reported by the out-of-date query,start,,804,22084.72
+2026-09,never updated,2,0,Reported by the out-of-date query,start,,220,1974.26
+2026-09,never updated,6,0,Reported by the out-of-date query,start,,376,13292.70
+2026-09,never updated,1,1,$1.00 improvement surcharge,step,surcharge_100,662004,16788255.72
+2026-09,never updated,2,1,$1.00 improvement surcharge,step,surcharge_100,1080103,31929125.67
+2026-09,never updated,7,3,Vendor 7 began reporting,step,,47893,1289335.71
+2026-09,never updated,2,4,$0.75 congestion-zone fee,step,congestion_075,1419253,38229935.79
+2026-09,never updated,1,5,$2.00 airport fee,step,airport_200,32104,2456688.17
+2026-09,never updated,2,5,$2.00 airport fee,step,airport_200,217149,16374333.70
+2026-09,never updated,2,7,Request source HV0005 (Lyft),step,source_hv0005,408028,17157856.99
+2026-09,never updated,2,8,Today's query still leaves these out,step,,1,99.73
+2026-09,never updated,1,10,Correct figure,end,,694912,19267028.61
+2026-09,never updated,2,10,Correct figure,end,,3124754,103693326.14
+2026-09,never updated,6,10,Correct figure,end,,376,13292.70
+2026-09,never updated,7,10,Correct figure,end,,47893,1289335.71
+2026-09,newest rule missed,1,0,Reported by the out-of-date query,start,,694912,19267028.61
+2026-09,newest rule missed,2,0,Reported by the out-of-date query,start,,2716719,86535336.75
+2026-09,newest rule missed,6,0,Reported by the out-of-date query,start,,376,13292.70
+2026-09,newest rule missed,7,0,Reported by the out-of-date query,start,,47893,1289335.71
+2026-09,newest rule missed,2,7,Request source HV0005 (Lyft),step,source_hv0005,408034,17157889.66
+2026-09,newest rule missed,2,8,Today's query still leaves these out,step,,1,99.73
+2026-09,newest rule missed,1,10,Correct figure,end,,694912,19267028.61
+2026-09,newest rule missed,2,10,Correct figure,end,,3124754,103693326.14
+2026-09,newest rule missed,6,10,Correct figure,end,,376,13292.70
+2026-09,newest rule missed,7,10,Correct figure,end,,47893,1289335.71

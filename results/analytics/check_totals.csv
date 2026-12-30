@@ -1,0 +1,11 @@
+check_no,total,month,unit,from_the_tables,from_the_tlc_files,difference
+1,Months,all,months,58,58,0
+2,Trips,all,trips,205804139,205804139,0
+3,Total charges,all,US dollars,5563971171.56,5563971171.56,0
+4,Refunds,all,trips,2408603,2408603,0
+5,Total charges,2023-01,US dollars,82865192.22,82865192.22,0
+6,Exposed to the $1.00 improvement surcharge,2023-01,US dollars,82710201.87,82710201.87,0
+7,Total charges,2026-10,US dollars,139525934.07,139525934.07,0
+8,Exposed to the $0.75 congestion-zone fee,2026-10,US dollars,106753839.31,106753839.31,0
+9,"Correct charges, settled trips",2023-01,US dollars,82827497.52,82827497.52,0
+10,"Missing charges, newest rule missed",2025-02,US dollars,41850608.53,41850608.53,0

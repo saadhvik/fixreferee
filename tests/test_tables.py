@@ -1,0 +1,120 @@
+"""The analytics tables add up, match the separately counted figures, and are documented."""
+
+import copy
+import re
+import tomllib
+from decimal import Decimal
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from fixreferee import tables
+from fixreferee.tables import cents, rows
+
+WORDS = tomllib.loads(tables.DICTIONARY.read_text("utf-8"))
+
+
+@pytest.mark.parametrize("name", list(WORDS))
+def test_every_column_is_explained_and_every_key_is_unique(name: str) -> None:
+    table = rows(name)
+    assert list(table[0]) == list(WORDS[name]["columns"])
+    keys = [tuple(r[k] for k in WORDS[name]["key"]) for r in table]
+    assert len(set(keys)) == len(keys)
+
+
+def test_every_row_joins_to_its_lookup_tables() -> None:
+    for column, table in (
+        ("month", "dim_month"),
+        ("rule_id", "dim_rule"),
+        ("vendor_id", "dim_vendor"),
+    ):
+        known = {r[column] for r in rows(table)}
+        for name in WORDS:
+            if name != "check_totals" and column in WORDS[name]["columns"]:
+                assert {r[column] for r in rows(name)} <= known | {""}, name
+
+
+def test_the_figures_counted_separately_by_hand() -> None:
+    """From the owner's own count of the raw files, not from this code."""
+    months = rows("fact_month_vendor")
+    exposed = {
+        (r["month"], r["rule_id"]): Decimal(r["exposed_charges"] or 0)
+        for r in rows("fact_exposure")
+    }
+    total = {r["month"]: Decimal(r["month_charges"]) for r in rows("fact_exposure")}
+    assert sum(int(r["trips"]) for r in months) == 205_804_139
+    assert len(rows("dim_month")) == 58
+    assert total["2023-01"] == Decimal("82865192.22")
+    assert exposed["2023-01", "surcharge_100"] == Decimal("82710201.87")
+    october = [total["2026-10"]] + [
+        exposed["2026-10", r]
+        for r in ("surcharge_100", "congestion_075", "airport_200", "source_hv0005")
+    ]
+    millions = [round(x / 1_000_000, 2) for x in october]
+    assert millions == [Decimal(x) for x in ("139.53", "139.34", "106.75", "20.50", "19.69")]
+
+
+def test_every_bridge_adds_up_to_the_cent() -> None:
+    ends = {(r["month"], r["scenario"]): r for r in rows("fact_reported_vs_correct")}
+    sums: dict[Any, dict[str, int]] = {}
+    for r in rows("fact_bridge"):
+        s = sums.setdefault((r["month"], r["scenario"]), {"start": 0, "step": 0, "end": 0})
+        s[r["kind"]] += cents(r["charges"])
+    assert len(sums) == sum(1 for key in ends if key[1] != "up to date")
+    for key, s in sums.items():
+        assert s["start"] + s["step"] == s["end"] == cents(ends[key]["correct_charges"])
+        assert s["start"] == cents(ends[key]["reported_charges"])
+
+
+def test_months_without_an_answer_are_listed_not_zero() -> None:
+    answered = {r["month"] for r in rows("dim_month") if r["has_approved_answer"] == "true"}
+    assert {r["month"] for r in rows("fact_reported_vs_correct")} == answered
+    assert "2026-10" not in answered
+
+
+def test_a_source_that_was_not_recorded_is_empty_not_zero() -> None:
+    for r in rows("fact_exposure"):
+        assert (r["rule_status"] == "not recorded") == (r["exposed_charges"] == "")
+
+
+def test_a_single_wrong_cent_stops_the_build() -> None:
+    def typed(name: str) -> list[dict[str, Any]]:
+        text = {"month", "rule_id", "scenario", "kind"}
+        table: list[dict[str, Any]] = []
+        for r in rows(name):
+            table.append(
+                {
+                    k: int(v) if k.endswith("trips") and v else v or (None if k not in text else "")
+                    for k, v in r.items()
+                }
+            )
+        return table
+
+    t = {
+        n: typed(n)
+        for n in ("fact_month_vendor", "fact_exposure", "fact_reported_vs_correct", "fact_bridge")
+    }
+    raw: dict[str, dict[str, int]] = {}
+    for r in t["fact_exposure"]:
+        m = raw.setdefault(
+            r["month"], {"trips": r["month_trips"], "charges": cents(r["month_charges"])}
+        )
+        m[r["rule_id"]] = cents(r["exposed_charges"] or 0)
+    tables.cross_check(t, raw)
+    for name, column in (
+        ("fact_month_vendor", "total_charges"),
+        ("fact_exposure", "exposed_charges"),
+        ("fact_reported_vs_correct", "missing_charges"),
+        ("fact_bridge", "charges"),
+    ):
+        wrong = copy.deepcopy(t)
+        wrong[name][0][column] = Decimal(wrong[name][0][column]) + Decimal("0.01")
+        with pytest.raises(SystemExit):
+            tables.cross_check(wrong, raw)
+
+
+def test_the_page_is_up_to_date_and_never_says_money_was_lost() -> None:
+    assert tables.PAGE.read_text("utf-8") == tables.page()
+    text = " ".join(p.read_text("utf-8") for p in Path("analytics").rglob("*.*")).lower()
+    assert not re.search(r"revenue lost|lost revenue|at risk", text)
