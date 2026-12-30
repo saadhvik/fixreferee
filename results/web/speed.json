@@ -7,8 +7,8 @@
  "pages": {
   "home": {
    "largest_paint_ms": {
-    "median": 756,
-    "worst": 1284
+    "median": 804,
+    "worst": 1112
    },
    "layout_shift": {
     "median": 0,
@@ -16,47 +16,47 @@
    },
    "press_to_paint_ms": {
     "median": 120,
-    "worst": 152
+    "worst": 184
    },
    "total_kb": 72,
    "script_kb": 63
   },
   "round": {
    "largest_paint_ms": {
-    "median": 636,
-    "worst": 684
+    "median": 648,
+    "worst": 720
    },
    "layout_shift": {
     "median": 0,
     "worst": 0
    },
    "press_to_paint_ms": {
-    "median": 128,
-    "worst": 152
+    "median": 136,
+    "worst": 224
    },
    "total_kb": 70,
    "script_kb": 63
   },
-  "explore": {
+  "fixes": {
    "largest_paint_ms": {
-    "median": 708,
-    "worst": 776
+    "median": 732,
+    "worst": 900
    },
    "layout_shift": {
     "median": 0,
     "worst": 0
    },
    "press_to_paint_ms": {
-    "median": 64,
-    "worst": 72
+    "median": 56,
+    "worst": 96
    },
    "total_kb": 67,
    "script_kb": 60
   },
   "monitor": {
    "largest_paint_ms": {
-    "median": 664,
-    "worst": 688
+    "median": 688,
+    "worst": 740
    },
    "layout_shift": {
     "median": 0,
@@ -68,8 +68,8 @@
   },
   "fix": {
    "largest_paint_ms": {
-    "median": 676,
-    "worst": 872
+    "median": 732,
+    "worst": 1192
    },
    "layout_shift": {
     "median": 0,
