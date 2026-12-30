@@ -224,6 +224,7 @@ export function Message({ title, children }: { title: string; children?: ReactNo
 const LINKS = [
   ["Play", "/play/"],
   ["Fixes", "/fixes/"],
+  ["Impact", "/impact/"],
   ["Monitor", "/monitor/"],
   ["Code", "https://github.com/saadhvik/fixreferee"],
 ] as const;
@@ -261,12 +262,8 @@ export function Frame({ here, children }: { here: string; children: ReactNode })
   );
 }
 
-// The Data page is built but not released. Set this to true to publish it with its tab.
-export const DATA_PAGE = false;
-
 // Monitor's two pages.
 export function Views({ here }: { here: "Verdicts" | "Data" }) {
-  if (!DATA_PAGE) return null;
   const views = { Verdicts: "/monitor/", Data: "/monitor/data/" };
   return (
     <ul className="views" aria-label="Monitor pages">

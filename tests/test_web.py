@@ -11,7 +11,7 @@ from fixreferee.web import MODELS, OUT, build, month_after, month_state, next_ch
 SOURCES = sorted(Path("web/src").rglob("*.ts*"))
 MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
 # These describe the app itself, not the results.
-ALLOWED = {"200%"}
+ALLOWED = {"200%", "under 0.1%", "over 99.9%"}
 
 
 def test_the_words_are_up_to_date() -> None:
@@ -61,12 +61,18 @@ def test_no_number_or_date_is_typed_into_the_app() -> None:
         # The words a visitor reads: text between tags, and quoted text that has a space in it.
         # Styling, addresses and imports are not words.
         code = re.sub(r'(className|href|from|import)[=\s]+[{"`][^"`}]*["`}]', "", code)
+        # Nor are the ends of a drawn line.
+        code = re.sub(r"\b[xy][12]=(\"[^\"]*\"|\{[^}]*\})", "", code)
         # Nor are the shapes of the icons.
         code = re.sub(r"const MARKS = \{.*?\};|viewBox=\"[^\"]*\"", "", code, flags=re.S)
         words = re.findall(r">([^<>{}=;()]+)<", code)
         words += re.findall(r'"([^"\n]* [^"\n]*)"', code)
         for text in words:
             assert not re.search(rf"\d|\b({MONTHS})\b", text) or text in ALLOWED, (path, text)
+
+
+# These write pages and documents. None of them decides a verdict.
+PAGES = ("impact", "kpi", "kpis", "web")
 
 
 def test_the_kpis_agree_with_the_published_labels_and_never_reach_a_verdict() -> None:
@@ -88,7 +94,7 @@ def test_the_kpis_agree_with_the_published_labels_and_never_reach_a_verdict() ->
     # Only the page builder may read them. kpis.py is the dictionary for the analytics tables.
     assert "kpi.json" not in Path("src/fixreferee/kpis.py").read_text("utf-8")
     code = [*Path("referee").glob("*"), *Path("sandbox").glob("*"), Path("action.yml")]
-    code += [p for p in Path("src/fixreferee").glob("*.py") if p.stem not in ("kpi", "kpis", "web")]
+    code += [p for p in Path("src/fixreferee").glob("*.py") if p.stem not in PAGES]
     for path in code:
         if path.is_file():
             assert "kpi" not in path.read_text("utf-8").lower(), path
@@ -139,3 +145,23 @@ def test_the_live_site_was_checked_and_had_no_problems() -> None:
     assert live["problems"] == []
     assert live["page_views"] == 2 * live["pages"] and live["pages"] > len(fixes)
     assert live["rounds_played"] == 10
+
+
+def test_the_impact_page_matches_the_analytics_tables() -> None:
+    page = json.loads((OUT / "impact.json").read_text("utf-8"))
+    found = {(m["month"], tuple(r["off"])): r for m in page["whatIf"] for r in m["rows"]}
+    assert len(found) == 197
+    assert found["2026-09", ()]["reported"] == 124_262_883_43
+    assert found["2026-09", ("source_hv0005",)]["reported"] == 107_104_993_77
+    assert found["2025-02", ("congestion_075",)]["reported"] == 47_569_275_00
+    assert found["2023-01", ("surcharge_100",)]["reported"] == 127_399_75
+    for r in found.values():
+        assert r["reported"] + r["missing"] == r["correct"], r["off"]
+    # The bridge ends at the same correct total as the switches, and its steps add up to it.
+    for month, name in zip(page["bridge"]["months"], ("2023-01", "2026-09"), strict=True):
+        start, *steps, end = month["steps"]
+        assert start["cents"] + sum(s["cents"] for s in steps) == end["cents"]
+        assert end["cents"] == found[name, ()]["correct"]
+    kpis = json.loads(Path("results/analytics/kpis.json").read_text("utf-8"))
+    assert page["ranking"]["rows"][-1]["cents"] == round(100 * kpis["gap"]["charges"])
+    assert len(page["kpis"]) <= 3

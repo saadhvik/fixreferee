@@ -34,7 +34,7 @@ for (const path of pages.filter((p) => p !== "/")) {
   const got = await fetch(SITE + path.slice(0, -1), { redirect: "manual" });
   must(got.status === 301 && got.headers.get("location") === path, `${path} without its slash: ${got.status}`);
 }
-const missing = ["/nothing", "/nothing/", "/fixes/nothing/", "/explore/", "/monitor/data/", "/.git/config", "//example.com"];
+const missing = ["/nothing", "/nothing/", "/fixes/nothing/", "/explore/", "/.git/config", "//example.com"];
 for (const path of missing) {
   const got = await fetch(SITE + path);
   must(got.status === 404 && (await got.text()).includes("nothing at this address"), `${path} ${got.status}`);

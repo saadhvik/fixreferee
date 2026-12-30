@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from fixreferee import pipeline
+from fixreferee.impact import impact
 from fixreferee.sandbox import extract
 
 OUT = Path("results/web")
@@ -1215,6 +1216,7 @@ def build() -> dict[str, Any]:
         "explore.json": explore(every),
         "monitor.json": monitor(),
         "data.json": data_view(),
+        "impact.json": impact(),
         "fixes.json": every,
         "replies.json": [
             {"id": i, "text": reply(r["fix"])["text"]} for i, r in enumerate(ROUNDS, 1)

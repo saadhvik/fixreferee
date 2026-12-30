@@ -1002,3 +1002,486 @@ table + h2 {
     padding-left: 10px;
   }
 }
+
+/* The Impact page. Amber marks charges that depend on a rule; grey is everything else. */
+:root {
+  --rest: #dcdcd6;
+  --cap: #85857f;
+  --hit: #946800;
+  --told: #5c5c5c;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --rest: #40403d;
+    --cap: #92928c;
+    --hit: #f7c325;
+    --told: #a8a8a8;
+  }
+}
+.break {
+  margin-top: 14px;
+  padding-top: 14px;
+}
+.break h2 {
+  margin-bottom: 4px;
+}
+.break > p {
+  max-width: none;
+  margin-bottom: 8px;
+}
+.month {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.month select {
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  min-height: 44px;
+  padding: 0 10px;
+  width: auto;
+}
+.sim {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 390px;
+  gap: 8px 48px;
+  align-items: start;
+}
+.outcome h3 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  margin: 0 0 14px;
+  min-height: 2.6em;
+}
+.bar {
+  display: block;
+  width: 100%;
+  height: 64px;
+  outline: 2px solid var(--hit);
+  outline-offset: -2px;
+}
+rect.told {
+  fill: var(--told);
+}
+.bar .told {
+  transition: width 0.25s ease-out;
+}
+.gapback {
+  fill: var(--bg);
+}
+.gapline,
+rect.used {
+  fill: var(--hit);
+}
+.sw {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 2px;
+  vertical-align: -2px;
+}
+.sw.told {
+  background: var(--told);
+}
+.sw.used {
+  background: var(--hit);
+}
+.sw.rest {
+  background: var(--rest);
+  border-top: 2px solid var(--cap);
+}
+.sw.unknown {
+  background: var(--soft);
+  border-top: 2px solid var(--cap);
+}
+.sw.gapkey {
+  background: repeating-linear-gradient(135deg, var(--hit) 0 4px, var(--bg) 4px 6px);
+  border: 1px solid var(--hit);
+}
+.nums {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px 24px;
+  margin: 12px 0 0;
+}
+.nums dt,
+.both dt {
+  color: var(--muted);
+  font-size: 15px;
+}
+.nums dd,
+.both dd {
+  margin: 0;
+}
+.nums b {
+  display: block;
+  font-size: 1.45rem;
+  line-height: 1.3;
+}
+.both {
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+  padding-top: 14px;
+}
+.both dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 24px;
+  margin: 0 0 8px;
+}
+.both dd {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+.switches fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.switches legend {
+  padding: 0;
+  color: var(--muted);
+}
+.rule {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--line);
+  width: 100%;
+  min-height: 56px;
+  padding: 7px 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 16px;
+  align-items: center;
+  text-align: left;
+  cursor: pointer;
+}
+.rule b {
+  display: block;
+  font-weight: 600;
+}
+.rule small,
+.rule small span {
+  display: block;
+  line-height: 1.35;
+}
+.rule small span + span {
+  margin-top: 2px;
+}
+.rule em {
+  font-style: normal;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rule em::after {
+  content: "";
+  box-sizing: border-box;
+  width: 46px;
+  height: 26px;
+  border: 2px solid var(--ink);
+  border-radius: 13px;
+  background: radial-gradient(circle at 31px 11px, var(--bg) 0 8px, transparent 8.5px) var(--ink);
+}
+.rule[aria-checked="false"] em::after {
+  background: radial-gradient(circle at 11px 11px, var(--ink) 0 8px, transparent 8.5px) var(--bg);
+}
+.rule[aria-disabled="true"] {
+  cursor: default;
+  color: var(--muted);
+}
+.rule[aria-disabled="true"] em {
+  font-weight: 400;
+}
+.rule[aria-disabled="true"] em::after {
+  display: none;
+}
+.switches .act {
+  margin-top: 12px;
+  flex-wrap: nowrap;
+}
+.switches .b {
+  white-space: nowrap;
+  padding: 11px 16px;
+  min-height: 44px;
+  font-size: 15px;
+}
+.wide {
+  overflow-x: auto;
+}
+.t {
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.t th,
+.t td {
+  padding: 6px 14px 6px 0;
+  text-align: right;
+  border-top: 1px solid var(--line);
+  font-weight: 400;
+}
+.t th:first-child {
+  text-align: left;
+  min-width: 150px;
+}
+.t tr[aria-current] > * {
+  font-weight: 700;
+}
+.use {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) 150px;
+  gap: 0 20px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: 12px 0 8px;
+}
+.use p {
+  margin: 0;
+}
+.use small {
+  display: block;
+}
+.use strong {
+  display: block;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+.columns,
+.answered {
+  display: block;
+  width: 100%;
+  height: 68px;
+  overflow: visible;
+}
+.answered {
+  height: 34px;
+}
+.columns text,
+.answered text {
+  fill: var(--muted);
+  font-size: 13px;
+}
+.answered circle {
+  fill: var(--ink);
+}
+.columns .rest {
+  fill: var(--rest);
+}
+.columns .unknown {
+  fill: var(--soft);
+}
+.columns .cap {
+  fill: var(--cap);
+}
+.columns .grid {
+  stroke: var(--line);
+}
+.columns .base {
+  stroke: var(--cap);
+}
+.columns .chosen {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+.offabove {
+  display: inline-block;
+  border: 2px solid var(--ink);
+  padding: 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.bridges {
+  display: grid;
+  gap: 28px;
+  margin-top: 16px;
+}
+.steps-up,
+.ranks {
+  width: 100%;
+  border-collapse: collapse;
+}
+.steps-up caption {
+  text-align: left;
+  font-weight: 600;
+  padding-bottom: 6px;
+}
+.steps-up th,
+.steps-up td,
+.ranks th,
+.ranks td {
+  border-top: 1px solid var(--line);
+  padding: 8px 16px 8px 0;
+  text-align: left;
+  font-weight: 400;
+}
+.steps-up th {
+  width: 270px;
+}
+.steps-up td:last-child {
+  width: 160px;
+  text-align: right;
+  padding-right: 0;
+}
+.steps-up .start > *,
+.steps-up .end > *,
+.ranks tbody th {
+  font-weight: 600;
+}
+.ranks thead th {
+  border: 0;
+  color: var(--muted);
+}
+.ranks .track {
+  width: 32%;
+}
+.track svg {
+  display: block;
+  width: 100%;
+  height: 22px;
+}
+.trust {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 48px;
+}
+.trust ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.trust li {
+  margin-bottom: 6px;
+}
+.trust p {
+  margin-bottom: 6px;
+}
+pre.wide {
+  background: var(--soft);
+  padding: 16px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+@media (max-width: 820px) {
+  .sim {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  /* The comparison goes below the switches, so they don't move under a finger. */
+  .outcome {
+    display: contents;
+  }
+  .both,
+  .alloff {
+    order: 2;
+  }
+  .outcome h3 {
+    font-size: 1.1rem;
+    margin: 0;
+    min-height: 3.9em;
+  }
+  .bar {
+    height: 48px;
+  }
+  .nums {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    margin: 0;
+  }
+  .nums div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .nums b {
+    font-size: 1.1rem;
+  }
+  .nums small {
+    display: none;
+  }
+  .use {
+    grid-template-columns: 1fr auto;
+    gap: 2px 12px;
+  }
+  .use svg {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .use .now {
+    text-align: right;
+  }
+  .use svg.columns {
+    margin-top: 8px;
+  }
+  .steps-up tr,
+  .ranks tbody tr {
+    display: grid;
+    gap: 0 16px;
+    grid-template-columns: 1fr auto;
+    border-top: 1px solid var(--line);
+    padding: 8px 0;
+  }
+  .steps-up tr > *,
+  .steps-up th,
+  .steps-up td:last-child,
+  .ranks tbody tr > *,
+  .ranks .track {
+    border: 0;
+    padding: 0;
+    width: auto;
+  }
+  .steps-up .track,
+  .ranks .track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-top: 4px;
+  }
+  .ranks thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .ranks tbody td {
+    text-align: right;
+  }
+  .ranks tbody td:nth-child(4) {
+    grid-row: 3;
+    grid-column: 1;
+    text-align: left;
+  }
+  .ranks tbody td:last-child {
+    grid-row: 3;
+    grid-column: 2;
+  }
+  .ranks td:last-child::after {
+    content: " " attr(data-t);
+  }
+  .trust {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar .told {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .rule em::after {
+    forced-color-adjust: none;
+  }
+}

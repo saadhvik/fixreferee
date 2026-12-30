@@ -6,11 +6,11 @@ import { DataPage } from "./DataPage";
 import { Explore } from "./ExplorePage";
 import { FixPage } from "./FixPage";
 import { Home } from "./HomePage";
+import { Impact } from "./ImpactPage";
 import { Monitor } from "./MonitorPage";
 import { NotFound, ReplyPage } from "./ReplyPage";
 import { RoundPage } from "./RoundPage";
 import { Score } from "./ScorePage";
-import { DATA_PAGE } from "./parts";
 import { list } from "./shape";
 
 export type Page = { path: string; title: string; about: string; script: string | null; props: string | null; html: string };
@@ -24,6 +24,7 @@ export function build(read: Read): { pages: Page[]; answers: data.Answer[]; site
   const explore = data.explore(read("explore.json"), "explore");
   const monitor = data.monitor(read("monitor.json"), "monitor");
   const view = data.dataView(read("data.json"), "data");
+  const impact = data.impact(read("impact.json"), "impact");
   const fixes = list(data.fix)(read("fixes.json"), "fixes");
   const replies = list(data.reply)(read("replies.json"), "replies");
   const first = rounds[0];
@@ -39,8 +40,9 @@ export function build(read: Read): { pages: Page[]; answers: data.Answer[]; site
     ),
     live("/play/score/", "Your score", "See how many of the five AI fixes you judged correctly, and the answer to each.", "score", Score, { common }),
     live("/fixes/", "Every fix", explore.intro, "explore", Explore, { explore }),
+    live("/impact/", "Impact", `${impact.title}. ${impact.intro}`, "impact", Impact, { impact }),
     live("/monitor/", "Monthly checks", `Does today’s query still handle each new month of New York taxi data? ${monitor.title}`, "monitor", Monitor, { monitor }),
-    ...(DATA_PAGE ? [still("/monitor/data/", "Data", view.intro, <DataPage view={view} />)] : []),
+    still("/monitor/data/", "Data", view.intro, <DataPage view={view} />),
     ...fixes.map((fix) =>
       still(`/fixes/${fix.slug}/`, `${fix.change} by ${fix.model}`, about(fix), <FixPage fix={fix} common={common} />),
     ),

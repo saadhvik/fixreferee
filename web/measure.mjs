@@ -10,6 +10,7 @@ const PAGES = {
   home: "/",
   round: "/play/3/",
   fixes: "/fixes/",
+  impact: "/impact/",
   monitor: "/monitor/",
   fix: "/fixes/c05-claude-opus-5-6/",
 };
@@ -64,6 +65,7 @@ for (const [name, path] of Object.entries(PAGES)) {
       await page.getByRole("button", { name: "Approve" }).tap();
       await page.getByText("Written by").waitFor();
     }
+    if (name === "impact") await page.getByRole("switch", { name: /HV0005/ }).tap();
     if (name === "fixes") {
       // A real key press, because setting the value from code isn't an interaction.
       await page.getByLabel("The fix is").focus();

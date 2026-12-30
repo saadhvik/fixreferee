@@ -1,0 +1,3152 @@
+{
+ "title": {
+  "text": "Miss one rule change, and the next full month’s report would leave out 14% to 99.8% of charges",
+  "from": [
+   "results/analytics/fact_reported_vs_correct.csv"
+  ]
+ },
+ "intro": {
+  "text": "New York yellow taxi charges, five rule changes since 2022. This is a what-if: no real report left these charges out.",
+  "from": [
+   "results/analytics/dim_rule.csv"
+  ]
+ },
+ "first": {
+  "text": "This is September 2026 with every rule on. Switch off Request source HV0005 first, and watch the report shrink.",
+  "from": [
+   "results/analytics/fact_what_if.csv"
+  ]
+ },
+ "opensOn": "2026-09",
+ "tryFirst": "source_hv0005",
+ "months": [
+  {
+   "id": "2022-01",
+   "name": "January 2022",
+   "short": "Jan 2022",
+   "year": "2022",
+   "answered": false,
+   "cents": 4723200523
+  },
+  {
+   "id": "2022-02",
+   "name": "February 2022",
+   "short": "Feb 2022",
+   "year": null,
+   "answered": false,
+   "cents": 5809221364
+  },
+  {
+   "id": "2022-03",
+   "name": "March 2022",
+   "short": "Mar 2022",
+   "year": null,
+   "answered": false,
+   "cents": 7471129600
+  },
+  {
+   "id": "2022-04",
+   "name": "April 2022",
+   "short": "Apr 2022",
+   "year": null,
+   "answered": false,
+   "cents": 7628289960
+  },
+  {
+   "id": "2022-05",
+   "name": "May 2022",
+   "short": "May 2022",
+   "year": null,
+   "answered": false,
+   "cents": 7922381569
+  },
+  {
+   "id": "2022-06",
+   "name": "June 2022",
+   "short": "Jun 2022",
+   "year": null,
+   "answered": false,
+   "cents": 7870006409
+  },
+  {
+   "id": "2022-07",
+   "name": "July 2022",
+   "short": "Jul 2022",
+   "year": null,
+   "answered": false,
+   "cents": 6804421913
+  },
+  {
+   "id": "2022-08",
+   "name": "August 2022",
+   "short": "Aug 2022",
+   "year": null,
+   "answered": false,
+   "cents": 6795254391
+  },
+  {
+   "id": "2022-09",
+   "name": "September 2022",
+   "short": "Sep 2022",
+   "year": null,
+   "answered": false,
+   "cents": 7213701878
+  },
+  {
+   "id": "2022-10",
+   "name": "October 2022",
+   "short": "Oct 2022",
+   "year": null,
+   "answered": false,
+   "cents": 8176885653
+  },
+  {
+   "id": "2022-11",
+   "name": "November 2022",
+   "short": "Nov 2022",
+   "year": null,
+   "answered": true,
+   "cents": 7178726639
+  },
+  {
+   "id": "2022-12",
+   "name": "December 2022",
+   "short": "Dec 2022",
+   "year": null,
+   "answered": true,
+   "cents": 8346574620
+  },
+  {
+   "id": "2023-01",
+   "name": "January 2023",
+   "short": "Jan 2023",
+   "year": "2023",
+   "answered": true,
+   "cents": 8286519222
+  },
+  {
+   "id": "2023-02",
+   "name": "February 2023",
+   "short": "Feb 2023",
+   "year": null,
+   "answered": true,
+   "cents": 7838097340
+  },
+  {
+   "id": "2023-03",
+   "name": "March 2023",
+   "short": "Mar 2023",
+   "year": null,
+   "answered": true,
+   "cents": 9463635706
+  },
+  {
+   "id": "2023-04",
+   "name": "April 2023",
+   "short": "Apr 2023",
+   "year": null,
+   "answered": true,
+   "cents": 9295723838
+  },
+  {
+   "id": "2023-05",
+   "name": "May 2023",
+   "short": "May 2023",
+   "year": null,
+   "answered": true,
+   "cents": 10176575196
+  },
+  {
+   "id": "2023-06",
+   "name": "June 2023",
+   "short": "Jun 2023",
+   "year": null,
+   "answered": false,
+   "cents": 9613707672
+  },
+  {
+   "id": "2023-07",
+   "name": "July 2023",
+   "short": "Jul 2023",
+   "year": null,
+   "answered": false,
+   "cents": 8304981759
+  },
+  {
+   "id": "2023-08",
+   "name": "August 2023",
+   "short": "Aug 2023",
+   "year": null,
+   "answered": false,
+   "cents": 8085198099
+  },
+  {
+   "id": "2023-09",
+   "name": "September 2023",
+   "short": "Sep 2023",
+   "year": null,
+   "answered": false,
+   "cents": 8478089625
+  },
+  {
+   "id": "2023-10",
+   "name": "October 2023",
+   "short": "Oct 2023",
+   "year": null,
+   "answered": false,
+   "cents": 10274988166
+  },
+  {
+   "id": "2023-11",
+   "name": "November 2023",
+   "short": "Nov 2023",
+   "year": null,
+   "answered": false,
+   "cents": 9583568181
+  },
+  {
+   "id": "2023-12",
+   "name": "December 2023",
+   "short": "Dec 2023",
+   "year": null,
+   "answered": false,
+   "cents": 9637256385
+  },
+  {
+   "id": "2024-01",
+   "name": "January 2024",
+   "short": "Jan 2024",
+   "year": "2024",
+   "answered": false,
+   "cents": 7945638428
+  },
+  {
+   "id": "2024-02",
+   "name": "February 2024",
+   "short": "Feb 2024",
+   "year": null,
+   "answered": false,
+   "cents": 8007361528
+  },
+  {
+   "id": "2024-03",
+   "name": "March 2024",
+   "short": "Mar 2024",
+   "year": null,
+   "answered": false,
+   "cents": 9716291397
+  },
+  {
+   "id": "2024-04",
+   "name": "April 2024",
+   "short": "Apr 2024",
+   "year": null,
+   "answered": false,
+   "cents": 9661989235
+  },
+  {
+   "id": "2024-05",
+   "name": "May 2024",
+   "short": "May 2024",
+   "year": null,
+   "answered": false,
+   "cents": 10566280320
+  },
+  {
+   "id": "2024-06",
+   "name": "June 2024",
+   "short": "Jun 2024",
+   "year": null,
+   "answered": false,
+   "cents": 9885463837
+  },
+  {
+   "id": "2024-07",
+   "name": "July 2024",
+   "short": "Jul 2024",
+   "year": null,
+   "answered": false,
+   "cents": 8641849654
+  },
+  {
+   "id": "2024-08",
+   "name": "August 2024",
+   "short": "Aug 2024",
+   "year": null,
+   "answered": false,
+   "cents": 8422504500
+  },
+  {
+   "id": "2024-09",
+   "name": "September 2024",
+   "short": "Sep 2024",
+   "year": null,
+   "answered": false,
+   "cents": 10368339886
+  },
+  {
+   "id": "2024-10",
+   "name": "October 2024",
+   "short": "Oct 2024",
+   "year": null,
+   "answered": true,
+   "cents": 10899268643
+  },
+  {
+   "id": "2024-11",
+   "name": "November 2024",
+   "short": "Nov 2024",
+   "year": null,
+   "answered": true,
+   "cents": 10082946498
+  },
+  {
+   "id": "2024-12",
+   "name": "December 2024",
+   "short": "Dec 2024",
+   "year": null,
+   "answered": true,
+   "cents": 10388978646
+  },
+  {
+   "id": "2025-01",
+   "name": "January 2025",
+   "short": "Jan 2025",
+   "year": "2025",
+   "answered": true,
+   "cents": 8900502680
+  },
+  {
+   "id": "2025-02",
+   "name": "February 2025",
+   "short": "Feb 2025",
+   "year": null,
+   "answered": true,
+   "cents": 8954786914
+  },
+  {
+   "id": "2025-03",
+   "name": "March 2025",
+   "short": "Mar 2025",
+   "year": null,
+   "answered": false,
+   "cents": 10887889774
+  },
+  {
+   "id": "2025-04",
+   "name": "April 2025",
+   "short": "Apr 2025",
+   "year": null,
+   "answered": false,
+   "cents": 10559657092
+  },
+  {
+   "id": "2025-05",
+   "name": "May 2025",
+   "short": "May 2025",
+   "year": null,
+   "answered": false,
+   "cents": 12343030062
+  },
+  {
+   "id": "2025-06",
+   "name": "June 2025",
+   "short": "Jun 2025",
+   "year": null,
+   "answered": false,
+   "cents": 11839387418
+  },
+  {
+   "id": "2025-07",
+   "name": "July 2025",
+   "short": "Jul 2025",
+   "year": null,
+   "answered": false,
+   "cents": 10459919654
+  },
+  {
+   "id": "2025-08",
+   "name": "August 2025",
+   "short": "Aug 2025",
+   "year": null,
+   "answered": false,
+   "cents": 9431580738
+  },
+  {
+   "id": "2025-09",
+   "name": "September 2025",
+   "short": "Sep 2025",
+   "year": null,
+   "answered": false,
+   "cents": 11780954347
+  },
+  {
+   "id": "2025-10",
+   "name": "October 2025",
+   "short": "Oct 2025",
+   "year": null,
+   "answered": false,
+   "cents": 11945784923
+  },
+  {
+   "id": "2025-11",
+   "name": "November 2025",
+   "short": "Nov 2025",
+   "year": null,
+   "answered": false,
+   "cents": 10710749738
+  },
+  {
+   "id": "2025-12",
+   "name": "December 2025",
+   "short": "Dec 2025",
+   "year": null,
+   "answered": false,
+   "cents": 13292433521
+  },
+  {
+   "id": "2026-01",
+   "name": "January 2026",
+   "short": "Jan 2026",
+   "year": "2026",
+   "answered": false,
+   "cents": 10868676873
+  },
+  {
+   "id": "2026-02",
+   "name": "February 2026",
+   "short": "Feb 2026",
+   "year": null,
+   "answered": true,
+   "cents": 10238102174
+  },
+  {
+   "id": "2026-03",
+   "name": "March 2026",
+   "short": "Mar 2026",
+   "year": null,
+   "answered": true,
+   "cents": 11895845718
+  },
+  {
+   "id": "2026-04",
+   "name": "April 2026",
+   "short": "Apr 2026",
+   "year": null,
+   "answered": true,
+   "cents": 11493858708
+  },
+  {
+   "id": "2026-05",
+   "name": "May 2026",
+   "short": "May 2026",
+   "year": null,
+   "answered": true,
+   "cents": 12470972143
+  },
+  {
+   "id": "2026-06",
+   "name": "June 2026",
+   "short": "Jun 2026",
+   "year": null,
+   "answered": true,
+   "cents": 11709390213
+  },
+  {
+   "id": "2026-07",
+   "name": "July 2026",
+   "short": "Jul 2026",
+   "year": null,
+   "answered": true,
+   "cents": 10605620955
+  },
+  {
+   "id": "2026-08",
+   "name": "August 2026",
+   "short": "Aug 2026",
+   "year": null,
+   "answered": true,
+   "cents": 10034647746
+  },
+  {
+   "id": "2026-09",
+   "name": "September 2026",
+   "short": "Sep 2026",
+   "year": null,
+   "answered": true,
+   "cents": 12455684078
+  },
+  {
+   "id": "2026-10",
+   "name": "October 2026",
+   "short": "Oct 2026",
+   "year": null,
+   "answered": false,
+   "cents": 13952593407
+  }
+ ],
+ "rules": [
+  {
+   "id": "surcharge_100",
+   "name": "$1.00 improvement surcharge",
+   "said": "the $1.00 improvement surcharge",
+   "from": "2022-12",
+   "began": "From 19 December 2022",
+   "cannot": "Can’t be switched off: it started on 19 December 2022",
+   "about": null,
+   "cents": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    550,
+    61812,
+    3300721726,
+    8271020187,
+    7819190722,
+    9442112790,
+    9284496113,
+    10167082654,
+    9604042949,
+    8298974303,
+    8079305196,
+    8467644246,
+    10266044747,
+    9576626129,
+    9630297052,
+    7939466299,
+    8001527104,
+    9705826587,
+    9656740494,
+    10392810762,
+    9765683851,
+    8503918787,
+    8279806390,
+    10246818410,
+    10755657455,
+    9945503507,
+    10250404926,
+    8767024491,
+    8824357559,
+    10734863087,
+    10408135597,
+    12183345984,
+    11667297096,
+    10256826294,
+    9175661169,
+    11434605972,
+    11548512570,
+    10287298414,
+    12839774239,
+    10442944583,
+    9857671392,
+    11349940255,
+    10933042123,
+    11944818553,
+    11677617910,
+    10579416010,
+    10010895832,
+    12436222645,
+    13933940832
+   ]
+  },
+  {
+   "id": "airport_175",
+   "name": "$1.75 airport fee",
+   "said": "the $1.75 airport fee",
+   "from": "2023-04",
+   "began": "First seen 5 April 2023",
+   "cannot": "Can’t be switched off: first seen on 5 April 2023",
+   "about": null,
+   "cents": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1754657144,
+    2081116702,
+    2134994919,
+    1979833917,
+    1987901185,
+    1954389149,
+    2270989249,
+    2081246675,
+    1917955669,
+    1703382867,
+    1562244550,
+    1964979836,
+    1980988879,
+    2184646737,
+    2047498037,
+    2041119586,
+    2026239578,
+    2215930246,
+    2315276589,
+    1966170102,
+    1903644693,
+    1655524751,
+    1454456314,
+    1895058394,
+    1882828467,
+    2281768548,
+    2132287434,
+    1935655835,
+    1924296881,
+    2123393977,
+    2194982157,
+    1945314671,
+    1987347065,
+    1653683222,
+    1441204926,
+    849154456,
+    1616384,
+    1599190,
+    1151916,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "congestion_075",
+   "name": "$0.75 congestion-zone fee",
+   "said": "the $0.75 congestion-zone fee",
+   "from": "2025-01",
+   "began": "From 5 January 2025",
+   "cannot": "Can’t be switched off: it started on 5 January 2025",
+   "about": null,
+   "cents": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    5814294873,
+    6606885676,
+    8017595915,
+    7783453406,
+    9018440900,
+    8639871533,
+    7612605191,
+    6710337075,
+    8630460310,
+    8722443888,
+    7754420411,
+    9723918318,
+    7654345780,
+    7256315864,
+    8459432822,
+    8187990763,
+    8204328313,
+    8691465105,
+    8076780645,
+    7571214654,
+    9506936763,
+    10675383931
+   ]
+  },
+  {
+   "id": "airport_200",
+   "name": "$2.00 airport fee",
+   "said": "the $2.00 airport fee",
+   "from": "2026-03",
+   "began": "From 15 March 2026",
+   "cannot": "Can’t be switched off: it started on 15 March 2026",
+   "about": null,
+   "cents": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    994227873,
+    1844613111,
+    1926249558,
+    1880925533,
+    1764548205,
+    1730999649,
+    1891996109,
+    2050490470
+   ]
+  },
+  {
+   "id": "source_hv0005",
+   "name": "Request source HV0005 (Lyft)",
+   "said": "request source HV0005",
+   "from": "2026-08",
+   "began": "First seen 10 August 2026",
+   "cannot": "Can’t be switched off: first seen on 10 August 2026",
+   "about": {
+    "text": "TLC’s code for where a trip was requested: here, Lyft. New in August 2026, on 181,233 trips.",
+    "from": [
+     "results/phase0/real_changes.json",
+     "results/analytics/dim_rule.csv"
+    ]
+   },
+   "cents": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    0,
+    0,
+    595342471,
+    1715788966,
+    1969095794
+   ]
+  }
+ ],
+ "whatIf": [
+  {
+   "month": "2022-11",
+   "rows": [
+    {
+     "off": [],
+     "correct": 7139379716,
+     "reported": 7139317904,
+     "missing": 61812,
+     "trips": 13
+    }
+   ]
+  },
+  {
+   "month": "2022-12",
+   "rows": [
+    {
+     "off": [],
+     "correct": 8325256714,
+     "reported": 8311500530,
+     "missing": 13756184,
+     "trips": 6278
+    },
+    {
+     "off": [
+      "surcharge_100"
+     ],
+     "correct": 8325256714,
+     "reported": 5025193987,
+     "missing": 3300062727,
+     "trips": 1163572
+    }
+   ]
+  },
+  {
+   "month": "2023-01",
+   "rows": [
+    {
+     "off": [],
+     "correct": 8282749752,
+     "reported": 8272534550,
+     "missing": 10215202,
+     "trips": 4245
+    },
+    {
+     "off": [
+      "surcharge_100"
+     ],
+     "correct": 8282749752,
+     "reported": 12739975,
+     "missing": 8270009777,
+     "trips": 3060296
+    }
+   ]
+  },
+  {
+   "month": "2023-02",
+   "rows": [
+    {
+     "off": [],
+     "correct": 7830140374,
+     "reported": 7823130924,
+     "missing": 7009450,
+     "trips": 2363
+    },
+    {
+     "off": [
+      "surcharge_100"
+     ],
+     "correct": 7830140374,
+     "reported": 12164497,
+     "missing": 7817975877,
+     "trips": 2907652
+    }
+   ]
+  },
+  {
+   "month": "2023-03",
+   "rows": [
+    {
+     "off": [],
+     "correct": 9454001960,
+     "reported": 9448288865,
+     "missing": 5713095,
+     "trips": 1723
+    },
+    {
+     "off": [
+      "surcharge_100"
+     ],
+     "correct": 9454001960,
+     "reported": 13371376,
+     "missing": 9440630584,
+     "trips": 3397362
+    }
+   ]
+  },
+  {
+   "month": "2023-04",
+   "rows": [
+    {
+     "off": [],
+     "correct": 9291260706,
+     "reported": 9287465455,
+     "missing": 3795251,
+     "trips": 1294
+    },
+    {
+     "off": [
+      "surcharge_100"
+     ],
+     "correct": 9291260706,
+     "reported": 9212352,
+     "missing": 9282048354,
+     "trips": 3283977
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175"
+     ],
+     "correct": 9291260706,
+     "reported": 8199234,
+     "missing": 9283061472,
+     "trips": 3284113
+    },
+    {
+     "off": [
+      "airport_175"
+     ],
+     "correct": 9291260706,
+     "reported": 7534527251,
+     "missing": 1756733455,
+     "trips": 239209
+    }
+   ]
+  },
+  {
+   "month": "2023-05",
+   "rows": [
+    {
+     "off": [],
+     "correct": 10162071126,
+     "reported": 10158898265,
+     "missing": 3172861,
+     "trips": 1092
+    },
+    {
+     "off": [
+      "surcharge_100"
+     ],
+     "correct": 10162071126,
+     "reported": 7345279,
+     "missing": 10154725847,
+     "trips": 3508179
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175"
+     ],
+     "correct": 10162071126,
+     "reported": 6448395,
+     "missing": 10155622731,
+     "trips": 3508295
+    },
+    {
+     "off": [
+      "airport_175"
+     ],
+     "correct": 10162071126,
+     "reported": 8079375310,
+     "missing": 2082695816,
+     "trips": 283016
+    }
+   ]
+  },
+  {
+   "month": "2024-10",
+   "rows": [
+    {
+     "off": [],
+     "correct": 10875696709,
+     "reported": 10875159160,
+     "missing": 537549,
+     "trips": 228
+    },
+    {
+     "off": [
+      "surcharge_100"
+     ],
+     "correct": 10875696709,
+     "reported": 143332419,
+     "missing": 10732364290,
+     "trips": 3787616
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175"
+     ],
+     "correct": 10875696709,
+     "reported": 143242401,
+     "missing": 10732454308,
+     "trips": 3787632
+    },
+    {
+     "off": [
+      "airport_175"
+     ],
+     "correct": 10875696709,
+     "reported": 8560134908,
+     "missing": 2315561801,
+     "trips": 316854
+    }
+   ]
+  },
+  {
+   "month": "2024-11",
+   "rows": [
+    {
+     "off": [],
+     "correct": 10061193321,
+     "reported": 10061177831,
+     "missing": 15490,
+     "trips": 3
+    },
+    {
+     "off": [
+      "surcharge_100"
+     ],
+     "correct": 10061193321,
+     "reported": 136673540,
+     "missing": 9924519781,
+     "trips": 3602509
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175"
+     ],
+     "correct": 10061193321,
+     "reported": 136626646,
+     "missing": 9924566675,
+     "trips": 3602515
+    },
+    {
+     "off": [
+      "airport_175"
+     ],
+     "correct": 10061193321,
+     "reported": 8095141594,
+     "missing": 1966051727,
+     "trips": 271292
+    }
+   ]
+  },
+  {
+   "month": "2024-12",
+   "rows": [
+    {
+     "off": [],
+     "correct": 10361624199,
+     "reported": 10361605212,
+     "missing": 18987,
+     "trips": 3
+    },
+    {
+     "off": [
+      "surcharge_100"
+     ],
+     "correct": 10361624199,
+     "reported": 137187600,
+     "missing": 10224436599,
+     "trips": 3622281
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175"
+     ],
+     "correct": 10361624199,
+     "reported": 137179256,
+     "missing": 10224444943,
+     "trips": 3622283
+    },
+    {
+     "off": [
+      "airport_175"
+     ],
+     "correct": 10361624199,
+     "reported": 8458142523,
+     "missing": 1903481676,
+     "trips": 265015
+    }
+   ]
+  },
+  {
+   "month": "2025-01",
+   "rows": [
+    {
+     "off": [],
+     "correct": 8953368570,
+     "reported": 8953357795,
+     "missing": 10775,
+     "trips": 1
+    },
+    {
+     "off": [
+      "surcharge_100"
+     ],
+     "correct": 8953368570,
+     "reported": 131972107,
+     "missing": 8821396463,
+     "trips": 3406396
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175"
+     ],
+     "correct": 8953368570,
+     "reported": 131943217,
+     "missing": 8821425353,
+     "trips": 3406399
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175",
+      "congestion_075"
+     ],
+     "correct": 8953368570,
+     "reported": 131864224,
+     "missing": 8821504346,
+     "trips": 3406497
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "congestion_075"
+     ],
+     "correct": 8953368570,
+     "reported": 131893114,
+     "missing": 8821475456,
+     "trips": 3406494
+    },
+    {
+     "off": [
+      "airport_175"
+     ],
+     "correct": 8953368570,
+     "reported": 7283730318,
+     "missing": 1669638252,
+     "trips": 226732
+    },
+    {
+     "off": [
+      "airport_175",
+      "congestion_075"
+     ],
+     "correct": 8953368570,
+     "reported": 3930193516,
+     "missing": 5023175054,
+     "trips": 1608040
+    },
+    {
+     "off": [
+      "congestion_075"
+     ],
+     "correct": 8953368570,
+     "reported": 4987959885,
+     "missing": 3965408685,
+     "trips": 1454384
+    }
+   ]
+  },
+  {
+   "month": "2025-02",
+   "rows": [
+    {
+     "off": [],
+     "correct": 8941988353,
+     "reported": 8941988353,
+     "missing": 0,
+     "trips": 0
+    },
+    {
+     "off": [
+      "surcharge_100"
+     ],
+     "correct": 8941988353,
+     "reported": 129448947,
+     "missing": 8812539406,
+     "trips": 3538389
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175"
+     ],
+     "correct": 8941988353,
+     "reported": 129356599,
+     "missing": 8812631754,
+     "trips": 3538401
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175",
+      "congestion_075"
+     ],
+     "correct": 8941988353,
+     "reported": 129202394,
+     "missing": 8812785959,
+     "trips": 3538693
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "congestion_075"
+     ],
+     "correct": 8941988353,
+     "reported": 129285662,
+     "missing": 8812702691,
+     "trips": 3538682
+    },
+    {
+     "off": [
+      "airport_175"
+     ],
+     "correct": 8941988353,
+     "reported": 7488144816,
+     "missing": 1453843537,
+     "trips": 212158
+    },
+    {
+     "off": [
+      "airport_175",
+      "congestion_075"
+     ],
+     "correct": 8941988353,
+     "reported": 3921110320,
+     "missing": 5020878033,
+     "trips": 1725171
+    },
+    {
+     "off": [
+      "congestion_075"
+     ],
+     "correct": 8941988353,
+     "reported": 4756927500,
+     "missing": 4185060853,
+     "trips": 1590931
+    }
+   ]
+  },
+  {
+   "month": "2026-02",
+   "rows": [
+    {
+     "off": [],
+     "correct": 10210726932,
+     "reported": 10210720446,
+     "missing": 6486,
+     "trips": 1
+    },
+    {
+     "off": [
+      "surcharge_100"
+     ],
+     "correct": 10210726932,
+     "reported": 363659962,
+     "missing": 9847066970,
+     "trips": 3289859
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175"
+     ],
+     "correct": 10210726932,
+     "reported": 363623117,
+     "missing": 9847103815,
+     "trips": 3289865
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175",
+      "congestion_075"
+     ],
+     "correct": 10210726932,
+     "reported": 363542645,
+     "missing": 9847184287,
+     "trips": 3290262
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "congestion_075"
+     ],
+     "correct": 10210726932,
+     "reported": 363579490,
+     "missing": 9847147442,
+     "trips": 3290256
+    },
+    {
+     "off": [
+      "airport_175"
+     ],
+     "correct": 10210726932,
+     "reported": 8779731864,
+     "missing": 1430995068,
+     "trips": 198805
+    },
+    {
+     "off": [
+      "airport_175",
+      "congestion_075"
+     ],
+     "correct": 10210726932,
+     "reported": 5594476419,
+     "missing": 4616250513,
+     "trips": 1462398
+    },
+    {
+     "off": [
+      "congestion_075"
+     ],
+     "correct": 10210726932,
+     "reported": 6443750397,
+     "missing": 3766976535,
+     "trips": 1333028
+    }
+   ]
+  },
+  {
+   "month": "2026-03",
+   "rows": [
+    {
+     "off": [],
+     "correct": 11855112602,
+     "reported": 11855099033,
+     "missing": 13569,
+     "trips": 2
+    },
+    {
+     "off": [
+      "surcharge_100"
+     ],
+     "correct": 11855112602,
+     "reported": 514816312,
+     "missing": 11340296290,
+     "trips": 3800454
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175"
+     ],
+     "correct": 11855112602,
+     "reported": 514797997,
+     "missing": 11340314605,
+     "trips": 3800457
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175",
+      "congestion_075"
+     ],
+     "correct": 11855112602,
+     "reported": 514775111,
+     "missing": 11340337491,
+     "trips": 3800804
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175",
+      "congestion_075",
+      "airport_200"
+     ],
+     "correct": 11855112602,
+     "reported": 514751901,
+     "missing": 11340360701,
+     "trips": 3800808
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175",
+      "airport_200"
+     ],
+     "correct": 11855112602,
+     "reported": 514774787,
+     "missing": 11340337815,
+     "trips": 3800461
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "congestion_075"
+     ],
+     "correct": 11855112602,
+     "reported": 514793426,
+     "missing": 11340319176,
+     "trips": 3800801
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "congestion_075",
+      "airport_200"
+     ],
+     "correct": 11855112602,
+     "reported": 514770216,
+     "missing": 11340342386,
+     "trips": 3800805
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_200"
+     ],
+     "correct": 11855112602,
+     "reported": 514793102,
+     "missing": 11340319500,
+     "trips": 3800458
+    },
+    {
+     "off": [
+      "airport_175"
+     ],
+     "correct": 11855112602,
+     "reported": 11012656765,
+     "missing": 842455837,
+     "trips": 114844
+    },
+    {
+     "off": [
+      "airport_175",
+      "congestion_075"
+     ],
+     "correct": 11855112602,
+     "reported": 6476588629,
+     "missing": 5378523973,
+     "trips": 1792965
+    },
+    {
+     "off": [
+      "airport_175",
+      "congestion_075",
+      "airport_200"
+     ],
+     "correct": 11855112602,
+     "reported": 5908338950,
+     "missing": 5946773652,
+     "trips": 1876924
+    },
+    {
+     "off": [
+      "airport_175",
+      "airport_200"
+     ],
+     "correct": 11855112602,
+     "reported": 10022225982,
+     "missing": 1832886620,
+     "trips": 247766
+    },
+    {
+     "off": [
+      "congestion_075"
+     ],
+     "correct": 11855112602,
+     "reported": 6964749461,
+     "missing": 4890363141,
+     "trips": 1720281
+    },
+    {
+     "off": [
+      "congestion_075",
+      "airport_200"
+     ],
+     "correct": 11855112602,
+     "reported": 6396499782,
+     "missing": 5458612820,
+     "trips": 1804240
+    },
+    {
+     "off": [
+      "airport_200"
+     ],
+     "correct": 11855112602,
+     "reported": 10864668250,
+     "missing": 990444352,
+     "trips": 132924
+    }
+   ]
+  },
+  {
+   "month": "2026-04",
+   "rows": [
+    {
+     "off": [],
+     "correct": 11450434350,
+     "reported": 11450422364,
+     "missing": 11986,
+     "trips": 4
+    },
+    {
+     "off": [
+      "surcharge_100"
+     ],
+     "correct": 11450434350,
+     "reported": 530043453,
+     "missing": 10920390897,
+     "trips": 3671880
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175"
+     ],
+     "correct": 11450434350,
+     "reported": 530043453,
+     "missing": 10920390897,
+     "trips": 3671880
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175",
+      "congestion_075"
+     ],
+     "correct": 11450434350,
+     "reported": 529971077,
+     "missing": 10920463273,
+     "trips": 3672106
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175",
+      "congestion_075",
+      "airport_200"
+     ],
+     "correct": 11450434350,
+     "reported": 529970877,
+     "missing": 10920463473,
+     "trips": 3672107
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175",
+      "airport_200"
+     ],
+     "correct": 11450434350,
+     "reported": 530043253,
+     "missing": 10920391097,
+     "trips": 3671881
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "congestion_075"
+     ],
+     "correct": 11450434350,
+     "reported": 529971077,
+     "missing": 10920463273,
+     "trips": 3672106
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "congestion_075",
+      "airport_200"
+     ],
+     "correct": 11450434350,
+     "reported": 529970877,
+     "missing": 10920463473,
+     "trips": 3672107
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_200"
+     ],
+     "correct": 11450434350,
+     "reported": 530043253,
+     "missing": 10920391097,
+     "trips": 3671881
+    },
+    {
+     "off": [
+      "airport_175"
+     ],
+     "correct": 11450434350,
+     "reported": 11450422364,
+     "missing": 11986,
+     "trips": 4
+    },
+    {
+     "off": [
+      "airport_175",
+      "congestion_075"
+     ],
+     "correct": 11450434350,
+     "reported": 6418287742,
+     "missing": 5032146608,
+     "trips": 1730576
+    },
+    {
+     "off": [
+      "airport_175",
+      "congestion_075",
+      "airport_200"
+     ],
+     "correct": 11450434350,
+     "reported": 5355802779,
+     "missing": 6094631571,
+     "trips": 1886670
+    },
+    {
+     "off": [
+      "airport_175",
+      "airport_200"
+     ],
+     "correct": 11450434350,
+     "reported": 9614277153,
+     "missing": 1836157197,
+     "trips": 246261
+    },
+    {
+     "off": [
+      "congestion_075"
+     ],
+     "correct": 11450434350,
+     "reported": 6418287742,
+     "missing": 5032146608,
+     "trips": 1730576
+    },
+    {
+     "off": [
+      "congestion_075",
+      "airport_200"
+     ],
+     "correct": 11450434350,
+     "reported": 5355802779,
+     "missing": 6094631571,
+     "trips": 1886670
+    },
+    {
+     "off": [
+      "airport_200"
+     ],
+     "correct": 11450434350,
+     "reported": 9614277153,
+     "missing": 1836157197,
+     "trips": 246261
+    }
+   ]
+  },
+  {
+   "month": "2026-05",
+   "rows": [
+    {
+     "off": [],
+     "correct": 12433838814,
+     "reported": 12433825023,
+     "missing": 13791,
+     "trips": 2
+    },
+    {
+     "off": [
+      "surcharge_100"
+     ],
+     "correct": 12433838814,
+     "reported": 503713313,
+     "missing": 11930125501,
+     "trips": 3938035
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175"
+     ],
+     "correct": 12433838814,
+     "reported": 503713313,
+     "missing": 11930125501,
+     "trips": 3938035
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175",
+      "congestion_075"
+     ],
+     "correct": 12433838814,
+     "reported": 503675945,
+     "missing": 11930162869,
+     "trips": 3938401
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175",
+      "congestion_075",
+      "airport_200"
+     ],
+     "correct": 12433838814,
+     "reported": 503667714,
+     "missing": 11930171100,
+     "trips": 3938405
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175",
+      "airport_200"
+     ],
+     "correct": 12433838814,
+     "reported": 503705082,
+     "missing": 11930133732,
+     "trips": 3938039
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "congestion_075"
+     ],
+     "correct": 12433838814,
+     "reported": 503675945,
+     "missing": 11930162869,
+     "trips": 3938401
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "congestion_075",
+      "airport_200"
+     ],
+     "correct": 12433838814,
+     "reported": 503667714,
+     "missing": 11930171100,
+     "trips": 3938405
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_200"
+     ],
+     "correct": 12433838814,
+     "reported": 503705082,
+     "missing": 11930133732,
+     "trips": 3938039
+    },
+    {
+     "off": [
+      "airport_175"
+     ],
+     "correct": 12433838814,
+     "reported": 12433825023,
+     "missing": 13791,
+     "trips": 2
+    },
+    {
+     "off": [
+      "airport_175",
+      "congestion_075"
+     ],
+     "correct": 12433838814,
+     "reported": 7124788258,
+     "missing": 5309050556,
+     "trips": 1780313
+    },
+    {
+     "off": [
+      "airport_175",
+      "congestion_075",
+      "airport_200"
+     ],
+     "correct": 12433838814,
+     "reported": 6043391664,
+     "missing": 6390447150,
+     "trips": 1937525
+    },
+    {
+     "off": [
+      "airport_175",
+      "airport_200"
+     ],
+     "correct": 12433838814,
+     "reported": 10518404713,
+     "missing": 1915434101,
+     "trips": 253422
+    },
+    {
+     "off": [
+      "congestion_075"
+     ],
+     "correct": 12433838814,
+     "reported": 7124788258,
+     "missing": 5309050556,
+     "trips": 1780313
+    },
+    {
+     "off": [
+      "congestion_075",
+      "airport_200"
+     ],
+     "correct": 12433838814,
+     "reported": 6043391664,
+     "missing": 6390447150,
+     "trips": 1937525
+    },
+    {
+     "off": [
+      "airport_200"
+     ],
+     "correct": 12433838814,
+     "reported": 10518404713,
+     "missing": 1915434101,
+     "trips": 253422
+    }
+   ]
+  },
+  {
+   "month": "2026-06",
+   "rows": [
+    {
+     "off": [],
+     "correct": 11669007775,
+     "reported": 11669004640,
+     "missing": 3135,
+     "trips": 1
+    },
+    {
+     "off": [
+      "surcharge_100"
+     ],
+     "correct": 11669007775,
+     "reported": 4372920,
+     "missing": 11664634855,
+     "trips": 3823665
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175"
+     ],
+     "correct": 11669007775,
+     "reported": 4372920,
+     "missing": 11664634855,
+     "trips": 3823665
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175",
+      "congestion_075"
+     ],
+     "correct": 11669007775,
+     "reported": 4315136,
+     "missing": 11664692639,
+     "trips": 3824053
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175",
+      "congestion_075",
+      "airport_200"
+     ],
+     "correct": 11669007775,
+     "reported": 4294716,
+     "missing": 11664713059,
+     "trips": 3824057
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175",
+      "airport_200"
+     ],
+     "correct": 11669007775,
+     "reported": 4352500,
+     "missing": 11664655275,
+     "trips": 3823669
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "congestion_075"
+     ],
+     "correct": 11669007775,
+     "reported": 4315136,
+     "missing": 11664692639,
+     "trips": 3824053
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "congestion_075",
+      "airport_200"
+     ],
+     "correct": 11669007775,
+     "reported": 4294716,
+     "missing": 11664713059,
+     "trips": 3824057
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_200"
+     ],
+     "correct": 11669007775,
+     "reported": 4352500,
+     "missing": 11664655275,
+     "trips": 3823669
+    },
+    {
+     "off": [
+      "airport_175"
+     ],
+     "correct": 11669007775,
+     "reported": 11669004640,
+     "missing": 3135,
+     "trips": 1
+    },
+    {
+     "off": [
+      "airport_175",
+      "congestion_075"
+     ],
+     "correct": 11669007775,
+     "reported": 6580383652,
+     "missing": 5088624123,
+     "trips": 1701548
+    },
+    {
+     "off": [
+      "airport_175",
+      "congestion_075",
+      "airport_200"
+     ],
+     "correct": 11669007775,
+     "reported": 5516101372,
+     "missing": 6152906403,
+     "trips": 1856045
+    },
+    {
+     "off": [
+      "airport_175",
+      "airport_200"
+     ],
+     "correct": 11669007775,
+     "reported": 9799589628,
+     "missing": 1869418147,
+     "trips": 247334
+    },
+    {
+     "off": [
+      "congestion_075"
+     ],
+     "correct": 11669007775,
+     "reported": 6580383652,
+     "missing": 5088624123,
+     "trips": 1701548
+    },
+    {
+     "off": [
+      "congestion_075",
+      "airport_200"
+     ],
+     "correct": 11669007775,
+     "reported": 5516101372,
+     "missing": 6152906403,
+     "trips": 1856045
+    },
+    {
+     "off": [
+      "airport_200"
+     ],
+     "correct": 11669007775,
+     "reported": 9799589628,
+     "missing": 1869418147,
+     "trips": 247334
+    }
+   ]
+  },
+  {
+   "month": "2026-07",
+   "rows": [
+    {
+     "off": [],
+     "correct": 10569401518,
+     "reported": 10569399728,
+     "missing": 1790,
+     "trips": 1
+    },
+    {
+     "off": [
+      "surcharge_100"
+     ],
+     "correct": 10569401518,
+     "reported": 3291299,
+     "missing": 10566110219,
+     "trips": 3518095
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175"
+     ],
+     "correct": 10569401518,
+     "reported": 3291299,
+     "missing": 10566110219,
+     "trips": 3518095
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175",
+      "congestion_075"
+     ],
+     "correct": 10569401518,
+     "reported": 3261584,
+     "missing": 10566139934,
+     "trips": 3518379
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175",
+      "congestion_075",
+      "airport_200"
+     ],
+     "correct": 10569401518,
+     "reported": 2975904,
+     "missing": 10566425614,
+     "trips": 3518427
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175",
+      "airport_200"
+     ],
+     "correct": 10569401518,
+     "reported": 3005619,
+     "missing": 10566395899,
+     "trips": 3518143
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "congestion_075"
+     ],
+     "correct": 10569401518,
+     "reported": 3261584,
+     "missing": 10566139934,
+     "trips": 3518379
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "congestion_075",
+      "airport_200"
+     ],
+     "correct": 10569401518,
+     "reported": 2975904,
+     "missing": 10566425614,
+     "trips": 3518427
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_200"
+     ],
+     "correct": 10569401518,
+     "reported": 3005619,
+     "missing": 10566395899,
+     "trips": 3518143
+    },
+    {
+     "off": [
+      "airport_175"
+     ],
+     "correct": 10569401518,
+     "reported": 10569399728,
+     "missing": 1790,
+     "trips": 1
+    },
+    {
+     "off": [
+      "airport_175",
+      "congestion_075"
+     ],
+     "correct": 10569401518,
+     "reported": 6098123360,
+     "missing": 4471278158,
+     "trips": 1533704
+    },
+    {
+     "off": [
+      "airport_175",
+      "congestion_075",
+      "airport_200"
+     ],
+     "correct": 10569401518,
+     "reported": 5059309991,
+     "missing": 5510091527,
+     "trips": 1688811
+    },
+    {
+     "off": [
+      "airport_175",
+      "airport_200"
+     ],
+     "correct": 10569401518,
+     "reported": 8815948930,
+     "missing": 1753452588,
+     "trips": 238647
+    },
+    {
+     "off": [
+      "congestion_075"
+     ],
+     "correct": 10569401518,
+     "reported": 6098123360,
+     "missing": 4471278158,
+     "trips": 1533704
+    },
+    {
+     "off": [
+      "congestion_075",
+      "airport_200"
+     ],
+     "correct": 10569401518,
+     "reported": 5059309991,
+     "missing": 5510091527,
+     "trips": 1688811
+    },
+    {
+     "off": [
+      "airport_200"
+     ],
+     "correct": 10569401518,
+     "reported": 8815948930,
+     "missing": 1753452588,
+     "trips": 238647
+    }
+   ]
+  },
+  {
+   "month": "2026-08",
+   "rows": [
+    {
+     "off": [],
+     "correct": 10004609584,
+     "reported": 10004606218,
+     "missing": 3366,
+     "trips": 1
+    },
+    {
+     "off": [
+      "surcharge_100"
+     ],
+     "correct": 10004609584,
+     "reported": 4968034,
+     "missing": 9999641550,
+     "trips": 3325453
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175"
+     ],
+     "correct": 10004609584,
+     "reported": 4968034,
+     "missing": 9999641550,
+     "trips": 3325453
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175",
+      "congestion_075"
+     ],
+     "correct": 10004609584,
+     "reported": 4892609,
+     "missing": 9999716975,
+     "trips": 3325704
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175",
+      "congestion_075",
+      "airport_200"
+     ],
+     "correct": 10004609584,
+     "reported": 4345341,
+     "missing": 10000264243,
+     "trips": 3325788
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175",
+      "congestion_075",
+      "airport_200",
+      "source_hv0005"
+     ],
+     "correct": 10004609584,
+     "reported": 4344505,
+     "missing": 10000265079,
+     "trips": 3325790
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175",
+      "congestion_075",
+      "source_hv0005"
+     ],
+     "correct": 10004609584,
+     "reported": 4891773,
+     "missing": 9999717811,
+     "trips": 3325706
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175",
+      "airport_200"
+     ],
+     "correct": 10004609584,
+     "reported": 4420766,
+     "missing": 10000188818,
+     "trips": 3325537
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175",
+      "airport_200",
+      "source_hv0005"
+     ],
+     "correct": 10004609584,
+     "reported": 4419930,
+     "missing": 10000189654,
+     "trips": 3325539
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175",
+      "source_hv0005"
+     ],
+     "correct": 10004609584,
+     "reported": 4967198,
+     "missing": 9999642386,
+     "trips": 3325455
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "congestion_075"
+     ],
+     "correct": 10004609584,
+     "reported": 4892609,
+     "missing": 9999716975,
+     "trips": 3325704
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "congestion_075",
+      "airport_200"
+     ],
+     "correct": 10004609584,
+     "reported": 4345341,
+     "missing": 10000264243,
+     "trips": 3325788
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "congestion_075",
+      "airport_200",
+      "source_hv0005"
+     ],
+     "correct": 10004609584,
+     "reported": 4344505,
+     "missing": 10000265079,
+     "trips": 3325790
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "congestion_075",
+      "source_hv0005"
+     ],
+     "correct": 10004609584,
+     "reported": 4891773,
+     "missing": 9999717811,
+     "trips": 3325706
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_200"
+     ],
+     "correct": 10004609584,
+     "reported": 4420766,
+     "missing": 10000188818,
+     "trips": 3325537
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_200",
+      "source_hv0005"
+     ],
+     "correct": 10004609584,
+     "reported": 4419930,
+     "missing": 10000189654,
+     "trips": 3325539
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "source_hv0005"
+     ],
+     "correct": 10004609584,
+     "reported": 4967198,
+     "missing": 9999642386,
+     "trips": 3325455
+    },
+    {
+     "off": [
+      "airport_175"
+     ],
+     "correct": 10004609584,
+     "reported": 10004606218,
+     "missing": 3366,
+     "trips": 1
+    },
+    {
+     "off": [
+      "airport_175",
+      "congestion_075"
+     ],
+     "correct": 10004609584,
+     "reported": 5906300699,
+     "missing": 4098308885,
+     "trips": 1424703
+    },
+    {
+     "off": [
+      "airport_175",
+      "congestion_075",
+      "airport_200"
+     ],
+     "correct": 10004609584,
+     "reported": 4853998610,
+     "missing": 5150610974,
+     "trips": 1583322
+    },
+    {
+     "off": [
+      "airport_175",
+      "congestion_075",
+      "airport_200",
+      "source_hv0005"
+     ],
+     "correct": 10004609584,
+     "reported": 4258656139,
+     "missing": 5745953445,
+     "trips": 1764555
+    },
+    {
+     "off": [
+      "airport_175",
+      "congestion_075",
+      "source_hv0005"
+     ],
+     "correct": 10004609584,
+     "reported": 5310958228,
+     "missing": 4693651356,
+     "trips": 1605936
+    },
+    {
+     "off": [
+      "airport_175",
+      "airport_200"
+     ],
+     "correct": 10004609584,
+     "reported": 8282883310,
+     "missing": 1721726274,
+     "trips": 237772
+    },
+    {
+     "off": [
+      "airport_175",
+      "airport_200",
+      "source_hv0005"
+     ],
+     "correct": 10004609584,
+     "reported": 7687540839,
+     "missing": 2317068745,
+     "trips": 419005
+    },
+    {
+     "off": [
+      "airport_175",
+      "source_hv0005"
+     ],
+     "correct": 10004609584,
+     "reported": 9409263747,
+     "missing": 595345837,
+     "trips": 181234
+    },
+    {
+     "off": [
+      "congestion_075"
+     ],
+     "correct": 10004609584,
+     "reported": 5906300699,
+     "missing": 4098308885,
+     "trips": 1424703
+    },
+    {
+     "off": [
+      "congestion_075",
+      "airport_200"
+     ],
+     "correct": 10004609584,
+     "reported": 4853998610,
+     "missing": 5150610974,
+     "trips": 1583322
+    },
+    {
+     "off": [
+      "congestion_075",
+      "airport_200",
+      "source_hv0005"
+     ],
+     "correct": 10004609584,
+     "reported": 4258656139,
+     "missing": 5745953445,
+     "trips": 1764555
+    },
+    {
+     "off": [
+      "congestion_075",
+      "source_hv0005"
+     ],
+     "correct": 10004609584,
+     "reported": 5310958228,
+     "missing": 4693651356,
+     "trips": 1605936
+    },
+    {
+     "off": [
+      "airport_200"
+     ],
+     "correct": 10004609584,
+     "reported": 8282883310,
+     "missing": 1721726274,
+     "trips": 237772
+    },
+    {
+     "off": [
+      "airport_200",
+      "source_hv0005"
+     ],
+     "correct": 10004609584,
+     "reported": 7687540839,
+     "missing": 2317068745,
+     "trips": 419005
+    },
+    {
+     "off": [
+      "source_hv0005"
+     ],
+     "correct": 10004609584,
+     "reported": 9409263747,
+     "missing": 595345837,
+     "trips": 181234
+    }
+   ]
+  },
+  {
+   "month": "2026-09",
+   "rows": [
+    {
+     "off": [],
+     "correct": 12426298316,
+     "reported": 12426288343,
+     "missing": 9973,
+     "trips": 1
+    },
+    {
+     "off": [
+      "surcharge_100"
+     ],
+     "correct": 12426298316,
+     "reported": 4401287,
+     "missing": 12421897029,
+     "trips": 3866159
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175"
+     ],
+     "correct": 12426298316,
+     "reported": 4401287,
+     "missing": 12421897029,
+     "trips": 3866159
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175",
+      "congestion_075"
+     ],
+     "correct": 12426298316,
+     "reported": 4365933,
+     "missing": 12421932383,
+     "trips": 3866447
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175",
+      "congestion_075",
+      "airport_200"
+     ],
+     "correct": 12426298316,
+     "reported": 3735168,
+     "missing": 12422563148,
+     "trips": 3866535
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175",
+      "congestion_075",
+      "airport_200",
+      "source_hv0005"
+     ],
+     "correct": 12426298316,
+     "reported": 3731901,
+     "missing": 12422566415,
+     "trips": 3866541
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175",
+      "congestion_075",
+      "source_hv0005"
+     ],
+     "correct": 12426298316,
+     "reported": 4362666,
+     "missing": 12421935650,
+     "trips": 3866453
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175",
+      "airport_200"
+     ],
+     "correct": 12426298316,
+     "reported": 3770522,
+     "missing": 12422527794,
+     "trips": 3866247
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175",
+      "airport_200",
+      "source_hv0005"
+     ],
+     "correct": 12426298316,
+     "reported": 3767255,
+     "missing": 12422531061,
+     "trips": 3866253
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_175",
+      "source_hv0005"
+     ],
+     "correct": 12426298316,
+     "reported": 4398020,
+     "missing": 12421900296,
+     "trips": 3866165
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "congestion_075"
+     ],
+     "correct": 12426298316,
+     "reported": 4365933,
+     "missing": 12421932383,
+     "trips": 3866447
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "congestion_075",
+      "airport_200"
+     ],
+     "correct": 12426298316,
+     "reported": 3735168,
+     "missing": 12422563148,
+     "trips": 3866535
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "congestion_075",
+      "airport_200",
+      "source_hv0005"
+     ],
+     "correct": 12426298316,
+     "reported": 3731901,
+     "missing": 12422566415,
+     "trips": 3866541
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "congestion_075",
+      "source_hv0005"
+     ],
+     "correct": 12426298316,
+     "reported": 4362666,
+     "missing": 12421935650,
+     "trips": 3866453
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_200"
+     ],
+     "correct": 12426298316,
+     "reported": 3770522,
+     "missing": 12422527794,
+     "trips": 3866247
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "airport_200",
+      "source_hv0005"
+     ],
+     "correct": 12426298316,
+     "reported": 3767255,
+     "missing": 12422531061,
+     "trips": 3866253
+    },
+    {
+     "off": [
+      "surcharge_100",
+      "source_hv0005"
+     ],
+     "correct": 12426298316,
+     "reported": 4398020,
+     "missing": 12421900296,
+     "trips": 3866165
+    },
+    {
+     "off": [
+      "airport_175"
+     ],
+     "correct": 12426298316,
+     "reported": 12426288343,
+     "missing": 9973,
+     "trips": 1
+    },
+    {
+     "off": [
+      "airport_175",
+      "congestion_075"
+     ],
+     "correct": 12426298316,
+     "reported": 7771988448,
+     "missing": 4654309868,
+     "trips": 1514780
+    },
+    {
+     "off": [
+      "airport_175",
+      "congestion_075",
+      "airport_200"
+     ],
+     "correct": 12426298316,
+     "reported": 6720192577,
+     "missing": 5706105739,
+     "trips": 1668507
+    },
+    {
+     "off": [
+      "airport_175",
+      "congestion_075",
+      "airport_200",
+      "source_hv0005"
+     ],
+     "correct": 12426298316,
+     "reported": 5004403611,
+     "missing": 7421894705,
+     "trips": 2076541
+    },
+    {
+     "off": [
+      "airport_175",
+      "congestion_075",
+      "source_hv0005"
+     ],
+     "correct": 12426298316,
+     "reported": 6056199482,
+     "missing": 6370098834,
+     "trips": 1922814
+    },
+    {
+     "off": [
+      "airport_175",
+      "airport_200"
+     ],
+     "correct": 12426298316,
+     "reported": 10543186156,
+     "missing": 1883112160,
+     "trips": 249254
+    },
+    {
+     "off": [
+      "airport_175",
+      "airport_200",
+      "source_hv0005"
+     ],
+     "correct": 12426298316,
+     "reported": 8827397190,
+     "missing": 3598901126,
+     "trips": 657288
+    },
+    {
+     "off": [
+      "airport_175",
+      "source_hv0005"
+     ],
+     "correct": 12426298316,
+     "reported": 10710499377,
+     "missing": 1715798939,
+     "trips": 408035
+    },
+    {
+     "off": [
+      "congestion_075"
+     ],
+     "correct": 12426298316,
+     "reported": 7771988448,
+     "missing": 4654309868,
+     "trips": 1514780
+    },
+    {
+     "off": [
+      "congestion_075",
+      "airport_200"
+     ],
+     "correct": 12426298316,
+     "reported": 6720192577,
+     "missing": 5706105739,
+     "trips": 1668507
+    },
+    {
+     "off": [
+      "congestion_075",
+      "airport_200",
+      "source_hv0005"
+     ],
+     "correct": 12426298316,
+     "reported": 5004403611,
+     "missing": 7421894705,
+     "trips": 2076541
+    },
+    {
+     "off": [
+      "congestion_075",
+      "source_hv0005"
+     ],
+     "correct": 12426298316,
+     "reported": 6056199482,
+     "missing": 6370098834,
+     "trips": 1922814
+    },
+    {
+     "off": [
+      "airport_200"
+     ],
+     "correct": 12426298316,
+     "reported": 10543186156,
+     "missing": 1883112160,
+     "trips": 249254
+    },
+    {
+     "off": [
+      "airport_200",
+      "source_hv0005"
+     ],
+     "correct": 12426298316,
+     "reported": 8827397190,
+     "missing": 3598901126,
+     "trips": 657288
+    },
+    {
+     "off": [
+      "source_hv0005"
+     ],
+     "correct": 12426298316,
+     "reported": 10710499377,
+     "missing": 1715798939,
+     "trips": 408035
+    }
+   ]
+  }
+ ],
+ "allOff": {
+  "text": "This is today’s query with all five rules off. It isn’t the 2022 query, which also lacks other changes.",
+  "from": [
+   "results/analytics/fact_what_if.csv"
+  ]
+ },
+ "overview": {
+  "text": "Each chart shows the same total charges a month. The coloured part is on trips that used that rule. January 2022 to October 2026, US dollars, same scale throughout.",
+  "from": [
+   "results/analytics/fact_exposure.csv"
+  ]
+ },
+ "scale": {
+  "cents": 10000000000,
+  "name": "$100M"
+ },
+ "overviewNotes": [
+  {
+   "text": "One trip can use several rules, so the shares don’t add up to 100%. They’re shares of every charge in TLC’s file, so the totals here are slightly different from the correct charges above.",
+   "from": [
+    "results/analytics/fact_exposure.csv"
+   ]
+  },
+  {
+   "text": "Using a rule doesn’t always mean being left out without it: today’s query can’t check that trips with no payment code add up, so it keeps them. TLC recorded the request source only from June 2026.",
+   "from": [
+    "results/analytics/fact_exposure.csv",
+    "analytics/sql/fact_what_if.sql"
+   ]
+  },
+  {
+   "text": "Sources: TLC yellow taxi files, TLC’s fare page and the Port Authority’s fee documents.",
+   "from": [
+    "results/analytics/dim_rule.csv"
+   ]
+  }
+ ],
+ "bridge": {
+  "title": {
+   "text": "A query unchanged since 2022 would report $127,399.75 of January 2023’s $82.8 million",
+   "from": [
+    "results/analytics/fact_bridge.csv"
+   ]
+  },
+  "intro": {
+   "text": "Each step adds the trips the old query would leave out, until the total is the correct one. A trip counts once, at the last rule it needed. So the size of a step here can differ from switching that rule off above.",
+   "from": [
+    "results/analytics/fact_bridge.csv"
+   ]
+  },
+  "months": [
+   {
+    "month": "2023-01",
+    "steps": [
+     {
+      "name": "Reported by the out-of-date query",
+      "kind": "start",
+      "cents": 12739975
+     },
+     {
+      "name": "$1.00 improvement surcharge",
+      "kind": "step",
+      "cents": 8270001722
+     },
+     {
+      "name": "Today's query still leaves these out",
+      "kind": "step",
+      "cents": 8055
+     },
+     {
+      "name": "Correct figure",
+      "kind": "end",
+      "cents": 8282749752
+     }
+    ],
+    "name": "January 2023"
+   },
+   {
+    "month": "2026-09",
+    "steps": [
+     {
+      "name": "Reported by the out-of-date query",
+      "kind": "start",
+      "cents": 3735168
+     },
+     {
+      "name": "$1.00 improvement surcharge",
+      "kind": "step",
+      "cents": 4871738139
+     },
+     {
+      "name": "Vendor 7 began reporting",
+      "kind": "step",
+      "cents": 128933571
+     },
+     {
+      "name": "$0.75 congestion-zone fee",
+      "kind": "step",
+      "cents": 3822993579
+     },
+     {
+      "name": "$2.00 airport fee",
+      "kind": "step",
+      "cents": 1883102187
+     },
+     {
+      "name": "Request source HV0005 (Lyft)",
+      "kind": "step",
+      "cents": 1715785699
+     },
+     {
+      "name": "Today's query still leaves these out",
+      "kind": "step",
+      "cents": 9973
+     },
+     {
+      "name": "Correct figure",
+      "kind": "end",
+      "cents": 12426298316
+     }
+    ],
+    "name": "September 2026"
+   }
+  ]
+ },
+ "ranking": {
+  "title": {
+   "text": "Missing the $1.00 improvement surcharge would leave out the most: $82.7 million in one month",
+   "from": [
+    "results/analytics/fact_reported_vs_correct.csv"
+   ]
+  },
+  "intro": {
+   "text": "Charges left out if today’s query missed only that rule, in the first full month after it started. Don’t add these together: they’re different months, and one trip can need several rules.",
+   "from": [
+    "results/analytics/fact_reported_vs_correct.csv"
+   ]
+  },
+  "rows": [
+   {
+    "rule": "$1.00 improvement surcharge",
+    "month": "January 2023",
+    "cents": 8270009777,
+    "share": "99.8%"
+   },
+   {
+    "rule": "$0.75 congestion-zone fee",
+    "month": "February 2025",
+    "cents": 4185060853,
+    "share": "46.8%"
+   },
+   {
+    "rule": "$1.75 airport fee",
+    "month": "May 2023",
+    "cents": 2082695816,
+    "share": "20.5%"
+   },
+   {
+    "rule": "$2.00 airport fee",
+    "month": "April 2026",
+    "cents": 1836157197,
+    "share": "16.0%"
+   },
+   {
+    "rule": "Request source HV0005 (Lyft)",
+    "month": "September 2026",
+    "cents": 1715798939,
+    "share": "13.8%"
+   }
+  ]
+ },
+ "kpis": [
+  {
+   "name": "Gap between reported and correct",
+   "means": {
+    "text": "Charges a report would leave out if its query missed the newest rule, compared with the approved answer.",
+    "from": [
+     "analytics/kpis.toml"
+    ]
+   },
+   "misleads": {
+    "text": "It's a what-if. No real report left this out and nobody lost money. Always name the version of the query, and never add months or rules together.",
+    "from": [
+     "analytics/kpis.toml"
+    ]
+   }
+  },
+  {
+   "name": "Exposed share by rule",
+   "means": {
+    "text": "The share of a month's charges on trips that use one rule.",
+    "from": [
+     "analytics/kpis.toml"
+    ]
+   },
+   "misleads": {
+    "text": "Exposed doesn't mean lost, wrong or missing. One trip can use several rules, so the shares don't add up to 100%. The whole charge counts, not just the fee.",
+    "from": [
+     "analytics/kpis.toml"
+    ]
+   }
+  }
+ ],
+ "checked": [
+  {
+   "text": "I counted all 197 combinations of month and rules from real trips. Then I counted them again by cutting those rules out of the approved query and running it on TLC’s own files. Every row matched.",
+   "from": [
+    "results/analytics/fact_what_if.csv",
+    "src/fixreferee/tables.py"
+   ]
+  },
+  {
+   "text": "I also ran the SQL for the other tables in Amazon Athena. All 11,732 values matched. The table behind the switches was added later and hasn’t been run there.",
+   "from": [
+    "results/analytics/athena_check.json"
+   ]
+  },
+  {
+   "text": "No AI model decided any number on this page.",
+   "from": [
+    "docs/reference-v2.md"
+   ]
+  }
+ ],
+ "fails": [
+  {
+   "text": "It assumes a query that rejects any amount or code it doesn’t know. A query with no such checks wouldn’t leave these trips out, but it wouldn’t catch bad ones either.",
+   "from": [
+    "analytics/sql/fact_what_if.sql"
+   ]
+  },
+  {
+   "text": "Only 20 of 58 months have an approved answer. You can’t pick the others above, and October 2026, the newest month, is one of them.",
+   "from": [
+    "results/analytics/dim_month.csv"
+   ]
+  },
+  {
+   "text": "“Correct” means the answer I approved, not one TLC published. In September 2026 it leaves out $150,601.46 on trips I couldn’t settle and $143,256.16 on trips marked invalid.",
+   "from": [
+    "results/analytics/fact_reported_vs_correct.csv"
+   ]
+  },
+  {
+   "text": "It covers yellow taxis only, and cash tips aren’t in TLC’s files. There may be rule changes I haven’t found.",
+   "from": [
+    "results/analytics/dim_month.csv",
+    "results/phase0/real_changes.json"
+   ]
+  }
+ ],
+ "sql": {
+  "name": "fact_what_if.sql",
+  "text": "-- Table fact_what_if: today's query with any of the five rules switched off. One row for each month\n-- with an approved answer and each combination of the rules that had started by that month.\n-- Every trip is tested against every combination. No gaps are added together.\nwith started as (\n  select\n    max(case when rule_id = 'surcharge_100' then substr(start_date, 1, 7) end) as surcharge_100,\n    max(case when rule_id = 'airport_175' then substr(start_date, 1, 7) end) as airport_175,\n    max(case when rule_id = 'congestion_075' then substr(start_date, 1, 7) end) as congestion_075,\n    max(case when rule_id = 'airport_200' then substr(start_date, 1, 7) end) as airport_200,\n    max(case when rule_id = 'source_hv0005' then substr(start_date, 1, 7) end) as source_hv0005\n  from dim_rule\n),\nalike as (\n  -- Trips that give the same answer to every check are counted together. This only saves time.\n  select month, is_correct, other_checks_ok, surcharge_old, surcharge_new, airport_new,\n    airport_no_175, airport_no_200, adds_up_no_075, adds_up_new, source_old, source_new,\n    count(*) as trips, sum(cents) as cents\n  from trip_answers\n  where not is_undecided\n  group by month, is_correct, other_checks_ok, surcharge_old, surcharge_new, airport_new,\n    airport_no_175, airport_no_200, adds_up_no_075, adds_up_new, source_old, source_new\n),\ntested as (\n  select a.month, a.is_correct, a.trips, a.cents,\n    r1.is_off as surcharge_100_off, r2.is_off as airport_175_off, r3.is_off as congestion_075_off,\n    r4.is_off as airport_200_off, r5.is_off as source_hv0005_off,\n    a.other_checks_ok and a.airport_new\n      and case when r1.is_off then a.surcharge_old else a.surcharge_new end\n      and (not r2.is_off or a.airport_no_175)\n      and case when r3.is_off then a.adds_up_no_075 else a.adds_up_new end\n      and (not r4.is_off or a.airport_no_200)\n      and case when r5.is_off then a.source_old else a.source_new end as is_reported\n  from alike a\n  cross join started s\n  cross join (values (false), (true)) as r1 (is_off)\n  cross join (values (false), (true)) as r2 (is_off)\n  cross join (values (false), (true)) as r3 (is_off)\n  cross join (values (false), (true)) as r4 (is_off)\n  cross join (values (false), (true)) as r5 (is_off)\n  where (not r1.is_off or s.surcharge_100 <= a.month)\n    and (not r2.is_off or s.airport_175 <= a.month)\n    and (not r3.is_off or s.congestion_075 <= a.month)\n    and (not r4.is_off or s.airport_200 <= a.month)\n    and (not r5.is_off or s.source_hv0005 <= a.month)\n)\nselect month,\n  case when surcharge_100_off or airport_175_off or congestion_075_off or airport_200_off\n      or source_hv0005_off\n    then substr(concat(\n      case when surcharge_100_off then ',surcharge_100' else '' end,\n      case when airport_175_off then ',airport_175' else '' end,\n      case when congestion_075_off then ',congestion_075' else '' end,\n      case when airport_200_off then ',airport_200' else '' end,\n      case when source_hv0005_off then ',source_hv0005' else '' end), 2)\n    else 'none' end as rules_off,\n  surcharge_100_off, airport_175_off, congestion_075_off, airport_200_off, source_hv0005_off,\n  cast(coalesce(sum(trips) filter (where is_correct), 0) as bigint) as correct_trips,\n  cast(coalesce(sum(cents) filter (where is_correct), 0) as decimal(18, 2)) / 100 as correct_charges,\n  cast(coalesce(sum(trips) filter (where is_reported), 0) as bigint) as reported_trips,\n  cast(coalesce(sum(cents) filter (where is_reported), 0) as decimal(18, 2)) / 100 as reported_charges,\n  cast(coalesce(sum(trips) filter (where is_correct and not is_reported), 0) as bigint) as missing_trips,\n  cast(coalesce(sum(cents) filter (where is_correct and not is_reported), 0) as decimal(18, 2)) / 100 as missing_charges,\n  cast(coalesce(sum(trips) filter (where is_reported and not is_correct), 0) as bigint) as wrongly_counted_trips,\n  cast(coalesce(sum(cents) filter (where is_reported and not is_correct), 0) as decimal(18, 2)) / 100 as wrongly_counted_charges\nfrom tested\ngroup by month, surcharge_100_off, airport_175_off, congestion_075_off, airport_200_off,\n  source_hv0005_off"
+ },
+ "links": [
+  {
+   "name": "All the SQL",
+   "to": "https://github.com/saadhvik/fixreferee/tree/main/analytics/sql"
+  },
+  {
+   "name": "The tables as CSV files",
+   "to": "https://github.com/saadhvik/fixreferee/tree/main/results/analytics"
+  },
+  {
+   "name": "Every KPI definition",
+   "to": "https://github.com/saadhvik/fixreferee/blob/main/docs/kpis.md"
+  },
+  {
+   "name": "What each column means",
+   "to": "https://github.com/saadhvik/fixreferee/blob/main/docs/analytics.md"
+  }
+ ]
+}

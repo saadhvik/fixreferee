@@ -1,7 +1,6 @@
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test as base, type Page } from "@playwright/test";
-import { DATA_PAGE } from "../src/parts";
 
 const results = (name: string) => JSON.parse(readFileSync(`../results/web/${name}`, "utf8"));
 const rounds = results("rounds.json");
@@ -9,6 +8,7 @@ const answers = results("answers.json");
 const explore = results("explore.json");
 const home = results("home.json");
 const monitor = results("monitor.json");
+const impact = results("impact.json");
 
 // Any script error or blocked asset fails the test, unless a test expects it.
 const test = base.extend<{ problems: string[] }>({
@@ -211,7 +211,6 @@ test("monitor shows every month as the results have it", async ({ page }) => {
 });
 
 test("the data page shows every trip as the results have it", async ({ page }) => {
-  test.skip(!DATA_PAGE, "not released");
   const view = results("data.json");
   await page.goto("/monitor/");
   await page.getByRole("link", { name: "Data", exact: true }).click();
@@ -228,6 +227,155 @@ test("the data page shows every trip as the results have it", async ({ page }) =
   }
   await expect(page.locator(".aside tbody tr")).toHaveCount(view.aside.length);
   await expect(page.locator(".broke tbody tr")).toHaveCount(view.tests.length);
+});
+
+const dollars = (cents: number) =>
+  `$${(cents / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+const rule = (page: Page, name: string) => page.getByRole("switch", { name });
+const HV = "Request source HV0005 (Lyft)";
+
+test("impact opens on September 2026 with its main point, before anyone touches it", async ({ browser }) => {
+  // Without scripts, so this is the page as saved.
+  const page = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
+  await page.goto("/impact/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(impact.title.text);
+  for (const w of [impact.intro, impact.first, impact.overview, ...impact.checked, ...impact.fails])
+    await expect(page.getByText(w.text)).toBeVisible();
+  await expect(page.locator(".nums")).toContainText("$124.3 million");
+  await expect(rule(page, HV)).toContainText("code for where a trip was requested");
+  await expect(rule(page, HV)).toContainText("August 2026");
+});
+
+test("impact shows every count as the results have it, from a shared link", async ({ page, isMobile }) => {
+  test.skip(isMobile);
+  test.setTimeout(60_000);
+  let seen = 0;
+  for (const { month, rows } of impact.whatIf) {
+    await page.goto(`/impact/?month=${month}`);
+    await expect(page.getByLabel("Month", { exact: true })).toHaveValue(month);
+    // The table lists every combination.
+    const cells = await page
+      .getByRole("region", { name: "Every combination", includeHidden: true })
+      .locator("tbody tr")
+      .evaluateAll((trs) => trs.map((tr) => [...tr.querySelectorAll("td")].slice(0, 3).map((td) => td.textContent)));
+    expect(cells).toEqual(
+      rows.map((r: Record<string, number>) => [r.reported, r.correct, r.missing].map((c) => dollars(c!))),
+    );
+    const busiest = rows.at(-1);
+    await page.goto(`/impact/?month=${month}&off=${busiest.off.join(",")}`);
+    await expect(page.locator('[role=switch][aria-checked="false"]')).toHaveCount(busiest.off.length);
+    for (const c of [busiest.reported, busiest.missing, busiest.correct])
+      await expect(page.locator(".nums")).toContainText(dollars(c));
+    const width = await page.locator(".bar rect.told").getAttribute("width");
+    expect(parseFloat(width ?? "")).toBeCloseTo((100 * busiest.reported) / busiest.correct, 6);
+    seen += rows.length;
+  }
+  expect(seen).toBe(197);
+});
+
+test("impact's lower chart always describes the month chosen above", async ({ page, isMobile }) => {
+  test.skip(isMobile);
+  test.setTimeout(60_000);
+  await page.goto("/impact/");
+  const names = impact.months.map((m: { name: string }) => m.name);
+  for (const { month } of impact.whatIf) {
+    await page.getByLabel("Month", { exact: true }).selectOption(month);
+    const chosen = impact.months.find((m: { id: string }) => m.id === month);
+    const title = await page.locator("#overview").textContent();
+    expect(names.filter((n: string) => title?.includes(n))).toEqual([chosen.name]);
+    for (const now of await page.locator(".use .now small").allTextContents()) expect(now).toContain(chosen.short);
+  }
+  await page.getByLabel("Month", { exact: true }).selectOption("2026-09");
+  await expect(page.locator("#overview")).toHaveText(
+    "99.8% of September 2026’s charges used the $1.00 improvement surcharge, and 76.3% used the $0.75 congestion-zone fee",
+  );
+});
+
+test("impact works by keyboard, says the new total and keeps it in the address", async ({ page }) => {
+  await page.goto("/impact/");
+  await page.getByLabel("Month", { exact: true }).focus();
+  for (let i = 0; i < 5; i++) await page.keyboard.press("Tab");
+  await expect(rule(page, HV)).toBeFocused();
+  await page.keyboard.press("Space");
+  await expect(rule(page, HV)).toHaveAttribute("aria-checked", "false");
+  await expect(rule(page, HV)).toBeFocused();
+  await expect(page.getByRole("status")).toHaveText(
+    `${HV} off. Reported: $107.1 million. Left out: $17.2 million, 13.8%.`,
+  );
+  await expect(page).toHaveURL(/\/impact\/\?month=2026-09&off=source_hv0005$/);
+  await expect(page.getByText("Off above", { exact: true })).toHaveCount(1);
+  await page.reload();
+  await expect(rule(page, HV)).toHaveAttribute("aria-checked", "false");
+  await page.getByRole("button", { name: "All rules on" }).click();
+  await expect(page).toHaveURL(/month=2026-09$/);
+  await expect(rule(page, "$1.00 improvement surcharge")).toBeFocused();
+});
+
+test("impact explains why two amounts don't add up", async ({ page }) => {
+  await page.goto("/impact/?month=2026-09&off=congestion_075,airport_200");
+  await expect(page.locator(".both")).toContainText("$57.1 million");
+  await expect(page.locator(".both")).toContainText("$65.4 million");
+  await expect(page.locator(".both")).toContainText("because 95,527 trips are in both separate amounts");
+  await expect(page.getByText(impact.allOff.text)).toHaveCount(0);
+  await page.goto(`/impact/?month=2026-09&off=${impact.rules.map((r: { id: string }) => r.id).join(",")}`);
+  await expect(page.getByText(impact.allOff.text)).toBeVisible();
+});
+
+test("impact won't switch off a rule that hadn't started, and says why", async ({ page }) => {
+  await page.goto("/impact/?month=2025-02&off=congestion_075,airport_200");
+  const fee = rule(page, "$2.00 airport fee");
+  await expect(rule(page, "$0.75 congestion-zone fee")).toHaveAttribute("aria-checked", "false");
+  await expect(fee).toHaveAttribute("aria-disabled", "true");
+  await expect(fee).toHaveAccessibleDescription("Can’t be switched off: it started on 15 March 2026");
+  await fee.focus();
+  await page.keyboard.press("Enter");
+  await expect(fee).toHaveAttribute("aria-checked", "true");
+  await expect(page.getByRole("status")).toContainText("hadn’t started in February 2025");
+  // Going back in time turns a rule on again, and says so.
+  await page.getByLabel("Month", { exact: true }).selectOption("2024-12");
+  await expect(page.getByRole("status")).toContainText("back on, because it hadn’t started");
+  await expect(page).toHaveURL(/month=2024-12$/);
+});
+
+test("impact ignores a bad link, and explains a month without an answer", async ({ page }) => {
+  await page.goto("/impact/?month=2026-10&off=source_hv0005");
+  await expect(page.getByText("October 2026 has no approved answer, so this shows September 2026.")).toBeVisible();
+  await page.goto("/impact/?month=%3Cimg%20src=x%3E&off=%3Cb%3E,airport_200");
+  await expect(page.getByLabel("Month", { exact: true })).toHaveValue("2026-09");
+  await expect(rule(page, "$2.00 airport fee")).toHaveAttribute("aria-checked", "false");
+  await expect(page.locator("main img")).toHaveCount(0);
+});
+
+test("impact's bar moves briefly, or not at all if the visitor prefers that", async ({ page }) => {
+  const time = () => page.locator(".bar .told").evaluate((e) => getComputedStyle(e).transitionDuration);
+  await page.goto("/impact/");
+  expect(await time()).toBe("0.25s");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  expect(await time()).toBe("0s");
+});
+
+test("impact's switches fit the screen and stay still under a finger", async ({ page, isMobile }) => {
+  await page.goto("/impact/");
+  const last = page.getByRole("switch").last();
+  if (!isMobile) await expect(last).toBeInViewport({ ratio: 1 });
+  for (const b of await page.locator(".rule, .switches .b, #month").all())
+    expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  await last.click();
+  const top = async () => (await page.getByRole("switch").first().boundingBox())!.y;
+  const before = await top();
+  await page.getByRole("switch").nth(3).click();
+  expect(Math.abs((await top()) - before)).toBeLessThan(1);
+});
+
+test("impact's bridge and ranking match the results", async ({ page }) => {
+  await page.goto("/impact/");
+  for (const [i, month] of impact.bridge.months.entries()) {
+    const shown = await page.locator(".steps-up").nth(i).locator("tbody td:last-child").allTextContents();
+    expect(shown).toEqual(
+      month.steps.map((s: { kind: string; cents: number }) => (s.kind === "step" ? "+" : "") + dollars(s.cents)),
+    );
+  }
+  await expect(page.locator(".ranks tbody th")).toHaveText(impact.ranking.rows.map((r: { rule: string }) => r.rule));
 });
 
 test("monitor doesn't promise a check that is already due", async ({ page }) => {
@@ -256,14 +404,13 @@ test("every link on the site leads somewhere", async ({ page, isMobile }) => {
 
 test("addresses work with or without the last slash, and a wrong one says so", async ({ page, request, problems }) => {
   const get = (path: string) => request.get(path, { maxRedirects: 0 });
-  for (const path of ["/play", "/play/score", "/fixes", "/fixes/c05-claude-opus-5-6", "/monitor"]) {
+  for (const path of ["/play", "/play/score", "/fixes", "/fixes/c05-claude-opus-5-6", "/impact", "/monitor", "/monitor/data"]) {
     const got = await get(path);
     expect([got.status(), got.headers().location], path).toEqual([301, `${path}/`]);
   }
   // None of these may send a visitor to another site.
   for (const path of ["/nothing/", "/fixes/nothing/", "/index.txt", "/.git/config", "/%2F%2Fexample.com"])
     expect((await get(path)).status(), path).toBe(404);
-  if (!DATA_PAGE) expect((await get("/monitor/data/")).status()).toBe(404);
   const response = await page.goto("/nothing/");
   const headers = response?.headers() ?? {};
   expect(headers["content-security-policy"]).toBe(
@@ -277,7 +424,7 @@ test("every page has its own link preview, and the picture loads", async ({ page
   test.skip(isMobile);
   const site = results("common.json").site;
   const plain = (s: string) => s.replaceAll("&quot;", '"').replaceAll("&lt;", "<").replaceAll("&amp;", "&");
-  const paths = ["/", "/play/", "/play/score/", "/fixes/", "/monitor/", "/404.html"];
+  const paths = ["/", "/play/", "/play/score/", "/fixes/", "/impact/", "/monitor/", "/monitor/data/", "/404.html"];
   paths.push(...[2, 3, 4, 5].map((n) => `/play/${n}/`), ...[1, 2, 3, 4, 5].map((n) => `/play/reply-${n}/`));
   paths.push(...explore.fixes.map((f: { slug: string }) => `/fixes/${f.slug}/`));
   const seen = new Set<string>();
@@ -298,7 +445,7 @@ test("every page has its own link preview, and the picture loads", async ({ page
     seen.add(`${title} ${about}`);
   }
   expect(seen.size).toBe(paths.length);
-  expect(paths.length).toBe(72);
+  expect(paths.length).toBe(74);
   const picture = await page.request.get("/preview.png");
   expect([picture.status(), picture.headers()["content-type"]]).toEqual([200, "image/png"]);
   // Width and height are stored at fixed places in a PNG.
@@ -346,7 +493,9 @@ const PAGES = [
   "/play/score/",
   "/fixes/",
   "/monitor/",
-  ...(DATA_PAGE ? ["/monitor/data/"] : []),
+  "/monitor/data/",
+  "/impact/",
+  "/impact/?month=2025-02&off=congestion_075,airport_175",
   "/fixes/c01-gpt-6-2-sol/",
   "/fixes/c12-claude-opus-5-6/",
   "/nothing",

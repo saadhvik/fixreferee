@@ -25,7 +25,10 @@ for (const [size, options] of Object.entries(sizes)) {
   for (const [name, path] of [
     ["score", "/play/score/"],
     ["fixes", "/fixes/"],
+    ["impact", "/impact/"],
+    ["impact-two-off", "/impact/?month=2026-09&off=congestion_075,airport_200"],
     ["monitor", "/monitor/"],
+    ["data", "/monitor/data/"],
     ["fix", "/fixes/c05-claude-opus-5-6/"],
     ["reply", "/play/reply-3/"],
   ]) {

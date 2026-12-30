@@ -141,6 +141,59 @@ export const dataView = object({
   fails: fact,
   code: text,
 });
+const money = whole; // US cents
+export const impact = object({
+  title: fact,
+  intro: fact,
+  first: fact,
+  opensOn: text,
+  tryFirst: text,
+  months: list(
+    object({ id: text, name: text, short: text, year: orNull(text), answered: yesNo, cents: money }),
+  ),
+  rules: list(
+    object({
+      id: text,
+      name: text,
+      said: text,
+      from: text,
+      began: text,
+      cannot: text,
+      about: orNull(fact),
+      cents: list(orNull(money)),
+    }),
+  ),
+  whatIf: list(
+    object({
+      month: text,
+      rows: list(object({ off: list(text), correct: money, reported: money, missing: money, trips: whole })),
+    }),
+  ),
+  allOff: fact,
+  overview: fact,
+  scale: object({ cents: money, name: text }),
+  overviewNotes: list(fact),
+  bridge: object({
+    title: fact,
+    intro: fact,
+    months: list(
+      object({
+        name: text,
+        steps: list(object({ name: text, kind: oneOf("start", "step", "end"), cents: money })),
+      }),
+    ),
+  }),
+  ranking: object({
+    title: fact,
+    intro: fact,
+    rows: list(object({ rule: text, month: text, cents: money, share: text })),
+  }),
+  kpis: list(object({ name: text, means: fact, misleads: fact })),
+  checked: list(fact),
+  fails: list(fact),
+  sql: object({ name: text, text }),
+  links: list(object({ name: text, to: text })),
+});
 export const reply = object({ id: whole, text });
 
 function optional<T>(shape: Shape<T>): Shape<T | null> {
@@ -157,6 +210,7 @@ export type Explore = Of<typeof explore>;
 export type Fix = Of<typeof fix>;
 export type Monitor = Of<typeof monitor>;
 export type DataView = Of<typeof dataView>;
+export type Impact = Of<typeof impact>;
 export type Kpi = Of<typeof kpi>;
 export type Reason = Of<typeof reason>;
 export type Reply = Of<typeof reply>;
