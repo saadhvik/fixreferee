@@ -1,0 +1,27 @@
+table Metric
+	lineageTag: 7252151a-5fc9-4c7e-9d04-1c29e57df40e
+
+	column Show
+		dataType: string
+		lineageTag: 96476366-4fb1-4c30-ab30-45fdf59dc785
+		summarizeBy: none
+		sourceColumn: Show
+		sortByColumn: metric_order
+
+	column metric_order
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 0610c95e-822e-4c30-9991-ab95b574c67c
+		summarizeBy: none
+		sourceColumn: metric_order
+
+	partition Metric = m
+		mode: import
+		source =
+				let
+				    Rows = Table.FromRows({{"Total charges", 1}, {"Trips", 2}, {"Charge per trip", 3}, {"App-booked", 4}}, {"Show", "metric_order"}),
+				    Typed = Table.TransformColumnTypes(Rows, {{"Show", type text}, {"metric_order", Int64.Type}}, "en-US")
+				in
+				    Typed
+

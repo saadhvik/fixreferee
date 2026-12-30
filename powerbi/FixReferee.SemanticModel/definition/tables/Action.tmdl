@@ -1,0 +1,48 @@
+table Action
+	lineageTag: 58ba2e31-903e-4922-b91d-561a146f1537
+
+	measure 'Helix loss text' = VAR X = CALCULATE(SUM(fact_check_test[lost_before_found]), ALL('Check'), 'Check'[Check] = "Rejected share above 3%", ALL('Change'), 'Change'[Change] = "New vendor: Helix", fact_check_test[how_often] = "Every day") RETURN "$" & FORMAT(X / 1000000, "0.0") & "M"
+		lineageTag: cb72ade4-bcbd-47a4-87cb-e517f1ef7956
+
+	measure Why = SWITCH(SELECTEDVALUE('Action'[No]), 1, "Finds " & CALCULATE([Found], ALL('Check'), 'Check'[Check] = "Rejected share above 3%") & " of 6 past changes next morning, with " & CALCULATE(SUM('Check'[other_alerts]), ALL('Check'), 'Check'[Check] = "Rejected share above 3%") & " other alarm in " & FORMAT(CALCULATE(SUM('Check'[days_tested]), ALL('Check'), 'Check'[Check] = "Rejected share above 3%"), "#,0") & " days", 2, "Finds the sixth: Helix, a new vendor worth " & [Helix loss text] & " so far, never passed 3%", 3, "About " & [March at risk text] & " of March charges would be left out", 4, "Curb app trips went from " & [Curb per mile text] & " a mile in one month, by a record change", 5, [App-booked latest text] & " of October 2026 charges cannot be checked without them")
+		lineageTag: cfd4565a-f2f0-40f2-a700-223e2367ae22
+
+	measure 'Summary headline' = "Check daily: " & [Daily gap text] & " left out of the report. Check monthly: " & [Monthly gap text]
+		lineageTag: d34cc919-17a9-41dd-b0cd-4bb2db5e62bc
+
+	column No
+		dataType: int64
+		formatString: #,0
+		lineageTag: dc711ab9-95ca-4aa0-b350-0001b77c3a49
+		summarizeBy: none
+		sourceColumn: No
+
+	column 'What to do'
+		dataType: string
+		lineageTag: de18d55e-3c78-478c-9f92-42d8ec509120
+		summarizeBy: none
+		sourceColumn: What to do
+
+	column Who
+		dataType: string
+		lineageTag: 4832b17b-8238-414f-95d8-cba119c74558
+		summarizeBy: none
+		sourceColumn: Who
+
+	column 'By when'
+		dataType: string
+		lineageTag: 77c26797-b062-4ec2-9611-ae8582b888ea
+		summarizeBy: none
+		sourceColumn: By when
+
+	partition Action = m
+		mode: import
+		source =
+				let
+				    Rows = Table.FromRows({{1, "Check the rejected share daily, alarm at 3%", "Data engineer", "Now"}, {2, "List each new vendor, code and fee daily", "Data engineer", "Now"}, {3, "Teach the query the $2.25 airport fee", "Data analyst", "Before 15 March 2027"}, {4, "Do not compare app trips with 2025 yet", "Data analyst", "Until December 2026 data"}, {5, "Ask for itemised totals on app trips", "Data owner", "Next data request"}}, {"No", "What to do", "Who", "By when"}),
+				    Typed = Table.TransformColumnTypes(Rows, {{"No", Int64.Type}, {"What to do", type text}, {"Who", type text}, {"By when", type text}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

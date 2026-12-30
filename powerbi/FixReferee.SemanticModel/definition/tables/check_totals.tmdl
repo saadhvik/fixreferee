@@ -1,0 +1,79 @@
+table check_totals
+	lineageTag: add3a099-a7f7-4546-9455-b6850bcf9477
+
+	measure 'Dashboard answer' = SWITCH(SELECTEDVALUE(check_totals[check_no]), 1, COUNTROWS(dim_month), 2, [Trip count], 3, [Total charges], 4, [Refund trips], 5, CALCULATE([Total charges], dim_month[month] = "2023-01"), 6, CALCULATE([Exposed charges], dim_month[month] = "2023-01", dim_rule[rule_id] = "surcharge_100"), 7, CALCULATE([Total charges], dim_month[month] = "2026-10"), 8, CALCULATE([Exposed charges], dim_month[month] = "2026-10", dim_rule[rule_id] = "congestion_075"), 9, CALCULATE([Correct charges], dim_month[month] = "2023-01", fact_reported_vs_correct[scenario] = "up to date"), 10, CALCULATE([Left out], dim_month[month] = "2025-02", fact_reported_vs_correct[scenario] = "newest rule missed"))
+		formatString: #,0.00
+		lineageTag: ab4f677b-ae5e-4868-97b4-451107229834
+
+	measure 'TLC total' = IF(HASONEVALUE(check_totals[check_no]), FORMAT(SUM(check_totals[from_the_tlc_files]), IF(SELECTEDVALUE(check_totals[unit]) = "US dollars", "$#,0.00", "#,0")))
+		lineageTag: afb6740d-36bd-406f-bba2-4313a0d68a3c
+
+	measure 'Report total' = IF(HASONEVALUE(check_totals[check_no]), FORMAT([Dashboard answer], IF(SELECTEDVALUE(check_totals[unit]) = "US dollars", "$#,0.00", "#,0")))
+		lineageTag: c3e0d7ef-26f4-4548-96c7-1a8e17d6644d
+
+	measure Result = IF(HASONEVALUE(check_totals[check_no]), IF(ABS([Dashboard answer] - SUM(check_totals[from_the_tlc_files])) < 0.005, "✓ Match", "✗ Different"))
+		lineageTag: 54c874e0-0908-4c0a-ad07-31501dff3a05
+
+	measure 'Result colour' = IF([Result] = "✓ Match", "#1E7B4F", "#B42318")
+		lineageTag: 4cc460a7-feeb-4017-a5f6-aa34b8ebb5c0
+
+	measure 'Checks headline' = COUNTROWS(FILTER(VALUES(check_totals[check_no]), [Result] = "✓ Match")) & " of 10 totals match a separate count of the published files"
+		lineageTag: 23b624e4-9c86-4fe7-b23b-8715ea49b2ad
+
+	column check_no
+		dataType: int64
+		lineageTag: a4704d9a-7aa0-4302-a5b2-957bbbcbe4b2
+		summarizeBy: none
+		sourceColumn: check_no
+
+	column total
+		dataType: string
+		lineageTag: 98061330-bd8b-4d7a-a595-52f79075d9d2
+		summarizeBy: none
+		sourceColumn: total
+
+	column month
+		dataType: string
+		lineageTag: 60a19817-9611-47dd-9d68-ffcdf2b313b7
+		summarizeBy: none
+		sourceColumn: month
+
+	column unit
+		dataType: string
+		lineageTag: 7085288a-3b95-497b-a907-22bf4422801e
+		summarizeBy: none
+		sourceColumn: unit
+
+	column from_the_tables
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: c5650afc-16a3-49fb-bf85-8338f1c601fa
+		summarizeBy: none
+		sourceColumn: from_the_tables
+
+	column from_the_tlc_files
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 5b93dcf3-2457-4fd2-bc88-47e363900bbe
+		summarizeBy: none
+		sourceColumn: from_the_tlc_files
+
+	column difference
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: 6765b0d1-3752-4f92-a385-c8333c128e53
+		summarizeBy: none
+		sourceColumn: difference
+
+	partition check_totals = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "results\analytics\check_totals.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Short = Table.TransformColumns(Blanks, {{"total", each Text.Replace(Text.Replace(Text.Replace(Text.Replace(Text.Replace(_, "$1.00 improvement surcharge", "$1.00 surcharge"), "$0.75 congestion-zone fee", "$0.75 zone fee"), "Request source HV0005 (Lyft)", "Lyft code HV0005"), "Reported by the out-of-date query", "Old query reports"), "Vendor 7 began", "Helix began"), type text}}),
+				    Typed = Table.TransformColumnTypes(Short, {{"check_no", Int64.Type}, {"total", type text}, {"month", type text}, {"unit", type text}, {"from_the_tables", Currency.Type}, {"from_the_tlc_files", Currency.Type}, {"difference", Currency.Type}}, "en-US")
+				in
+				    Typed
+

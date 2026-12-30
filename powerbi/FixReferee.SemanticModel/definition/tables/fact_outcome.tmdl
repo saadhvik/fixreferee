@@ -1,0 +1,69 @@
+table fact_outcome
+	lineageTag: 342714ba-3787-4dc0-a289-83fdd4f2a47c
+
+	measure 'Charges by outcome' = IF(HASONEVALUE(dim_rule[rule_id]), SUM(fact_outcome[charges]))
+		lineageTag: dea39d57-9c55-41ac-907a-f58aa3161daa
+
+		formatStringDefinition = IF(ABS(SELECTEDMEASURE()) >= 100000, "\$#,0,,.0\M", "\$#,0")
+
+	column month
+		dataType: string
+		isHidden
+		lineageTag: f8b035fb-516f-4081-be38-218d39958c33
+		summarizeBy: none
+		sourceColumn: month
+
+	column rule_id
+		dataType: string
+		isHidden
+		lineageTag: a33d0632-b310-4fc3-a119-b94315132c32
+		summarizeBy: none
+		sourceColumn: rule_id
+
+	column outcome
+		dataType: string
+		isHidden
+		lineageTag: 89084737-f957-4cb9-91e1-188fa43d04a5
+		summarizeBy: none
+		sourceColumn: outcome
+		sortByColumn: outcome_order
+
+	column outcome_order
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 79be5e53-333c-44bc-8c41-a92e0a42bb62
+		summarizeBy: none
+		sourceColumn: outcome_order
+
+	column trips
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 44746eb4-7adc-4ee5-9423-11ee0fc9d73d
+		summarizeBy: none
+		sourceColumn: trips
+
+	column charges
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: f72cbaee-48b9-402b-9772-f1a7b6685253
+		summarizeBy: none
+		sourceColumn: charges
+
+	partition fact_outcome = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "powerbi\data\fact_outcome.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Short = Table.TransformColumns(Blanks, {{"outcome", each Text.Replace(Text.Replace(Text.Replace(_, "App-booked: no total to check", "App-booked"), "Fee sits inside another column", "Fee in another column"), "Would be lost", "Would be left out"), type text}}),
+				    Ordered = Table.AddColumn(Short, "outcome_order", each List.PositionOf({"Would be left out", "App-booked", "Fee in another column", "Other"}, [outcome]), Int64.Type),
+				    Typed = Table.TransformColumnTypes(Ordered, {{"month", type text}, {"rule_id", type text}, {"outcome", type text}, {"outcome_order", Int64.Type}, {"trips", Int64.Type}, {"charges", Currency.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

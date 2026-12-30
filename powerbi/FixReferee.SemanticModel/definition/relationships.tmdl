@@ -1,0 +1,60 @@
+relationship fact_month_vendor_month
+	fromColumn: fact_month_vendor.month
+	toColumn: dim_month.month
+
+relationship fact_exposure_month
+	fromColumn: fact_exposure.month
+	toColumn: dim_month.month
+
+relationship fact_reported_vs_correct_month
+	fromColumn: fact_reported_vs_correct.month
+	toColumn: dim_month.month
+
+relationship fact_bridge_month
+	fromColumn: fact_bridge.month
+	toColumn: dim_month.month
+
+relationship fact_exposure_rule_id
+	fromColumn: fact_exposure.rule_id
+	toColumn: dim_rule.rule_id
+
+relationship fact_bridge_rule_id
+	fromColumn: fact_bridge.rule_id
+	toColumn: dim_rule.rule_id
+
+relationship fact_month_vendor_vendor_id
+	fromColumn: fact_month_vendor.vendor_id
+	toColumn: dim_vendor.vendor_id
+
+relationship fact_bridge_vendor_id
+	fromColumn: fact_bridge.vendor_id
+	toColumn: dim_vendor.vendor_id
+
+relationship fact_group_month
+	fromColumn: fact_group.month
+	toColumn: dim_month.month
+
+relationship fact_group_vendor_id
+	fromColumn: fact_group.vendor_id
+	toColumn: dim_vendor.vendor_id
+
+relationship fact_outcome_month
+	fromColumn: fact_outcome.month
+	toColumn: dim_month.month
+
+relationship fact_outcome_rule_id
+	fromColumn: fact_outcome.rule_id
+	toColumn: dim_rule.rule_id
+
+relationship fact_change_day_change_x
+	fromColumn: fact_change_day.change
+	toColumn: Change.Change
+
+relationship fact_check_test_change_x
+	fromColumn: fact_check_test.change
+	toColumn: Change.Change
+
+relationship fact_check_test_check_x
+	fromColumn: fact_check_test.check
+	toColumn: Check.Check
+

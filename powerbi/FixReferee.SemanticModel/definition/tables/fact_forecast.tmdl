@@ -1,0 +1,80 @@
+table fact_forecast
+	lineageTag: 14060945-1a22-49f7-9a73-4e6a180f805a
+
+	measure 'Actual charges' = SUM(fact_forecast[actual])
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 56920a50-08c6-4628-ad90-9b2eebf0c94a
+
+	measure 'Forecast charges' = SUM(fact_forecast[forecast])
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: ee31ff8a-6472-4f9e-9623-dd95e97f7e58
+
+	measure 'Low end' = SUM(fact_forecast[low])
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 07039b81-2568-4d5c-b8b8-706a2efaf0ab
+
+	measure 'High end' = SUM(fact_forecast[high])
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 7db1c846-fd6b-4ee2-8cc5-efec38c54082
+
+	measure 'Next month text' = VAR F = MINX(FILTER(ALL(fact_forecast), NOT ISBLANK(fact_forecast[forecast])), fact_forecast[month_start]) VAR A = CALCULATE([Forecast charges], fact_forecast[month_start] = F) VAR L = CALCULATE([Low end], fact_forecast[month_start] = F) VAR H = CALCULATE([High end], fact_forecast[month_start] = F) RETURN "$" & FORMAT(A / 1000000, "0") & "M"
+		lineageTag: 5d38dd1d-cee2-49ce-8607-a18d05a0d1ca
+
+	measure 'Next month range' = VAR F = MINX(FILTER(ALL(fact_forecast), NOT ISBLANK(fact_forecast[forecast])), fact_forecast[month_start]) VAR L = CALCULATE([Low end], fact_forecast[month_start] = F) VAR H = CALCULATE([High end], fact_forecast[month_start] = F) RETURN "Likely $" & FORMAT(L / 1000000, "0") & "M to $" & FORMAT(H / 1000000, "0") & "M"
+		lineageTag: 95094fb5-bcdc-41e9-a36f-d052b265bfe1
+
+	measure 'Outlook headline' = "Metered charges should be about " & [Next month text] & " in November 2026. The method was " & FORMAT(MINX(ALL(fact_forecast_test), fact_forecast_test[average_error]), "0.0%") & " off on months it had not seen"
+		lineageTag: dafa0d8a-0218-4482-9796-99175c4e4458
+
+	column month_start
+		dataType: dateTime
+		isHidden
+		formatString: mmm yyyy
+		lineageTag: 44e034cb-f4de-4e56-b014-2b732b61b93c
+		summarizeBy: none
+		sourceColumn: month_start
+
+	column actual
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: 950313f3-a977-48cb-af58-0a747549721e
+		summarizeBy: none
+		sourceColumn: actual
+
+	column forecast
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: 4b6c942d-d9f8-493f-a10c-64b715647bfb
+		summarizeBy: none
+		sourceColumn: forecast
+
+	column low
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: 149170f2-46e6-409e-8efd-68dddf1747fd
+		summarizeBy: none
+		sourceColumn: low
+
+	column high
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: 2dc31d17-0695-496c-925e-68c638374d45
+		summarizeBy: none
+		sourceColumn: high
+
+	partition fact_forecast = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "powerbi\data\fact_forecast.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Kept = Table.SelectColumns(Blanks, {"month_start", "actual", "forecast", "low", "high"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"month_start", type date}, {"actual", Currency.Type}, {"forecast", Currency.Type}, {"low", Currency.Type}, {"high", Currency.Type}}, "en-US")
+				in
+				    Typed
+

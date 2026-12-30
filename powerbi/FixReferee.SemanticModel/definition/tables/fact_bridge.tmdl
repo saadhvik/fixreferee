@@ -1,0 +1,94 @@
+table fact_bridge
+	lineageTag: e7e179a5-d7c1-4469-8bc6-70c776bf5bbc
+
+	measure 'Bridge charges' = IF(HASONEVALUE(fact_bridge[scenario]), CALCULATE(SUM(fact_bridge[charges]), KEEPFILTERS(fact_bridge[kind] <> "end")))
+		lineageTag: a9bb849a-806c-46f9-af6e-1fbee62a3cd8
+
+		formatStringDefinition = IF(ABS(SELECTEDMEASURE()) >= 100000, "\$#,0,,.0\M", "\$#,0")
+
+	measure 'Charges missed' = CALCULATE(SUM(fact_bridge[charges]), fact_bridge[scenario] = "never updated", KEEPFILTERS(fact_bridge[kind] = "step"))
+		lineageTag: c60faece-6d83-4efc-b3ed-7c9c15a98d2a
+
+		formatStringDefinition = IF(ABS(SELECTEDMEASURE()) >= 100000, "\$#,0,,.0\M", "\$#,0")
+
+	measure 'Root cause headline' = VAR R0 = CALCULATE([Reported charges], fact_reported_vs_correct[scenario] = "never updated") VAR C0 = CALCULATE([Correct charges], fact_reported_vs_correct[scenario] = "never updated") RETURN IF(ISBLANK(SELECTEDVALUE(dim_month[month_label])) || ISBLANK(C0), "Choose one month", "A query unchanged since 2022 would report $" & FORMAT(R0, "#,0") & " of " & SELECTEDVALUE(dim_month[month_label]) & "'s $" & FORMAT(C0 / 1000000, "0.0") & "M")
+		lineageTag: bf8a43e5-fc3c-45ff-874b-d93d5d4fb6b9
+
+	measure 'Fix needed' = IF(NOT ISBLANK([Charges missed]), SWITCH(SELECTEDVALUE(fact_bridge[step_name]), "$1.00 surcharge", "Accept $1.00 from 19 Dec 2022", "$1.75 airport fee", "Accept $1.75 from 5 April 2023", "Helix began reporting", "Accept vendor 7", "$0.75 zone fee", "Add the new fee to the sum", "$2.00 airport fee", "Accept $2.00 from 15 Mar 2026", "Lyft code HV0005", "Accept booking code HV0005", "Left out by both queries", "None: still left out today"))
+		lineageTag: 63b6537b-67df-41e3-b705-54050e5ad99c
+
+	measure 'Share of the gap' = DIVIDE([Charges missed], CALCULATE([Charges missed], ALLSELECTED(fact_bridge[step_name], fact_bridge[step_order])))
+		formatString: 0.0%
+		lineageTag: 6e29d828-fc06-4931-84d4-4ce4f34ae19c
+
+	column month
+		dataType: string
+		lineageTag: 2cd0f443-e3cf-4613-8e1e-56eb948067d1
+		summarizeBy: none
+		sourceColumn: month
+
+	column scenario
+		dataType: string
+		lineageTag: 44679d86-7930-4c4d-a78e-b561aa5018db
+		summarizeBy: none
+		sourceColumn: scenario
+
+	column vendor_id
+		dataType: string
+		lineageTag: 6a845b39-790b-4dc8-aacd-dca119a4c85d
+		summarizeBy: none
+		sourceColumn: vendor_id
+
+	column step_order
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: b6740219-f8e7-4ba7-9fce-5a62a59ebebb
+		summarizeBy: none
+		sourceColumn: step_order
+
+	column step_name
+		dataType: string
+		lineageTag: 999724d1-a796-42cb-985c-a8be2916a264
+		summarizeBy: none
+		sourceColumn: step_name
+		sortByColumn: step_order
+
+	column kind
+		dataType: string
+		lineageTag: 866adb8a-1d2c-45fb-8e9d-c5adb6751434
+		summarizeBy: none
+		sourceColumn: kind
+
+	column rule_id
+		dataType: string
+		lineageTag: 007419d7-81ba-410f-9658-5a503c8a319e
+		summarizeBy: none
+		sourceColumn: rule_id
+
+	column trips
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7a14912f-56fe-4724-a8a0-a5ae192d1ca7
+		summarizeBy: none
+		sourceColumn: trips
+
+	column charges
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: 552aca1e-d5f7-472e-8c80-837cb047e97f
+		summarizeBy: none
+		sourceColumn: charges
+
+	partition fact_bridge = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "results\analytics\fact_bridge.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Short = Table.TransformColumns(Blanks, {{"step_name", each Text.Replace(Text.Replace(Text.Replace(Text.Replace(Text.Replace(_, "$1.00 improvement surcharge", "$1.00 surcharge"), "$0.75 congestion-zone fee", "$0.75 zone fee"), "Request source HV0005 (Lyft)", "Lyft code HV0005"), "Reported by the out-of-date query", "Old query reports"), "Vendor 7 began", "Helix began"), type text}}),
+				    Typed = Table.TransformColumnTypes(Short, {{"month", type text}, {"scenario", type text}, {"vendor_id", type text}, {"step_order", Int64.Type}, {"step_name", type text}, {"kind", type text}, {"rule_id", type text}, {"trips", Int64.Type}, {"charges", Currency.Type}}, "en-US")
+				in
+				    Typed
+

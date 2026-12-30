@@ -1,0 +1,27 @@
+table Driver
+	lineageTag: ebaa63ea-65db-4318-8a42-c72bbdc97417
+
+	column Reason
+		dataType: string
+		lineageTag: e1b5f840-9090-421b-866a-73a5d3d34333
+		summarizeBy: none
+		sourceColumn: Reason
+		sortByColumn: driver_order
+
+	column driver_order
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: b0253129-7550-47dd-94d6-03054f65a29d
+		summarizeBy: none
+		sourceColumn: driver_order
+
+	partition Driver = m
+		mode: import
+		source =
+				let
+				    Rows = Table.FromRows({{"Metered trip count", 1}, {"Metered charge per trip", 2}, {"Records that stopped", 3}, {"Lyft bookings", 4}, {"Other app bookings", 5}}, {"Reason", "driver_order"}),
+				    Typed = Table.TransformColumnTypes(Rows, {{"Reason", type text}, {"driver_order", Int64.Type}}, "en-US")
+				in
+				    Typed
+

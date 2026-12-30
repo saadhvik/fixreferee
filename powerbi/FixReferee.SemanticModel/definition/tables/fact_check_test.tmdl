@@ -1,0 +1,102 @@
+table fact_check_test
+	lineageTag: cf3c01d3-f922-4551-8283-c4e50feaa528
+
+	measure Found = CALCULATE(SUM(fact_check_test[caught]), fact_check_test[how_often] = "Every day") + 0
+		formatString: 0
+		lineageTag: 1cbc8db1-1930-4de0-b55d-53a47efd5171
+
+	measure 'Found text' = [Found] & " of 6"
+		lineageTag: 41f15f77-6f8b-46fb-a8c9-b2a073d890e7
+
+	measure 'Other alerts text' = SELECTEDVALUE('Check'[other_alerts])
+		formatString: #,0
+		lineageTag: 97a40e96-849e-47f2-934d-f2a123750d38
+
+	measure 'Summary loss text' = VAR A = CALCULATE(SUM(fact_check_test[lost_before_found]), fact_check_test[how_often] = "Every month", ALL('Check'), 'Check'[Check] = "Both checks") VAR B = CALCULATE(SUM(fact_check_test[lost_before_found]), fact_check_test[how_often] = "Every day", ALL('Check'), 'Check'[Check] = "Both checks") RETURN "$" & FORMAT(A / 1000000, "0.0") & "M" & " to " & "$" & FORMAT(B / 1000000, "0.0") & "M"
+		lineageTag: a3c4f70b-bab6-472b-9352-7a6657128cf4
+
+	measure 'Detect headline' = VAR X = CALCULATE(SUM(fact_check_test[lost_before_found]), fact_check_test[how_often] = "Every day") RETURN SWITCH(SELECTEDVALUE('Check'[Check]), "Both checks", "Both checks", "New code or amount", "Listing new codes and amounts", "An alarm at " & FORMAT(SELECTEDVALUE('Check'[alarm_level]), "0%")) & IF(SELECTEDVALUE('Check'[Check]) = "Both checks", " together find ", " finds ") & [Found] & " of 6 changes and " & IF(SELECTEDVALUE('Check'[Check]) = "Both checks", "limit", "limits") & " the gap to " & "$" & FORMAT(X / 1000000, "0.0") & "M"
+		lineageTag: 12a56e72-0ff8-45fa-9dda-bdcedc5a8729
+
+	measure 'Left out before warning' = SUM(fact_check_test[lost_before_found])
+		lineageTag: b935bafe-d86e-4744-b902-cf5c3634659c
+
+		formatStringDefinition = IF(ABS(SELECTEDMEASURE()) >= 100000, "\$#,0,,.0\M", "\$#,0")
+
+	measure 'Left out if checked daily' = VAR X = CALCULATE(SUM(fact_check_test[lost_before_found]), fact_check_test[how_often] = "Every day") RETURN "$" & FORMAT(X / 1000000, "0.0") & "M"
+		lineageTag: f92b635e-73ee-44f4-8255-47ad173346be
+
+	measure 'Left out if checked monthly' = VAR X = CALCULATE(SUM(fact_check_test[lost_before_found]), fact_check_test[how_often] = "Every month") RETURN "$" & FORMAT(X / 1000000, "0.0") & "M"
+		lineageTag: 0fe28c3b-5203-4050-8b8c-0bae47515f64
+
+	measure 'Left out, both checks' = CALCULATE(SUM(fact_check_test[lost_before_found]), ALL('Check'), 'Check'[Check] = "Both checks")
+		lineageTag: ccaf9866-aa5c-4dfb-be28-b226af11a375
+
+		formatStringDefinition = IF(ABS(SELECTEDMEASURE()) >= 100000, "\$#,0,,.0\M", "\$#,0")
+
+	measure 'Daily gap text' = VAR B = CALCULATE(SUM(fact_check_test[lost_before_found]), fact_check_test[how_often] = "Every day", ALL('Check'), 'Check'[Check] = "Both checks") RETURN "$" & FORMAT(B / 1000000, "0.0") & "M"
+		lineageTag: fb4e0513-9bf8-4ad2-a1f9-e7e5d4c34239
+
+	measure 'Monthly gap text' = VAR A = CALCULATE(SUM(fact_check_test[lost_before_found]), fact_check_test[how_often] = "Every month", ALL('Check'), 'Check'[Check] = "Both checks") RETURN "$" & FORMAT(A / 1000000, "0.0") & "M"
+		lineageTag: 8772e5a6-e445-4399-95f3-8f8f7f2c5b77
+
+	column change
+		dataType: string
+		lineageTag: f3f8eded-1a43-4e2a-8273-780f9aa53ff0
+		summarizeBy: none
+		sourceColumn: change
+
+	column check
+		dataType: string
+		lineageTag: 3f92a76e-1965-4db8-a0eb-d283b476b1fb
+		summarizeBy: none
+		sourceColumn: check
+
+	column how_often
+		dataType: string
+		lineageTag: 76274767-ec21-4a4c-b90c-9e20ccd9ab86
+		summarizeBy: none
+		sourceColumn: how_often
+		sortByColumn: often_order
+
+	column often_order
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 3b60739e-0f48-4db1-8f70-dd576ee4388c
+		summarizeBy: none
+		sourceColumn: often_order
+
+	column caught
+		dataType: int64
+		formatString: #,0
+		lineageTag: a833746b-4664-48ed-8f59-44235220da5c
+		summarizeBy: none
+		sourceColumn: caught
+
+	column days_to_find
+		dataType: int64
+		formatString: #,0
+		lineageTag: 99a69cb1-8bcd-480c-9967-4e990de71334
+		summarizeBy: none
+		sourceColumn: days_to_find
+
+	column lost_before_found
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: 09b24c08-73ea-41c4-babe-f3ffb6bc582c
+		summarizeBy: none
+		sourceColumn: lost_before_found
+
+	partition fact_check_test = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "powerbi\data\fact_check_test.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Kept = Table.SelectColumns(Blanks, {"change", "check", "how_often", "often_order", "caught", "days_to_find", "lost_before_found"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"change", type text}, {"check", type text}, {"how_often", type text}, {"often_order", Int64.Type}, {"caught", Int64.Type}, {"days_to_find", Int64.Type}, {"lost_before_found", Currency.Type}}, "en-US")
+				in
+				    Typed
+

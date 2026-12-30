@@ -1,0 +1,72 @@
+table fact_change_day
+	lineageTag: e0b558c0-02ef-4475-acee-534f544da7f0
+
+	measure 'If the change is missed' = IF(HASONEVALUE(fact_change_day[day_number]), SUM(fact_change_day[rejected_if_missed]))
+		formatString: 0%
+		lineageTag: a504c360-9101-433d-9097-b7ad3ab3389c
+
+	measure 'Today''s query' = IF(HASONEVALUE(fact_change_day[day_number]), SUM(fact_change_day[rejected_today]))
+		formatString: 0%
+		lineageTag: 1a1c93db-717b-4eaf-8d64-6e61286806fe
+
+	measure 'Alarm level line' = COALESCE(SELECTEDVALUE('Check'[alarm_level]), 0)
+		formatString: 0.0%
+		lineageTag: 66d2e3c1-e99a-4004-9a32-05aa8fe1d4b4
+
+	column change
+		dataType: string
+		isHidden
+		lineageTag: 40fd38f9-ea6e-4598-8c0a-0aff26e5fa84
+		summarizeBy: none
+		sourceColumn: change
+
+	column day
+		dataType: dateTime
+		isHidden
+		formatString: d mmm yyyy
+		lineageTag: 43f22361-061f-40df-a10e-2e4982731a82
+		summarizeBy: none
+		sourceColumn: day
+
+	column day_number
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 9ad6c81d-8de2-48e3-a223-2418843d3c5c
+		summarizeBy: none
+		sourceColumn: day_number
+
+	column rejected_if_missed
+		dataType: double
+		isHidden
+		lineageTag: c9cd2b5e-1f6a-4895-9785-81841d598ab4
+		summarizeBy: none
+		sourceColumn: rejected_if_missed
+
+	column rejected_today
+		dataType: double
+		isHidden
+		lineageTag: f8b270d3-7d08-4224-9a30-6c87599345fa
+		summarizeBy: none
+		sourceColumn: rejected_today
+
+	column lost
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: 9d6fe43f-780b-46ff-ac63-d773f986eae4
+		summarizeBy: none
+		sourceColumn: lost
+
+	partition fact_change_day = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "powerbi\data\fact_change_day.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Kept = Table.SelectColumns(Blanks, {"change", "day", "day_number", "rejected_if_missed", "rejected_today", "lost"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"change", type text}, {"day", type date}, {"day_number", Int64.Type}, {"rejected_if_missed", type number}, {"rejected_today", type number}, {"lost", Currency.Type}}, "en-US")
+				in
+				    Typed
+

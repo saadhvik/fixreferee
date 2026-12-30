@@ -1,0 +1,89 @@
+table dim_rule
+	lineageTag: 0d445f8d-663d-4a82-a4e1-327f98a82032
+
+	column rule_order
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: a154026a-609c-4a5c-b612-ce03d071f758
+		summarizeBy: none
+		sourceColumn: rule_order
+
+	column rule_id
+		dataType: string
+		isKey
+		lineageTag: bfd77a75-4bc7-4458-b892-bf895884d596
+		summarizeBy: none
+		sourceColumn: rule_id
+
+	column rule_name
+		dataType: string
+		lineageTag: 0c87c7e8-3cb2-4a02-ae80-b332bcca9e92
+		summarizeBy: none
+		sourceColumn: rule_name
+		sortByColumn: rule_order
+
+	column kind
+		dataType: string
+		lineageTag: 532f085b-1079-4d15-8168-893c51b3b76b
+		summarizeBy: none
+		sourceColumn: kind
+
+	column start_date
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: bbc88c65-a04a-4708-a05f-7ce680a508b9
+		summarizeBy: none
+		sourceColumn: start_date
+
+	column replaced_on
+		dataType: dateTime
+		formatString: d mmm yyyy
+		lineageTag: 3d36f660-3b6b-43b4-a9c1-b6df28db43dd
+		summarizeBy: none
+		sourceColumn: replaced_on
+
+	column start_date_is
+		dataType: string
+		lineageTag: 13f1a5a3-0708-4253-a457-ef2865d5289e
+		summarizeBy: none
+		sourceColumn: start_date_is
+
+	column old_amount
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: e66ba7b8-0a63-4e28-ae54-14603257e881
+		summarizeBy: none
+		sourceColumn: old_amount
+
+	column new_amount
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: 869f432f-8773-4aaf-b905-15dae63c6595
+		summarizeBy: none
+		sourceColumn: new_amount
+
+	column official_source
+		dataType: string
+		lineageTag: 93a06fda-0ae1-4ec0-b70a-bfb0e700ac09
+		summarizeBy: none
+		sourceColumn: official_source
+
+	column note
+		dataType: string
+		lineageTag: b8583927-1ae2-4962-825e-9ba5dd65c6ca
+		summarizeBy: none
+		sourceColumn: note
+
+	partition dim_rule = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "results\analytics\dim_rule.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Short = Table.TransformColumns(Blanks, {{"rule_name", each Text.Replace(Text.Replace(Text.Replace(Text.Replace(Text.Replace(_, "$1.00 improvement surcharge", "$1.00 surcharge"), "$0.75 congestion-zone fee", "$0.75 zone fee"), "Request source HV0005 (Lyft)", "Lyft code HV0005"), "Reported by the out-of-date query", "Old query reports"), "Vendor 7 began", "Helix began"), type text}}),
+				    Typed = Table.TransformColumnTypes(Short, {{"rule_order", Int64.Type}, {"rule_id", type text}, {"rule_name", type text}, {"kind", type text}, {"start_date", type date}, {"replaced_on", type date}, {"start_date_is", type text}, {"old_amount", Currency.Type}, {"new_amount", Currency.Type}, {"official_source", type text}, {"note", type text}}, "en-US")
+				in
+				    Typed
+

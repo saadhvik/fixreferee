@@ -1,0 +1,5 @@
+check,new_tables,published_tables,difference
+Trips in the new tables,205804139.0,205804139.0,0.0
+Charges in the new tables,5563971171.56,5563971171.56,0.0
+"Charges using a rule, all months",7340657291.27,7340657291.27,0.0
+"Lyft code missed, September 2026",17157889.66,17157989.39,-99.73

@@ -1,0 +1,84 @@
+table dim_month
+	lineageTag: 8962adf8-f0dc-4215-b525-007ecb04bbd5
+
+	measure 'Months in the data' = COUNTROWS(dim_month)
+		formatString: 0
+		lineageTag: 9ddf138e-3865-4e1d-9030-77bb09d22b07
+
+	column month
+		dataType: string
+		isKey
+		lineageTag: 59d9c17b-bdac-4e95-a324-2ce50be24b7e
+		summarizeBy: none
+		sourceColumn: month
+
+	column month_label
+		dataType: string
+		lineageTag: 6ef873bf-3283-4cb5-b12f-8a5a47edff53
+		summarizeBy: none
+		sourceColumn: month_label
+		sortByColumn: month_start
+
+	column month_start
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 57e9f901-5c7a-4046-99c5-992b62e8ce83
+		summarizeBy: none
+		sourceColumn: month_start
+
+	column year
+		dataType: int64
+		lineageTag: e7639019-ee24-400a-a9d5-2b1b4a98a155
+		summarizeBy: none
+		sourceColumn: year
+
+	column quarter
+		dataType: int64
+		lineageTag: fe8e3a33-0dcd-4f41-acce-04cf5a0ba907
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column month_number
+		dataType: int64
+		lineageTag: 7925b033-e07c-4d96-97d9-c0c5408c1301
+		summarizeBy: none
+		sourceColumn: month_number
+
+	column days_in_month
+		dataType: int64
+		lineageTag: 1906f728-ebb9-4875-a07b-209b7a3a514b
+		summarizeBy: none
+		sourceColumn: days_in_month
+
+	column has_approved_answer
+		dataType: boolean
+		lineageTag: 93bb4123-d802-4659-802f-1275b67ae752
+		summarizeBy: none
+		sourceColumn: has_approved_answer
+
+	column newest_rule_id
+		dataType: string
+		lineageTag: 55490dd6-893e-4566-b9f3-57264c558e13
+		summarizeBy: none
+		sourceColumn: newest_rule_id
+
+	column month_short
+		dataType: string
+		lineageTag: d2bf1361-17f7-4509-8438-7f930a6bc222
+		summarizeBy: none
+		sourceColumn: month_short
+		sortByColumn: month_start
+
+	partition dim_month = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "results\analytics\dim_month.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"month", type text}, {"month_start", type date}, {"year", Int64.Type}, {"quarter", Int64.Type}, {"month_number", Int64.Type}, {"days_in_month", Int64.Type}, {"has_approved_answer", type logical}, {"newest_rule_id", type text}}, "en-US"),
+				    Labelled = Table.AddColumn(Typed, "month_label", each Date.ToText([month_start], [Format="MMMM yyyy", Culture="en-US"]), type text),
+				    Shortened = Table.AddColumn(Labelled, "month_short", each Date.ToText([month_start], [Format="MMM yyyy", Culture="en-US"]), type text)
+				in
+				    Shortened
+

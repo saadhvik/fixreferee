@@ -1,0 +1,107 @@
+table fact_what_if
+	lineageTag: 747ef976-8296-4f91-a181-0d06961ada9c
+
+	measure 'Report would show' = VAR Sw = ISFILTERED('Rule switch'[Rule missed]) VAR Mth = SELECTEDVALUE(dim_month[month]) VAR Picked = CONCATENATEX(FILTER(VALUES('Rule switch'), Sw && 'Rule switch'[switch_from] <= Mth), 'Rule switch'[switch_id], ",", 'Rule switch'[switch_order]) VAR K = IF(Picked = "", "none", Picked) RETURN CALCULATE(SUM(fact_what_if[reported_charges]), ALL(fact_what_if), fact_what_if[month] = Mth, fact_what_if[rules_off] = K)
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 1770ad6a-9a83-4ff9-83e4-b36514a164db
+
+	measure 'Would be left out' = VAR Sw = ISFILTERED('Rule switch'[Rule missed]) VAR Mth = SELECTEDVALUE(dim_month[month]) VAR Picked = CONCATENATEX(FILTER(VALUES('Rule switch'), Sw && 'Rule switch'[switch_from] <= Mth), 'Rule switch'[switch_id], ",", 'Rule switch'[switch_order]) VAR K = IF(Picked = "", "none", Picked) RETURN CALCULATE(SUM(fact_what_if[missing_charges]), ALL(fact_what_if), fact_what_if[month] = Mth, fact_what_if[rules_off] = K)
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 1fe66194-bb13-4322-ac45-4f68f25e8c15
+
+	measure 'Correct figure' = VAR Sw = ISFILTERED('Rule switch'[Rule missed]) VAR Mth = SELECTEDVALUE(dim_month[month]) VAR Picked = CONCATENATEX(FILTER(VALUES('Rule switch'), Sw && 'Rule switch'[switch_from] <= Mth), 'Rule switch'[switch_id], ",", 'Rule switch'[switch_order]) VAR K = IF(Picked = "", "none", Picked) RETURN CALCULATE(SUM(fact_what_if[correct_charges]), ALL(fact_what_if), fact_what_if[month] = Mth, fact_what_if[rules_off] = K)
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 3f8d812c-fbb2-4519-b677-b721f3096dda
+
+	measure 'Share off the report' = DIVIDE([Would be left out], [Correct figure])
+		formatString: 0.0%
+		lineageTag: cec6f58e-d233-4766-a13c-b2437c6240fa
+
+	measure 'Added one by one' = VAR Sw = ISFILTERED('Rule switch'[Rule missed]) VAR Mth = SELECTEDVALUE(dim_month[month]) RETURN SUMX(FILTER(VALUES('Rule switch'), Sw && 'Rule switch'[switch_from] <= Mth), VAR R0 = 'Rule switch'[switch_id] RETURN CALCULATE(SUM(fact_what_if[missing_charges]), ALL(fact_what_if), fact_what_if[month] = Mth, fact_what_if[rules_off] = R0)) + 0
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 70aaeea2-2646-4330-95a4-3f701ae3b22f
+
+	measure 'Counted twice' = VAR X = [Added one by one] - [Would be left out] RETURN IF([Added one by one] = 0, 0, MAX(X, 0))
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: b17bb72e-acea-43ad-af47-aaa40c02cef3
+
+	measure 'On the report, by month' = VAR Sw = ISFILTERED('Rule switch'[Rule missed]) VAR Mth = SELECTEDVALUE(axis_month[axis_month]) VAR Picked = CONCATENATEX(FILTER(VALUES('Rule switch'), Sw && 'Rule switch'[switch_from] <= Mth), 'Rule switch'[switch_id], ",", 'Rule switch'[switch_order]) VAR K = IF(Picked = "", "none", Picked) RETURN CALCULATE(SUM(fact_what_if[reported_charges]), ALL(fact_what_if), fact_what_if[month] = Mth, fact_what_if[rules_off] = K)
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 22269c4f-3769-4013-8685-ae293d1136c1
+
+	measure 'Left off, by month' = VAR Sw = ISFILTERED('Rule switch'[Rule missed]) VAR Mth = SELECTEDVALUE(axis_month[axis_month]) VAR Picked = CONCATENATEX(FILTER(VALUES('Rule switch'), Sw && 'Rule switch'[switch_from] <= Mth), 'Rule switch'[switch_id], ",", 'Rule switch'[switch_order]) VAR K = IF(Picked = "", "none", Picked) RETURN CALCULATE(SUM(fact_what_if[missing_charges]), ALL(fact_what_if), fact_what_if[month] = Mth, fact_what_if[rules_off] = K)
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 089249ff-cf73-4989-984e-0b554bc20808
+
+	measure 'On the report, chosen month' = IF((SELECTEDVALUE(axis_month[axis_month]) = SELECTEDVALUE(dim_month[month])), [On the report, by month])
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 0db66790-9c3f-4a78-8431-086cffe37414
+
+	measure 'Left off, chosen month' = IF((SELECTEDVALUE(axis_month[axis_month]) = SELECTEDVALUE(dim_month[month])), [Left off, by month])
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: c789def5-cc5b-4032-8e8b-209481c458cd
+
+	measure 'On the report, other months' = IF(NOT (SELECTEDVALUE(axis_month[axis_month]) = SELECTEDVALUE(dim_month[month])), [On the report, by month])
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 84b4a5d7-107a-42e2-915f-0fe85fa0c6c6
+
+	measure 'Left off, other months' = IF(NOT (SELECTEDVALUE(axis_month[axis_month]) = SELECTEDVALUE(dim_month[month])), [Left off, by month])
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: ae94cfca-e6b0-49f9-83ec-d7fe02212cfb
+
+	measure 'Overlap text' = IF([Counted twice] < 1, "None", IF([Counted twice] < 1000000, "$" & FORMAT([Counted twice], "#,0"), "$" & FORMAT([Counted twice] / 1000000, "0.0") & "M"))
+		lineageTag: 91bcc79d-886a-4475-a72e-1457abba4491
+
+	measure 'What-if headline' = IF(NOT ISFILTERED('Rule switch'[Rule missed]), "Pick one or more rules to see what the report would lose", "Miss " & IF(COUNTROWS(VALUES('Rule switch')) = 1, "this rule", "these " & COUNTROWS(VALUES('Rule switch')) & " rules") & " and " & SELECTEDVALUE(dim_month[month_label]) & "'s report loses $" & FORMAT([Would be left out] / 1000000, "0.0") & "M, or " & FORMAT([Share off the report], IF([Share off the report] > 0.9995, "0.00%", "0.0%")))
+		lineageTag: 3ae03007-37b4-4789-a418-aedccfd55858
+
+	column month
+		dataType: string
+		isHidden
+		lineageTag: f5270635-5852-40e5-bc6e-51dbbcc55236
+		summarizeBy: none
+		sourceColumn: month
+
+	column rules_off
+		dataType: string
+		isHidden
+		lineageTag: 13d92f61-cde6-42d4-9fa5-028ce7eee8a5
+		summarizeBy: none
+		sourceColumn: rules_off
+
+	column correct_charges
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: d748d9f5-c798-4ef5-a626-4ba6b9d5aa32
+		summarizeBy: none
+		sourceColumn: correct_charges
+
+	column reported_charges
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: 558035cf-6357-40c7-bf14-3287da9fe42b
+		summarizeBy: none
+		sourceColumn: reported_charges
+
+	column missing_charges
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: ba0c4f65-e104-4095-bf79-82493ec7d18b
+		summarizeBy: none
+		sourceColumn: missing_charges
+
+	partition fact_what_if = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "results\analytics\fact_what_if.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Kept = Table.SelectColumns(Blanks, {"month", "rules_off", "correct_charges", "reported_charges", "missing_charges"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"month", type text}, {"rules_off", type text}, {"correct_charges", Currency.Type}, {"reported_charges", Currency.Type}, {"missing_charges", Currency.Type}}, "en-US")
+				in
+				    Typed
+

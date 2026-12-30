@@ -1,0 +1,154 @@
+table fact_reported_vs_correct
+	lineageTag: a73248f4-41f8-4a2f-844b-1d37334ee5e4
+
+	measure 'Correct charges' = IF(HASONEVALUE(fact_reported_vs_correct[scenario]), SUM(fact_reported_vs_correct[correct_charges]))
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: 8797fb3a-d853-41c4-9ff7-37ba0954e694
+
+	measure 'Reported charges' = IF(HASONEVALUE(fact_reported_vs_correct[scenario]), SUM(fact_reported_vs_correct[reported_charges]))
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: d4eedd60-f185-4fb2-8a44-89ec07288247
+
+	measure 'Left out' = IF(HASONEVALUE(fact_reported_vs_correct[scenario]), SUM(fact_reported_vs_correct[missing_charges]))
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: c1b0c6c1-463e-481d-a07b-84e0e7136261
+
+	measure 'Left out share' = DIVIDE([Left out], [Correct charges])
+		formatString: 0.0%
+		lineageTag: df9f4b22-1d43-44d4-88ad-f3e97c3be5db
+
+	measure 'Rejected by today''s query' = CALCULATE([Left out share], fact_reported_vs_correct[scenario] = "up to date")
+		formatString: 0.00%
+		lineageTag: 3c46c68a-68a9-4fa3-a811-7a07c7367fa9
+
+	measure 'Rejected when a rule is missed' = CALCULATE([Left out share], fact_reported_vs_correct[scenario] = "newest rule missed")
+		formatString: 0.0%
+		lineageTag: 68759ce6-be5e-42c0-a890-a5f26c26a8a4
+
+	column month
+		dataType: string
+		lineageTag: 22f2cfbd-f34f-4b56-8219-c722a3c405f1
+		summarizeBy: none
+		sourceColumn: month
+
+	column scenario
+		dataType: string
+		lineageTag: c62c6ecb-97c3-4528-8d2e-5a25ad15a8fa
+		summarizeBy: none
+		sourceColumn: scenario
+
+	column missed_rule_id
+		dataType: string
+		lineageTag: 8269063a-dfa4-48c3-b3e3-99f7be84a86a
+		summarizeBy: none
+		sourceColumn: missed_rule_id
+
+	column trips_in_file
+		dataType: int64
+		formatString: #,0
+		lineageTag: a02d2af2-c367-41e3-bb29-c31226c11916
+		summarizeBy: none
+		sourceColumn: trips_in_file
+
+	column charges_in_file
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: ae0d6c7f-40c6-45f9-ab88-e400b2f37ae5
+		summarizeBy: none
+		sourceColumn: charges_in_file
+
+	column undecided_trips
+		dataType: int64
+		formatString: #,0
+		lineageTag: ccb36948-a95f-4724-9fc7-fbf4e1d62670
+		summarizeBy: none
+		sourceColumn: undecided_trips
+
+	column undecided_charges
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: bff285c4-998e-4fd5-a51e-92698f3a4a0c
+		summarizeBy: none
+		sourceColumn: undecided_charges
+
+	column not_valid_trips
+		dataType: int64
+		formatString: #,0
+		lineageTag: 3a5c3705-c479-4d5c-b1fa-8448939733f2
+		summarizeBy: none
+		sourceColumn: not_valid_trips
+
+	column not_valid_charges
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: c8f47c2c-b02d-4b49-b882-d4cd5055ea4c
+		summarizeBy: none
+		sourceColumn: not_valid_charges
+
+	column correct_trips
+		dataType: int64
+		formatString: #,0
+		lineageTag: 013cb755-8fd5-42ec-acb9-abbb26a6d83a
+		summarizeBy: none
+		sourceColumn: correct_trips
+
+	column correct_charges
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: 72c6d59b-fe23-4833-8594-635189bcef74
+		summarizeBy: none
+		sourceColumn: correct_charges
+
+	column reported_trips
+		dataType: int64
+		formatString: #,0
+		lineageTag: 4374f575-62b7-4d10-aa4d-51b6e11b341e
+		summarizeBy: none
+		sourceColumn: reported_trips
+
+	column reported_charges
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: 2eeb1e95-4beb-4d9a-9d30-33b65c53548b
+		summarizeBy: none
+		sourceColumn: reported_charges
+
+	column missing_trips
+		dataType: int64
+		formatString: #,0
+		lineageTag: 598d31c3-a1b8-4a82-8273-48735388b03f
+		summarizeBy: none
+		sourceColumn: missing_trips
+
+	column missing_charges
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: b8718b95-299f-4957-818d-928ac3cf8dd9
+		summarizeBy: none
+		sourceColumn: missing_charges
+
+	column wrongly_counted_trips
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8b918d9f-f282-43c2-9b97-5fc988faf8ab
+		summarizeBy: none
+		sourceColumn: wrongly_counted_trips
+
+	column wrongly_counted_charges
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: 168a2dc1-ef5f-466a-aa06-9d34d3190bf8
+		summarizeBy: none
+		sourceColumn: wrongly_counted_charges
+
+	partition fact_reported_vs_correct = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "results\analytics\fact_reported_vs_correct.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"month", type text}, {"scenario", type text}, {"missed_rule_id", type text}, {"trips_in_file", Int64.Type}, {"charges_in_file", Currency.Type}, {"undecided_trips", Int64.Type}, {"undecided_charges", Currency.Type}, {"not_valid_trips", Int64.Type}, {"not_valid_charges", Currency.Type}, {"correct_trips", Int64.Type}, {"correct_charges", Currency.Type}, {"reported_trips", Int64.Type}, {"reported_charges", Currency.Type}, {"missing_trips", Int64.Type}, {"missing_charges", Currency.Type}, {"wrongly_counted_trips", Int64.Type}, {"wrongly_counted_charges", Currency.Type}}, "en-US")
+				in
+				    Typed
+

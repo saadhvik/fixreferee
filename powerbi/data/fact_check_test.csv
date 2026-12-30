@@ -1,0 +1,145 @@
+change_order,change,start_date,check,check_order,alarm_level,how_often,often_order,caught,days_to_find,lost_before_found
+1,$1.00 surcharge,2022-12-19,Rejected share above 0.5%,0,0.005,Every day,1,1,1,2812343.02
+1,$1.00 surcharge,2022-12-19,Rejected share above 0.5%,0,0.005,Every week,2,1,7,17920898.23
+1,$1.00 surcharge,2022-12-19,Rejected share above 0.5%,0,0.005,Every month,3,1,13,32843240.63
+2,$1.75 airport fee,2023-04-05,Rejected share above 0.5%,0,0.005,Every day,1,1,1,577634.27
+2,$1.75 airport fee,2023-04-05,Rejected share above 0.5%,0,0.005,Every week,2,1,5,2831468.86
+2,$1.75 airport fee,2023-04-05,Rejected share above 0.5%,0,0.005,Every month,3,1,26,17528928.75
+3,New vendor: Helix,2024-12-16,Rejected share above 0.5%,0,0.005,Every day,1,1,21,6393.37
+3,New vendor: Helix,2024-12-16,Rejected share above 0.5%,0,0.005,Every week,2,1,21,6393.37
+3,New vendor: Helix,2024-12-16,Rejected share above 0.5%,0,0.005,Every month,3,1,47,31389.12
+4,$0.75 zone fee,2025-01-05,Rejected share above 0.5%,0,0.005,Every day,1,1,1,1217874.19
+4,$0.75 zone fee,2025-01-05,Rejected share above 0.5%,0,0.005,Every week,2,1,1,1217874.19
+4,$0.75 zone fee,2025-01-05,Rejected share above 0.5%,0,0.005,Every month,3,1,27,39641632.83
+5,$2.00 airport fee,2026-03-15,Rejected share above 0.5%,0,0.005,Every day,1,1,1,539879.62
+5,$2.00 airport fee,2026-03-15,Rejected share above 0.5%,0,0.005,Every week,2,1,1,539879.62
+5,$2.00 airport fee,2026-03-15,Rejected share above 0.5%,0,0.005,Every month,3,1,17,9904307.83
+6,Lyft code HV0005,2026-08-10,Rejected share above 0.5%,0,0.005,Every day,1,1,1,176682.11
+6,Lyft code HV0005,2026-08-10,Rejected share above 0.5%,0,0.005,Every week,2,1,7,1815121.38
+6,Lyft code HV0005,2026-08-10,Rejected share above 0.5%,0,0.005,Every month,3,1,22,5953424.71
+1,$1.00 surcharge,2022-12-19,Rejected share above 1%,1,0.01,Every day,1,1,1,2812343.02
+1,$1.00 surcharge,2022-12-19,Rejected share above 1%,1,0.01,Every week,2,1,7,17920898.23
+1,$1.00 surcharge,2022-12-19,Rejected share above 1%,1,0.01,Every month,3,1,13,32843240.63
+2,$1.75 airport fee,2023-04-05,Rejected share above 1%,1,0.01,Every day,1,1,1,577634.27
+2,$1.75 airport fee,2023-04-05,Rejected share above 1%,1,0.01,Every week,2,1,5,2831468.86
+2,$1.75 airport fee,2023-04-05,Rejected share above 1%,1,0.01,Every month,3,1,26,17528928.75
+3,New vendor: Helix,2024-12-16,Rejected share above 1%,1,0.01,Every day,1,1,21,6393.37
+3,New vendor: Helix,2024-12-16,Rejected share above 1%,1,0.01,Every week,2,1,21,6393.37
+3,New vendor: Helix,2024-12-16,Rejected share above 1%,1,0.01,Every month,3,1,47,31389.12
+4,$0.75 zone fee,2025-01-05,Rejected share above 1%,1,0.01,Every day,1,1,1,1217874.19
+4,$0.75 zone fee,2025-01-05,Rejected share above 1%,1,0.01,Every week,2,1,1,1217874.19
+4,$0.75 zone fee,2025-01-05,Rejected share above 1%,1,0.01,Every month,3,1,27,39641632.83
+5,$2.00 airport fee,2026-03-15,Rejected share above 1%,1,0.01,Every day,1,1,1,539879.62
+5,$2.00 airport fee,2026-03-15,Rejected share above 1%,1,0.01,Every week,2,1,1,539879.62
+5,$2.00 airport fee,2026-03-15,Rejected share above 1%,1,0.01,Every month,3,1,17,9904307.83
+6,Lyft code HV0005,2026-08-10,Rejected share above 1%,1,0.01,Every day,1,1,1,176682.11
+6,Lyft code HV0005,2026-08-10,Rejected share above 1%,1,0.01,Every week,2,1,7,1815121.38
+6,Lyft code HV0005,2026-08-10,Rejected share above 1%,1,0.01,Every month,3,1,22,5953424.71
+1,$1.00 surcharge,2022-12-19,Rejected share above 2%,2,0.02,Every day,1,1,1,2812343.02
+1,$1.00 surcharge,2022-12-19,Rejected share above 2%,2,0.02,Every week,2,1,7,17920898.23
+1,$1.00 surcharge,2022-12-19,Rejected share above 2%,2,0.02,Every month,3,1,13,32843240.63
+2,$1.75 airport fee,2023-04-05,Rejected share above 2%,2,0.02,Every day,1,1,1,577634.27
+2,$1.75 airport fee,2023-04-05,Rejected share above 2%,2,0.02,Every week,2,1,5,2831468.86
+2,$1.75 airport fee,2023-04-05,Rejected share above 2%,2,0.02,Every month,3,1,26,17528928.75
+3,New vendor: Helix,2024-12-16,Rejected share above 2%,2,0.02,Every day,1,1,347,12425026.3
+3,New vendor: Helix,2024-12-16,Rejected share above 2%,2,0.02,Every week,2,1,350,12547301.34
+3,New vendor: Helix,2024-12-16,Rejected share above 2%,2,0.02,Every month,3,1,350,12547301.34
+4,$0.75 zone fee,2025-01-05,Rejected share above 2%,2,0.02,Every day,1,1,1,1217874.19
+4,$0.75 zone fee,2025-01-05,Rejected share above 2%,2,0.02,Every week,2,1,1,1217874.19
+4,$0.75 zone fee,2025-01-05,Rejected share above 2%,2,0.02,Every month,3,1,27,39641632.83
+5,$2.00 airport fee,2026-03-15,Rejected share above 2%,2,0.02,Every day,1,1,1,539879.62
+5,$2.00 airport fee,2026-03-15,Rejected share above 2%,2,0.02,Every week,2,1,1,539879.62
+5,$2.00 airport fee,2026-03-15,Rejected share above 2%,2,0.02,Every month,3,1,17,9904307.83
+6,Lyft code HV0005,2026-08-10,Rejected share above 2%,2,0.02,Every day,1,1,1,176682.11
+6,Lyft code HV0005,2026-08-10,Rejected share above 2%,2,0.02,Every week,2,1,7,1815121.38
+6,Lyft code HV0005,2026-08-10,Rejected share above 2%,2,0.02,Every month,3,1,22,5953424.71
+1,$1.00 surcharge,2022-12-19,Rejected share above 3%,3,0.03,Every day,1,1,1,2812343.02
+1,$1.00 surcharge,2022-12-19,Rejected share above 3%,3,0.03,Every week,2,1,7,17920898.23
+1,$1.00 surcharge,2022-12-19,Rejected share above 3%,3,0.03,Every month,3,1,13,32843240.63
+2,$1.75 airport fee,2023-04-05,Rejected share above 3%,3,0.03,Every day,1,1,1,577634.27
+2,$1.75 airport fee,2023-04-05,Rejected share above 3%,3,0.03,Every week,2,1,5,2831468.86
+2,$1.75 airport fee,2023-04-05,Rejected share above 3%,3,0.03,Every month,3,1,26,17528928.75
+3,New vendor: Helix,2024-12-16,Rejected share above 3%,3,0.03,Every day,1,0,,26640847.77
+3,New vendor: Helix,2024-12-16,Rejected share above 3%,3,0.03,Every week,2,0,,26640847.77
+3,New vendor: Helix,2024-12-16,Rejected share above 3%,3,0.03,Every month,3,0,,26640847.77
+4,$0.75 zone fee,2025-01-05,Rejected share above 3%,3,0.03,Every day,1,1,1,1217874.19
+4,$0.75 zone fee,2025-01-05,Rejected share above 3%,3,0.03,Every week,2,1,1,1217874.19
+4,$0.75 zone fee,2025-01-05,Rejected share above 3%,3,0.03,Every month,3,1,27,39641632.83
+5,$2.00 airport fee,2026-03-15,Rejected share above 3%,3,0.03,Every day,1,1,1,539879.62
+5,$2.00 airport fee,2026-03-15,Rejected share above 3%,3,0.03,Every week,2,1,1,539879.62
+5,$2.00 airport fee,2026-03-15,Rejected share above 3%,3,0.03,Every month,3,1,17,9904307.83
+6,Lyft code HV0005,2026-08-10,Rejected share above 3%,3,0.03,Every day,1,1,1,176682.11
+6,Lyft code HV0005,2026-08-10,Rejected share above 3%,3,0.03,Every week,2,1,7,1815121.38
+6,Lyft code HV0005,2026-08-10,Rejected share above 3%,3,0.03,Every month,3,1,22,5953424.71
+1,$1.00 surcharge,2022-12-19,Rejected share above 5%,4,0.05,Every day,1,1,1,2812343.02
+1,$1.00 surcharge,2022-12-19,Rejected share above 5%,4,0.05,Every week,2,1,7,17920898.23
+1,$1.00 surcharge,2022-12-19,Rejected share above 5%,4,0.05,Every month,3,1,13,32843240.63
+2,$1.75 airport fee,2023-04-05,Rejected share above 5%,4,0.05,Every day,1,1,1,577634.27
+2,$1.75 airport fee,2023-04-05,Rejected share above 5%,4,0.05,Every week,2,1,5,2831468.86
+2,$1.75 airport fee,2023-04-05,Rejected share above 5%,4,0.05,Every month,3,1,26,17528928.75
+3,New vendor: Helix,2024-12-16,Rejected share above 5%,4,0.05,Every day,1,0,,26640847.77
+3,New vendor: Helix,2024-12-16,Rejected share above 5%,4,0.05,Every week,2,0,,26640847.77
+3,New vendor: Helix,2024-12-16,Rejected share above 5%,4,0.05,Every month,3,0,,26640847.77
+4,$0.75 zone fee,2025-01-05,Rejected share above 5%,4,0.05,Every day,1,1,1,1217874.19
+4,$0.75 zone fee,2025-01-05,Rejected share above 5%,4,0.05,Every week,2,1,1,1217874.19
+4,$0.75 zone fee,2025-01-05,Rejected share above 5%,4,0.05,Every month,3,1,27,39641632.83
+5,$2.00 airport fee,2026-03-15,Rejected share above 5%,4,0.05,Every day,1,1,1,539879.62
+5,$2.00 airport fee,2026-03-15,Rejected share above 5%,4,0.05,Every week,2,1,1,539879.62
+5,$2.00 airport fee,2026-03-15,Rejected share above 5%,4,0.05,Every month,3,1,17,9904307.83
+6,Lyft code HV0005,2026-08-10,Rejected share above 5%,4,0.05,Every day,1,1,1,176682.11
+6,Lyft code HV0005,2026-08-10,Rejected share above 5%,4,0.05,Every week,2,1,7,1815121.38
+6,Lyft code HV0005,2026-08-10,Rejected share above 5%,4,0.05,Every month,3,1,22,5953424.71
+1,$1.00 surcharge,2022-12-19,Rejected share above 10%,5,0.1,Every day,1,1,1,2812343.02
+1,$1.00 surcharge,2022-12-19,Rejected share above 10%,5,0.1,Every week,2,1,7,17920898.23
+1,$1.00 surcharge,2022-12-19,Rejected share above 10%,5,0.1,Every month,3,1,13,32843240.63
+2,$1.75 airport fee,2023-04-05,Rejected share above 10%,5,0.1,Every day,1,1,1,577634.27
+2,$1.75 airport fee,2023-04-05,Rejected share above 10%,5,0.1,Every week,2,1,5,2831468.86
+2,$1.75 airport fee,2023-04-05,Rejected share above 10%,5,0.1,Every month,3,1,26,17528928.75
+3,New vendor: Helix,2024-12-16,Rejected share above 10%,5,0.1,Every day,1,0,,26640847.77
+3,New vendor: Helix,2024-12-16,Rejected share above 10%,5,0.1,Every week,2,0,,26640847.77
+3,New vendor: Helix,2024-12-16,Rejected share above 10%,5,0.1,Every month,3,0,,26640847.77
+4,$0.75 zone fee,2025-01-05,Rejected share above 10%,5,0.1,Every day,1,1,1,1217874.19
+4,$0.75 zone fee,2025-01-05,Rejected share above 10%,5,0.1,Every week,2,1,1,1217874.19
+4,$0.75 zone fee,2025-01-05,Rejected share above 10%,5,0.1,Every month,3,1,27,39641632.83
+5,$2.00 airport fee,2026-03-15,Rejected share above 10%,5,0.1,Every day,1,1,1,539879.62
+5,$2.00 airport fee,2026-03-15,Rejected share above 10%,5,0.1,Every week,2,1,1,539879.62
+5,$2.00 airport fee,2026-03-15,Rejected share above 10%,5,0.1,Every month,3,1,17,9904307.83
+6,Lyft code HV0005,2026-08-10,Rejected share above 10%,5,0.1,Every day,1,1,6,1509190.13
+6,Lyft code HV0005,2026-08-10,Rejected share above 10%,5,0.1,Every week,2,1,7,1815121.38
+6,Lyft code HV0005,2026-08-10,Rejected share above 10%,5,0.1,Every month,3,1,22,5953424.71
+1,$1.00 surcharge,2022-12-19,New code or amount,6,,Every day,1,1,1,2812343.02
+1,$1.00 surcharge,2022-12-19,New code or amount,6,,Every week,2,1,7,17920898.23
+1,$1.00 surcharge,2022-12-19,New code or amount,6,,Every month,3,1,13,32843240.63
+2,$1.75 airport fee,2023-04-05,New code or amount,6,,Every day,1,1,1,577634.27
+2,$1.75 airport fee,2023-04-05,New code or amount,6,,Every week,2,1,5,2831468.86
+2,$1.75 airport fee,2023-04-05,New code or amount,6,,Every month,3,1,26,17528928.75
+3,New vendor: Helix,2024-12-16,New code or amount,6,,Every day,1,1,1,281.34
+3,New vendor: Helix,2024-12-16,New code or amount,6,,Every week,2,1,7,3308.99
+3,New vendor: Helix,2024-12-16,New code or amount,6,,Every month,3,1,16,4968.92
+4,$0.75 zone fee,2025-01-05,New code or amount,6,,Every day,1,1,1,1217874.19
+4,$0.75 zone fee,2025-01-05,New code or amount,6,,Every week,2,1,1,1217874.19
+4,$0.75 zone fee,2025-01-05,New code or amount,6,,Every month,3,1,27,39641632.83
+5,$2.00 airport fee,2026-03-15,New code or amount,6,,Every day,1,1,1,539879.62
+5,$2.00 airport fee,2026-03-15,New code or amount,6,,Every week,2,1,1,539879.62
+5,$2.00 airport fee,2026-03-15,New code or amount,6,,Every month,3,1,17,9904307.83
+6,Lyft code HV0005,2026-08-10,New code or amount,6,,Every day,1,1,1,176682.11
+6,Lyft code HV0005,2026-08-10,New code or amount,6,,Every week,2,1,7,1815121.38
+6,Lyft code HV0005,2026-08-10,New code or amount,6,,Every month,3,1,22,5953424.71
+1,$1.00 surcharge,2022-12-19,Both checks,7,0.03,Every day,1,1,1,2812343.02
+1,$1.00 surcharge,2022-12-19,Both checks,7,0.03,Every week,2,1,7,17920898.23
+1,$1.00 surcharge,2022-12-19,Both checks,7,0.03,Every month,3,1,13,32843240.63
+2,$1.75 airport fee,2023-04-05,Both checks,7,0.03,Every day,1,1,1,577634.27
+2,$1.75 airport fee,2023-04-05,Both checks,7,0.03,Every week,2,1,5,2831468.86
+2,$1.75 airport fee,2023-04-05,Both checks,7,0.03,Every month,3,1,26,17528928.75
+3,New vendor: Helix,2024-12-16,Both checks,7,0.03,Every day,1,1,1,281.34
+3,New vendor: Helix,2024-12-16,Both checks,7,0.03,Every week,2,1,7,3308.99
+3,New vendor: Helix,2024-12-16,Both checks,7,0.03,Every month,3,1,16,4968.92
+4,$0.75 zone fee,2025-01-05,Both checks,7,0.03,Every day,1,1,1,1217874.19
+4,$0.75 zone fee,2025-01-05,Both checks,7,0.03,Every week,2,1,1,1217874.19
+4,$0.75 zone fee,2025-01-05,Both checks,7,0.03,Every month,3,1,27,39641632.83
+5,$2.00 airport fee,2026-03-15,Both checks,7,0.03,Every day,1,1,1,539879.62
+5,$2.00 airport fee,2026-03-15,Both checks,7,0.03,Every week,2,1,1,539879.62
+5,$2.00 airport fee,2026-03-15,Both checks,7,0.03,Every month,3,1,17,9904307.83
+6,Lyft code HV0005,2026-08-10,Both checks,7,0.03,Every day,1,1,1,176682.11
+6,Lyft code HV0005,2026-08-10,Both checks,7,0.03,Every week,2,1,7,1815121.38
+6,Lyft code HV0005,2026-08-10,Both checks,7,0.03,Every month,3,1,22,5953424.71

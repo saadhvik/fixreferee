@@ -1,0 +1,53 @@
+table check_new_tables
+	lineageTag: 36b2650c-2755-42d2-807d-2f6767ad983f
+
+	measure 'New tables' = SUM(check_new_tables[new_tables])
+		formatString: #,0
+		lineageTag: 8c9be8f8-f362-49e2-be5e-d1e92cfb8273
+
+	measure 'Published tables' = SUM(check_new_tables[published_tables])
+		formatString: #,0
+		lineageTag: c113da2b-8dfc-409a-a9d5-31ef599e3e4f
+
+	measure Gap = SUM(check_new_tables[difference])
+		formatString: #,0.00
+		lineageTag: 8667ddf4-5d1e-4829-a2c2-894acd626f8a
+
+	column check
+		dataType: string
+		lineageTag: 10bf02d4-af28-4d12-96dd-f3904f4fcfcb
+		summarizeBy: none
+		sourceColumn: check
+
+	column new_tables
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: 2be77898-e28b-4f7b-ac74-df8aeb9da763
+		summarizeBy: none
+		sourceColumn: new_tables
+
+	column published_tables
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: f128e885-9cc5-415c-83fa-c14e4fb764e0
+		summarizeBy: none
+		sourceColumn: published_tables
+
+	column difference
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: c791db7e-fcc0-4301-8c20-b4cd54ce9438
+		summarizeBy: none
+		sourceColumn: difference
+
+	partition check_new_tables = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "powerbi\data\check_new_tables.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"check", type text}, {"new_tables", Currency.Type}, {"published_tables", Currency.Type}, {"difference", Currency.Type}}, "en-US")
+				in
+				    Typed
+

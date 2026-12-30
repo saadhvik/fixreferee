@@ -18,3 +18,8 @@ web/dist/
 web/.ssr/
 web/test-results/
 web/shots/
+# Small tables the reports and the showcase are built from. The trip files stay out.
+!/powerbi/data/
+!/showcase/data/
+# Files Tableau writes while a workbook is open
+~*.twbr

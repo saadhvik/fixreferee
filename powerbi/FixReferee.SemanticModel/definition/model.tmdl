@@ -1,0 +1,42 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["dim_month","dim_rule","dim_vendor","fact_month_vendor","fact_exposure","fact_reported_vs_correct","fact_bridge","check_totals","axis_month","fact_what_if","Rule switch","Metric","Driver","Action","fact_group","fact_outcome","Change","Check","fact_check_test","fact_change_day","fact_forecast","fact_forecast_test","fact_next_change","check_new_tables","ProjectFolder"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_month
+ref table dim_rule
+ref table dim_vendor
+ref table fact_month_vendor
+ref table fact_exposure
+ref table fact_reported_vs_correct
+ref table fact_bridge
+ref table check_totals
+ref table axis_month
+ref table fact_what_if
+ref table 'Rule switch'
+ref table Metric
+ref table Driver
+ref table Action
+ref table fact_group
+ref table fact_outcome
+ref table Change
+ref table Check
+ref table fact_check_test
+ref table fact_change_day
+ref table fact_forecast
+ref table fact_forecast_test
+ref table fact_next_change
+ref table check_new_tables
+
+ref cultureInfo en-US
+

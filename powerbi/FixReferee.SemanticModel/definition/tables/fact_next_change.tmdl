@@ -1,0 +1,65 @@
+table fact_next_change
+	lineageTag: 0d1fd302-7e0d-457d-a36d-0833c74f985a
+
+	measure 'March at risk text' = VAR X = CALCULATE(SUM(fact_next_change[at_risk]), ALL(fact_next_change), fact_next_change[month] = "2027-03") RETURN "$" & FORMAT(X / 1000000, "0.0") & "M"
+		lineageTag: 764b7eff-2632-4b8f-ab4a-7bce1d7dc681
+
+	measure 'March range text' = VAR L = CALCULATE(SUM(fact_next_change[at_risk_low]), ALL(fact_next_change), fact_next_change[month] = "2027-03") VAR H = CALCULATE(SUM(fact_next_change[at_risk_high]), ALL(fact_next_change), fact_next_change[month] = "2027-03") RETURN "Likely " & "$" & FORMAT(L / 1000000, "0.0") & "M" & " to " & "$" & FORMAT(H / 1000000, "0.0") & "M"
+		lineageTag: b3e6e714-c541-4032-8899-f919770c211d
+
+	measure 'April at risk text' = VAR X = CALCULATE(SUM(fact_next_change[at_risk]), ALL(fact_next_change), fact_next_change[month] = "2027-04") RETURN "$" & FORMAT(X / 1000000, "0.0") & "M"
+		lineageTag: 2a0d08a8-63dd-4282-a15c-3b3bad6c3b65
+
+	measure 'April range text' = VAR L = CALCULATE(SUM(fact_next_change[at_risk_low]), ALL(fact_next_change), fact_next_change[month] = "2027-04") VAR H = CALCULATE(SUM(fact_next_change[at_risk_high]), ALL(fact_next_change), fact_next_change[month] = "2027-04") RETURN "Likely " & "$" & FORMAT(L / 1000000, "0.0") & "M" & " to " & "$" & FORMAT(H / 1000000, "0.0") & "M"
+		lineageTag: 2fcd1c25-3f3a-458b-a874-bbfd75a9042a
+
+	column month
+		dataType: string
+		isHidden
+		lineageTag: 0bf546a9-13e1-4cd7-9283-90b188900403
+		summarizeBy: none
+		sourceColumn: month
+
+	column at_risk
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: b4e4fa73-e3e5-48f9-ac01-98e400277d3b
+		summarizeBy: none
+		sourceColumn: at_risk
+
+	column at_risk_low
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: 702bbe5b-7e87-4fac-bd7a-d137730b5b5a
+		summarizeBy: none
+		sourceColumn: at_risk_low
+
+	column at_risk_high
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: 1bfe1ea5-0e04-4d2d-96eb-62e28a36f1e2
+		summarizeBy: none
+		sourceColumn: at_risk_high
+
+	column same_change_2026
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: 9ecfee13-68b7-44c6-804f-133381200548
+		summarizeBy: none
+		sourceColumn: same_change_2026
+
+	partition fact_next_change = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "powerbi\data\fact_next_change.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"month", type text}, {"at_risk", Currency.Type}, {"at_risk_low", Currency.Type}, {"at_risk_high", Currency.Type}, {"same_change_2026", Currency.Type}}, "en-US")
+				in
+				    Typed
+

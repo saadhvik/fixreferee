@@ -1,0 +1,5 @@
+expression ProjectFolder = "C:\fixreferee\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 963cca90-7978-4cfd-9c3a-91e40ddf0eb0
+
+	annotation PBI_ResultType = Text
+

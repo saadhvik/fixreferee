@@ -1,0 +1,6 @@
+method_order,method,average_error,tests
+1,"Same month last year, adjusted for recent growth",0.0347,165
+2,Same month last year,0.0418,165
+3,Seasonal ARIMA,0.0569,165
+4,Exponential smoothing,0.0788,165
+5,Last month repeated,0.1117,165

@@ -1,0 +1,141 @@
+table fact_group
+	lineageTag: d41bd18e-d7b3-4d9c-a8b1-4f8c2aeffc9e
+
+	measure 'Like-for-like metered charges' = CALCULATE(SUM(fact_group[charges]), fact_group[trip_group] = "Metered trips")
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 4d1fb846-04be-4eec-bd98-73d48db7ed88
+
+	measure 'Like-for-like metered trips' = CALCULATE(SUM(fact_group[trips]), fact_group[trip_group] = "Metered trips")
+		formatString: #,0
+		lineageTag: ae893317-3430-4089-994a-d3f807b33707
+
+	measure 'Records that stopped charges' = CALCULATE(SUM(fact_group[charges]), fact_group[trip_group] = "Records that stopped")
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 31befb90-d8dd-4ac3-8cfc-59bc77fd3180
+
+	measure 'Lyft charges' = CALCULATE(SUM(fact_group[charges]), fact_group[trip_group] = "Lyft bookings")
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 31a4b716-1580-42b1-8ce9-06c0eac97e08
+
+	measure 'Other app charges' = CALCULATE(SUM(fact_group[charges]), fact_group[trip_group] = "Other app bookings")
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: fbbaa5fa-9faa-4528-b09a-2fd2d16749ca
+
+	measure 'App-booked charges' = CALCULATE(SUM(fact_group[charges]), fact_group[trip_group] IN {"Lyft bookings", "Other app bookings"})
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: f67b325e-d536-4416-8c0d-a374ea62ae71
+
+	measure 'Metered change on last year' = VAR D0 = SELECTEDVALUE(dim_month[month_start]) VAR A = [Like-for-like metered charges] VAR B = CALCULATE([Like-for-like metered charges], ALL(dim_month), dim_month[month_start] = EDATE(D0, -12)) RETURN IF(ISBLANK(B), BLANK(), DIVIDE(A - B, B))
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 8426dacd-80d9-46bf-8a2c-0f3808359186
+
+	measure 'Charge per mile' = DIVIDE(SUM(fact_group[miles_charges]), SUM(fact_group[miles]))
+		formatString: \$0.00
+		lineageTag: b691c0d3-36b5-412b-8f8c-85c18da3f4c2
+
+	measure 'Curb, app-booked' = IF(SELECTEDVALUE(axis_month[axis_start]) >= DATE(2024, 1, 1), CALCULATE([Charge per mile], ALL(dim_month), TREATAS(VALUES(axis_month[axis_month]), dim_month[month]), fact_group[vendor_id] = "2", fact_group[trip_group] IN {"Lyft bookings", "Other app bookings"}))
+		formatString: \$0.00
+		lineageTag: 3b86b9e1-0199-42c6-885c-91c4ddb702f0
+
+	measure 'Curb, metered' = IF(SELECTEDVALUE(axis_month[axis_start]) >= DATE(2024, 1, 1), CALCULATE([Charge per mile], ALL(dim_month), TREATAS(VALUES(axis_month[axis_month]), dim_month[month]), fact_group[vendor_id] = "2", fact_group[trip_group] IN {"Metered trips"}))
+		formatString: \$0.00
+		lineageTag: 8c12eaea-d579-491c-93fe-1c4e52e6a4d8
+
+	measure 'Creative Mobile, app-booked' = IF(SELECTEDVALUE(axis_month[axis_start]) >= DATE(2024, 1, 1), CALCULATE([Charge per mile], ALL(dim_month), TREATAS(VALUES(axis_month[axis_month]), dim_month[month]), fact_group[vendor_id] = "1", fact_group[trip_group] IN {"Lyft bookings", "Other app bookings"}))
+		formatString: \$0.00
+		lineageTag: 47b0d12e-63ab-45ea-aa6b-5db1339ec42f
+
+	measure 'App trips with a negative fare' = IF(SELECTEDVALUE(axis_month[axis_start]) >= DATE(2024, 1, 1), CALCULATE(SUM(fact_group[negative_fare_trips]), ALL(dim_month), TREATAS(VALUES(axis_month[axis_month]), dim_month[month]), fact_group[trip_group] IN {"Lyft bookings", "Other app bookings"}))
+		formatString: #,0
+		lineageTag: f507b95f-f983-4cbf-8a59-4343ace5c2b0
+
+	measure 'Negative fares, January to November 2025' = CALCULATE(SUM(fact_group[negative_fare_trips]), ALL(dim_month), dim_month[month] >= "2025-01", dim_month[month] <= "2025-11", fact_group[trip_group] IN {"Lyft bookings", "Other app bookings"})
+		formatString: #,0
+		lineageTag: cc117451-f215-4050-945b-04a3273ded76
+
+	measure 'Curb per mile text' = VAR A = CALCULATE([Charge per mile], ALL(dim_month), dim_month[month] = "2025-11", fact_group[vendor_id] = "2", fact_group[trip_group] IN {"Lyft bookings", "Other app bookings"}) VAR B = CALCULATE([Charge per mile], ALL(dim_month), dim_month[month] = "2025-12", fact_group[vendor_id] = "2", fact_group[trip_group] IN {"Lyft bookings", "Other app bookings"}) RETURN FORMAT(A, "$0.00") & " to " & FORMAT(B, "$0.00")
+		lineageTag: 6965a2b7-2163-4ad2-8426-1102a2b40c5a
+
+	measure 'Records stopped text' = VAR A = CALCULATE(SUM(fact_group[trips]), ALL(dim_month), dim_month[month] = "2026-05", fact_group[trip_group] = "Records that stopped") VAR B = CALCULATE(SUM(fact_group[trips]), ALL(dim_month), dim_month[month] = "2026-06", fact_group[trip_group] = "Records that stopped") RETURN FORMAT(A, "#,0") & " to " & FORMAT(B, "#,0")
+		lineageTag: 090ef351-37d3-4311-bc8b-71cf62506289
+
+	measure 'Fair headline' = VAR D0 = SELECTEDVALUE(dim_month[month_start]) RETURN "All charges say " & FORMAT([Change on last year], "+0.0%;-0.0%") & " on last year, metered trips say " & FORMAT([Metered change on last year], "+0.0%;-0.0%") & IF(D0 >= DATE(2025, 1, 1) && D0 <= DATE(2026, 11, 1), ". We cannot tell yet", "")
+		lineageTag: 33fd7633-0d73-4e62-b1d1-c13b322494e3
+
+	measure 'Lyft share text' = VAR D0 = DATE(2026, 10, 1) VAR A = CALCULATE([Total charges], ALL(dim_month), dim_month[month] = "2026-10") VAR B = CALCULATE([Total charges], ALL(dim_month), dim_month[month] = "2025-10") VAR C = CALCULATE([Lyft charges], ALL(dim_month), dim_month[month] = "2026-10") RETURN "$" & FORMAT(C / 1000000, "0.0") & "M"
+		lineageTag: c3f6d3ba-1963-441e-b653-c17d83349e2a
+
+	measure 'App-booked latest text' = FORMAT(CALCULATE([App-booked share], ALL(dim_month), dim_month[month] = "2026-10"), "0.0%")
+		lineageTag: 51c016b8-ba82-4a33-89ce-6dc6ac3455ac
+
+	column month
+		dataType: string
+		isHidden
+		lineageTag: 62b5cd55-2481-4029-a5f7-0e6a91a83d92
+		summarizeBy: none
+		sourceColumn: month
+
+	column vendor_id
+		dataType: string
+		isHidden
+		lineageTag: 63d486f1-e085-4c3a-8419-f6f6ad6559b4
+		summarizeBy: none
+		sourceColumn: vendor_id
+
+	column trip_group
+		dataType: string
+		isHidden
+		lineageTag: 3a7d8cc3-e0f0-4b60-b31b-11820116721e
+		summarizeBy: none
+		sourceColumn: trip_group
+
+	column trips
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 17c34c50-c0b0-4592-9044-533da9de0c8d
+		summarizeBy: none
+		sourceColumn: trips
+
+	column charges
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: 42a3c177-bc02-468c-9222-33ab319715ea
+		summarizeBy: none
+		sourceColumn: charges
+
+	column miles
+		dataType: double
+		isHidden
+		lineageTag: 30d94d82-65e8-4394-9cad-4a763e03db85
+		summarizeBy: none
+		sourceColumn: miles
+
+	column miles_charges
+		dataType: decimal
+		isHidden
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: 0be42535-1698-4a00-85af-b3fd89a5c6a9
+		summarizeBy: none
+		sourceColumn: miles_charges
+
+	column negative_fare_trips
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: b0fd1105-799a-4908-8fb9-326aa0d14449
+		summarizeBy: none
+		sourceColumn: negative_fare_trips
+
+	partition fact_group = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "powerbi\data\fact_group.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"month", type text}, {"vendor_id", type text}, {"trip_group", type text}, {"trips", Int64.Type}, {"charges", Currency.Type}, {"miles", type number}, {"miles_charges", Currency.Type}, {"negative_fare_trips", Int64.Type}}, "en-US")
+				in
+				    Typed
+

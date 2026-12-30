@@ -36,6 +36,11 @@ select = ["E", "F", "I", "B", "UP", "S"]
 "warehouse/*" = ["S608"]
 "design/formats.py" = ["S608"]
 
+# One-off scripts that build the two reports. Their SQL comes from constants in the same file, and
+# Tableau's file format needs long lines.
+"powerbi/analysis/*" = ["B905", "E402", "E501", "E731", "E741", "S101", "S108", "S608"]
+"tableau/*" = ["B905", "E501", "E731", "S101", "S608"]
+
 [tool.mypy]
 strict = true
 packages = ["fixreferee"]

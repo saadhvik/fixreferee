@@ -1,0 +1,625 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "fact_reported_vs_correct.reported_charges": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_reported_vs_correct",
+			          "ConceptualProperty": "Reported charges"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "dim_rule.rule_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_rule",
+			          "ConceptualProperty": "rule_name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Rule": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_exposure.exposed_charges": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_exposure",
+			          "ConceptualProperty": "Exposed charges"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "dim_month.month": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_month",
+			          "ConceptualProperty": "month"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_bridge.step_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_bridge",
+			          "ConceptualProperty": "step_name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Change missed": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Rule missed": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Step": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "dim_vendor.vendor_name": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_vendor",
+			          "ConceptualProperty": "vendor_name"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Vendor": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "check_totals.check_no": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "check_totals",
+			          "ConceptualProperty": "check_no"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "No.": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "check_totals.total": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "check_totals",
+			          "ConceptualProperty": "total"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Total": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "check_totals.month": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "check_totals",
+			          "ConceptualProperty": "month"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Month": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "check_totals.tlc_text": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "check_totals",
+			          "ConceptualProperty": "TLC text"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "check_totals.report_text": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "check_totals",
+			          "ConceptualProperty": "Report text"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "check_totals.matches": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "check_totals",
+			          "ConceptualProperty": "Matches"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "axis_month.axis_start": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "axis_month",
+			          "ConceptualProperty": "axis_start"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Month": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_month_vendor.trip_count": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_month_vendor",
+			          "ConceptualProperty": "Trip count"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Trips": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_month_vendor.no_payment_code": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_month_vendor",
+			          "ConceptualProperty": "No payment code"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_rule_missed.left_out_first_full_month": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_rule_missed",
+			          "ConceptualProperty": "Left out, first full month"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "fact_rule_missed.share_left_out": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_rule_missed",
+			          "ConceptualProperty": "Share left out"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "dim_month.month_short": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "dim_month",
+			          "ConceptualProperty": "month_short"
+			        }
+			      },
+			      "State": "Generated"
+			    },
+			    "check_totals.tlc_total": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "check_totals",
+			          "ConceptualProperty": "TLC total"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Published files": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "check_totals.report_total": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "check_totals",
+			          "ConceptualProperty": "Report total"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "This report": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "action.no": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Action",
+			          "ConceptualProperty": "No"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "No": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "action.what_to_do": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Action",
+			          "ConceptualProperty": "What to do"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "What to do": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "action.who": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Action",
+			          "ConceptualProperty": "Who"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Who": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "action.by_when": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Action",
+			          "ConceptualProperty": "By when"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "By when": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_check_test.how_often": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_check_test",
+			          "ConceptualProperty": "how_often"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "How often": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_month_vendor.appbooked_share": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_month_vendor",
+			          "ConceptualProperty": "App-booked share"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "App-booked": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_outcome.outcome": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_outcome",
+			          "ConceptualProperty": "outcome"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "What would happen": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_bridge.fix_needed": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_bridge",
+			          "ConceptualProperty": "Fix needed"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "What the query must learn": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_bridge.share_of_the_gap": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_bridge",
+			          "ConceptualProperty": "Share of the gap"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Share of gap": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_change_day.day_number": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_change_day",
+			          "ConceptualProperty": "day_number"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Days since the change": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_forecast.month_start": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_forecast",
+			          "ConceptualProperty": "month_start"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Month": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_forecast.forecast_charges": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_forecast",
+			          "ConceptualProperty": "Forecast charges"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Forecast": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "fact_forecast_test.method": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "fact_forecast_test",
+			          "ConceptualProperty": "method"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Method": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "check_new_tables.check": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "check_new_tables",
+			          "ConceptualProperty": "check"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Daily tables": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

@@ -1,0 +1,9 @@
+check,check_order,alarm_level,other_alerts,days_tested
+Rejected share above 0.5%,0,0.005,255,1765
+Rejected share above 1%,1,0.01,68,1765
+Rejected share above 2%,2,0.02,1,1765
+Rejected share above 3%,3,0.03,1,1765
+Rejected share above 5%,4,0.05,1,1765
+Rejected share above 10%,5,0.1,0,1765
+New code or amount,6,,9,1765
+Both checks,7,0.03,10,1765

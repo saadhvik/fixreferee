@@ -1,0 +1,49 @@
+table fact_forecast_test
+	lineageTag: ac853c4a-fade-4efb-b994-eff268b1a58d
+
+	measure 'Average error' = SUM(fact_forecast_test[average_error])
+		formatString: 0.0%
+		lineageTag: ca8e1611-9ff8-4357-8a09-e25f216faac0
+
+	measure 'Best error text' = FORMAT(MINX(ALL(fact_forecast_test), fact_forecast_test[average_error]), "0.0%")
+		lineageTag: e72beb40-0549-46e4-bb3e-db1a810fa908
+
+	column method_order
+		dataType: int64
+		isHidden
+		formatString: #,0
+		lineageTag: 40125e30-be9f-442b-a837-e0c1a569e86a
+		summarizeBy: none
+		sourceColumn: method_order
+
+	column method
+		dataType: string
+		lineageTag: f453a4a4-196f-472f-91a2-9c4c25938324
+		summarizeBy: none
+		sourceColumn: method
+		sortByColumn: method_order
+
+	column average_error
+		dataType: double
+		lineageTag: b47ff94e-0c52-4fbd-bd39-890a4726fe18
+		summarizeBy: none
+		sourceColumn: average_error
+
+	column tests
+		dataType: int64
+		formatString: #,0
+		lineageTag: 538cddcc-8448-4089-a9de-7f9ac91ef10d
+		summarizeBy: none
+		sourceColumn: tests
+
+	partition fact_forecast_test = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "powerbi\data\fact_forecast_test.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"method_order", Int64.Type}, {"method", type text}, {"average_error", type number}, {"tests", Int64.Type}}, "en-US")
+				in
+				    Typed
+

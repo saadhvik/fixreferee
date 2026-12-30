@@ -1,0 +1,243 @@
+table fact_month_vendor
+	lineageTag: 2dfb37df-c5b7-4db4-badb-ad7d7298e64d
+
+	measure 'Total charges' = SUM(fact_month_vendor[total_charges])
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 3e3500c6-3aff-4a49-9a7e-765771f35ed1
+
+	measure 'Trip count' = SUM(fact_month_vendor[trips])
+		formatString: #,0
+		lineageTag: 043d858d-6eac-44de-a295-6033a4125cde
+
+	measure 'Refund trips' = SUM(fact_month_vendor[refund_trips])
+		formatString: #,0
+		lineageTag: 3185f0b2-a7c3-4a4c-a5f9-71f5b8171078
+
+	measure 'Charge per trip' = DIVIDE([Total charges], [Trip count])
+		formatString: \$0.00
+		lineageTag: 9cbea9d4-f9e5-4548-8c66-6b5321b03a02
+
+	measure 'Share of charges' = DIVIDE([Total charges], CALCULATE([Total charges], ALL(dim_vendor)))
+		formatString: 0.0%
+		lineageTag: 3d17cf37-afd7-4981-8b3a-b23a2f3160b3
+
+	measure 'Change on last year' = VAR D0 = SELECTEDVALUE(dim_month[month_start]) VAR B = CALCULATE([Total charges], ALL(dim_month), dim_month[month_start] = EDATE(D0, -12)) RETURN IF(ISBLANK(B), BLANK(), DIVIDE([Total charges] - B, B))
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: b48fb79f-d34f-4d74-90b9-6ec1a1a67cd8
+
+	measure 'Total charges note' = VAR D0 = SELECTEDVALUE(dim_month[month_start]) VAR A = [Total charges] VAR B = CALCULATE([Total charges], ALL(dim_month), dim_month[month_start] = EDATE(D0, -12)) RETURN IF(ISBLANK(B), "No year-earlier month", IF(A >= B, "▲ ", "▼ ") & FORMAT(ABS(DIVIDE(A - B, B)), "0.0%") & " on " & FORMAT(EDATE(D0, -12), "mmm yyyy"))
+		lineageTag: 875c6f2b-8dff-469b-9cfc-bb10be3f960c
+
+	measure 'Trips note' = VAR D0 = SELECTEDVALUE(dim_month[month_start]) VAR A = [Trip count] VAR B = CALCULATE([Trip count], ALL(dim_month), dim_month[month_start] = EDATE(D0, -12)) RETURN IF(ISBLANK(B), "No year-earlier month", IF(A >= B, "▲ ", "▼ ") & FORMAT(ABS(DIVIDE(A - B, B)), "0.0%") & " on " & FORMAT(EDATE(D0, -12), "mmm yyyy"))
+		lineageTag: a632a0c4-68e6-4e5a-a41f-e16f23b308c9
+
+	measure 'Charge per trip note' = VAR D0 = SELECTEDVALUE(dim_month[month_start]) VAR A = [Charge per trip] VAR B = CALCULATE([Charge per trip], ALL(dim_month), dim_month[month_start] = EDATE(D0, -12)) RETURN IF(ISBLANK(B), "No year-earlier month", IF(A >= B, "▲ ", "▼ ") & FORMAT(ABS(DIVIDE(A - B, B)), "0.0%") & " on " & FORMAT(EDATE(D0, -12), "mmm yyyy"))
+		lineageTag: 2a57034f-29ea-4c3b-baa1-2839a1df0a67
+
+	measure 'Metric base' = SWITCH(SELECTEDVALUE(Metric[metric_order], 1), 1, [Total charges], 2, [Trip count], 3, [Charge per trip], 4, [App-booked share])
+		lineageTag: a3b60b70-cc56-4387-a3a6-da9d67ca72c1
+
+	measure 'This year' = CALCULATE([Metric base], ALL(dim_month), TREATAS(VALUES(axis_month[axis_month]), dim_month[month]))
+		lineageTag: caf9fc47-00ac-4f54-b613-a4539c2be8cd
+
+		formatStringDefinition = SWITCH(SELECTEDVALUE(Metric[metric_order], 1), 1, "\$#,0", 2, "#,0", 3, "\$0.00", 4, "0.0%")
+
+	measure 'Year earlier' = VAR D1 = SELECTEDVALUE(axis_month[axis_start]) RETURN CALCULATE([Metric base], ALL(dim_month), dim_month[month_start] = EDATE(D1, -12))
+		lineageTag: 8771db8f-2354-49c1-9570-d5c5927f158f
+
+		formatStringDefinition = SWITCH(SELECTEDVALUE(Metric[metric_order], 1), 1, "\$#,0", 2, "#,0", 3, "\$0.00", 4, "0.0%")
+
+	measure 'Chosen month' = IF(SELECTEDVALUE(axis_month[axis_month]) = SELECTEDVALUE(dim_month[month]), [This year])
+		lineageTag: 94073ac4-31cf-4ad7-b929-a02432695acc
+
+		formatStringDefinition = SWITCH(SELECTEDVALUE(Metric[metric_order], 1), 1, "\$#,0", 2, "#,0", 3, "\$0.00", 4, "0.0%")
+
+	measure 'Charges trend' = CALCULATE([Total charges], ALL(dim_month), TREATAS(VALUES(axis_month[axis_month]), dim_month[month]))
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 41b4dcee-2503-43e0-8808-949d19180217
+
+	measure 'Trips trend' = CALCULATE([Trip count], ALL(dim_month), TREATAS(VALUES(axis_month[axis_month]), dim_month[month]))
+		formatString: #,0
+		lineageTag: 561b89ba-1ccd-4b4e-ba8b-8e06d63587d2
+
+	measure 'Charge per trip trend' = CALCULATE([Charge per trip], ALL(dim_month), TREATAS(VALUES(axis_month[axis_month]), dim_month[month]))
+		formatString: \$0.00
+		lineageTag: 07f5bc2e-0061-4ded-879b-0af7187f431d
+
+	measure 'Change by reason' = VAR D0 = SELECTEDVALUE(dim_month[month_start]) VAR C1 = [Like-for-like metered charges] VAR N1 = [Like-for-like metered trips] VAR C0 = CALCULATE([Like-for-like metered charges], ALL(dim_month), dim_month[month_start] = EDATE(D0, -12)) VAR N0 = CALCULATE([Like-for-like metered trips], ALL(dim_month), dim_month[month_start] = EDATE(D0, -12)) VAR S1 = [Records that stopped charges] VAR S0 = CALCULATE([Records that stopped charges], ALL(dim_month), dim_month[month_start] = EDATE(D0, -12)) VAR L1 = [Lyft charges] VAR L0 = CALCULATE([Lyft charges], ALL(dim_month), dim_month[month_start] = EDATE(D0, -12)) VAR O1 = [Other app charges] VAR O0 = CALCULATE([Other app charges], ALL(dim_month), dim_month[month_start] = EDATE(D0, -12)) RETURN IF(ISBLANK(C0), BLANK(), SUMX(VALUES(Driver[driver_order]), VAR X = SWITCH(Driver[driver_order], 1, (N1 - N0) * DIVIDE(C0, N0), 2, (DIVIDE(C1, N1) - DIVIDE(C0, N0)) * N1, 3, S1 - S0, 4, L1 - L0, 5, O1 - O0) RETURN IF(X = 0, BLANK(), X)))
+		formatString: \$#,0;-\$#,0;\$#,0
+		lineageTag: 72ee0417-adab-426f-b655-c0e63a7193a8
+
+	measure 'Overview headline' = VAR D0 = SELECTEDVALUE(dim_month[month_start]) VAR C1 = [Total charges] VAR C0 = CALCULATE([Total charges], ALL(dim_month), dim_month[month_start] = EDATE(D0, -12)) VAR Up = C1 >= C0 VAR Best = TOPN(1, ALL(Driver), IF(Up, 1, -1) * [Change by reason], DESC) VAR Why = MAXX(Best, Driver[Reason]) VAR Amt = MAXX(Best, [Change by reason]) RETURN IF(ISBLANK(C0), SELECTEDVALUE(dim_month[month_label]) & ": $" & FORMAT(C1 / 1000000, "0.0") & "M in charges", SELECTEDVALUE(dim_month[month_label]) & ": charges " & IF(Up, "up", "down") & " $" & FORMAT(ABS(C1 - C0) / 1000000, "0.0") & "M on last year. Biggest change: " & Why & IF(Amt >= 0, " (+$", " (-$") & FORMAT(ABS(Amt) / 1000000, "0.0") & "M)")
+		lineageTag: d0b0cd57-9a26-401d-aae1-bade2b82347a
+
+	measure 'Trend title' = SELECTEDVALUE(Metric[Show], "Total charges") & IF(SELECTEDVALUE(Metric[metric_order]) = 4, ", share of all charges", " by month") & ", against a year earlier"
+		lineageTag: ff1067a7-fd61-4f75-954c-31938fc009a7
+
+	measure 'App-booked share' = DIVIDE(SUM(fact_month_vendor[no_payment_code_charges]), [Total charges])
+		formatString: 0.0%
+		lineageTag: 84eb1251-e658-43b8-bea8-e7cb4e8159a9
+
+	measure 'App-booked share note' = VAR D0 = SELECTEDVALUE(dim_month[month_start]) VAR A = [App-booked share] VAR B = CALCULATE([App-booked share], ALL(dim_month), dim_month[month_start] = EDATE(D0, -12)) RETURN IF(ISBLANK(B), "No year-earlier month", IF(A >= B, "▲ ", "▼ ") & FORMAT(ABS(A - B) * 100, "0.0") & " pts" & " on " & FORMAT(EDATE(D0, -12), "mmm yyyy"))
+		lineageTag: 49ad0490-8d96-4902-93c0-6f4936c5b5bd
+
+	measure 'App-booked share trend' = CALCULATE([App-booked share], ALL(dim_month), TREATAS(VALUES(axis_month[axis_month]), dim_month[month]))
+		formatString: 0.0%
+		lineageTag: 2680d983-a125-4df1-8287-842aef3686bd
+
+	column month
+		dataType: string
+		lineageTag: 4efecf43-c88b-42a6-b442-ce37337498ee
+		summarizeBy: none
+		sourceColumn: month
+
+	column vendor_id
+		dataType: string
+		lineageTag: 6eeb8e2e-e934-462e-82b8-f1a18972f1d6
+		summarizeBy: none
+		sourceColumn: vendor_id
+
+	column trips
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8d0e8e45-0118-4643-ac3d-17272b6bfbc2
+		summarizeBy: none
+		sourceColumn: trips
+
+	column valid_trips
+		dataType: int64
+		formatString: #,0
+		lineageTag: d2fae11b-bfea-4f9b-9874-4cd72d0c8c02
+		summarizeBy: none
+		sourceColumn: valid_trips
+
+	column invalid_trips
+		dataType: int64
+		formatString: #,0
+		lineageTag: 77106e02-98a7-4705-9880-ae15749e5228
+		summarizeBy: none
+		sourceColumn: invalid_trips
+
+	column set_aside_trips
+		dataType: int64
+		formatString: #,0
+		lineageTag: a4f34291-3caf-4ed6-af05-3c71fe427f70
+		summarizeBy: none
+		sourceColumn: set_aside_trips
+
+	column refund_trips
+		dataType: int64
+		formatString: #,0
+		lineageTag: b8c167f3-16d2-49db-a044-dd6ef66ab453
+		summarizeBy: none
+		sourceColumn: refund_trips
+
+	column no_payment_code_trips
+		dataType: int64
+		formatString: #,0
+		lineageTag: 403611b8-9525-4d98-b137-046c5efbc920
+		summarizeBy: none
+		sourceColumn: no_payment_code_trips
+
+	column total_charges
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: 0a6bc4af-ddb9-46bf-88cc-ada89342e013
+		summarizeBy: none
+		sourceColumn: total_charges
+
+	column valid_charges
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: ccaf51b1-0433-44fc-aa8a-242d729e5d27
+		summarizeBy: none
+		sourceColumn: valid_charges
+
+	column refund_charges
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: d5cbb166-f3d5-4582-ba38-81405cb8d1b1
+		summarizeBy: none
+		sourceColumn: refund_charges
+
+	column no_payment_code_charges
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: 7c649f8b-0e0b-47cd-9e1a-8bff47e054a6
+		summarizeBy: none
+		sourceColumn: no_payment_code_charges
+
+	column fare
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: 8022090a-aed9-4282-ab6c-240d8539d0bc
+		summarizeBy: none
+		sourceColumn: fare
+
+	column extra
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: d3cca97f-5d3b-4b2b-ae33-860c8bc1ad97
+		summarizeBy: none
+		sourceColumn: extra
+
+	column mta_tax
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: afb74110-94bd-4f43-b460-17522f98bad6
+		summarizeBy: none
+		sourceColumn: mta_tax
+
+	column card_tips
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: b1a4e075-234f-41fb-a9d6-bf8087ec7859
+		summarizeBy: none
+		sourceColumn: card_tips
+
+	column tolls
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: 52e8e856-f058-408e-b019-5e1eced07526
+		summarizeBy: none
+		sourceColumn: tolls
+
+	column improvement_surcharge
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: 915e18c3-474b-4c7f-ad94-ad5435b7adfe
+		summarizeBy: none
+		sourceColumn: improvement_surcharge
+
+	column state_congestion_surcharge
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: ef24f847-423f-4be5-8435-e4af3db7a0d6
+		summarizeBy: none
+		sourceColumn: state_congestion_surcharge
+
+	column airport_fee
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: 7ea036f2-c723-4eb6-84d3-80c798c9fb1a
+		summarizeBy: none
+		sourceColumn: airport_fee
+
+	column congestion_zone_fee
+		dataType: decimal
+		formatString: \$#,0.00;-\$#,0.00;\$#,0.00
+		lineageTag: b0d0c630-9ee4-4d80-97d2-565f3c0e0f59
+		summarizeBy: none
+		sourceColumn: congestion_zone_fee
+
+	partition fact_month_vendor = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(ProjectFolder & "results\analytics\fact_month_vendor.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Blanks = Table.ReplaceValue(Headers, "", null, Replacer.ReplaceValue, Table.ColumnNames(Headers)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"month", type text}, {"vendor_id", type text}, {"trips", Int64.Type}, {"valid_trips", Int64.Type}, {"invalid_trips", Int64.Type}, {"set_aside_trips", Int64.Type}, {"refund_trips", Int64.Type}, {"no_payment_code_trips", Int64.Type}, {"total_charges", Currency.Type}, {"valid_charges", Currency.Type}, {"refund_charges", Currency.Type}, {"no_payment_code_charges", Currency.Type}, {"fare", Currency.Type}, {"extra", Currency.Type}, {"mta_tax", Currency.Type}, {"card_tips", Currency.Type}, {"tolls", Currency.Type}, {"improvement_surcharge", Currency.Type}, {"state_congestion_surcharge", Currency.Type}, {"airport_fee", Currency.Type}, {"congestion_zone_fee", Currency.Type}}, "en-US")
+				in
+				    Typed
+
