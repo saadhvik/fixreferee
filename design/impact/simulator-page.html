@@ -1,0 +1,111 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Impact page: working version</title>
+<style>/*STYLE*/
+:root{--rest:#dcdcd6;--cap:#85857f;--hit:#946800;--told:#5c5c5c}
+@media (prefers-color-scheme:dark){:root{--rest:#40403d;--cap:#92928c;--hit:#f7c325;--told:#a8a8a8}}
+.sim{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:8px 48px;align-items:start;margin-top:16px}
+.month{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:8px}
+select{font:inherit;color:inherit;background:var(--bg);border:2px solid var(--ink);border-radius:4px;min-height:44px;padding:0 10px;width:auto}
+.out h3{font-size:1.25rem;line-height:1.3;margin:0 0 14px;min-height:2.6em}
+.bar{display:flex;height:64px;background:var(--bg)}
+.bar i{display:block;transition:width .25s ease-out}
+.bar .told{background:var(--told)}.bar .left{flex:1;min-width:0;margin-left:0}
+.hatch{background:repeating-linear-gradient(135deg,var(--hit) 0 6px,var(--bg) 6px 9px);box-shadow:inset 0 0 0 2px var(--hit)}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 24px;margin:12px 0 0}
+.nums dt{color:var(--muted);font-size:15px}.nums dd{margin:0}
+.nums b{display:block;font-size:1.45rem;line-height:1.3;font-variant-numeric:normal}
+.sw{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px}
+.both{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+.both dl{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;margin:0 0 8px}.both dd{margin:0}.both dt{color:var(--muted);font-size:15px}
+.both b{font-size:1.25rem}.both p,.hint{margin:0 0 8px}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{padding:0;color:var(--muted)}
+.rule{font:inherit;color:inherit;background:none;border:0;border-top:1px solid var(--line);width:100%;min-height:58px;padding:8px 0;display:grid;grid-template-columns:1fr auto;gap:0 16px;align-items:center;text-align:left;cursor:pointer}
+.rule b{display:block;font-weight:600}.rule small{display:block;line-height:1.35}
+.rule em{font-style:normal;display:flex;align-items:center;gap:8px;font-weight:600}
+.rule em::after{content:"";box-sizing:border-box;width:46px;height:26px;border-radius:13px;border:2px solid var(--ink);background:radial-gradient(circle at 31px 11px,var(--bg) 0 8px,transparent 8.5px) var(--ink)}
+.rule[aria-checked=false] em::after{background:radial-gradient(circle at 11px 11px,var(--ink) 0 8px,transparent 8.5px) var(--bg)}
+.rule[aria-disabled=true]{cursor:default;color:var(--muted)}.rule[aria-disabled=true] em{font-weight:400}.rule[aria-disabled=true] em::after{display:none}
+.act{margin:14px 0 0}.act{flex-wrap:nowrap}.act .b{white-space:nowrap;padding:11px 16px;min-height:44px;font-size:15px}
+svg{display:block;width:100%;overflow:visible}svg text{fill:var(--muted);font-size:13px}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--muted);margin:8px 0}
+.row{display:grid;grid-template-columns:200px 1fr 150px;gap:0 20px;align-items:center;border-top:1px solid var(--line);padding:10px 0}
+.row p{margin:0}.row strong{display:block;font-size:1.25rem;line-height:1.3}
+.off{display:inline-block;border:2px solid var(--ink);padding:0 6px;font-size:13px;font-weight:700;margin-top:2px}
+.wrap{overflow-x:auto}table.t{border-collapse:collapse;font-size:14px}.t th,.t td{padding:6px 14px 6px 0;text-align:right;border-top:1px solid var(--line);font-weight:400}.t th:first-child{text-align:left;min-width:180px}
+.t tr[aria-current]{font-weight:700}.t tr[aria-current] th,.t tr[aria-current] td{font-weight:700}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:820px){.sim{grid-template-columns:minmax(0,1fr);gap:14px}.out h3{font-size:1.1rem;min-height:0;margin-bottom:10px}.bar{height:48px}
+.nums{grid-template-columns:1fr;gap:4px}.nums div{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:baseline}.nums dd{text-align:right}.nums b{font-size:1.1rem;display:inline}.nums small{display:none}
+.row{grid-template-columns:1fr auto;gap:2px 12px}.row .c{grid-column:1/-1;grid-row:2}.row .n{text-align:right}}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media (forced-colors:active){.bar .told{background:CanvasText}.rule[aria-checked=false] em::after,.rule em::after{forced-color-adjust:none}}
+</style>
+<header><nav aria-label="Main"><span class="brand"><a href="#">FixReferee</a></span><a href="#">Play</a><a href="#">Fixes</a><a href="#" aria-current="page">Impact</a><a href="#">Data</a><a href="#">Monitor</a><a href="#">Code</a></nav></header>
+<main><h1 style="margin-top:28px" id="head"></h1>
+<p class="muted">New York yellow taxi charges, five rule changes since 2022. This is a what-if: no real report left these charges out.</p>
+<section style="margin-top:20px;padding-top:20px" aria-labelledby="st"><h2 id="st">Break the report</h2>
+<p id="invite" class="hint"></p>
+<div class="sim"><div class="month"><label for="m">Month</label><select id="m"></select><small id="why"></small></div>
+<div class="out"><h3 id="say"></h3><div class="bar" role="img" id="bar"><i class="told"></i><i class="left hatch"></i></div>
+<dl class="nums" id="nums"></dl><div id="both"></div></div>
+<div><fieldset><legend>Rules in the query</legend><div id="rules"></div></fieldset>
+<div class="act"><button class="b" id="reset">All rules on</button><button class="b" id="copy">Copy link</button></div></div></div>
+<p class="sr" role="status" id="live"></p>
+<details><summary>Show every combination for this month as a table</summary><div class="wrap" id="combos" tabindex="0" role="region" aria-label="Every combination"></div></details></section>
+<section aria-labelledby="title"><h2 id="title"></h2><p class="muted">Each chart shows the same total charges a month. The coloured part is on trips that used that rule. January 2022 to October 2026, US dollars, same scale throughout.</p>
+<div id="chart"></div>
+<p><small>One trip can use several rules, so the shares don't add up to 100%. Using a rule doesn't always mean being left out without it: today's query can't check that trips with no payment code add up, so it keeps them. TLC recorded the request source only from June 2026. Sources: TLC yellow taxi files, TLC’s fare page and the Port Authority’s fee documents.</small></p>
+<details><summary>Show these numbers as a table</summary><div class="wrap" id="table" tabindex="0" role="region" aria-label="Share of charges by rule and month"></div></details></section></main>
+<script>
+const D=/*DATA*/,N=D.months.length,$=i=>document.getElementById(i),ALL=Object.keys(D.what_if),ids=D.rules.map(r=>r.id);
+const NAMES=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],LONG=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const mon=m=>NAMES[+m.slice(5)-1]+" "+m.slice(0,4),long=m=>LONG[+m.slice(5)-1]+" "+m.slice(0,4),day=d=>+d.slice(8)+" "+mon(d.slice(0,7));
+const exact=x=>"$"+x.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2}),usd=x=>x>=1e6?"$"+(x/1e6).toFixed(1)+" million":exact(x);
+const pc=x=>x===0?"0%":x<.001?"under 0.1%":x>.999&&x<1?"over 99.9%":(100*x).toFixed(1)+"%";
+const started=(r,m)=>m>=r.start.slice(0,7),the=r=>r.id==="source_hv0005"?"request source HV0005":"the "+r.name;
+const list=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a.at(-1);
+let month="2026-09",off=[],why="";
+(function read(){const q=new URLSearchParams(location.search),m=q.get("month");
+ if(m&&ALL.includes(m))month=m;else if(D.months.includes(m))why=long(m)+" has no approved answer, so this shows "+long(month)+".";
+ const want=(q.get("off")||"").split(",");off=ids.filter((id,i)=>want.includes(id)&&started(D.rules[i],month))})();
+const get=o=>{const [correct,reported,missing,trips]=D.what_if[month][o.length?o.join(","):"none"];return{correct,reported,missing,trips}};
+$("head").textContent=`Miss one rule change, and the next full month's report would leave out ${D.range[0]}% to ${D.range[1]}% of charges`;
+$("m").innerHTML=ALL.toReversed().map(m=>`<option value="${m}">${long(m)}</option>`).join("");
+$("rules").innerHTML=D.rules.map((r,i)=>`<button type="button" role="switch" class="rule" data-i="${i}" aria-labelledby="n${i}" aria-describedby="d${i}"><span><b id="n${i}">${r.name}</b><small id="d${i}"></small></span><em aria-hidden="true"></em></button>`).join("");
+const sentence=x=>{const r=off.map(id=>D.rules[ids.indexOf(id)]);return !off.length?`With every rule on, today's query reports ${usd(x.reported)} and leaves out ${usd(x.missing)}`:`Without ${list(r.map(the))}, the report leaves out ${usd(x.missing)} of ${usd(x.correct)} (${pc(x.missing/x.correct)})`};
+function draw(){const x=get(off),i=D.months.indexOf(month),rate=x.missing/x.correct,none=!off.length;
+ $("m").value=month;$("why").textContent=why||"Only the "+ALL.length+" months with an approved answer";
+ $("invite").innerHTML=month==="2026-09"&&none?"This is September 2026 with every rule on. <b>Switch off Request source HV0005 first</b> and watch the report shrink.":"Switch rules off to see what a report would leave out if its query didn't know them.";
+ $("say").textContent=sentence(x)+".";
+ $("bar").firstChild.style.width=100*x.reported/x.correct+"%";
+ $("bar").setAttribute("aria-label",`Bar from zero to the correct charges. Reported: ${pc(x.reported/x.correct)}. Left out: ${pc(rate)}.`);
+ $("nums").innerHTML=[["<i class='sw' style='background:var(--told)'></i>Reported",x.reported,exact(x.reported)],["<i class='sw hatch'></i>Left out",x.missing,pc(rate)+" of correct"+(x.missing>=1e6?", "+exact(x.missing):"")],["Correct",x.correct,exact(x.correct)]].map(([a,b,c])=>`<div><dt>${a}</dt><dd><b>${usd(b)}</b><small>${c}</small></dd></div>`).join("");
+ document.querySelectorAll(".rule").forEach((b,k)=>{const r=D.rules[k],can=started(r,month),on=!off.includes(r.id);
+  b.setAttribute("aria-checked",on);b.setAttribute("aria-disabled",!can);
+  b.querySelector("small").textContent=!can?`Can't be switched off: ${r.official?"it started on":"first seen on"} ${day(r.start)}`:!on?`On its own, leaves out ${usd(get([r.id]).missing)}`:r.charges[i]===0?`No trips used it in ${mon(month)}`:`${r.official?"From":"First seen"} ${day(r.start)}`;
+  b.querySelector("em").textContent=!can?"Not started":on?"On":"Off"});
+ let h="";if(off.length>1){const one=off.map(id=>get([id])),sum=one.reduce((a,o)=>a+Math.round(o.missing*100),0)/100,extra=(Math.round(sum*100)-Math.round(x.missing*100))/100,both=one.reduce((a,o)=>a+o.trips,0)-x.trips;
+  h=`<div class="both"><dl><div><dt>Left out together</dt><dd><b>${usd(x.missing)}</b></dd></div><div><dt>Separate amounts added up</dt><dd><b>${usd(sum)}</b></dd></div></dl><p>${off.length===2?`The sum is ${usd(extra)} too high, because ${both.toLocaleString("en-US")} trip${both===1?" is":"s are"} in both separate amounts, and a trip can only be left out once.`:`The sum is ${usd(extra)} too high, because some trips are in more than one of the separate amounts, and a trip can only be left out once.`}</p></div>`}
+ if(off.length===ids.length)h+=`<p><small>This is today's query with all five rules off. It isn't the 2022 query, which also lacks other changes.</small></p>`;
+ $("both").innerHTML=h;
+ $("reset").disabled=none;
+ $("combos").innerHTML=`<table class="t"><caption class="sr">${long(month)}, every combination</caption><thead><tr><th scope="col">Rules off, ${long(month)}</th><th scope="col">Reported</th><th scope="col">Correct</th><th scope="col">Left out</th><th scope="col">Share</th></tr></thead><tbody>${Object.entries(D.what_if[month]).map(([k,[c,r,m]])=>`<tr ${k===(off.join(",")||"none")?'aria-current="true"':""}><th scope="row">${k==="none"?"None":k.split(",").map(id=>D.rules[ids.indexOf(id)].name).join(", ")}</th><td>${exact(r)}</td><td>${exact(c)}</td><td>${exact(m)}</td><td>${pc(m/c)}</td></tr>`).join("")}</tbody></table>`;
+ overview(i)}
+function save(text){const q="?month="+month+(off.length?"&off="+off.join(","):"");history.replaceState(null,"",q);why="";draw();const x=get(off);$("live").textContent=`${text} Reported: ${usd(x.reported)}. Left out: ${usd(x.missing)}, ${pc(x.missing/x.correct)}.`}
+document.querySelectorAll(".rule").forEach((b,k)=>b.onclick=()=>{const r=D.rules[k];
+ if(!started(r,month)){$("live").textContent=`${r.name} can't be switched off. It hadn't started in ${long(month)}.`;return}
+ off=off.includes(r.id)?off.filter(x=>x!==r.id):ids.filter(x=>off.includes(x)||x===r.id);save(`${r.name} ${off.includes(r.id)?"off":"on"}.`)});
+$("m").onchange=e=>{month=e.target.value;const was=off;off=off.filter(id=>started(D.rules[ids.indexOf(id)],month));const back=was.filter(id=>!off.includes(id)).map(id=>D.rules[ids.indexOf(id)].name);save(long(month)+"."+(back.length?` ${list(back)} back on, because ${back.length>1?"they":"it"} hadn't started.`:""))};
+$("reset").onclick=()=>{off=[];save("Every rule on.");$("rules").querySelector("button").focus()};
+$("copy").onclick=async()=>{save("");try{await navigator.clipboard.writeText(location.href);$("copy").textContent="Link copied";$("live").textContent="Link copied."}catch{$("live").textContent="Couldn't copy. The address bar has the link.";$("copy").textContent="Copy it from the address bar"}setTimeout(()=>$("copy").textContent="Copy link",2500)};
+const tag=(t,a)=>`<${t} ${Object.entries(a).map(([k,v])=>`${k}="${v}"`).join(" ")}/>`;
+function overview(at){const last=N-1,ph=innerWidth<=820;
+ $("title").textContent=`${pc(D.rules[0].share[last])} of October 2026's charges used the $1.00 surcharge, and ${pc(D.rules[2].share[last])} used the $0.75 fee`;
+ $("chart").innerHTML=D.rules.map((r,k)=>{const can=started(r,month),some=r.share[at]>=.001;return `<div class="row"><p><b>${r.name}</b><br><small>${r.official?"From":"First seen"} ${day(r.start)}</small></p><div class="c"><svg data-k="${k}"></svg></div><p class="n">${can&&some?`<strong>${pc(r.share[at])}</strong><small>${usd(r.charges[at])}, ${mon(month)}</small>`:`<small>${r.share[at]<0?"Not recorded":!can?"Not started":"None"}, ${mon(month)}</small>`}${off.includes(r.id)?`<br><span class="off">Off above</span>`:""}</p></div>`}).join("")+`<div class="row" style="padding-bottom:0"><p><small>Has an approved answer</small></p><div class="c"><svg data-k="dots"></svg></div><p class="n"></p></div><div class="key"><span><i class="sw" style="background:var(--hit)"></i>used this rule</span><span><i class="sw" style="background:var(--rest);border-top:2px solid var(--cap)"></i>all other charges</span><span><i class="sw" style="background:var(--soft);border-top:2px solid var(--cap)"></i>not recorded which</span></div>`;
+ $("chart").querySelectorAll("svg").forEach(v=>{const w=v.parentNode.clientWidth,p=w/N,b=Math.max(p-2,p*.72),X=i=>i*p,k=v.dataset.k;
+  if(k==="dots"){v.setAttribute("height",34);v.setAttribute("aria-hidden","true");v.innerHTML=D.answered.map((a,i)=>a?tag("circle",{cx:X(i)+b/2,cy:8,r:Math.min(3.5,b/2),fill:"var(--ink)"}):"").join("")+D.months.map((m,i)=>m.endsWith("-01")?`<text x="${X(i)}" y="30">${m.slice(0,4)}</text>`:"").join("");return}
+  const h=ph?58:66,r=D.rules[k],y=t=>4+h-t/15e7*h;v.setAttribute("height",h+6);v.setAttribute("role","img");v.setAttribute("aria-label",`${r.name}, monthly charges. The table below has every number.`);
+  v.innerHTML=`<line x1="0" x2="${w}" y1="${y(1e8)}" y2="${y(1e8)}" stroke="var(--line)"/>`+(k==="0"?`<text x="0" y="${y(1e8)-4}">$100M</text>`:"")+D.total.map((t,i)=>{const e=r.charges[i];return tag("rect",{x:X(i),width:b,y:y(t),height:y(e)-y(t),fill:r.share[i]<0?"var(--soft)":"var(--rest)"})+tag("rect",{x:X(i),width:b,y:y(t)-1,height:1.5,fill:"var(--cap)"})+(e>0?tag("rect",{x:X(i),width:b,y:y(e),height:4+h-y(e),fill:"var(--hit)"}):"")}).join("")+`<line x1="0" x2="${w}" y1="${h+4}" y2="${h+4}" stroke="var(--cap)"/>`+tag("rect",{x:X(at)-2,y:2,width:b+4,height:h+3,fill:"none",stroke:"var(--ink)","stroke-width":1.5})})}
+$("table").innerHTML=`<table class="t"><thead><tr><th scope="col">Month</th><th scope="col">Total charges</th>${D.rules.map(r=>`<th scope="col">${r.name}</th>`).join("")}</tr></thead><tbody>${D.months.map((m,i)=>`<tr><th scope="row">${mon(m)}</th><td>${exact(D.total[i])}</td>${D.rules.map(r=>`<td>${r.share[i]<0?"not recorded":!started(r,m)?"not started":pc(r.share[i])}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+draw();addEventListener("resize",()=>overview(D.months.indexOf(month)));
+</script>

@@ -40,6 +40,17 @@ data = {
         for m, g in gaps.items()
     },
 }
+# The first full month after each rule started, with that rule missed.
+first = [data["gap"][months[months.index(r["start_date"][:7]) + 1]][1] for r in rules]
+data["range"] = [round(100 * min(first)), round(100 * max(first), 1)]
+data["what_if"] = {}
+for r in rows("fact_what_if"):
+    data["what_if"].setdefault(r["month"], {})[r["rules_off"]] = [
+        float(r["correct_charges"]),
+        float(r["reported_charges"]),
+        float(r["missing_charges"]),
+        int(r["missing_trips"]),
+    ]
 style = (ROOT / "web/src/style.css").read_text("utf-8")
 page = (HERE / "page.html").read_text("utf-8")
 for name in "ab":
@@ -50,3 +61,11 @@ for name in "ab":
         "utf-8",
         newline="\n",
     )
+(HERE / "simulator.html").write_text(
+    (HERE / "simulator-page.html")
+    .read_text("utf-8")
+    .replace("/*STYLE*/", style)
+    .replace("/*DATA*/", json.dumps(data)),
+    "utf-8",
+    newline="\n",
+)
