@@ -5,13 +5,13 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
 
 const RUNS = 15;
-const SITE = "http://127.0.0.1:4173";
+const SITE = process.env.SITE ?? "http://127.0.0.1:4173";
 const PAGES = {
   home: "/",
   round: "/play/3/",
-  explore: "/explore/",
+  fixes: "/fixes/",
   monitor: "/monitor/",
-  fix: "/explore/c05-claude-opus-5-6/",
+  fix: "/fixes/c05-claude-opus-5-6/",
 };
 const middle = (xs) => xs.toSorted((a, b) => a - b)[Math.floor(xs.length / 2)];
 const sum = (xs) => ({ median: middle(xs), worst: Math.max(...xs) });
@@ -64,7 +64,7 @@ for (const [name, path] of Object.entries(PAGES)) {
       await page.getByRole("button", { name: "Approve" }).tap();
       await page.getByText("Written by").waitFor();
     }
-    if (name === "explore") {
+    if (name === "fixes") {
       // A real key press, because setting the value from code isn't an interaction.
       await page.getByLabel("The fix is").focus();
       await page.keyboard.press("b");

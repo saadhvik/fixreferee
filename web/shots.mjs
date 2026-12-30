@@ -1,4 +1,4 @@
-// Pictures of every round, before and after answering, and of Explore.
+// Pictures of every round, before and after answering, and of Fixes.
 import { mkdirSync } from "node:fs";
 import { chromium } from "@playwright/test";
 
@@ -24,15 +24,14 @@ for (const [size, options] of Object.entries(sizes)) {
   }
   for (const [name, path] of [
     ["score", "/play/score/"],
-    ["explore", "/explore/"],
+    ["fixes", "/fixes/"],
     ["monitor", "/monitor/"],
-    ["data", "/monitor/data/"],
-    ["fix", "/explore/c05-claude-opus-5-6/"],
+    ["fix", "/fixes/c05-claude-opus-5-6/"],
     ["reply", "/play/reply-3/"],
   ]) {
     await page.goto(path);
     await page.waitForLoadState("networkidle");
-    await shoot(name, name !== "explore");
+    await shoot(name, name !== "fixes");
   }
   // The same page, opened after the next check was due.
   await page.clock.setFixedTime(new Date("2027-01-20T12:00:00Z"));

@@ -14,6 +14,23 @@ variable "image_uri" {
   }
 }
 
+variable "live_site" {
+  description = "Which site visitors get: \"app\" (web/dist) or \"page\" (the first one-page site, in site/)."
+  type        = string
+  default     = "app"
+
+  validation {
+    condition     = contains(["app", "page"], var.live_site)
+    error_message = "live_site must be app or page."
+  }
+}
+
+variable "app_folder" {
+  description = "The built web app. Make it with: npm run build, in web/."
+  type        = string
+  default     = "../../web/dist"
+}
+
 variable "schedule_enabled" {
   description = "Set to false to stop the monthly check without removing anything."
   type        = bool

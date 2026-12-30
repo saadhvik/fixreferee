@@ -13,17 +13,25 @@ const TYPES = {
   ".json": "application/json",
   ".svg": "image/svg+xml",
 };
+const INFRA = "../infra/2-app";
 const HEADERS = {
-  "Content-Security-Policy":
-    "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+  "Content-Security-Policy": readFileSync(join(INFRA, "content-policy.txt"), "utf8").trim(),
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "no-referrer",
 };
+// The same script CloudFront runs before each request.
+const address = new Function(`${readFileSync(join(INFRA, "address.js"), "utf8")}; return handler;`)();
 const port = Number(process.env.PORT ?? 4173);
 
 createServer((req, res) => {
-  const path = decodeURIComponent(new URL(req.url, "http://x").pathname);
-  let file = normalize(join(ROOT, path.endsWith("/") ? `${path}index.html` : path));
+  const asked = address({ request: { uri: req.url.split("?")[0] } });
+  if (asked.statusCode) {
+    res.writeHead(asked.statusCode, { ...HEADERS, Location: asked.headers.location.value });
+    res.end();
+    return;
+  }
+  const path = asked.uri;
+  let file = normalize(join(ROOT, path));
   const found = file.startsWith(ROOT + sep) && existsSync(file) && statSync(file).isFile();
   if (!found) file = join(ROOT, "404.html");
   res.writeHead(found ? 200 : 404, {

@@ -26,7 +26,7 @@ export function NotFound() {
       <div className="top">
         <h1>There’s nothing at this address</h1>
         <p>
-          <a href="/explore/">See every fix</a> or <a href="/play/">play a round</a>.
+          <a href="/fixes/">See every fix</a> or <a href="/play/">play a round</a>.
         </p>
       </div>
     </Frame>

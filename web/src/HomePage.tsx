@@ -39,8 +39,8 @@ export function Home({ home, round, common }: HomeProps) {
       <section>
         <h2>Look for yourself</h2>
         <p>Every fix has its own page, with what the AI said, its SQL, and each check’s answer.</p>
-        <a className="b" href="/explore/">
-          Explore the fixes
+        <a className="b" href="/fixes/">
+          See every fix
         </a>
       </section>
     </Frame>

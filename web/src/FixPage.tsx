@@ -4,10 +4,10 @@ import { count, Frame, KpiTable, Reasons, Receipt, Stamp, Words } from "./parts"
 // Plain HTML. This page runs no script.
 export function FixPage({ fix, common }: { fix: Fix; common: Common }) {
   return (
-    <Frame here="Explore">
+    <Frame here="Fixes">
       <div className="top">
         <p className="lead">
-          <a href="/explore/">All fixes</a> · {fix.change} · {fix.date}
+          <a href="/fixes/">All fixes</a> · {fix.change} · {fix.date}
         </p>
         <h1>
           <Words>{fix.title}</Words>

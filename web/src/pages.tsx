@@ -10,6 +10,7 @@ import { Monitor } from "./MonitorPage";
 import { NotFound, ReplyPage } from "./ReplyPage";
 import { RoundPage } from "./RoundPage";
 import { Score } from "./ScorePage";
+import { DATA_PAGE } from "./parts";
 import { list } from "./shape";
 
 export type Page = { path: string; title: string; script: string | null; props: string | null; html: string };
@@ -37,11 +38,11 @@ export function build(read: Read): { pages: Page[]; answers: data.Answer[]; desc
       }),
     ),
     live("/play/score/", "Your score", "score", Score, { common }),
-    live("/explore/", "Every fix", "explore", Explore, { explore }),
+    live("/fixes/", "Every fix", "explore", Explore, { explore }),
     live("/monitor/", "Monthly checks", "monitor", Monitor, { monitor }),
-    still("/monitor/data/", "Data", <DataPage view={view} />),
+    ...(DATA_PAGE ? [still("/monitor/data/", "Data", <DataPage view={view} />)] : []),
     ...fixes.map((fix) =>
-      still(`/explore/${fix.slug}/`, `${fix.change} by ${fix.model}`, <FixPage fix={fix} common={common} />),
+      still(`/fixes/${fix.slug}/`, `${fix.change} by ${fix.model}`, <FixPage fix={fix} common={common} />),
     ),
     ...replies.map((reply) =>
       still(`/play/reply-${reply.id}/`, `Full reply, round ${reply.id}`, <ReplyPage reply={reply} />),

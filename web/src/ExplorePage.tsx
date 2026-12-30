@@ -46,7 +46,7 @@ export function Explore({ explore }: { explore: ExploreData }) {
 
   const shown = explore.fixes.filter((f) => KEYS.every((key) => !chosen[key] || f[key] === chosen[key]));
   return (
-    <Frame here="Explore">
+    <Frame here="Fixes">
       <div className="top">
         <h1>Every fix, and how it was judged</h1>
         <p>{explore.intro}</p>
@@ -105,7 +105,7 @@ function List({ rows }: { rows: Row[] }) {
         {rows.map((r) => (
           <tr key={r.slug}>
             <th scope="row">
-              <a href={`/explore/${r.slug}/`}>
+              <a href={`/fixes/${r.slug}/`}>
                 {r.change} <Words>{r.title}</Words>
                 <span className="hidden">, by {r.model}</span>
               </a>

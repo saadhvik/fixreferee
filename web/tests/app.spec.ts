@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test as base, type Page } from "@playwright/test";
+import { DATA_PAGE } from "../src/parts";
 
 const results = (name: string) => JSON.parse(readFileSync(`../results/web/${name}`, "utf8"));
 const rounds = results("rounds.json");
@@ -148,8 +149,8 @@ test("the game still works when the browser blocks storage", async ({ page }) =>
   await expect(page.getByText("You were right.")).toBeVisible();
 });
 
-test("explore filters, keeps them in the address, and can be cleared", async ({ page }) => {
-  await page.goto("/explore/");
+test("the fixes page filters, keeps them in the address, and can be cleared", async ({ page }) => {
+  await page.goto("/fixes/");
   const all = explore.fixes.length;
   await expect(page.getByText(`Showing ${all} of ${all}`)).toBeVisible();
   await page.getByLabel("The fix is").selectOption("bad");
@@ -160,7 +161,7 @@ test("explore filters, keeps them in the address, and can be cleared", async ({ 
   await expect(page.getByText(`Showing ${some} of ${all}`)).toBeVisible();
   await page.reload();
   await expect(page.getByText(`Showing ${some} of ${all}`)).toBeVisible();
-  await page.goto("/explore/?label=unknown&verdict=REJECT");
+  await page.goto("/fixes/?label=unknown&verdict=REJECT");
   await expect(page.getByText("No fix matches these filters.")).toBeVisible();
   await page.getByRole("button", { name: "Clear filters" }).click();
   await expect(page.getByText(`Showing ${all} of ${all}`)).toBeVisible();
@@ -169,17 +170,17 @@ test("explore filters, keeps them in the address, and can be cleared", async ({ 
 test("every fix has its own page, without any script", async ({ page, isMobile }) => {
   test.skip(isMobile);
   for (const f of explore.fixes) {
-    const page_ = await page.request.get(`/explore/${f.slug}/`);
+    const page_ = await page.request.get(`/fixes/${f.slug}/`);
     expect(page_.status(), f.slug).toBe(200);
     expect(await page_.text()).not.toContain("<script");
   }
-  expect((await page.request.get("/explore/nothing/")).status()).toBe(404);
+  expect((await page.request.get("/fixes/nothing/")).status()).toBe(404);
 });
 
 test("a fix page shows the numbers from the results", async ({ page }) => {
   for (const slug of ["c06-gpt-6-2-sol", "c10-qwen4-max"]) {
     const fix = results("fixes.json").find((f: { slug: string }) => f.slug === slug);
-    await page.goto(`/explore/${slug}/`);
+    await page.goto(`/fixes/${slug}/`);
     await expect(page.locator(".kpi tbody tr")).toHaveCount(fix.kpi.rows.length);
     for (const note of fix.kpi.notes) await expect(page.getByText(note.text)).toBeVisible();
   }
@@ -210,6 +211,7 @@ test("monitor shows every month as the results have it", async ({ page }) => {
 });
 
 test("the data page shows every trip as the results have it", async ({ page }) => {
+  test.skip(!DATA_PAGE, "not released");
   const view = results("data.json");
   await page.goto("/monitor/");
   await page.getByRole("link", { name: "Data", exact: true }).click();
@@ -252,16 +254,49 @@ test("every link on the site leads somewhere", async ({ page, isMobile }) => {
   expect(seen.size).toBeGreaterThan(60);
 });
 
+test("addresses work with or without the last slash, and a wrong one says so", async ({ page, request, problems }) => {
+  const get = (path: string) => request.get(path, { maxRedirects: 0 });
+  for (const path of ["/play", "/play/score", "/fixes", "/fixes/c05-claude-opus-5-6", "/monitor"]) {
+    const got = await get(path);
+    expect([got.status(), got.headers().location], path).toEqual([301, `${path}/`]);
+  }
+  // None of these may send a visitor to another site.
+  for (const path of ["/nothing/", "/fixes/nothing/", "/index.txt", "/.git/config", "/%2F%2Fexample.com"])
+    expect((await get(path)).status(), path).toBe(404);
+  if (!DATA_PAGE) expect((await get("/monitor/data/")).status()).toBe(404);
+  const response = await page.goto("/nothing/");
+  const headers = response?.headers() ?? {};
+  expect(headers["content-security-policy"]).toBe(
+    readFileSync("../infra/2-app/content-policy.txt", "utf8").trim(),
+  );
+  await expect(page.getByRole("link", { name: "Play" }).first()).toBeVisible();
+  expect(problems.splice(0).every((p) => p.includes("404"))).toBe(true);
+});
+
+test("the browser refuses scripts that aren't ours", async ({ page, problems }) => {
+  await page.goto("/");
+  await page.evaluate(() => {
+    const typed = document.createElement("script");
+    typed.textContent = "window.ran = true";
+    const elsewhere = document.createElement("script");
+    elsewhere.src = "https://example.com/x.js";
+    document.head.append(typed, elsewhere);
+  });
+  await expect.poll(() => problems.length).toBeGreaterThanOrEqual(2);
+  expect(await page.evaluate(() => "ran" in window)).toBe(false);
+  expect(problems.splice(0).every((p) => p.includes("Content Security Policy"))).toBe(true);
+});
+
 const PAGES = [
   "/",
   "/play/3/",
   "/play/reply-5/",
   "/play/score/",
-  "/explore/",
+  "/fixes/",
   "/monitor/",
-  "/monitor/data/",
-  "/explore/c01-gpt-6-2-sol/",
-  "/explore/c12-claude-opus-5-6/",
+  ...(DATA_PAGE ? ["/monitor/data/"] : []),
+  "/fixes/c01-gpt-6-2-sol/",
+  "/fixes/c12-claude-opus-5-6/",
   "/nothing",
 ];
 for (const scheme of ["light", "dark"] as const) {

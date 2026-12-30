@@ -164,7 +164,7 @@ function Evidence({ round, common, choice, answer }: EvidenceProps) {
         <a className="b p" href={last ? "/play/score/" : `/play/${round.id + 1}/`}>
           {last ? "See your score" : `Round ${round.id + 1}`}
         </a>
-        <a href={`/explore/${answer.slug}/`}>Full evidence for this fix</a>
+        <a href={`/fixes/${answer.slug}/`}>Full evidence for this fix</a>
         <small>
           Written by {answer.model}. {common.labels}
         </small>

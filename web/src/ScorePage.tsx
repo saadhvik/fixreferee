@@ -98,7 +98,7 @@ function Finished({ played, common }: { played: Played[]; common: Common }) {
           {played.map(({ answer, choice }) => (
             <tr key={answer.id}>
               <th scope="row">
-                <a href={`/explore/${answer.slug}/`}>
+                <a href={`/fixes/${answer.slug}/`}>
                   {answer.id}. <Words>{answer.title}</Words>
                 </a>
               </th>
