@@ -1,6 +1,6 @@
 # FixReferee
 
-By **Saadhvik Muddana** · [github.com/saadhvik](https://github.com/saadhvik) · **[Live site]({live_site})**
+By **Saadhvik Muddana** · [github.com/saadhvik](https://github.com/saadhvik) · **[Live site: judge five real AI fixes yourself]({live_site})**
 
 **An AI said it fixed the pipeline. dbt's ordinary tests passed. The fix still marked {millions_of_trips} real trips, worth {money}, as invalid.**
 
@@ -24,6 +24,13 @@ FixReferee checks a proposed fix against the original files and answers **APPROV
 </picture>
 
 **Where it loses:** it sends {built_on_human} fixes ({built_on_human_share}) to a person. dbt sends none.
+
+## The live site
+
+[Play five rounds]({live_site}/play/), [read every fix]({live_site}/fixes/) or [see each month's check]({live_site}/monitor/).
+
+<a href="{live_site}"><img src="docs/img/site-desktop.png" width="640" alt="The home page on a desktop: the first AI fix, a real taxi receipt, and buttons to approve or reject"></a>
+<a href="{live_site}/monitor/"><img src="docs/img/site-phone.png" width="185" alt="The Monitor page on a phone: the newest month's verdict"></a>
 
 ## How it works
 

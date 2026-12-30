@@ -17,5 +17,6 @@ def test_no_measured_number_is_typed_into_the_template() -> None:
     text = "\n".join(source.read_text("utf-8") for source in PAGES)
     text = re.sub(r"```.*?```", "", text, flags=re.DOTALL)
     text = re.sub(r"^\d\. ", "", text, flags=re.MULTILINE)
+    text = re.sub(r'width="\d+"', "", text)  # The size of a picture isn't a measurement.
     text = re.sub(r"\]\([^)]*\)|\{\w+\}|https?://\S+", "", text)
     assert set(re.findall(r"\$?\d[\d,.]*\d|\d", text)) <= ALLOWED

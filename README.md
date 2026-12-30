@@ -1,6 +1,6 @@
 # FixReferee
 
-By **Saadhvik Muddana** · [github.com/saadhvik](https://github.com/saadhvik) · **[Live site](https://d87lriqk1c7mf.cloudfront.net)**
+By **Saadhvik Muddana** · [github.com/saadhvik](https://github.com/saadhvik) · **[Live site: judge five real AI fixes yourself](https://d87lriqk1c7mf.cloudfront.net)**
 
 **An AI said it fixed the pipeline. dbt's ordinary tests passed. The fix still marked 4.1 million real trips, worth $112.4 million, as invalid.**
 
@@ -24,6 +24,13 @@ FixReferee checks a proposed fix against the original files and answers **APPROV
 </picture>
 
 **Where it loses:** it sends 22 of 40 fixes (55%) to a person. dbt sends none.
+
+## The live site
+
+[Play five rounds](https://d87lriqk1c7mf.cloudfront.net/play/), [read every fix](https://d87lriqk1c7mf.cloudfront.net/fixes/) or [see each month's check](https://d87lriqk1c7mf.cloudfront.net/monitor/).
+
+<a href="https://d87lriqk1c7mf.cloudfront.net"><img src="docs/img/site-desktop.png" width="640" alt="The home page on a desktop: the first AI fix, a real taxi receipt, and buttons to approve or reject"></a>
+<a href="https://d87lriqk1c7mf.cloudfront.net/monitor/"><img src="docs/img/site-phone.png" width="185" alt="The Monitor page on a phone: the newest month's verdict"></a>
 
 ## How it works
 

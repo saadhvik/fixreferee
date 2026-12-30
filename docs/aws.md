@@ -147,7 +147,7 @@ AWS's own measurements and prices, because its bill runs about a day behind. The
 
 - **Usual month:** 2 runs that judge a file, 5 that only ask TLC, 20 Athena queries over every cleaned month, and 12 months kept on top of 3.43 GB of history.
 - **Bad month:** 10 runs that all hit their time limit, and 100 queries that all hit the size limit.
-- **CloudFront** is free up to 1 TB and 10,000,000 requests a month. Traffic above that is charged and isn't in this table.
+- **CloudFront**, not counting its small address script, is free up to 1 TB and 10,000,000 requests a month. Traffic above that is charged and isn't in this table.
 - Prices are AWS's own for us-east-1, saved in [`aws_prices.json`](../results/cost/aws_prices.json). Tax is not included.
 
 **A budget alert only sends an email. It doesn't stop spending,** and AWS's cost data runs hours behind. The real
@@ -163,7 +163,9 @@ limits are the time limits on each step, the Athena size limit, and having nothi
 - **TLC's server:** one file at a time with a minute between, one try, no retry. The first refusal ends the run. TLC gives the same answer for "not published yet" and "refused", so the job treats them the same. It never downloads history. I uploaded the files I already had.
 - **Permissions:** each step has its own role. Only `fetch` can add a raw file. No step can delete.
 - **No outside code:** only the approved query in this repository runs here. Pull request queries run on GitHub, never in AWS.
-- **Visitors** get two static files. There is no API, form or script.
+- **Visitors** get files made in advance. Nothing they do can start a job, call a model or run code in AWS: there is no API or form.
+- **Scripts:** the site's content policy lets the browser run only this site's own scripts, and talk only to this site.
+- **Going back:** the first one-page site is still in the bucket. `-var live_site=page` switches visitors to it and deletes nothing.
 - **It finds changes but doesn't explain them.** A person decides what a change means and whether to fix the query.
 
 ## Creating it
@@ -182,7 +184,7 @@ aws s3 cp data/raw s3://DATA_BUCKET/raw --recursive --exclude "*" --include "yel
 
 **On Windows,** `docker login` to AWS can fail with "The stub received bad data", because the temporary password is too long for Windows' password store. Write the sign-in to a `config.json` in a temporary folder instead, push with `docker --config FOLDER push`, then delete the folder.
 
-Add `-var schedule_enabled=false` to the `2-app` line to create it with both schedules off.
+Build the web app first, with `npm run build` in `web/`. Add `-var schedule_enabled=false` to the `2-app` line to create it with both schedules off.
 
 ## Removing it
 

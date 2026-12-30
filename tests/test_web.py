@@ -129,3 +129,12 @@ def test_only_october_is_said_to_have_run_on_aws() -> None:
     first = json.loads(Path("results/monthly/first_run.json").read_text("utf-8"))
     assert [m["month"] for m in page["months"] if m["aws"]] == ["October 2026"]
     assert first["month"] == "2026-10"
+
+
+def test_the_live_site_was_checked_and_had_no_problems() -> None:
+    """web/live.mjs writes this after a release."""
+    live = json.loads(Path("results/web/live.json").read_text("utf-8"))
+    fixes = json.loads(Path("results/web/fixes.json").read_text("utf-8"))
+    assert live["problems"] == []
+    assert live["page_views"] == 2 * live["pages"] and live["pages"] > len(fixes)
+    assert live["rounds_played"] == 10

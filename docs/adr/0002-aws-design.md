@@ -13,8 +13,8 @@ in DynamoDB, SQL through Athena. Two Terraform folders, so the budget alerts exi
 - **Plain Parquet, not Iceberg.** Each month is written once and never updated. Iceberg would add upkeep and
   nothing I would use.
 - **No Glue crawler.** The columns are fixed in Terraform, and Athena works out the months from the folder names.
-- **CloudFront in front of a private bucket.** The site is two files, so there is nothing for a visitor to attack
-  or run up a bill with, except traffic.
+- **CloudFront in front of a private bucket.** The site is only files, so there is nothing for a visitor to attack
+  or run up a bill with, except traffic. One small script at CloudFront finds the right page for each address.
 
 **What it does not do**
 
