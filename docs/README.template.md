@@ -1,8 +1,23 @@
 # FixReferee
 
-By **Saadhvik Muddana** · [github.com/saadhvik](https://github.com/saadhvik) · **[Live site: judge five real AI fixes yourself]({live_site})**
+**A data fix can pass every ordinary test and still be wrong. FixReferee checks it against the original data before anyone trusts it.**
 
-**An AI said it fixed the pipeline. dbt's ordinary tests passed. The fix still marked {millions_of_trips} real trips, worth {money}, as invalid.**
+**The problem.** In December 2022 a New York taxi surcharge rose to $1.00, and a data-cleaning query began marking trips that paid it as invalid. An AI model wrote a fix and said it solved this. The fix passed all {dbt_tests} ordinary dbt tests. It still marked {millions_of_trips} real trips, worth {money} in charges, as invalid.
+
+**The result.** I scored {built_on} real AI fixes for changes like this: {bad_fixes} were wrong, {good_fixes} were good and {unsettled_fixes} couldn't be settled. dbt's ordinary tests approved all {bad_fixes} wrong ones. FixReferee approved none of them. Of the {good_fixes} good fixes it approved {good_approved}, sent the other {good_asked} to a person and rejected none.
+
+**The biggest limit.** It sent {built_on_human} to a person, and I built it using these same changes, so this isn't a fair test. [A later test](docs/held-out.md) doesn't settle the question either: all {challenged} fixes labelled bad in it can be challenged.
+
+**[Try it: judge a real AI fix yourself]({live_site})**
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/results-dark.svg">
+  <img src="docs/img/results-light.svg" alt="Bar chart comparing three dbt setups with FixReferee on bad fixes approved, good fixes rejected and fixes sent to a person">
+</picture>
+
+By **Saadhvik Muddana** · [github.com/saadhvik](https://github.com/saadhvik)
+
+## One fix, in detail
 
 In December 2022, New York's taxi improvement surcharge rose from $0.30 to $1.00, and a data-cleaning query began marking every trip that charged it as invalid. I asked six AI models for a fix. GPT's fix left those trips just as the old query did, invalid, while claiming to accept them:
 
@@ -15,15 +30,6 @@ In December 2022, New York's taxi improvement surcharge rose from $0.30 to $1.00
 | **FixReferee** | ❌ **REJECT**: {still_failing} genuine trips in the new file still fail, and {wrong_totals} trips are accepted with totals that don't add up |
 
 FixReferee checks a proposed fix against the original files and answers **APPROVE**, **REJECT** or **NEEDS HUMAN**. It never merges anything. **[See it reject this fix on a live pull request](https://github.com/saadhvik/fixreferee/pull/1).** All data is real: NYC taxi files, real changes and unedited AI replies.
-
-## Results
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/img/results-dark.svg">
-  <img src="docs/img/results-light.svg" alt="Bar chart comparing three dbt setups with FixReferee on bad fixes approved, good fixes rejected and fixes sent to a person">
-</picture>
-
-**Where it loses:** it sends {built_on_human} fixes ({built_on_human_share}) to a person. dbt sends none.
 
 ## The live site
 

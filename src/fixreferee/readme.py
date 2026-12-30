@@ -245,6 +245,21 @@ def values() -> dict[str, str]:
     v1 = summary["version_1"]["tuning"]["systems"]["FixReferee"]
     held = summary["version_2"]["held_out"]["systems"]
     after = later["version_2"]["held_out"]["systems"]["FixReferee"]
+    good = [
+        g["good"]["FixReferee"]
+        for g in summary["version_2"]["tuning"]["by_group"].values()
+        if "good" in g
+    ]
+    good_approved, good_asked = (sum(g.get(v, 0) for g in good) for v in ("APPROVE", "NEEDS_HUMAN"))
+    all_good, bad = tuning["false_rejections"]["of"], tuning["false_approvals"]
+    dbt_missed = summary["version_2"]["tuning"]["systems"]["dbt tests"]["false_approvals"]
+    if (
+        good_approved + good_asked != all_good
+        or bad["count"]
+        or dbt_missed["count"] != dbt_missed["of"]
+        or len(later["moved_to_unknown"]) != held["FixReferee"]["false_approvals"]["of"]
+    ):
+        raise SystemExit("The results no longer match the words at the top of the README")
     late = {x["check"]: x["trips"] for x in story["fixreferee"]["reject"]}
     still = sum(x["trips"] for x in story["fixreferee"]["reject"] if "still fail" in x["why"])
     return {
@@ -257,6 +272,12 @@ def values() -> dict[str, str]:
         "dbt_tests": str(dbt["tests_run"] - 2),
         "still_failing": f"{still:,}",
         "wrong_totals": f"{late['accepts_wrong_total']:,}",
+        "built_on": str(tuning["sent_to_a_person"]["of"]),
+        "bad_fixes": str(bad["of"]),
+        "good_fixes": str(all_good),
+        "unsettled_fixes": str(sum(tuning["unknown_fixes"].values())),
+        "good_approved": str(good_approved),
+        "good_asked": str(good_asked),
         "built_on_human": of(tuning["sent_to_a_person"]),
         "built_on_human_share": f"{tuning['sent_to_a_person']['rate']:.0%}",
         "total_test_misses": of(
