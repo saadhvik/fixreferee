@@ -1,3 +1,4 @@
 *.html
 shots/
 __pycache__/
+!impact/page.html
