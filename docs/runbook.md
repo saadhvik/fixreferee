@@ -111,6 +111,22 @@ The platform runs beside the AWS job and doesn't replace it. `uv run --no-sync p
 row by row. Switch only when `different_answer` is 0 in every month. To switch back, use the AWS job's tables again:
 the platform never writes to them.
 
+## The site is broken: go back to the old page
+
+The first one-page site is still in the bucket. Terraform points visitors at it and deletes nothing. Rehearsed on
+30 December 2026 (UTC), once each way: **275 seconds to the old page and 285 seconds back**, from starting the plan to a visitor
+seeing the change. Most of that is CloudFront's 5-minute cache, so allow up to 7 minutes.
+
+1. Build the app first, with `npm run build` in `web/`. Terraform checks it even when it isn't shown.
+2. In `infra/2-app`, plan with `-var live_site=page` and the container's current `image_uri`, and save the plan.
+3. It must say **0 to add, 2 to change, 0 to destroy**, and name only the CloudFront distribution and the site bucket's access
+   rule. If it says anything else, stop.
+4. Apply that saved plan, then open the home page until it changes.
+5. To return, do the same without `-var live_site=page`. The plan must say 0, 2, 0 again.
+
+**While the old page is up, every other address breaks.** `/play/`, `/fixes/` and shared links show a plain "access denied"
+(403), because the old site has only its home page. So fix the app rather than switch, unless the app is harmful or won't open.
+
 ## Break it on purpose
 
 ```

@@ -1,0 +1,438 @@
+{
+ "compared": "4 to 31 May 2026 with 1 to 28 June 2026, 28 days each",
+ "months": [
+  {
+   "month": "2022-01",
+   "trips": 285,
+   "code_99": 44,
+   "charges": 2899.4
+  },
+  {
+   "month": "2022-02",
+   "trips": 340,
+   "code_99": 47,
+   "charges": 3183.88
+  },
+  {
+   "month": "2022-03",
+   "trips": 398,
+   "code_99": 56,
+   "charges": 4838.93
+  },
+  {
+   "month": "2022-04",
+   "trips": 377,
+   "code_99": 44,
+   "charges": 4333.08
+  },
+  {
+   "month": "2022-05",
+   "trips": 486,
+   "code_99": 109,
+   "charges": 8605.41
+  },
+  {
+   "month": "2022-06",
+   "trips": 501,
+   "code_99": 51,
+   "charges": 6514.78
+  },
+  {
+   "month": "2022-07",
+   "trips": 486,
+   "code_99": 88,
+   "charges": 8091.99
+  },
+  {
+   "month": "2022-08",
+   "trips": 444,
+   "code_99": 56,
+   "charges": 6992.43
+  },
+  {
+   "month": "2022-09",
+   "trips": 824,
+   "code_99": 73,
+   "charges": 18133.26
+  },
+  {
+   "month": "2022-10",
+   "trips": 801,
+   "code_99": 43,
+   "charges": 16034.17
+  },
+  {
+   "month": "2022-11",
+   "trips": 374,
+   "code_99": 63,
+   "charges": 5288.83
+  },
+  {
+   "month": "2022-12",
+   "trips": 1085,
+   "code_99": 399,
+   "charges": 27221.41
+  },
+  {
+   "month": "2023-01",
+   "trips": 542,
+   "code_99": 41,
+   "charges": 5991.12
+  },
+  {
+   "month": "2023-02",
+   "trips": 1511,
+   "code_99": 62,
+   "charges": 34953.54
+  },
+  {
+   "month": "2023-03",
+   "trips": 1952,
+   "code_99": 70,
+   "charges": 48222.78
+  },
+  {
+   "month": "2023-04",
+   "trips": 1655,
+   "code_99": 47,
+   "charges": 40388.86
+  },
+  {
+   "month": "2023-05",
+   "trips": 1184,
+   "code_99": 65,
+   "charges": 27617.9
+  },
+  {
+   "month": "2023-06",
+   "trips": 621,
+   "code_99": 39,
+   "charges": 11735.0
+  },
+  {
+   "month": "2023-07",
+   "trips": 442,
+   "code_99": 26,
+   "charges": 7297.69
+  },
+  {
+   "month": "2023-08",
+   "trips": 512,
+   "code_99": 51,
+   "charges": 8796.87
+  },
+  {
+   "month": "2023-09",
+   "trips": 1148,
+   "code_99": 100,
+   "charges": 43139.03
+  },
+  {
+   "month": "2023-10",
+   "trips": 1145,
+   "code_99": 73,
+   "charges": 33343.74
+  },
+  {
+   "month": "2023-11",
+   "trips": 1198,
+   "code_99": 113,
+   "charges": 24724.56
+  },
+  {
+   "month": "2023-12",
+   "trips": 1102,
+   "code_99": 120,
+   "charges": 29258.51
+  },
+  {
+   "month": "2024-01",
+   "trips": 569,
+   "code_99": 60,
+   "charges": 29131.94
+  },
+  {
+   "month": "2024-02",
+   "trips": 1541,
+   "code_99": 59,
+   "charges": 41952.65
+  },
+  {
+   "month": "2024-03",
+   "trips": 2694,
+   "code_99": 74,
+   "charges": 61812.87
+  },
+  {
+   "month": "2024-04",
+   "trips": 829,
+   "code_99": 200,
+   "charges": 17493.34
+  },
+  {
+   "month": "2024-05",
+   "trips": 36963,
+   "code_99": 36365,
+   "charges": 1706456.3
+  },
+  {
+   "month": "2024-06",
+   "trips": 33412,
+   "code_99": 32839,
+   "charges": 1182783.0
+  },
+  {
+   "month": "2024-07",
+   "trips": 38380,
+   "code_99": 37926,
+   "charges": 1366220.91
+  },
+  {
+   "month": "2024-08",
+   "trips": 39433,
+   "code_99": 38900,
+   "charges": 1412015.23
+  },
+  {
+   "month": "2024-09",
+   "trips": 33254,
+   "code_99": 32601,
+   "charges": 1197796.18
+  },
+  {
+   "month": "2024-10",
+   "trips": 40199,
+   "code_99": 39226,
+   "charges": 1423687.21
+  },
+  {
+   "month": "2024-11",
+   "trips": 38417,
+   "code_99": 37683,
+   "charges": 1362162.75
+  },
+  {
+   "month": "2024-12",
+   "trips": 38570,
+   "code_99": 37573,
+   "charges": 1367516.39
+  },
+  {
+   "month": "2025-01",
+   "trips": 37432,
+   "code_99": 36507,
+   "charges": 1316580.52
+  },
+  {
+   "month": "2025-02",
+   "trips": 35415,
+   "code_99": 34841,
+   "charges": 1290148.03
+  },
+  {
+   "month": "2025-03",
+   "trips": 40041,
+   "code_99": 39391,
+   "charges": 1512548.01
+  },
+  {
+   "month": "2025-04",
+   "trips": 41371,
+   "code_99": 40730,
+   "charges": 1491937.16
+  },
+  {
+   "month": "2025-05",
+   "trips": 43441,
+   "code_99": 42755,
+   "charges": 1571385.68
+  },
+  {
+   "month": "2025-06",
+   "trips": 47519,
+   "code_99": 46649,
+   "charges": 1671139.5
+  },
+  {
+   "month": "2025-07",
+   "trips": 55967,
+   "code_99": 55183,
+   "charges": 1957060.8
+  },
+  {
+   "month": "2025-08",
+   "trips": 70965,
+   "code_99": 70258,
+   "charges": 2481728.43
+  },
+  {
+   "month": "2025-09",
+   "trips": 86435,
+   "code_99": 85594,
+   "charges": 3373911.46
+  },
+  {
+   "month": "2025-10",
+   "trips": 104216,
+   "code_99": 103354,
+   "charges": 3842614.07
+  },
+  {
+   "month": "2025-11",
+   "trips": 109369,
+   "code_99": 108562,
+   "charges": 4095204.26
+  },
+  {
+   "month": "2025-12",
+   "trips": 117381,
+   "code_99": 116797,
+   "charges": 4371737.2
+  },
+  {
+   "month": "2026-01",
+   "trips": 111119,
+   "code_99": 110707,
+   "charges": 4124071.37
+  },
+  {
+   "month": "2026-02",
+   "trips": 101128,
+   "code_99": 100705,
+   "charges": 3634340.35
+  },
+  {
+   "month": "2026-03",
+   "trips": 139781,
+   "code_99": 139253,
+   "charges": 5144438.57
+  },
+  {
+   "month": "2026-04",
+   "trips": 146197,
+   "code_99": 145731,
+   "charges": 5292599.36
+  },
+  {
+   "month": "2026-05",
+   "trips": 141294,
+   "code_99": 140768,
+   "charges": 5022191.35
+  },
+  {
+   "month": "2026-06",
+   "trips": 1448,
+   "code_99": 941,
+   "charges": 38320.18
+  },
+  {
+   "month": "2026-07",
+   "trips": 1012,
+   "code_99": 374,
+   "charges": 21291.67
+  },
+  {
+   "month": "2026-08",
+   "trips": 1691,
+   "code_99": 1151,
+   "charges": 27677.06
+  },
+  {
+   "month": "2026-09",
+   "trips": 887,
+   "code_99": 249,
+   "charges": 28076.92
+  },
+  {
+   "month": "2026-10",
+   "trips": 1049,
+   "code_99": 260,
+   "charges": 33687.44
+  }
+ ],
+ "groups": {
+  "vendor 1, no surcharge": {
+   "before": 131278,
+   "after": 1336,
+   "miles_before": 7.4,
+   "miles_after": 4.0,
+   "tipped_before": 0.0001,
+   "tipped_after": 0.0067
+  },
+  "vendor 1, no payment code": {
+   "before": 112191,
+   "after": 109147,
+   "miles_before": 2.5,
+   "miles_after": 2.5,
+   "tipped_before": 0.314,
+   "tipped_after": 0.2966
+  },
+  "vendor 1, everything else": {
+   "before": 489234,
+   "after": 468181,
+   "miles_before": 1.6,
+   "miles_after": 1.6,
+   "tipped_before": 0.8279,
+   "tipped_after": 0.8236
+  },
+  "vendor 2, no payment code": {
+   "before": 744432,
+   "after": 850713,
+   "miles_before": 2.61,
+   "miles_after": 2.6,
+   "tipped_before": 0.062,
+   "tipped_after": 0.0507
+  },
+  "vendor 2, no payment code, 5 miles or more": {
+   "before": 172645,
+   "after": 194068,
+   "miles_before": 7.07,
+   "miles_after": 7.02,
+   "tipped_before": 0.068,
+   "tipped_after": 0.0584
+  },
+  "vendor 2, everything else": {
+   "before": 2163790,
+   "after": 2144028,
+   "miles_before": 1.65,
+   "miles_after": 1.65,
+   "tipped_before": 0.8206,
+   "tipped_after": 0.8156
+  },
+  "vendor 6": {
+   "before": 6938,
+   "after": 7978,
+   "miles_before": 7.4,
+   "miles_after": 7.12,
+   "tipped_before": 0.0,
+   "tipped_after": 0.0
+  },
+  "vendor 7": {
+   "before": 46876,
+   "after": 46638,
+   "miles_before": 1.52,
+   "miles_after": 1.52,
+   "tipped_before": 0.8425,
+   "tipped_after": 0.8415
+  },
+  "any other vendor, no surcharge": {
+   "before": 899,
+   "after": 652,
+   "miles_before": 0.86,
+   "miles_after": 0.13,
+   "tipped_before": 0.0178,
+   "tipped_after": 0.0337
+  }
+ },
+ "days": {
+  "2026-05-30": 2408,
+  "2026-05-31": 2563,
+  "2026-06-01": 56,
+  "2026-06-02": 58
+ },
+ "code_99_in_july": {
+  "trips": 53718,
+  "miles": 2.7,
+  "with_surcharge": 0.993
+ }
+}

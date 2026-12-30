@@ -181,7 +181,7 @@
   "measure": "fee-paying airport trips charged $1.75",
   "share": "abs(airport_fee) = 1.75",
   "scope": "airport_fee <> 0",
-  "source": "TLC files",
+  "source": "Port Authority access fee resolutions: the fee began on 2021-04-05 and rises two years later. TLC files show the first $1.75 trips on 2023-04-05",
   "testable": true,
   "why_not": "",
   "rule": "Keep the amounts as published. Accept both amounts around the switch.",

@@ -1,0 +1,16 @@
+{
+ "rehearsed": "2026-12-30",
+ "times_are": "seconds, measured from a computer at home, once each way",
+ "plan": "0 to add, 2 to change, 0 to destroy, both ways",
+ "to_old_page": {
+  "plan": 44,
+  "apply": 51,
+  "apply_started_to_visible": 231,
+  "whole_switch": 275
+ },
+ "back_to_app": {
+  "plan": 48,
+  "apply": 64,
+  "whole_switch": 285
+ }
+}

@@ -95,7 +95,7 @@ Rule check: holds for 12,784,036 of 12,784,036 trips in scope (100.00%), 2022-12
 
 - **When:** 2023-04-05 (yellow)
 - **Label:** real-world change
-- **Source:** TLC files
+- **Source:** Port Authority access fee resolutions: the fee began on 2021-04-05 and rises two years later. TLC files show the first $1.75 trips on 2023-04-05
 
 Number of fee-paying airport trips charged $1.75:
 

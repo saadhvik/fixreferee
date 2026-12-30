@@ -29,7 +29,7 @@ select = ["E", "F", "I", "B", "UP", "S"]
 "referee/*" = ["S608"]
 "tests/*" = ["S101", "S603", "S607", "S608"]
 # These build SQL from constants in this repository, never from outside text.
-"src/fixreferee/{baseline,kpi,late_surcharge,pipeline,prompts,reference,review,score,score2,story,receipt,tables,version2,web_months,web_trips}.py" = ["S101", "S608"]
+"src/fixreferee/{baseline,kpi,late_surcharge,pipeline,prompts,reference,review,score,score2,stopped,story,receipt,tables,version2,web_months,web_trips}.py" = ["S101", "S608"]
 
 # The data platform builds SQL from our own settings files, which are reviewed like code.
 "src/fixreferee/intake/*" = ["S101", "S608"]

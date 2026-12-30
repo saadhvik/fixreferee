@@ -646,7 +646,8 @@ def earlier_rises() -> None:
         out.append({
             "month": month, "new_fee": fee, "query": f"{query}.sql, which had never seen this fee",
             "verdict": verdict["verdict"], "reject": verdict["reject"], "human": verdict["human"],
-            "listed_as_new_for_vendors": [c["vendor"] for c in changes["changes"] if c["what"] == listed],
+            "listed_as_new_for_vendors": [
+                c["vendor"] for c in changes["changes"] if c["what"] == listed],
             "query_sha256": verdict["query_sha256"], "referee_sha256": verdict["referee_sha256"],
         })  # fmt: skip
         print(month, verdict["verdict"], flush=True)

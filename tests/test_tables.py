@@ -1,15 +1,17 @@
 """The analytics tables add up, match the separately counted figures, and are documented."""
 
 import copy
+import json
 import re
 import tomllib
+from datetime import date
 from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
 import pytest
 
-from fixreferee import tables
+from fixreferee import kpis, stopped, tables
 from fixreferee.tables import cents, rows
 
 WORDS = tomllib.loads(tables.DICTIONARY.read_text("utf-8"))
@@ -118,3 +120,18 @@ def test_the_page_is_up_to_date_and_never_says_money_was_lost() -> None:
     assert tables.PAGE.read_text("utf-8") == tables.page()
     text = " ".join(p.read_text("utf-8") for p in Path("analytics").rglob("*.*")).lower()
     assert not re.search(r"revenue lost|lost revenue|at risk", text)
+
+
+def test_the_kpi_page_is_up_to_date_and_has_three_headlines_at_most() -> None:
+    assert kpis.PAGE.read_text("utf-8") == kpis.page()
+    saved = json.loads(kpis.VALUES.read_text("utf-8"))
+    assert kpis.values(date.fromisoformat(saved["as_of"])) == saved
+    words = tomllib.loads(kpis.WORDS.read_text("utf-8"))
+    assert sum(k["level"] == "headline" for k in words.values()) <= 3
+    assert set(words) == set(kpis.shown(saved))
+
+
+def test_the_vendor_1_page_matches_its_results() -> None:
+    assert stopped.PAGE.read_text("utf-8") == stopped.page()
+    months = {m["month"]: m["trips"] for m in json.loads(stopped.OUT.read_text("utf-8"))["months"]}
+    assert (months["2026-05"], months["2026-06"]) == (141_294, 1_448)

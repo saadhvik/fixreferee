@@ -1,0 +1,72 @@
+# The KPI dictionary. `python -m fixreferee.kpis` works out the current values and writes docs/kpis.md.
+# level: headline, supporting or diagnostic. A page shows at most three headline numbers.
+
+[total_charges]
+name = "Total charges"
+level = "headline"
+means = "Everything riders were charged on yellow taxi trips in the month"
+formula = "Sum of `total_charges` in `fact_month_vendor`"
+excluded = "Cash tips, which TLC doesn't record. Refunds are subtracted, not left out"
+updates = "tables"
+decision = "How big the month is, so how much a query mistake could matter"
+misleads = "It isn't taxi revenue: it includes tips, tolls and taxes. A month is TLC's file, and months have different numbers of days"
+
+[valid_charges]
+name = "Valid charges"
+level = "supporting"
+means = "The part of total charges on trips that today's query accepts"
+formula = "Sum of `valid_charges` in `fact_month_vendor`"
+excluded = "Trips today's query marks invalid, and trips set aside for starting outside the month"
+updates = "tables"
+decision = "Which figure to put in the monthly report"
+misleads = "Valid doesn't mean checked. Trips with no payment code can't be added up, so the query lets them through"
+
+[share_invalid]
+name = "Share of charges marked invalid"
+level = "diagnostic"
+means = "How much of the month's charges today's query leaves out"
+formula = "(total charges − valid charges) ÷ total charges"
+excluded = "Nothing"
+updates = "tables"
+decision = "Whether to look into the month before publishing it"
+misleads = "Low doesn't mean right. A bad change can hide in one vendor, and refunds can cancel other charges out. A jump may be the query's fault, not the data's"
+
+[gap]
+name = "Gap between reported and correct"
+level = "headline"
+means = "Charges a report would leave out if its query missed the newest rule, compared with the approved answer"
+formula = "Correct charges − reported charges, from `fact_reported_vs_correct`, for one version of the query. As a share: ÷ correct charges"
+excluded = "Undecided trips, and every month without an approved answer"
+updates = "answers"
+decision = "Whether checking the query before each fee change is worth the effort"
+misleads = "It's a what-if. No real report left this out and nobody lost money. Always name the version of the query, and never add months or rules together"
+
+[exposed_share]
+name = "Exposed share by rule"
+level = "headline"
+means = "The share of a month's charges on trips that use one rule"
+formula = "`exposed_charges` ÷ `month_charges` in `fact_exposure`, for one month and one rule"
+excluded = "Nothing. Invalid and undecided trips count too"
+updates = "tables"
+decision = "Which rules to check first when a change is announced"
+misleads = "Exposed doesn't mean lost, wrong or missing. One trip can use several rules, so the shares don't add up to 100%. The whole charge counts, not just the fee"
+
+[months_since_change]
+name = "Months since the last rule change"
+level = "supporting"
+means = "Complete months of data since the newest of the five rules started"
+formula = "Months from the newest `start_date` in `dim_rule` to the newest month in `dim_month`"
+excluded = "Changes that aren't among the five rules, and changes nobody has found yet"
+updates = "tables"
+decision = "Whether the query is due for a check"
+misleads = "A long quiet spell isn't safety. The next airport fee rise is already scheduled for 15 March 2027"
+
+[freshness]
+name = "Data freshness"
+level = "diagnostic"
+means = "The newest month in the tables, and how many days ago it ended"
+formula = "The date you're reading it − the last day of the newest month in `dim_month`"
+excluded = "Nothing"
+updates = "tables"
+decision = "Whether to wait for the next file before deciding"
+misleads = "TLC normally publishes weeks after a month ends, so an old date may be normal. Work it out on the day. A number typed into a page goes stale"

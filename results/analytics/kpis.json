@@ -1,0 +1,24 @@
+{
+ "newest_month": "2026-10",
+ "as_of": "2026-12-29",
+ "total_charges": 139525934.07,
+ "valid_charges": 139219077.12,
+ "share_invalid": 0.002199,
+ "share_no_payment_code": 0.344997,
+ "gap": {
+  "month": "2026-09",
+  "rule": "Request source HV0005 (Lyft)",
+  "charges": 17157989.39,
+  "share": 0.138078
+ },
+ "exposed_share": {
+  "$1.00 improvement surcharge": 0.998663,
+  "$1.75 airport fee": 0.0,
+  "$0.75 congestion-zone fee": 0.765118,
+  "$2.00 airport fee": 0.146961,
+  "Request source HV0005 (Lyft)": 0.141128
+ },
+ "months_since_change": 2,
+ "newest_rule": "Request source HV0005 (Lyft)",
+ "freshness_days": 59
+}

@@ -86,6 +86,8 @@ CHANGES = [
     Change("C05", "2023-04-05", "2023-04", "yellow", "Airport fee rose from $1.25 to $1.75",
            "real-world change", "fee-paying airport trips charged $1.75",
            "abs(airport_fee) = 1.75", scope="airport_fee <> 0",
+           source="Port Authority access fee resolutions: the fee began on 2021-04-05 and rises "
+                  "two years later. TLC files show the first $1.75 trips on 2023-04-05",
            rule="Keep the amounts as published. Accept both amounts around the switch.",
            rule_check="abs(airport_fee) in (1.25, 1.75)", rule_scope="airport_fee <> 0"),
     Change("C06", "2024-12", "2024-12", "yellow",

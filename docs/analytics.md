@@ -63,10 +63,10 @@ One rule or code the query must know. 5 rows. [CSV](../results/analytics/dim_rul
 | `kind` | charge, or code for HV0005, which has no amount |
 | `start_date` | When it started |
 | `replaced_on` | When a newer amount replaced it |
-| `start_date_is` | Whether the start date is official or only the first day seen in the files |
+| `start_date_is` | How the start date is known: official, worked out from an official document, or only first seen in the files |
 | `old_amount` | US dollars before. Empty if there was no charge before |
 | `new_amount` | US dollars after |
-| `official_source` | The document the project used. Empty means none is saved |
+| `official_source` | The document the project used |
 | `note` | Anything a reader should know |
 
 ## dim_vendor
