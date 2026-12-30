@@ -1,0 +1,10 @@
+const whole = new Intl.NumberFormat("en-US");
+export const count = (n: number) => whole.format(Math.round(n));
+export const dollars = (cents: number) => `$${whole.format(Math.round(cents / 100))}`;
+export const exact = (cents: number) => `$${(cents / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+export const millions = (cents: number) => `$${(cents / 1e8).toFixed(1)}M`;
+export const percent = (x: number) => x > 0 && x < 0.0005 ? "Less than 0.1%" : `${(x * 100).toFixed(x > 0.9995 && x < 1 ? 2 : 1)}%`;
+const names = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+export const monthName = (m: string) => `${names[Number(m.slice(5)) - 1]} ${m.slice(0, 4)}`;
+export const shortMonth = (m: string) => `${names[Number(m.slice(5)) - 1]?.slice(0, 3)} ${m.slice(2, 4)}`;
+export const dayName = (d: string) => `${Number(d.slice(8))} ${names[Number(d.slice(5, 7)) - 1]} ${d.slice(0, 4)}`;
