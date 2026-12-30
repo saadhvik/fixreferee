@@ -27,6 +27,7 @@ RAW = Path("data/raw")
 DICTIONARY = Path("analytics/dictionary.toml")
 PAGE = Path("docs/analytics.md")
 ATHENA = OUT / "athena_check.json"
+TODAY = Path("results/reference/sql/C12.sql")
 # Views, in the order they build on each other.
 VIEWS = ("1_all_trips", "2_dim_rule", "3_newest_rule", "4_trip_answers", "5_trip_reports")
 MONTHLY = (
@@ -35,6 +36,7 @@ MONTHLY = (
     "fact_exposure",
     "fact_reported_vs_correct",
     "fact_bridge",
+    "fact_what_if",
 )
 ONCE = {"dim_rule": "2_dim_rule", "dim_vendor": "dim_vendor"}
 # What each change's own frozen answer file says the query before it did, and our name for it.
@@ -157,6 +159,67 @@ def raw_answer(con: Any, month: str, change: str) -> dict[str, int]:
     return {k: int(v or 0) for k, v in zip(("correct", "missing", "reported"), row, strict=True)}
 
 
+# What today's approved query looks like without each rule. Used only for the second count.
+WITHOUT = {
+    "surcharge_100": (
+        "case when tpep_pickup_datetime >= timestamp '2022-12-19' then 1.0 else 0.3 end",
+        "0.3",
+    ),
+    "airport_175": ("1.75, ", ""),
+    "congestion_075": (" + coalesce(cbd_congestion_fee_clean, 0)", ""),
+    "airport_200": (", 2), true)", "), true)"),
+    "source_hv0005": (", 'HV0005'", ""),
+}
+
+
+def without(rules_off: str) -> str:
+    """The approved query's own text, with the switched-off rules cut out."""
+    text = TODAY.read_text("utf-8")
+    for rule in () if rules_off == "none" else rules_off.split(","):
+        old, new = WITHOUT[rule]
+        if text.count(old) != 1:
+            raise SystemExit(f"{rule}: expected its text once in the approved query")
+        text = text.replace(old, new)
+    return text
+
+
+def recount(con: Any, month: str, change: str, rows: list[Row]) -> None:
+    """Count every combination again, with the approved query, on TLC's own file."""
+    path = (RAW / f"yellow_tripdata_{month}.parquet").as_posix()
+    con.execute(
+        f"""create or replace temp table settled as select source_row, is_valid from
+        '{(TABLES2 / f"{change}.parquet").as_posix()}'
+        where source_file = 'yellow_tripdata_{month}.parquet' and not left_out"""
+    )
+    have = {r[0].lower() for r in con.execute(f"describe select * from '{path}'").fetchall()}
+    # Older files lack the newest columns. The approved query reads those as empty.
+    empty = "".join(
+        f", cast(null as {kind}) as {name}"
+        for name, kind in (("cbd_congestion_fee", "double"), ("request_source", "varchar"))
+        if name not in have
+    )
+    con.execute(
+        f"""create or replace temp table tlc_file as select r.*{empty}, a.is_valid as is_correct
+        from read_parquet('{path}', file_row_number = true) r
+        join settled a on a.source_row = r.file_row_number"""
+    )
+    for row in rows:
+        text = re.sub(r"read_parquet\(.*\)\n", "tlc_file\n", without(row["rules_off"]))
+        got = con.execute(
+            f"""select count(*) filter (q.is_valid),
+              sum(round(q.total_amount * 100)::bigint) filter (q.is_valid),
+              sum(round(q.total_amount * 100)::bigint) filter (q.is_correct),
+              sum(round(q.total_amount * 100)::bigint) filter (q.is_correct and not q.is_valid)
+            from ({text}) q"""
+        ).fetchone()
+        ours = (
+            row["reported_trips"],
+            *(cents(row[f"{k}_charges"]) for k in ("reported", "correct", "missing")),
+        )
+        if tuple(int(v or 0) for v in got) != ours:
+            raise SystemExit(f"{month} {row['rules_off']}: tables {ours}, TLC's file {got}")
+
+
 def cents(value: Any) -> int:
     return round(Decimal(str(value)) * 100)
 
@@ -253,6 +316,21 @@ def cross_check(t: dict[str, list[Row]], raw: dict[str, dict[str, int]]) -> None
                 "start"
             ] + e["step"] != e["end"]:
                 wrong.append(f"{name} bridge")
+    # The what-if table has to repeat the two scenarios it shares with fact_reported_vs_correct.
+    what_if = {(r["month"], r["rules_off"]): r for r in t["fact_what_if"]}
+    for r in t["fact_reported_vs_correct"]:
+        if r["scenario"] != "never updated":
+            same = what_if[r["month"], r["missed_rule_id"] or "none"]
+            for k in ("correct", "reported", "missing", "wrongly_counted"):
+                if cents(r[f"{k}_charges"]) != cents(same[f"{k}_charges"]):
+                    wrong.append(f"{r['month']} {r['scenario']} what-if {k}")
+    for r in t["fact_what_if"]:
+        c = {k: cents(v) for k, v in r.items() if k.endswith("charges")}
+        if (
+            c["reported_charges"] + c["missing_charges"] - c["wrongly_counted_charges"]
+            != c["correct_charges"]
+        ):
+            wrong.append(f"{r['month']} {r['rules_off']} what-if gap")
     if wrong:
         raise SystemExit(f"{len(wrong)} do not match: {wrong[:12]}")
 
@@ -302,7 +380,9 @@ def page() -> str:
         f"the {len(athena['tables'])} tables made by SQL matched these files. It cost about "
         f"${athena['usd_total']:.2f}, failed attempts included. `fact_bridge` ran in three spans "
         "of months, because one run would pass Athena's 5 GB limit. The copied data has been "
-        "removed. [Result](../results/analytics/athena_check.json).",
+        "removed. [Result](../results/analytics/athena_check.json). `fact_what_if` was added "
+        "later and **hasn't been run in Athena**. Every row of it was counted a second time, by "
+        "running the approved query with those rules cut out on TLC's own files.",
         "",
         "## Check your dashboard",
         "",
@@ -359,6 +439,10 @@ def main() -> None:
     for month in months:
         for name, more in one_month(con, month, have.get(month, [])).items():
             t[name] += more
+        if month in have:
+            recount(
+                con, month, have[month][0], [r for r in t["fact_what_if"] if r["month"] == month]
+            )
         raw[month] = raw_totals(con, month)
         print(month, *have.get(month, []), flush=True)
     for name, file in ONCE.items():
@@ -373,6 +457,12 @@ def main() -> None:
     t["fact_reported_vs_correct"].sort(key=lambda r: (r["month"], r["scenario"]))
     t["fact_bridge"].sort(
         key=lambda r: (r["month"], r["scenario"], r["step_order"], r["vendor_id"])
+    )
+    t["fact_what_if"].sort(
+        key=lambda r: (
+            r["month"],
+            [] if r["rules_off"] == "none" else [order[x] for x in r["rules_off"].split(",")],
+        )
     )
     cross_check(t, raw)
     t["check_totals"] = check_totals(t, raw, con)

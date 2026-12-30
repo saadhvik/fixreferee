@@ -4,7 +4,7 @@ Made by `python -m fixreferee.tables`. Don't edit this page by hand.
 
 Yellow taxis only, 2022-01 to 2026-10, 58 months. Green taxis aren't in any table. Money is US dollars that riders were charged. No real report lost any of it.
 
-The CSV files are in [results/analytics](../results/analytics), and the SQL is in [analytics/sql](../analytics/sql). The SQL runs in DuckDB. On 29 December 2026 I also ran it in Athena on all 58 months. All 11,732 values in the 7 tables made by SQL matched these files. It cost about $0.15, failed attempts included. `fact_bridge` ran in three spans of months, because one run would pass Athena's 5 GB limit. The copied data has been removed. [Result](../results/analytics/athena_check.json).
+The CSV files are in [results/analytics](../results/analytics), and the SQL is in [analytics/sql](../analytics/sql). The SQL runs in DuckDB. On 29 December 2026 I also ran it in Athena on all 58 months. All 11,732 values in the 7 tables made by SQL matched these files. It cost about $0.15, failed attempts included. `fact_bridge` ran in three spans of months, because one run would pass Athena's 5 GB limit. The copied data has been removed. [Result](../results/analytics/athena_check.json). `fact_what_if` was added later and **hasn't been run in Athena**. Every row of it was counted a second time, by running the approved query with those rules cut out on TLC's own files.
 
 ## Check your dashboard
 
@@ -180,6 +180,32 @@ One month, version of the query, step and vendor. A step with no trips has no ro
 | `rule_id` | Joins to dim_rule. Empty for steps that aren't one of the five rules |
 | `trips` | Trips in the step. Each trip is in one step at most: the last rule it needed |
 | `charges` | Their charges |
+
+## fact_what_if
+
+One month and combination of rules switched off in today's query. 197 rows. [CSV](../results/analytics/fact_what_if.csv) · [SQL](../analytics/sql/fact_what_if.sql)
+
+- **Key:** month, rules_off
+- **Months:** 20, from 2022-11 to 2026-09
+- **Left out:** Undecided trips, months without an approved answer, and combinations with a rule that hadn't started by that month
+
+| Column | Meaning |
+|---|---|
+| `month` | Joins to dim_month |
+| `rules_off` | The rules switched off, as dim_rule ids with commas, or none. All off isn't the 2022 query, which also lacks other changes |
+| `surcharge_100_off` | true if today's query doesn't know this rule. false if it does, or if the rule hadn't started |
+| `airport_175_off` | The same, for this rule |
+| `congestion_075_off` | The same, for this rule |
+| `airport_200_off` | The same, for this rule |
+| `source_hv0005_off` | The same, for this rule |
+| `correct_trips` | Settled trips the approved answer accepts |
+| `correct_charges` | Their charges: the correct figure. The same in every row of a month |
+| `reported_trips` | Settled trips this version of the query accepts |
+| `reported_charges` | Their charges: the figure a report would show. No real report did |
+| `missing_trips` | Correct trips this version leaves out |
+| `missing_charges` | Their charges. Counted for this combination, so never add rows together |
+| `wrongly_counted_trips` | Trips this version accepts and the answer rejects. None in these months |
+| `wrongly_counted_charges` | Their charges |
 
 ## check_totals
 

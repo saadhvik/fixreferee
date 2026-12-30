@@ -43,5 +43,9 @@ select month, source_row, vendorid, cents, is_correct, is_undecided, is_valid, s
   rate_ok and vendor_new and surcharge_new and airport_no_175 and adds_up_new and source_new as no_airport_175,
   rate_ok and vendor_new and surcharge_new and airport_new and adds_up_vendor_7 and source_new as no_congestion_075,
   rate_ok and vendor_new and surcharge_new and airport_no_200 and adds_up_new and source_new as no_airport_200,
-  rate_ok and vendor_new and surcharge_new and airport_new and adds_up_new and source_old as no_source_hv0005
+  rate_ok and vendor_new and surcharge_new and airport_new and adds_up_new and source_old as no_source_hv0005,
+  -- The separate checks, for fact_what_if.
+  rate_ok and vendor_new as other_checks_ok, surcharge_old, surcharge_new, airport_new,
+  airport_no_175, airport_no_200, adds_up_vendor_7 as adds_up_no_075, adds_up_new, source_old,
+  source_new
 from checks

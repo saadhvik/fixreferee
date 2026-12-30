@@ -6,6 +6,7 @@ import re
 import tomllib
 from datetime import date
 from decimal import Decimal
+from itertools import combinations
 from pathlib import Path
 from typing import Any
 
@@ -82,7 +83,7 @@ def test_a_source_that_was_not_recorded_is_empty_not_zero() -> None:
 
 def test_a_single_wrong_cent_stops_the_build() -> None:
     def typed(name: str) -> list[dict[str, Any]]:
-        text = {"month", "rule_id", "scenario", "kind"}
+        text = {"month", "rule_id", "scenario", "kind", "rules_off"}
         table: list[dict[str, Any]] = []
         for r in rows(name):
             table.append(
@@ -95,7 +96,13 @@ def test_a_single_wrong_cent_stops_the_build() -> None:
 
     t = {
         n: typed(n)
-        for n in ("fact_month_vendor", "fact_exposure", "fact_reported_vs_correct", "fact_bridge")
+        for n in (
+            "fact_month_vendor",
+            "fact_exposure",
+            "fact_reported_vs_correct",
+            "fact_bridge",
+            "fact_what_if",
+        )
     }
     raw: dict[str, dict[str, int]] = {}
     for r in t["fact_exposure"]:
@@ -109,6 +116,7 @@ def test_a_single_wrong_cent_stops_the_build() -> None:
         ("fact_exposure", "exposed_charges"),
         ("fact_reported_vs_correct", "missing_charges"),
         ("fact_bridge", "charges"),
+        ("fact_what_if", "reported_charges"),
     ):
         wrong = copy.deepcopy(t)
         wrong[name][0][column] = Decimal(wrong[name][0][column]) + Decimal("0.01")
@@ -140,7 +148,8 @@ def test_the_vendor_1_page_matches_its_results() -> None:
 def test_athena_gave_the_same_tables_and_nothing_was_left_there() -> None:
     record = json.loads(tables.ATHENA.read_text("utf-8"))
     assert record["all_match"] and record["removed"] and record["usd_total"] < 1
-    assert set(record["tables"]) == {*tables.MONTHLY, *tables.ONCE}
+    # fact_what_if came later. The page says it hasn't been run there.
+    assert set(record["tables"]) == {*tables.MONTHLY, *tables.ONCE} - {"fact_what_if"}
     for name, t in record["tables"].items():
         assert t["rows"] == len(tables.rows(name))
         assert t["values_that_differ"] == t["rows_missing_or_extra"] == 0
@@ -151,3 +160,68 @@ def test_the_runbook_gives_the_measured_switch_times() -> None:
     switch = json.loads(Path("results/web/switch.json").read_text("utf-8"))
     for way in ("to_old_page", "back_to_app"):
         assert str(switch[way]["whole_switch"]) in text
+
+
+@pytest.mark.parametrize(
+    ("month", "rules_off", "reported"),
+    [
+        ("2026-09", "none", "124262883.43"),
+        ("2026-09", "source_hv0005", "107104993.77"),
+        ("2025-02", "congestion_075", "47569275.00"),
+        ("2023-01", "surcharge_100", "127399.75"),
+    ],
+)
+def test_the_what_if_gives_the_owners_four_figures(
+    month: str, rules_off: str, reported: str
+) -> None:
+    (row,) = [r for r in rows("fact_what_if") if (r["month"], r["rules_off"]) == (month, rules_off)]
+    assert row["reported_charges"] == reported
+
+
+def test_the_what_if_has_every_combination_of_the_rules_that_had_started() -> None:
+    starts = {r["rule_id"]: r["start_date"][:7] for r in rows("dim_rule")}
+    want = set()
+    for m in rows("dim_month"):
+        if m["has_approved_answer"] == "true":
+            on = [r for r, start in starts.items() if start <= m["month"]]
+            for n in range(len(on) + 1):
+                want |= {(m["month"], ",".join(c) or "none") for c in combinations(on, n)}
+    table = rows("fact_what_if")
+    assert {(r["month"], r["rules_off"]) for r in table} == want
+    for r in table:
+        off = {k.removesuffix("_off") for k, v in r.items() if v == "true"}
+        assert (",".join(x for x in starts if x in off) or "none") == r["rules_off"]
+
+
+def test_a_combination_is_counted_not_added_up() -> None:
+    table = {(r["month"], r["rules_off"]): r for r in rows("fact_what_if")}
+    for (month, off), r in table.items():
+        parts = off.split(",")
+        if len(parts) > 1:
+            apart = sum(cents(table[month, p]["missing_charges"]) for p in parts)
+            assert (
+                max(cents(table[month, p]["missing_charges"]) for p in parts)
+                <= cents(r["missing_charges"])
+                or "surcharge_100" in parts
+            )
+            assert cents(r["missing_charges"]) < apart, (month, off)
+    pair = table["2026-09", "congestion_075,airport_200"]
+    assert pair["missing_charges"] == "57061057.39"
+
+
+def test_the_second_count_cuts_out_exactly_the_rules_named() -> None:
+    today = tables.without("none")
+    assert today == tables.TODAY.read_text("utf-8")
+    every = tables.without(",".join(tables.WITHOUT))
+    for gone in ("1.75", "HV0005", "timestamp '2022-12-19'", "coalesce(cbd_congestion_fee_clean"):
+        assert gone in today and gone not in every
+
+
+def test_all_rules_off_is_not_the_2022_query() -> None:
+    never = {
+        r["month"]: r for r in rows("fact_reported_vs_correct") if r["scenario"] == "never updated"
+    }
+    all_off: dict[str, dict[str, str]] = {}
+    for r in rows("fact_what_if"):
+        all_off[r["month"]] = r  # The last row of each month has the most rules off.
+    assert all_off["2026-09"]["reported_charges"] != never["2026-09"]["reported_charges"]
