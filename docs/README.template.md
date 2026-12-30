@@ -33,10 +33,21 @@ FixReferee checks a proposed fix against the original files and answers **APPROV
 
 ## The live site
 
-[Play five rounds]({live_site}/play/), [read every fix]({live_site}/fixes/) or [see each month's check]({live_site}/monitor/).
+[Play five rounds]({live_site}/play/), [read every fix]({live_site}/fixes/), [see what a missed rule change would leave out]({live_site}/impact/), [see each month's check]({live_site}/monitor/) or [look at the data]({live_site}/monitor/data/).
 
 <a href="{live_site}"><img src="docs/img/site-desktop.png" width="640" alt="The home page on a desktop: the first AI fix, a real taxi receipt, and buttons to approve or reject"></a>
 <a href="{live_site}/monitor/"><img src="docs/img/site-phone.png" width="185" alt="The Monitor page on a phone: the newest month's verdict"></a>
+
+## The reports
+
+The same trips, for people who would rather open a report than a query:
+
+- **[Power BI](powerbi/README.md):** what a report loses when its query misses a rule change, how fast anyone could have noticed, and what to do first.
+- **[Tableau](tableau/README.md):** are the city's yellow taxis growing? Two ways of counting disagree, and the records explain why.
+- **[The showcase](showcase/README.md):** the story as a website. Switch a rule off and watch the trips fall out of the report.
+
+<a href="powerbi/README.md"><img src="showcase/public/report/summary.webp" width="415" alt="The Summary page of the Power BI report: checking daily leaves far less out than checking monthly, with five actions in a table"></a>
+<a href="tableau/README.md"><img src="tableau/dashboard.png" width="320" alt="The Tableau dashboard: all charges rise on a year earlier while metered trips fall"></a>
 
 ## How it works
 
