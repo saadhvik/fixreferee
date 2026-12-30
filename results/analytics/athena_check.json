@@ -1,0 +1,115 @@
+{
+ "run": "2026-12-30T01:24:47+00:00",
+ "months": 58,
+ "bytes_copied": 3802050528,
+ "bytes_read_by_athena": 28581465033,
+ "seconds": 132,
+ "tables": {
+  "dim_month": {
+   "rows": 58,
+   "values_compared": 464,
+   "rows_missing_or_extra": 0,
+   "values_that_differ": 0
+  },
+  "fact_month_vendor": {
+   "rows": 201,
+   "values_compared": 4221,
+   "rows_missing_or_extra": 0,
+   "values_that_differ": 0
+  },
+  "fact_exposure": {
+   "rows": 290,
+   "values_compared": 2320,
+   "rows_missing_or_extra": 0,
+   "values_that_differ": 0
+  },
+  "fact_reported_vs_correct": {
+   "rows": 59,
+   "values_compared": 1003,
+   "rows_missing_or_extra": 0,
+   "values_that_differ": 0
+  },
+  "fact_bridge": {
+   "rows": 406,
+   "values_compared": 3654,
+   "rows_missing_or_extra": 0,
+   "values_that_differ": 0
+  },
+  "dim_rule": {
+   "rows": 5,
+   "values_compared": 55,
+   "rows_missing_or_extra": 0,
+   "values_that_differ": 0
+  },
+  "dim_vendor": {
+   "rows": 5,
+   "values_compared": 15,
+   "rows_missing_or_extra": 0,
+   "values_that_differ": 0
+  }
+ },
+ "all_match": true,
+ "usd": {
+  "athena": 0.1429,
+  "storage_for_a_whole_day": 0.0029,
+  "uploads": 0.0028
+ },
+ "usd_total": 0.1486,
+ "queries_including_failed_attempts": 53,
+ "query_ids": [
+  "b67ebe5f-5936-422a-9da9-52a8aee0fd7e",
+  "1d152a33-12c6-4a93-a984-317de95ba48a",
+  "f9dd82b3-afae-4688-a5e8-9fb1690a337a",
+  "5ebe8483-85b5-454f-a567-f5bc085476d8",
+  "0de4a47b-fd3a-4edd-94e4-1f365d13747a",
+  "8b78bb9f-e564-4959-9152-6855a1385850",
+  "788d16c6-186e-4aac-9f17-c0b198a0d9e7",
+  "156a532a-de36-47ae-a4d4-1b420de626f6",
+  "e958de9c-7101-41f3-a716-82dcea1df3a2",
+  "dfba33ab-94b4-4488-bc81-440a691742c9",
+  "ce1dcdb9-9401-467d-b0ad-660cab421809",
+  "51985b7e-7c3f-4f82-8527-3538c2eb0dd8",
+  "c0572631-4176-425c-b8a3-16a1592c173d",
+  "f4f074c2-f9b3-4beb-894b-a52a04acf5ef",
+  "148392ed-f624-4f5a-9c15-5a5fe6acbe5c",
+  "b6a8fe09-c39b-47e2-afdc-b4eb324521b9",
+  "fc2b9b7d-36c2-4abb-ba51-10ebdd7b32fe",
+  "e5246e9c-5da6-4df1-ac38-122c1e18e0b4",
+  "9603459b-32dc-4061-9172-819827b515f1",
+  "19bfc3cb-83d1-4360-9c45-18a33ab34555",
+  "4768f7e6-969e-4f60-9ba3-062124363be2",
+  "c4778e15-f795-4f5d-8183-49fc4a413ff9",
+  "354d1505-a1f9-4b8a-a735-7a71a0872882",
+  "389514f1-dc9b-4754-9db6-18549e7870a7",
+  "d404f360-f41c-41f5-8567-d6a3c3bdeee5",
+  "386dcbda-a855-47b9-b067-0409e486f2f4",
+  "a4b5aa59-7016-4a05-8c27-a7d7cc771fcc",
+  "9092a863-39ba-4ada-b200-c7fd83cb2c03",
+  "65a64a53-1507-484a-a2e1-81b03d394370",
+  "e9e66beb-dbc7-4e58-badc-74d094023d5a",
+  "5f6d8820-ac56-4d4c-9d9d-dc97edae106f",
+  "53e8af85-52d0-4e30-96b3-66cce55d6049",
+  "8f0d2efd-0925-4dd0-9501-c584a7c5494a",
+  "9f76ae41-0614-4c57-93a4-ed51cdd58b3d",
+  "4ac6b5bc-9ab3-48d9-a700-b1f4566962ce",
+  "10fe0e7a-baf2-4185-beab-ffb62c2e5f21",
+  "63e42ec4-b76f-4417-a865-ade01485ba72",
+  "354bce6f-f5a5-4e04-926a-d5a8ff3a957f",
+  "846b2a44-e804-4c18-b76a-2eb4ff150cc0",
+  "8f947a27-9770-43ad-8b7f-48e3171ba8f8",
+  "85ea722d-8c4c-416e-9c10-a140c8f2c439",
+  "f4fa68f5-ad52-45c4-afaa-8b7e1c19364f",
+  "2158c4e3-8085-4bf4-b627-bd0dcceec5f8",
+  "94697aa6-34b4-4644-b50e-64b54367ae80",
+  "de2cbd1c-79a9-432d-ae7c-a1482cdf45f4",
+  "caa885ee-128b-49b9-b015-5fe75c3bf0e6",
+  "ba215c88-99da-42cb-98ad-8aad968109c4",
+  "7c40d55f-81b4-4d4d-9a0f-dabedab05f60",
+  "9d3f05f0-15f4-4779-9832-7feb759c75f9",
+  "a97c28ba-9815-47a3-9938-1929d7d128e1",
+  "6ff647a3-5a44-4214-a862-494e44c58bf6",
+  "c91e705c-bfde-4fec-b59f-f33254290bde",
+  "beb7e935-7d51-4aef-afef-600aa908e016"
+ ],
+ "removed": true
+}

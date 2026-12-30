@@ -4,7 +4,7 @@ Made by `python -m fixreferee.tables`. Don't edit this page by hand.
 
 Yellow taxis only, 2022-01 to 2026-10, 58 months. Green taxis aren't in any table. Money is US dollars that riders were charged. No real report lost any of it.
 
-The CSV files are in [results/analytics](../results/analytics), and the SQL is in [analytics/sql](../analytics/sql). The SQL runs in DuckDB. It is written in syntax Athena also accepts, but **it hasn't been run in Athena yet**, because the full reporting layer isn't in AWS.
+The CSV files are in [results/analytics](../results/analytics), and the SQL is in [analytics/sql](../analytics/sql). The SQL runs in DuckDB. On 29 December 2026 I also ran it in Athena on all 58 months. All 11,732 values in the 7 tables made by SQL matched these files. It cost about $0.15, failed attempts included. `fact_bridge` ran in three spans of months, because one run would pass Athena's 5 GB limit. The copied data has been removed. [Result](../results/analytics/athena_check.json).
 
 ## Check your dashboard
 

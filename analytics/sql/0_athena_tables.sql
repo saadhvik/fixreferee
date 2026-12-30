@@ -1,4 +1,4 @@
--- Athena only, and not run yet. It points Athena at copies of the reporting layer in S3. Replace
+-- Athena only. It points Athena at copies of the reporting layer in S3. Replace
 -- BUCKET first. Run each statement on its own, then save files 1 to 5 as views, in order.
 create external table yellow_clean (
   source_row bigint, vendorid bigint, tpep_pickup_datetime timestamp, ratecodeid bigint,

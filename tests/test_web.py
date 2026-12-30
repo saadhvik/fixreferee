@@ -85,9 +85,10 @@ def test_the_kpis_agree_with_the_published_labels_and_never_reach_a_verdict() ->
         if "scored_trips" in x:
             assert fix["trips"] == x["scored_trips"]
             assert fix["genuine_not_valid_here"] == x["genuine_trips_still_rejected"]
-    # Only the page builder may read them.
+    # Only the page builder may read them. kpis.py is the dictionary for the analytics tables.
+    assert "kpi.json" not in Path("src/fixreferee/kpis.py").read_text("utf-8")
     code = [*Path("referee").glob("*"), *Path("sandbox").glob("*"), Path("action.yml")]
-    code += [p for p in Path("src/fixreferee").glob("*.py") if p.stem not in ("kpi", "web")]
+    code += [p for p in Path("src/fixreferee").glob("*.py") if p.stem not in ("kpi", "kpis", "web")]
     for path in code:
         if path.is_file():
             assert "kpi" not in path.read_text("utf-8").lower(), path

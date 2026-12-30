@@ -135,3 +135,19 @@ def test_the_vendor_1_page_matches_its_results() -> None:
     assert stopped.PAGE.read_text("utf-8") == stopped.page()
     months = {m["month"]: m["trips"] for m in json.loads(stopped.OUT.read_text("utf-8"))["months"]}
     assert (months["2026-05"], months["2026-06"]) == (141_294, 1_448)
+
+
+def test_athena_gave_the_same_tables_and_nothing_was_left_there() -> None:
+    record = json.loads(tables.ATHENA.read_text("utf-8"))
+    assert record["all_match"] and record["removed"] and record["usd_total"] < 1
+    assert set(record["tables"]) == {*tables.MONTHLY, *tables.ONCE}
+    for name, t in record["tables"].items():
+        assert t["rows"] == len(tables.rows(name))
+        assert t["values_that_differ"] == t["rows_missing_or_extra"] == 0
+
+
+def test_the_runbook_gives_the_measured_switch_times() -> None:
+    text = Path("docs/runbook.md").read_text("utf-8")
+    switch = json.loads(Path("results/web/switch.json").read_text("utf-8"))
+    for way in ("to_old_page", "back_to_app"):
+        assert str(switch[way]["whole_switch"]) in text

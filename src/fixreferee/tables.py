@@ -26,6 +26,7 @@ LAYER = Path("data/platform/yellow")
 RAW = Path("data/raw")
 DICTIONARY = Path("analytics/dictionary.toml")
 PAGE = Path("docs/analytics.md")
+ATHENA = OUT / "athena_check.json"
 # Views, in the order they build on each other.
 VIEWS = ("1_all_trips", "2_dim_rule", "3_newest_rule", "4_trip_answers", "5_trip_reports")
 MONTHLY = (
@@ -284,6 +285,8 @@ def page() -> str:
     months = [r["month"] for r in rows("dim_month")]
     without = [r["month"] for r in rows("dim_month") if r["has_approved_answer"] == "false"]
     settled = len(months) - len(without)
+    athena = json.loads(ATHENA.read_text("utf-8"))
+    values = sum(t["values_compared"] for t in athena["tables"].values())
     out = [
         "# Analytics tables",
         "",
@@ -294,9 +297,12 @@ def page() -> str:
         "Money is US dollars that riders were charged. No real report lost any of it.",
         "",
         "The CSV files are in [results/analytics](../results/analytics), and the SQL is in "
-        "[analytics/sql](../analytics/sql). The SQL runs in DuckDB. It is written in syntax Athena "
-        "also accepts, but **it hasn't been run in Athena yet**, because the full reporting "
-        "layer isn't in AWS.",
+        "[analytics/sql](../analytics/sql). The SQL runs in DuckDB. On 29 December 2026 I also "
+        f"ran it in Athena on all {athena['months']} months. All {values:,} values in "
+        f"the {len(athena['tables'])} tables made by SQL matched these files. It cost about "
+        f"${athena['usd_total']:.2f}, failed attempts included. `fact_bridge` ran in three spans "
+        "of months, because one run would pass Athena's 5 GB limit. The copied data has been "
+        "removed. [Result](../results/analytics/athena_check.json).",
         "",
         "## Check your dashboard",
         "",
