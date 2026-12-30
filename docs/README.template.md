@@ -8,7 +8,7 @@
 
 **The biggest limit.** It sent {built_on_human} to a person, and I built it using these same changes, so this isn't a fair test. [A later test](docs/held-out.md) doesn't settle the question either: all {challenged} fixes labelled bad in it can be challenged.
 
-**[Try it: judge a real AI fix yourself]({live_site})**
+**[See it: miss one fee and watch the report shrink](https://fixreferee.vercel.app)** · **[Try it: judge a real AI fix yourself]({live_site})**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/results-dark.svg">
@@ -44,7 +44,7 @@ The same trips, for people who would rather open a report than a query:
 
 - **[Power BI](powerbi/README.md):** what a report loses when its query misses a rule change, how fast anyone could have noticed, and what to do first.
 - **[Tableau](tableau/README.md):** are the city's yellow taxis growing? Two ways of counting disagree, and the records explain why.
-- **[The showcase](showcase/README.md):** the story as a website. Switch a rule off and watch the trips fall out of the report.
+- **[The showcase](https://fixreferee.vercel.app):** the story as a website. Switch a rule off and watch the trips fall out of the report. [How it is built](showcase/README.md).
 
 <a href="powerbi/README.md"><img src="showcase/public/report/summary.webp" width="415" alt="The Summary page of the Power BI report: checking daily leaves far less out than checking monthly, with five actions in a table"></a>
 <a href="tableau/README.md"><img src="tableau/dashboard.png" width="320" alt="The Tableau dashboard: all charges rise on a year earlier while metered trips fall"></a>

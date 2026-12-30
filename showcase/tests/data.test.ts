@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { checkData } from "@/lib/check-data";
 import { labSchema, monthsSchema } from "@/lib/schema";
 import { DETECT, FIXES, LAB, MONTHS, RECEIPT, STORY } from "@/lib/data";
-import { clean, decode, dotMasks, encode, result, toMask } from "@/lib/scenario";
+import { blamed, clean, decode, dotMasks, encode, result, toMask } from "@/lib/scenario";
 import { exact, millions, percent } from "@/lib/format";
 
 describe("the data files", () => {
@@ -50,6 +50,17 @@ describe("the dots", () => {
         expect(Math.abs(fell - row[2] / 1000), `${m.m} ${off}`).toBeLessThan(2.5);
       }
     }
+  });
+});
+
+describe("the Lab's sentence", () => {
+  it("blames only rules that some trip needed that month", () => {
+    expect(blamed({ month: "2026-09", off: "01000" })).toEqual([]);
+    expect(blamed({ month: "2026-09", off: "01100" })).toEqual([2]);
+  });
+  it("blames nothing when the total does not move, and something when it does", () => {
+    for (const m of LAB.months) for (const [off, row] of Object.entries(m.x))
+      expect(blamed({ month: m.m, off }).length > 0, `${m.m} ${off}`).toBe(row[2] !== m.x["00000"]![2]);
   });
 });
 

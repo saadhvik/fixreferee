@@ -22,6 +22,12 @@ export function decode(hash: string): Scenario | null {
 }
 export const encode = (s: Scenario) => `${s.month}-${s.off}`;
 
+/** The missed rules that some trip that month needed. Missing any other rule changes nothing, so it gets no blame. */
+export function blamed({ month, off }: Scenario): number[] {
+  const x = LAB.months.find((m) => m.m === month)?.x ?? {};
+  return [...off].flatMap((b, i) => (b === "1" && x["00000".slice(0, i) + "1" + "00000".slice(i + 1)]?.[2] !== x["00000"]?.[2] ? [i] : []));
+}
+
 export type Result = { trips: number; cents: number; shown: number; shownTrips: number; missing: number; missingTrips: number; share: number; twice: number };
 
 export function result(s: Scenario): Result {

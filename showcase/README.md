@@ -1,6 +1,6 @@
 # FixReferee, the website
 
-A two-page site about checking AI-written fixes to data pipelines, told with real New York yellow taxi trips.
+A two-page site about checking AI-written fixes to data pipelines, told with real New York yellow taxi trips. **Live at [fixreferee.vercel.app](https://fixreferee.vercel.app).**
 
 - **Home** tells the story: switch off a fee and watch trips fall out of the report, follow one real receipt, judge a real AI fix, sort all 40, see how long a mistake can go unnoticed, and read three pages of the Power BI report.
 - **The Lab** (`/lab`) lets anyone miss any mix of five rules in any of 20 months, save views and share them by link.

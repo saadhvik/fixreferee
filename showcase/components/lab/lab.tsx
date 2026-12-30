@@ -6,7 +6,7 @@ import { LAB } from "@/lib/data";
 import { count, dollars, exact, monthName, percent, shortMonth } from "@/lib/format";
 import { spring } from "@/lib/motion";
 import { PREVIEW, labHref } from "@/lib/routes";
-import { encode, result, started, type Scenario } from "@/lib/scenario";
+import { blamed, encode, result, started, type Scenario } from "@/lib/scenario";
 import { readSaved, writeSaved } from "@/lib/saved";
 import { getScenario, readLink, setScenario, toggleRule, useScenario } from "@/lib/store";
 import { Months } from "@/components/lab/months";
@@ -17,6 +17,7 @@ import { useCopy } from "@/components/use-copy";
 
 const same = (a: Scenario, b: Scenario) => encode(a) === encode(b);
 const missedNames = (s: Scenario) => LAB.rules.filter((_, i) => s.off[i] === "1").map((r) => r.name);
+const listed = (names: string[]) => names.length > 1 ? `${names.slice(0, -1).join(", the ")} and the ${names.at(-1)}` : names[0];
 const move = (by: number) => { const i = LAB.months.findIndex((m) => m.m === getScenario().month) + by; const m = LAB.months[i]; if (m) setScenario({ month: m.m }); };
 
 const round = "flex size-12 items-center justify-center rounded-full bg-paper transition-transform duration-200 ease-out-soft hover:scale-105 active:scale-95 disabled:scale-100 disabled:opacity-40";
@@ -65,10 +66,11 @@ export function Lab() {
   const month = LAB.months.find((m) => m.m === s.month)!;
   const alone = (i: number) => month.x["00000".slice(0, i) + "1" + "00000".slice(i + 1)];
   const base = month.x["00000"]!;
-  const list = missed.length > 1 ? `${missed.slice(0, -1).join(", the ")} and the ${missed.at(-1)}` : missed[0];
-  const sentence = missed.length
-    ? `${percent(r.share)} of ${monthName(s.month)} is gone, because the query missed the ${list}.`
-    : `Every rule is on. Even so, the query misses ${count(base[2])} ${base[2] === 1 ? "trip" : "trips"}.`;
+  const cause = blamed(s).map((i) => LAB.rules[i]!.name);
+  const always = `the query misses ${count(base[2])} ${base[2] === 1 ? "trip" : "trips"}`;
+  const sentence = cause.length ? `${percent(r.share)} of ${monthName(s.month)} is gone, because the query missed the ${listed(cause)}.`
+    : missed.length ? `No trip needed the ${listed(missed)} this month, so missing it changes nothing. Either way, ${always}.`
+    : `Every rule is on. Even so, ${always}.`;
   const note = (i: number) => !live[i] ? `Starts ${shortMonth(LAB.rules[i]!.start.slice(0, 7))}` : alone(i)![2] === base[2] ? "No trip needed it this month" : undefined;
 
   return (
