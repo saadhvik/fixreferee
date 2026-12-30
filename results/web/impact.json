@@ -2941,7 +2941,7 @@
       "cents": 8270001722
      },
      {
-      "name": "Today's query still leaves these out",
+      "name": "Left out by both queries",
       "kind": "step",
       "cents": 8055
      },
@@ -2951,7 +2951,15 @@
       "cents": 8282749752
      }
     ],
-    "name": "January 2023"
+    "name": "January 2023",
+    "note": {
+     "text": "Today’s query leaves out $102,152.02 that month, because it also rejects 4,244 trips the old query accepted: they still charged the old $0.30 surcharge.",
+     "from": [
+      "results/analytics/left_out_2023-01.json",
+      "results/analytics/fact_what_if.csv",
+      "results/analytics/dim_rule.csv"
+     ]
+    }
    },
    {
     "month": "2026-09",
@@ -2987,7 +2995,7 @@
       "cents": 1715785699
      },
      {
-      "name": "Today's query still leaves these out",
+      "name": "Left out by both queries",
       "kind": "step",
       "cents": 9973
      },
@@ -2997,7 +3005,8 @@
       "cents": 12426298316
      }
     ],
-    "name": "September 2026"
+    "name": "September 2026",
+    "note": null
    }
   ]
  },

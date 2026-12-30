@@ -4,7 +4,7 @@ Made by `python -m fixreferee.tables`. Don't edit this page by hand.
 
 Yellow taxis only, 2022-01 to 2026-10, 58 months. Green taxis aren't in any table. Money is US dollars that riders were charged. No real report lost any of it.
 
-The CSV files are in [results/analytics](../results/analytics), and the SQL is in [analytics/sql](../analytics/sql). The SQL runs in DuckDB. On 29 December 2026 I also ran it in Athena on all 58 months. All 11,732 values in the 7 tables made by SQL matched these files. It cost about $0.15, failed attempts included. `fact_bridge` ran in three spans of months, because one run would pass Athena's 5 GB limit. The copied data has been removed. [Result](../results/analytics/athena_check.json). `fact_what_if` was added later and **hasn't been run in Athena**. Every row of it was counted a second time, by running the approved query with those rules cut out on TLC's own files.
+The CSV files are in [results/analytics](../results/analytics), and the SQL is in [analytics/sql](../analytics/sql). The SQL runs in DuckDB. On 29 December 2026 I also ran it in Athena on all 58 months. All 11,732 values in the 7 tables made by SQL matched these files. It cost about $0.15, failed attempts included. `fact_bridge` ran in three spans of months, because one run would pass Athena's 5 GB limit. The copied data has been removed. [Result](../results/analytics/athena_check.json). **That check ran before one label changed:** step 8 of `fact_bridge` was called “Today's query still leaves these out” and is now “Left out by both queries”. No amount changed. `fact_what_if` was added later and **hasn't been run in Athena**. Every row of it was counted a second time, by running the approved query with those rules cut out on TLC's own files.
 
 ## Check your dashboard
 
@@ -175,7 +175,7 @@ One month, version of the query, step and vendor. A step with no trips has no ro
 | `scenario` | never updated or newest rule missed |
 | `vendor_id` | Joins to dim_vendor |
 | `step_order` | Order of the steps, 0 to 10 |
-| `step_name` | Name to show people |
+| `step_name` | Name to show people. Left out by both queries means neither this version nor today's query counts the trip. It isn't the total today's query leaves out: fact_what_if has that, with rules_off = none |
 | `kind` | start, step or end. The start plus every step equals the end, so never sum all three |
 | `rule_id` | Joins to dim_rule. Empty for steps that aren't one of the five rules |
 | `trips` | Trips in the step. Each trip is in one step at most: the last rule it needed |

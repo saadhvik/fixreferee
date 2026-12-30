@@ -1313,6 +1313,9 @@ rect.used {
   gap: 28px;
   margin-top: 16px;
 }
+.bridgenote {
+  margin: 10px 0 0;
+}
 .steps-up,
 .ranks {
   width: 100%;

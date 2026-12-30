@@ -27,6 +27,7 @@ RAW = Path("data/raw")
 DICTIONARY = Path("analytics/dictionary.toml")
 PAGE = Path("docs/analytics.md")
 ATHENA = OUT / "athena_check.json"
+LATE_SURCHARGES = OUT / "left_out_2023-01.json"
 TODAY = Path("results/reference/sql/C12.sql")
 # Views, in the order they build on each other.
 VIEWS = ("1_all_trips", "2_dim_rule", "3_newest_rule", "4_trip_answers", "5_trip_reports")
@@ -220,6 +221,43 @@ def recount(con: Any, month: str, change: str, rows: list[Row]) -> None:
             raise SystemExit(f"{month} {row['rules_off']}: tables {ours}, TLC's file {got}")
 
 
+def newly_rejected(con: Any, month: str, change: str) -> Row:
+    """Correct trips the old query accepted and today's rejects. Run after `recount`, on its table
+    of TLC's own file. Stops unless the old surcharge is the only reason."""
+    con.execute(
+        f"""create or replace temp table old_answer as select source_row, given_is_valid as old_ok
+        from '{(TABLES2 / f"{change}.parquet").as_posix()}'
+        where source_file = 'yellow_tripdata_{month}.parquet'"""
+    )
+
+    def run(rules_off: str) -> str:
+        return re.sub(r"read_parquet\(.*\)\n", "tlc_file\n", without(rules_off))
+
+    row = con.execute(
+        f"""with found as (
+          select q.*, o.old_ok, s.is_valid as ok_with_old_surcharge
+          from ({run("none")}) q
+          join old_answer o on o.source_row = q.file_row_number
+          join ({run("surcharge_100")}) s on s.file_row_number = q.file_row_number
+          where q.is_correct and not q.is_valid
+        )
+        select count(*), sum(round(total_amount * 100)::bigint),
+          count(*) filter (old_ok), sum(round(total_amount * 100)::bigint) filter (old_ok),
+          count(*) filter (old_ok and ok_with_old_surcharge
+            and round(abs(improvement_surcharge) * 100) = 30)
+        from found"""
+    ).fetchone()
+    trips, charges, new_trips, new_charges, old_surcharge = map(int, row)
+    if new_trips != old_surcharge:
+        raise SystemExit(f"{month}: {new_trips - old_surcharge} trips have another reason")
+    return {
+        "month": month,
+        "today_leaves_out": {"trips": trips, "charges": charges / 100},
+        "old_query_accepted": {"trips": new_trips, "charges": new_charges / 100},
+        "of_those_charged_the_old_surcharge": old_surcharge,
+    }
+
+
 def cents(value: Any) -> int:
     return round(Decimal(str(value)) * 100)
 
@@ -380,7 +418,9 @@ def page() -> str:
         f"the {len(athena['tables'])} tables made by SQL matched these files. It cost about "
         f"${athena['usd_total']:.2f}, failed attempts included. `fact_bridge` ran in three spans "
         "of months, because one run would pass Athena's 5 GB limit. The copied data has been "
-        "removed. [Result](../results/analytics/athena_check.json). `fact_what_if` was added "
+        "removed. [Result](../results/analytics/athena_check.json). **That check ran before one "
+        "label changed:** step 8 of `fact_bridge` was called “Today's query still leaves these "
+        "out” and is now “Left out by both queries”. No amount changed. `fact_what_if` was added "
         "later and **hasn't been run in Athena**. Every row of it was counted a second time, by "
         "running the approved query with those rules cut out on TLC's own files.",
         "",
@@ -443,6 +483,8 @@ def main() -> None:
             recount(
                 con, month, have[month][0], [r for r in t["fact_what_if"] if r["month"] == month]
             )
+        if month == LATE_SURCHARGES.stem[-7:]:
+            late = newly_rejected(con, month, have[month][0])
         raw[month] = raw_totals(con, month)
         print(month, *have.get(month, []), flush=True)
     for name, file in ONCE.items():
@@ -469,6 +511,7 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     for name, table in t.items():
         write(name, table)
+    LATE_SURCHARGES.write_text(json.dumps(late, indent=1) + "\n", "utf-8", newline="\n")
     PAGE.write_text(page(), "utf-8", newline="\n")
     print(json.dumps({k: len(v) for k, v in t.items()}))
 

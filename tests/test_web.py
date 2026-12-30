@@ -165,3 +165,23 @@ def test_the_impact_page_matches_the_analytics_tables() -> None:
     kpis = json.loads(Path("results/analytics/kpis.json").read_text("utf-8"))
     assert page["ranking"]["rows"][-1]["cents"] == round(100 * kpis["gap"]["charges"])
     assert len(page["kpis"]) <= 3
+
+
+def test_the_impact_page_gives_one_amount_for_what_todays_query_leaves_out() -> None:
+    page = json.loads((OUT / "impact.json").read_text("utf-8"))
+    names = {m["name"]: m["id"] for m in page["months"]}
+    left = {m["month"]: r["missing"] for m in page["whatIf"] for r in m["rows"] if r["off"] == []}
+    said = 0
+    for month in page["bridge"]["months"]:
+        right = left[names[month["name"]]]
+        for step in month["steps"]:
+            if re.search("today.s query", step["name"], re.IGNORECASE):
+                assert step["cents"] == right, (month["name"], step["name"])
+        if month["note"]:
+            [amount] = re.findall(r"Today’s query leaves out \$([\d,.]*\d)", month["note"]["text"])
+            assert round(100 * float(amount.replace(",", ""))) == right, month["name"]
+            said += 1
+        # Wherever the two amounts differ, the page has to explain it.
+        [both] = [s["cents"] for s in month["steps"] if s["name"] == "Left out by both queries"]
+        assert (both != right) == (month["note"] is not None), month["name"]
+    assert said == 1

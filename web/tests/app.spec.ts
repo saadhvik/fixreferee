@@ -367,6 +367,23 @@ test("impact's switches fit the screen and stay still under a finger", async ({ 
   expect(Math.abs((await top()) - before)).toBeLessThan(1);
 });
 
+test("impact never gives two amounts for what today's query leaves out in a month", async ({ page }) => {
+  for (const [i, month] of ["2023-01", "2026-09"].entries()) {
+    await page.goto(`/impact/?month=${month}`);
+    await expect(page.getByLabel("Month", { exact: true })).toHaveValue(month);
+    const left = await page.locator(".nums div").nth(1).innerText();
+    const amounts = new Set([left.match(/\$[\d,.]*\d/)?.[0]]);
+    // The sentence above the bar, and everything the bridge says about that month.
+    const shown = [page.locator(".outcome h3"), page.locator(".bridges > div").nth(i).locator("tr, p")];
+    for (const group of shown)
+      for (const words of await group.allTextContents())
+        if (/today[’']s query/i.test(words))
+          amounts.add(words.match(/(?:leaves out |still leaves these out\+?)(\$[\d,.]*\d)/)?.[1]);
+    expect([...amounts]).toHaveLength(1);
+  }
+  await expect(page.locator(".bridgenote")).toHaveText(impact.bridge.months[0].note.text);
+});
+
 test("impact's bridge and ranking match the results", async ({ page }) => {
   await page.goto("/impact/");
   for (const [i, month] of impact.bridge.months.entries()) {

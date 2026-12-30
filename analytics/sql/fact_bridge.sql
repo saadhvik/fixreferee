@@ -1,5 +1,7 @@
 -- Table fact_bridge: the steps from the reported figure to the correct one, for each month, version
 -- of the query, vendor and step. Each settled trip is in one step at most: the last rule it needed.
+-- Step 8 holds trips that neither this version nor today's query counts. It isn't everything today's
+-- query leaves out: that also has trips this version accepts. fact_what_if gives that total.
 -- Fixing the rules in another order would move trips between steps, but never change the two ends.
 with placed as (
   select month, scenario, vendorid, cents,
@@ -48,7 +50,7 @@ join (values
   (5, '$2.00 airport fee', 'step', 'airport_200'),
   (6, 'Request source check added', 'step', cast(null as varchar)),
   (7, 'Request source HV0005 (Lyft)', 'step', 'source_hv0005'),
-  (8, 'Today''s query still leaves these out', 'step', cast(null as varchar)),
+  (8, 'Left out by both queries', 'step', cast(null as varchar)),
   (9, 'Counted by mistake', 'step', cast(null as varchar)),
   (10, 'Correct figure', 'end', cast(null as varchar))
 ) as n (step, step_name, kind, rule_id) on n.step = s.step

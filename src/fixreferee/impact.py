@@ -19,6 +19,7 @@ BRIDGE = f"{TABLES}/fact_bridge.csv"
 EXPOSED = f"{TABLES}/fact_exposure.csv"
 RULES = f"{TABLES}/dim_rule.csv"
 MONTHS = f"{TABLES}/dim_month.csv"
+LATE = f"{TABLES}/left_out_2023-01.json"
 ATHENA = f"{TABLES}/athena_check.json"
 CHANGES = "results/phase0/real_changes.json"
 WORDS = "analytics/kpis.toml"
@@ -37,6 +38,26 @@ def cents(dollars: str) -> int:
     whole, _, part = dollars.partition(".")
     value = int(whole.lstrip("-")) * 100 + int(part.ljust(2, "0")[:2])
     return -value if dollars.startswith("-") else value
+
+
+def late_surcharges() -> str:
+    """Why today's query leaves out more than the bridge's last step, in the month it does."""
+    from fixreferee.web import usd
+
+    late = json.loads(Path(LATE).read_text("utf-8"))
+    [today] = [r for r in rows(WHAT_IF) if (r["month"], r["rules_off"]) == (late["month"], "none")]
+    left = late["today_leaves_out"]
+    if (int(today["missing_trips"]), cents(today["missing_charges"])) != (
+        left["trips"],
+        round(100 * left["charges"]),
+    ):
+        raise SystemExit("The switches and the late surcharges differ")
+    [rule] = [r for r in rows(RULES) if r["rule_id"] == "surcharge_100"]
+    return (
+        f"Today’s query leaves out {usd(left['charges'])} that month, because it also rejects "
+        f"{late['old_query_accepted']['trips']:,} trips the old query accepted: they still charged "
+        f"the old ${rule['old_amount']} surcharge."
+    )
 
 
 def share(part: int, of: int) -> str:
@@ -215,7 +236,16 @@ def impact() -> dict[str, Any]:
                 "step here can differ from switching that rule off above.",
                 BRIDGE,
             ),
-            "months": [{**bridge(m), "name": day(m)} for m in BRIDGES],
+            "months": [
+                {
+                    **bridge(m),
+                    "name": day(m),
+                    "note": fact(late_surcharges(), LATE, WHAT_IF, RULES)
+                    if m == BRIDGES[0]
+                    else None,
+                }
+                for m in BRIDGES
+            ],
         },
         "ranking": {
             "title": fact(

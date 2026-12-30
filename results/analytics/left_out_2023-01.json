@@ -1,0 +1,12 @@
+{
+ "month": "2023-01",
+ "today_leaves_out": {
+  "trips": 4245,
+  "charges": 102152.02
+ },
+ "old_query_accepted": {
+  "trips": 4244,
+  "charges": 102071.47
+ },
+ "of_those_charged_the_old_surcharge": 4244
+}

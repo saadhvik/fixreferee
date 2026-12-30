@@ -515,14 +515,17 @@ function Bridges({ bridge }: { bridge: Data["bridge"] }) {
       <p className="muted">{bridge.intro}</p>
       <div className="bridges">
         {bridge.months.map((m) => (
-          <BridgeTable key={m.name} name={m.name} steps={m.steps} />
+          <div key={m.name}>
+            <BridgeTable name={m.name} steps={m.steps} />
+            {m.note === null ? null : <p className="bridgenote">{m.note}</p>}
+          </div>
         ))}
       </div>
     </section>
   );
 }
 
-function BridgeTable({ name, steps }: Data["bridge"]["months"][number]) {
+function BridgeTable({ name, steps }: Pick<Data["bridge"]["months"][number], "name" | "steps">) {
   const correct = steps.at(-1)?.cents ?? 1;
   let sofar = 0;
   return (

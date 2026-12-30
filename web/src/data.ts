@@ -179,6 +179,7 @@ export const impact = object({
     months: list(
       object({
         name: text,
+        note: orNull(fact),
         steps: list(object({ name: text, kind: oneOf("start", "step", "end"), cents: money })),
       }),
     ),
